@@ -67,7 +67,7 @@ val prepareLinuxWgpuCarrier = tasks.register<Exec>("prepareLinuxWgpuCarrier") {
     group = "wgpu"
     description = "Build or verify the relocatable Linux wgpu cinterop carrier."
     dependsOn(prepareWgpu)
-    val script = rootProject.file("scripts/build-dawn-linux-bundle.py")
+    val script = rootProject.file("scripts/build-wgpu-linux-bundle.py")
     val prepared = layout.buildDirectory.dir("native/linuxX64/shared")
     val output = layout.buildDirectory.dir("wgpuCarrier/linuxX64")
     val bundle = providers.gradleProperty("wgpu.nativeBundle.linuxX64")

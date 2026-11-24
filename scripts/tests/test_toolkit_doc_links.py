@@ -14,15 +14,15 @@ class GeneratedApiLinks(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name) / "api"
-        self.package = self.root / "dawn4k/org.graphiks.dawn4k"
+        self.package = self.root / "wgpu4k/org.graphiks.wgpu"
         self.package.mkdir(parents=True)
         self.page = self.package / "index.md"
         self.page.write_text("# Package\n")
-        self.constructor = "../../dawn4k/org.graphiks.dawn4k/-dawn-config/--root--.md"
-        self.private = "../../dawn4k/org.graphiks.dawn4k.internal/-dawn-runtime/index.md"
-        self.class_page = self.package / "-dawn-config/index.md"
+        self.constructor = "../../wgpu4k/org.graphiks.wgpu/-wgpu-config/--root--.md"
+        self.private = "../../wgpu4k/org.graphiks.wgpu.internal/-wgpu-runtime/index.md"
+        self.class_page = self.package / "-wgpu-config/index.md"
         self.class_page.parent.mkdir()
-        self.class_page.write_text("# DawnConfig\n## Constructors\n")
+        self.class_page.write_text("# WgpuConfig\n## Constructors\n")
 
     def test_inline_constructor_points_to_its_existing_class_page(self):
         self.assertEqual(self.constructor.replace("--root--", "index"), links.rewrite_target(self.root, self.page, self.constructor))
@@ -35,7 +35,7 @@ class GeneratedApiLinks(unittest.TestCase):
         self.assertIsNone(links.rewrite_target(self.root, self.page, self.private))
 
     def test_existing_private_named_page_keeps_its_link(self):
-        path = self.root / "dawn4k/org.graphiks.dawn4k.internal/-dawn-runtime/index.md"
+        path = self.root / "wgpu4k/org.graphiks.wgpu.internal/-wgpu-runtime/index.md"
         path.parent.mkdir(parents=True)
         path.write_text("# Explicitly documented type\n")
         self.assertEqual(self.private, links.rewrite_target(self.root, self.page, self.private))
@@ -57,9 +57,9 @@ class GeneratedApiLinks(unittest.TestCase):
             self.assertEqual(target, links.rewrite_target(self.root, self.page, target))
 
     def test_markdown_and_html_keep_labels_and_are_idempotent(self):
-        text = f'[DawnConfig]({self.constructor}) and [`DawnRuntime`]({self.private})\n'
-        text += f'<a href="{self.private.replace(".md", ".html")}"><span>DawnRuntime</span></a>'
-        expected = f'[DawnConfig]({self.constructor.replace("--root--", "index")}) and `DawnRuntime`\n<span>DawnRuntime</span>'
+        text = f'[WgpuConfig]({self.constructor}) and [`WgpuRuntime`]({self.private})\n'
+        text += f'<a href="{self.private.replace(".md", ".html")}"><span>WgpuRuntime</span></a>'
+        expected = f'[WgpuConfig]({self.constructor.replace("--root--", "index")}) and `WgpuRuntime`\n<span>WgpuRuntime</span>'
         normalized = links.normalize_markdown(self.root, self.page, text)
         self.assertEqual(expected, normalized)
         self.assertEqual(normalized, links.normalize_markdown(self.root, self.page, normalized))

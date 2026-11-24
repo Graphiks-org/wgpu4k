@@ -8,12 +8,12 @@ import tempfile
 import unittest
 
 
-class DawnLinuxBundleTest(unittest.TestCase):
+class WgpuLinuxBundleTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        spec = importlib.util.spec_from_file_location("bundle", Path(__file__).parents[1] / "build-dawn-linux-bundle.py")
+        spec = importlib.util.spec_from_file_location("bundle", Path(__file__).parents[1] / "build-wgpu-linux-bundle.py")
         self.bundle = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.bundle)
         self.header = self.root / "fake.h"
@@ -71,7 +71,7 @@ int main(void) {
         output = self.build("Result wgpuResult(long n, Callback cb) { return (Result){n, cb(n), n}; }")
         self.assertIn("wgpuObserve", self.consumer(output, 'int main(void) { const char *e=wgpu4kWgpuLoadError(); assert(e); puts(e); }'))
 
-    def test_later_proc_fd_load_cannot_alias_the_dawn_handle(self):
+    def test_later_proc_fd_load_cannot_alias_the_wgpu_handle(self):
         output = self.build("Result wgpuResult(long n, Callback cb) { return (Result){n, cb(n), n}; }\nvoid wgpuObserve(long *n) { *n += 3; }")
         probe = self.root / "probe.c"
         probe.write_text("long probeIdentity(void) { return 42; }\n")
@@ -98,7 +98,7 @@ int main(void) {
         library.write_bytes(b"invalid ELF")
         output = self.root / "bundle"
         self.bundle.build_carrier(self.header, library, output)
-        self.assertIn("Dawn", self.consumer(output, 'int main(void) { const char *e=wgpu4kWgpuLoadError(); assert(e); puts(e); }'))
+        self.assertIn("wgpu runtime", self.consumer(output, 'int main(void) { const char *e=wgpu4kWgpuLoadError(); assert(e); puts(e); }'))
 
     def test_unparsed_export_is_rejected(self):
         self.header.write_text(self.header.read_text() + '\nWGPU_EXPORT int wgpuVariadic(int n, ...) WGPU_FUNCTION_ATTRIBUTE;\n')

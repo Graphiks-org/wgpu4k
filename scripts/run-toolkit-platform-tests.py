@@ -21,7 +21,7 @@ def main():
     output = Path("build/toolkit-coverage")
     output.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
-    env.update(DAWN_REQUIRE_ADAPTER="1", DAWN_TEST_BACKEND=args.backend, DAWN_DESKTOP_TESTS="1", DAWN_TOOLKIT_TARGET=args.target)
+    env.update(WGPU_REQUIRE_ADAPTER="1", WGPU_TEST_BACKEND=args.backend, WGPU_DESKTOP_TESTS="1", WGPU_TOOLKIT_TARGET=args.target)
     gradle = ["gradlew.bat"] if platform.system() == "Windows" else ["./gradlew"]
     gradle += ["--no-daemon", "--console=plain", "--stacktrace", "--max-workers=2", *args.gradle_arg]
 
@@ -57,7 +57,7 @@ def main():
             execute(MODULES, suite, "win32" if "mingw" in args.target else "metal")
             return
         env.update(LIBGL_ALWAYS_SOFTWARE="1", LP_NUM_THREADS="2")
-        with toolkit_ci.headless_display(env, socket="dawn-toolkit-wayland") as wayland:
+        with toolkit_ci.headless_display(env, socket="wgpu-toolkit-wayland") as wayland:
             execute(MODULES, suite, "headless")
             execute(MODULES, suite, "x11")
             wayland()

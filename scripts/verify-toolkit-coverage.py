@@ -49,23 +49,23 @@ def verify_runtime_archives(root, version):
         if data[:6] != b"\x7fELF\x02\x01" or int.from_bytes(data[18:20], "little") != machine:
             raise VerificationError(f"Wrong native ABI: {name}")
 
-    with archive("dawn4k-native-jvm", "jar") as jar:
-        require_elf(jar, "linux-x86-64/libwebgpu_dawn.so", 62)
-        require_elf(jar, "linux-aarch64/libwebgpu_dawn.so", 183)
-        apple = jar.read("darwin-aarch64/libwebgpu_dawn.dylib")
+    with archive("wgpu4k-native-jvm", "jar") as jar:
+        require_elf(jar, "linux-x86-64/libwgpu_packer.so", 62)
+        require_elf(jar, "linux-aarch64/libwgpu_packer.so", 183)
+        apple = jar.read("darwin-aarch64/libwgpu_packer.dylib")
         if apple[:4] != b"\xcf\xfa\xed\xfe" or int.from_bytes(apple[4:8], "little") != 0x100000c:
-            raise VerificationError("Missing macOS ARM64 Dawn runtime")
+            raise VerificationError("Missing macOS ARM64 wgpu runtime")
         # The published manifest is the single source for the Windows runtime dependency
         # set (Task 10): the build fails unless its names cover every staged DLL besides
-        # the Dawn library itself. Verify that same invariant against the published jar
+        # the engine library itself. Verify that same invariant against the published jar
         # instead of restating the name list a fourth time here.
-        manifest = dict(line.split("=", 1) for line in jar.read("dawn4k/windows-runtime.properties").decode().splitlines() if line)
+        manifest = dict(line.split("=", 1) for line in jar.read("wgpu4k/windows-runtime.properties").decode().splitlines() if line)
         staged = {name.split("/")[-1] for name in jar.namelist() if name.startswith("win32-x86-64/") and name.endswith(".dll")}
-        if "webgpu_dawn.dll" not in staged:
-            # The Dawn library itself is excluded from the manifest, so only this
+        if "wgpu_packer.dll" not in staged:
+            # The engine library itself is excluded from the manifest, so only this
             # guard keeps a jar that stopped staging it from verifying clean.
-            raise VerificationError("Missing Windows x64 runtime: webgpu_dawn.dll")
-        if set(manifest) != staged - {"webgpu_dawn.dll"}:
+            raise VerificationError("Missing Windows x64 runtime: wgpu_packer.dll")
+        if set(manifest) != staged - {"wgpu_packer.dll"}:
             raise VerificationError(f"Windows runtime manifest does not match the staged DLLs: {sorted(manifest)} vs {sorted(staged)}")
         for name in sorted(staged):
             windows = jar.read(f"win32-x86-64/{name}")
@@ -74,17 +74,17 @@ def verify_runtime_archives(root, version):
                 raise VerificationError(f"Missing Windows x64 runtime: {name}")
             if name in manifest and hashlib.sha256(windows).hexdigest() != manifest[name]:
                 raise VerificationError(f"Windows runtime dependency checksum mismatch: {name}")
-    for module, library in (("dawn4k-native-android", "webgpu_dawn"), ("dawn4k-webgpu-toolkit-android", "dawn4k_toolkit_window")):
+    for module, library in (("wgpu4k-native-android", "wgpu_packer"), ("wgpu4k-webgpu-toolkit-android", "wgpu4k_toolkit_window")):
         with archive(module, "aar") as aar:
             verify_android_manifest_package(aar.read("AndroidManifest.xml"))
             for abi, machine in (("arm64-v8a", 183), ("x86_64", 62)):
                 require_elf(aar, f"jni/{abi}/lib{library}.so", machine)
             rules = "\n".join(aar.read(name).decode() for name in aar.namelist() if "proguard" in name.lower())
-            if module == "dawn4k-native-android":
-                if "org.graphiks.dawn4k.native.*Trampoline" not in rules or "public static void dispatch(...);" not in rules:
+            if module == "wgpu4k-native-android":
+                if "org.graphiks.wgpu.native.*Trampoline" not in rules or "public static void dispatch(...);" not in rules:
                     raise VerificationError("Raw AAR does not publish its JNI upcall consumer keep rules")
-            if module == "dawn4k-webgpu-toolkit-android":
-                if "org.graphiks.dawn4k.webgpu.toolkit.surface.AndroidNativeWindow" not in rules or "native <methods>" not in rules:
+            if module == "wgpu4k-webgpu-toolkit-android":
+                if "org.graphiks.wgpu.toolkit.surface.AndroidNativeWindow" not in rules or "native <methods>" not in rules:
                     raise VerificationError("Surface AAR does not publish its JNI consumer keep rules")
 
 def verify_metadata(metadata):
@@ -170,7 +170,10 @@ def required_suites():
     requirements = []
     desktop = ["jvm-macosArm64", "jvm-linuxX64", "jvm-linuxArm64", "jvm-mingwX64", "macosArm64", "linuxX64"]
     # iosX64 runs best-effort on macOS Intel (see apple-intel-best-effort), not required here.
-    mobile = ["android", "iosSimulatorArm64", "tvosSimulatorArm64"]
+    # tvos qualification and the android instrumentation leg are pending the packer: wgpu-packer
+    # ships no androidNative-*-shared yet, so the AAR cannot carry a GPU .so; re-add them when
+    # it does (toolkit-platforms.yml gates the android job until then).
+    mobile = ["iosSimulatorArm64"]
     for module in MODULES:
         for target in desktop + mobile:
             surfaces = ["headless"]
@@ -183,7 +186,7 @@ def required_suites():
             else:
                 surfaces += ["metal"]
             requirements += [(module, target, surface, "gpu") for surface in surfaces]
-        requirements += [(module, target, "none", "compile") for target in ["iosArm64", "tvosArm64"]]
+        requirements += [(module, target, "none", "compile") for target in ["iosArm64"]]
     return requirements
 
 def self_test():

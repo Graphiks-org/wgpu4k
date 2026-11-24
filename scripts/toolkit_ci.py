@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 import time
 
-MODULES = ["dawn4k-webgpu-toolkit"]
+MODULES = ["wgpu4k-webgpu-toolkit"]
 COMPUTE_RESULT = "[2, 4, 6, 8]"
 SAMPLE_FRAMES_MARKER = "TOOLKIT_SAMPLE frames=60"
 
@@ -35,7 +35,7 @@ def run_and_require(binary, marker, env=None):
 
 
 @contextlib.contextmanager
-def headless_display(env, display=":91", socket="dawn-wayland", weston_extra_args=()):
+def headless_display(env, display=":91", socket="wgpu-wayland", weston_extra_args=()):
     """Serve X11 through Xvfb immediately and Weston on demand for Wayland phases.
 
     All servers share one temporary XDG runtime directory; the Xvfb and Weston
@@ -43,7 +43,7 @@ def headless_display(env, display=":91", socket="dawn-wayland", weston_extra_arg
     stops servers in reverse startup order — terminate, five seconds to exit,
     then kill — and prints every server log first.
     """
-    with tempfile.TemporaryDirectory(prefix="dawn-toolkit-display-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="wgpu-toolkit-display-") as temporary:
         runtime = Path(temporary)
         runtime.chmod(0o700)
         env.update(DISPLAY=display, XDG_RUNTIME_DIR=temporary)
@@ -61,13 +61,13 @@ def headless_display(env, display=":91", socket="dawn-wayland", weston_extra_arg
                 time.sleep(0.05)
 
         def begin_wayland():
-            env.update(WAYLAND_DISPLAY=socket, XDG_SESSION_TYPE="wayland", DAWN_WAYLAND_TESTS="1")
+            env.update(WAYLAND_DISPLAY=socket, XDG_SESSION_TYPE="wayland", WGPU_WAYLAND_TESTS="1")
             start(["weston", *WESTON_ARGUMENTS, f"--socket={socket}", *weston_extra_args], "wayland.log", runtime / socket)
 
         try:
             start(["Xvfb", display, "-screen", "0", XVFB_SCREEN, "-nolisten", "tcp", "-ac"],
                   "x11.log", Path(f"/tmp/.X11-unix/X{display.lstrip(':')}"))
-            env.update(XDG_SESSION_TYPE="x11", DAWN_WAYLAND_TESTS="0")
+            env.update(XDG_SESSION_TYPE="x11", WGPU_WAYLAND_TESTS="0")
             env.pop("WAYLAND_DISPLAY", None)
             yield begin_wayland
         finally:

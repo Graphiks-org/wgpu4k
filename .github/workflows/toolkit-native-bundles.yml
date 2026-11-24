@@ -24,15 +24,15 @@ jobs:
             libwayland-dev libxkbcommon-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev
       - name: Build verified Linux publication bundles
         run: |
-          python3 scripts/tests/test_dawn_linux_bundle.py
-          ./gradlew :dawn4k-native:prepareLinuxDawnCarrier :dawn4k-webgpu-toolkit:buildGlfwLinuxX64 \
-            -Pdawn.targets=linuxX64 --no-daemon --stacktrace
+          python3 scripts/tests/test_wgpu_linux_bundle.py
+          ./gradlew :wgpu4k-native:prepareLinuxWgpuCarrier :wgpu4k-webgpu-toolkit:buildGlfwLinuxX64 \
+            -Pwgpu.targets=linuxX64 --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: toolkit-linux-native-bundles
           path: |
-            dawn4k-native/build/dawnCarrier/linuxX64/libdawn4k_dawn.a
-            dawn4k-native/build/dawnCarrier/linuxX64/bundle.json
-            dawn4k-webgpu-toolkit/build/glfw/linuxX64/lib*.a
-            dawn4k-webgpu-toolkit/build/glfw/linuxX64/bundle.properties
+            wgpu4k-native/build/wgpuCarrier/linuxX64/libwgpu4k_wgpu.a
+            wgpu4k-native/build/wgpuCarrier/linuxX64/bundle.json
+            wgpu4k-webgpu-toolkit/build/glfw/linuxX64/lib*.a
+            wgpu4k-webgpu-toolkit/build/glfw/linuxX64/bundle.properties
           if-no-files-found: error

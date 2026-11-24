@@ -49,8 +49,8 @@ class CoverageFixtures(unittest.TestCase):
 
     def test_rejectsJavaKeywordInAndroidManifestPackage(self):
         with self.assertRaises(verify.VerificationError):
-            verify.verify_android_manifest_package(b'<manifest package="org.graphiks.dawn4k.native"/>')
-        verify.verify_android_manifest_package(b'<manifest package="org.graphiks.dawn4k.bindings"/>')
+            verify.verify_android_manifest_package(b'<manifest package="org.graphiks.wgpu.native"/>')
+        verify.verify_android_manifest_package(b'<manifest package="org.graphiks.wgpu.bindings"/>')
 
     def test_windowsReportPathsArePortableAcrossHosts(self):
         nested = self.directory / "windows-module"
@@ -112,9 +112,9 @@ class CoverageFixtures(unittest.TestCase):
             return {"variants": variants}
         documents = {name: metadata(targets) for name, targets in verify.DECLARED.items()}
         verify.verify_metadata(documents)
-        documents["dawn4k-toolkit-glfw"] = metadata(verify.COMMON_TARGETS)
+        documents["wgpu4k-toolkit-glfw"] = metadata(verify.COMMON_TARGETS)
         with self.assertRaises(verify.VerificationError): verify.verify_metadata(documents)
-        del documents["dawn4k-toolkit-glfw"]
+        del documents["wgpu4k-toolkit-glfw"]
         documents[verify.MODULES[0]] = metadata(verify.COMMON_TARGETS - {"tvosSimulatorArm64"})
         with self.assertRaises(verify.VerificationError): verify.verify_metadata(documents)
 
@@ -129,17 +129,17 @@ class WindowsRuntimeArchives(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name) / "maven"
 
-    def stage_jvm_jar(self, dependencies, digests=None, unmatched_manifest_names=(), unmanifested_dlls=(), dawn_dll=True):
-        path = self.root / "org/graphiks/webgpu/dawn4k-native-jvm" / self.version / f"dawn4k-native-jvm-{self.version}.jar"
+    def stage_jvm_jar(self, dependencies, digests=None, unmatched_manifest_names=(), unmanifested_dlls=(), packer_dll=True):
+        path = self.root / "org/graphiks/webgpu/wgpu4k-native-jvm" / self.version / f"wgpu4k-native-jvm-{self.version}.jar"
         path.parent.mkdir(parents=True)
         contents = {
-            "linux-x86-64/libwebgpu_dawn.so": elf(62),
-            "linux-aarch64/libwebgpu_dawn.so": elf(183),
-            "darwin-aarch64/libwebgpu_dawn.dylib": macos_dylib(),
+            "linux-x86-64/libwgpu_packer.so": elf(62),
+            "linux-aarch64/libwgpu_packer.so": elf(183),
+            "darwin-aarch64/libwgpu_packer.dylib": macos_dylib(),
         }
         windows = (*dependencies, *unmanifested_dlls)
-        if dawn_dll:
-            windows = ("webgpu_dawn.dll", *windows)
+        if packer_dll:
+            windows = ("wgpu_packer.dll", *windows)
         for name in windows:
             contents[f"win32-x86-64/{name}"] = pe_image()
         manifest = []
@@ -147,7 +147,7 @@ class WindowsRuntimeArchives(unittest.TestCase):
             digest = (digests or {}).get(name) or hashlib.sha256(contents[f"win32-x86-64/{name}"]).hexdigest()
             manifest.append(f"{name}={digest}")
         manifest += [f"{name}={'0' * 64}" for name in unmatched_manifest_names]
-        contents["dawn4k/windows-runtime.properties"] = "\n".join(manifest) + "\n"
+        contents["wgpu4k/windows-runtime.properties"] = "\n".join(manifest) + "\n"
         with zipfile.ZipFile(path, "w") as jar:
             for name, data in contents.items():
                 jar.writestr(name, data)
@@ -156,25 +156,25 @@ class WindowsRuntimeArchives(unittest.TestCase):
         path = self.root / "org/graphiks/webgpu" / module / self.version / f"{module}-{self.version}.aar"
         path.parent.mkdir(parents=True)
         with zipfile.ZipFile(path, "w") as aar:
-            aar.writestr("AndroidManifest.xml", '<manifest package="org.graphiks.dawn4k.dawn"/>')
+            aar.writestr("AndroidManifest.xml", '<manifest package="org.graphiks.wgpu.toolkit"/>')
             for abi, machine in (("arm64-v8a", 183), ("x86_64", 62)):
                 aar.writestr(f"jni/{abi}/lib{library}.so", elf(machine))
             aar.writestr("proguard-rules.pro", rules)
 
-    def stage_all(self, dependencies, digests=None, unmatched_manifest_names=(), unmanifested_dlls=(), dawn_dll=True):
-        self.stage_jvm_jar(dependencies, digests, unmatched_manifest_names, unmanifested_dlls, dawn_dll)
-        self.stage_aar("dawn4k-native-android", "webgpu_dawn",
-                       "org.graphiks.dawn4k.native.*Trampoline\npublic static void dispatch(...);\n")
-        self.stage_aar("dawn4k-webgpu-toolkit-android", "dawn4k_toolkit_window",
-                       "org.graphiks.dawn4k.webgpu.toolkit.surface.AndroidNativeWindow\nnative <methods>\n")
+    def stage_all(self, dependencies, digests=None, unmatched_manifest_names=(), unmanifested_dlls=(), packer_dll=True):
+        self.stage_jvm_jar(dependencies, digests, unmatched_manifest_names, unmanifested_dlls, packer_dll)
+        self.stage_aar("wgpu4k-native-android", "wgpu_packer",
+                       "org.graphiks.wgpu.native.*Trampoline\npublic static void dispatch(...);\n")
+        self.stage_aar("wgpu4k-webgpu-toolkit-android", "wgpu4k_toolkit_window",
+                       "org.graphiks.wgpu.toolkit.surface.AndroidNativeWindow\nnative <methods>\n")
 
     def test_consistent_archives_verify(self):
         self.stage_all(("vcruntime140.dll", "msvcp140_atomic_wait.dll"))
         verify.verify_runtime_archives(self.root, self.version)
 
-    def test_missing_windows_dawn_runtime_is_rejected(self):
-        self.stage_all(("vcruntime140.dll", "msvcp140_atomic_wait.dll"), dawn_dll=False)
-        with self.assertRaisesRegex(verify.VerificationError, "Missing Windows x64 runtime: webgpu_dawn.dll"):
+    def test_missing_windows_packer_runtime_is_rejected(self):
+        self.stage_all(("vcruntime140.dll", "msvcp140_atomic_wait.dll"), packer_dll=False)
+        with self.assertRaisesRegex(verify.VerificationError, "Missing Windows x64 runtime: wgpu_packer.dll"):
             verify.verify_runtime_archives(self.root, self.version)
 
     def test_staged_dll_missing_from_the_manifest_is_rejected(self):

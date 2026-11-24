@@ -9,8 +9,8 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 # Both classes are internal in the backend. The renderer nevertheless links their
 # names when it displays the containing public class's internal constructor.
 NON_PUBLIC_PAGES = {
-    "dawn4k/org.graphiks.dawn4k.internal/-dawn-runtime/index.md",
-    "dawn4k/org.graphiks.dawn4k.internal/-device-session/index.md",
+    "wgpu4k/org.graphiks.wgpu.internal/-wgpu-runtime/index.md",
+    "wgpu4k/org.graphiks.wgpu.internal/-device-session/index.md",
 }
 
 MARKDOWN_LINK = re.compile(r"\[([^\]\n]+)\]\(([^\s)]+)\)")

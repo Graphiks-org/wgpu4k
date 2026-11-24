@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 
 def crlf_script_path() -> Path:
-    return Path(__file__).parents[1] / "build-dawn-linux-bundle.py"
+    return Path(__file__).parents[1] / "build-wgpu-linux-bundle.py"
 
 
 class WindowsRelativePath(type(Path())):
@@ -19,12 +19,12 @@ class WindowsRelativePath(type(Path())):
         return PureWindowsPath(super().relative_to(*args, **kwargs))
 
 
-class DawnLinuxBundleHostTest(unittest.TestCase):
+class WgpuLinuxBundleHostTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        script = Path(__file__).parents[1] / "build-dawn-linux-bundle.py"
+        script = Path(__file__).parents[1] / "build-wgpu-linux-bundle.py"
         spec = importlib.util.spec_from_file_location("bundle_host", script)
         self.bundle = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.bundle)
@@ -57,7 +57,7 @@ class DawnLinuxBundleHostTest(unittest.TestCase):
         }))
 
     def verify(self, path_type=Path):
-        argv = ["build-dawn-linux-bundle.py", "--prepared", str(self.prepared),
+        argv = ["build-wgpu-linux-bundle.py", "--prepared", str(self.prepared),
                 "--lock", str(self.lock), "--bundle", str(self.source), "--output", str(self.output)]
         with patch.object(sys, "argv", argv), patch.object(self.bundle, "Path", path_type):
             self.bundle.main()
@@ -76,7 +76,7 @@ class DawnLinuxBundleHostTest(unittest.TestCase):
 
     def test_windows_host_rejects_modified_prepared_library(self):
         (self.prepared / "lib/libwgpu_packer.so").write_bytes(b"modified ELF")
-        with self.assertRaisesRegex(ValueError, "Prepared Dawn checksum mismatch"):
+        with self.assertRaisesRegex(ValueError, "Prepared wgpu checksum mismatch"):
             self.verify(WindowsRelativePath)
         self.assertFalse(self.output.exists())
 
@@ -84,12 +84,12 @@ class DawnLinuxBundleHostTest(unittest.TestCase):
         # Git checkouts without .gitattributes materialize this script with CRLF on
         # Windows while the CI bundle was generated from the LF file; the generator
         # identity must be computed over line endings, not raw checkout bytes.
-        crlf_script = self.root / "build-dawn-linux-bundle.py"
+        crlf_script = self.root / "build-wgpu-linux-bundle.py"
         crlf_script.write_bytes(crlf_script_path().read_bytes().replace(b"\n", b"\r\n"))
         spec = importlib.util.spec_from_file_location("bundle_host_crlf", crlf_script)
         crlf_module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(crlf_module)
-        argv = ["build-dawn-linux-bundle.py", "--prepared", str(self.prepared),
+        argv = ["build-wgpu-linux-bundle.py", "--prepared", str(self.prepared),
                 "--lock", str(self.lock), "--bundle", str(self.source), "--output", str(self.output)]
         with patch.object(sys, "argv", argv):
             crlf_module.main()

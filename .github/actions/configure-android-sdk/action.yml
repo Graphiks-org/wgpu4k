@@ -1,4 +1,4 @@
-# Installs the Android SDK packages every dawn4k build needs, on any runner OS:
+# Installs the Android SDK packages every wgpu4k build needs, on any runner OS:
 #
 # 1. android-actions/setup-android bootstraps the cmdline-tools (input `cmdline-tools-version`).
 #    setup-android cannot download the architecture-suffixed macOS 23 archive, so every
@@ -14,7 +14,7 @@
 name: Configure Android SDK
 description: >-
   Bootstrap the Android cmdline-tools and install the platform, build-tools and optional
-  NDK packages shared by every dawn4k CI job, across bash and pwsh runners.
+  NDK packages shared by every wgpu4k CI job, across bash and pwsh runners.
 
 inputs:
   cmdline-tools-version:

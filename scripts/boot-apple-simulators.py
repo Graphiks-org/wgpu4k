@@ -45,7 +45,7 @@ def main():
         subprocess.run(
             ["xcrun", "simctl", "bootstatus", device["udid"], "-b"], check=True, timeout=600
         )
-        variable = "DAWN_IOS_SIMULATOR"
+        variable = "WGPU_IOS_SIMULATOR"
         variables.append(f"{variable}={device['udid']}")
     args.env_file.parent.mkdir(parents=True, exist_ok=True)
     with args.env_file.open("a") as destination:

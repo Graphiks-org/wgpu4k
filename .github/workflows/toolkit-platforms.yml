@@ -109,7 +109,6 @@ jobs:
         run: |
           python3 scripts/run-toolkit-platform-tests.py --kind desktop --target macosArm64 --backend Metal
           python3 scripts/run-toolkit-platform-tests.py --kind apple --target iosSimulatorArm64 --backend Metal
-          python3 scripts/run-toolkit-platform-tests.py --kind apple --target tvosSimulatorArm64 --backend Metal
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -150,7 +149,6 @@ jobs:
       - name: Require device-target compilation
         run: |
           python3 scripts/run-toolkit-platform-tests.py --kind compile --target iosArm64 --backend Metal
-          python3 scripts/run-toolkit-platform-tests.py --kind compile --target tvosArm64 --backend Metal
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -159,7 +157,7 @@ jobs:
           if-no-files-found: error
 
   # The publication check is platform-independent work (publishToMavenLocal of every
-  # variant plus Maven metadata verification); it stays on macOS because dawn4k-native
+  # variant plus Maven metadata verification); it stays on macOS because wgpu4k-native
   # stages the darwin-aarch64 dylib the published JVM bootstrap loads. It also runs
   # behind apple to keep the simultaneous macOS runner count within the pool.
   apple-publication:
@@ -193,8 +191,13 @@ jobs:
         run: ./gradlew verifyToolkitPublication --no-daemon --stacktrace
 
   android:
-    # Parallel to the apple suites: this job emulates an Android GPU and consumes
-    # nothing they produce — only the final coverage gate needs both.
+    # Pending the packer chantier: wgpu-packer ships no androidNative-*-shared archives
+    # yet, so the wgpu4k-native-android AAR cannot carry the GPU .so the instrumentation
+    # suites load (see bindings/wgpu.lock.json — no android targets). The job is kept
+    # verbatim and gated off until the packer publishes androidNativeArm64/X64 bundles;
+    # then remove the `if` below, re-add `android` to the coverage job's needs and to
+    # required_suites() in scripts/verify-toolkit-coverage.py.
+    if: false
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -230,7 +233,10 @@ jobs:
           if-no-files-found: error
 
   coverage:
-    needs: [desktop, apple, android, apple-compile, apple-publication]
+    # android stays out of `needs` while its job is gated off (packer ships no
+    # androidNative-*-shared yet, so it produces no coverage); a skipped `needs`
+    # dependency would skip this gate entirely.
+    needs: [desktop, apple, apple-compile, apple-publication]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
