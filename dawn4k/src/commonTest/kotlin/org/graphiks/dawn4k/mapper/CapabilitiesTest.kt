@@ -9,8 +9,8 @@ import org.graphiks.dawn4k.native.WGPUErrorFilter_Validation
 import org.graphiks.dawn4k.native.WGPUFeatureName_BGRA8UnormStorage
 import org.graphiks.dawn4k.native.WGPUFeatureName_CoreFeaturesAndLimits
 import org.graphiks.dawn4k.native.WGPUFeatureName_DepthClipControl
-import org.graphiks.dawn4k.native.WGPUFeatureName_DawnInternalUsages
 import org.graphiks.dawn4k.native.WGPUFeatureName_ShaderF16
+import org.graphiks.dawn4k.native.WGPUFeatureName_SubgroupSizeControl
 import org.graphiks.dawn4k.native.WGPUFeatureName_Subgroups
 import org.graphiks.dawn4k.native.WGPUFeatureName_TimestampQuery
 import org.graphiks.dawn4k.native.WGPUSupportedFeatures
@@ -61,7 +61,7 @@ class CapabilitiesTest {
 
     @Test
     fun outOfContractNativeFeaturesProjectToNoCapability() {
-        assertNull(GPUFeatureName.of(WGPUFeatureName_DawnInternalUsages))
+        assertNull(GPUFeatureName.of(WGPUFeatureName_SubgroupSizeControl))
         assertEquals(GPUFeatureName.TimestampQuery, GPUFeatureName.of(WGPUFeatureName_TimestampQuery))
     }
 

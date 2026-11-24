@@ -6,10 +6,7 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
-import org.graphiks.dawn4k.native.WGPUFeatureName_ImplicitDeviceSynchronization
-import org.graphiks.dawn4k.native.wgpuDeviceHasFeature
 import org.graphiks.dawn4k.testing.gpuTestConfig
-import org.graphiks.dawn4k.testing.gpuTestEnvironment
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -74,24 +71,6 @@ class ExplicitProgressGpuTest {
             assertTrue(context.nativeBridge().instanceHandle() != 0L)
             adapter.close()
             assertFalse(context.hasPendingOperations())
-        }
-    }
-
-    @Test fun implicitSynchronizationIsOptInOnTheNativeDevice() = runBlocking {
-        if (!gpuTestEnvironment("ExplicitProgressGpuTest.implicitSynchronizationIsOptInOnTheNativeDevice")) return@runBlocking
-        for (enabled in listOf(false, true)) {
-            DawnContext.create(gpuTestConfig().copy(implicitDeviceSynchronization = enabled)).use { context ->
-                val adapterRequest = async(start = CoroutineStart.UNDISPATCHED) { context.requestAdapter() }
-                withTimeout(10_000) { while (!adapterRequest.isCompleted) { context.processEvents(); yield() } }
-                adapterRequest.await().getOrThrow().use { adapter ->
-                    val deviceRequest = async(start = CoroutineStart.UNDISPATCHED) { adapter.requestDevice() }
-                    withTimeout(10_000) { while (!deviceRequest.isCompleted) { context.processEvents(); yield() } }
-                    (deviceRequest.await().getOrThrow() as DawnDevice).use { device ->
-                        assertEquals(enabled, wgpuDeviceHasFeature(device.session.handle, WGPUFeatureName_ImplicitDeviceSynchronization) != 0u)
-                    }
-                }
-                withTimeout(10_000) { while (context.hasPendingOperations()) { context.processEvents(); yield() } }
-            }
         }
     }
 }

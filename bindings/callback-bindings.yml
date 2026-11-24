@@ -161,13 +161,3 @@ callbackInfoBindings:
     callbackType: typedef:WGPUUncapturedErrorCallback
     routingUserdataField: userdata2
     applicationUserdataFields: [userdata1]
-
-  - struct: struct:WGPULoggingCallbackInfo
-    owner:
-      function: function:wgpuDeviceSetLoggingCallback
-      parameterPath: callbackInfo
-      lifetime: CONSUMED_DURING_CALL
-    callbackField: callback
-    callbackType: typedef:WGPULoggingCallback
-    routingUserdataField: userdata2
-    applicationUserdataFields: [userdata1]

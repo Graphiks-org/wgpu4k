@@ -44,7 +44,7 @@ private fun gpuTestSettings(): GpuTestSettings = GpuTestSettings.parse(
     gpuTestEnv("DAWN_TEST_BACKEND"), gpuTestEnv("DAWN_REQUIRE_ADAPTER"),
 )
 
-internal fun gpuTestConfig(): DawnConfig = DawnConfig(gpuTestSettings().backend, implicitDeviceSynchronization = true)
+internal fun gpuTestConfig(): DawnConfig = DawnConfig(gpuTestSettings().backend)
 
 /** Only adapter Unavailable permits not executing a GPU test; no device/body error is swallowed. */
 internal suspend fun gpuTestEnvironment(name: String, options: GPURequestAdapterOptions? = null): Boolean {

@@ -52,7 +52,8 @@ internal object WindowsRuntimeDependencies {
         loadLibrary: (Path) -> Unit,
     ) {
         val names = checksums.keys.toList()
-        require(names.isNotEmpty()) { "Dawn Windows runtime dependency identities are incomplete" }
+        // The wgpu engine ships no VC runtime DLLs, so the manifest is legitimately
+        // empty on Windows: an empty dependency set stages nothing and loads nothing.
         require(names.all { it.matches(Regex("[A-Za-z0-9_.-]+")) }) { "Invalid Dawn Windows runtime dependency name" }
         require(checksums.values.all { it.matches(Regex("[a-f0-9]{64}")) }) { "Invalid Dawn Windows runtime checksum" }
         // Validate every input before any native side effect, including on a cache hit.

@@ -241,17 +241,9 @@ internal class DawnRuntime internal constructor(internal val config: DawnConfig)
                 initDeviceDescriptorDefaults(descriptor, lost, uncaptured)
                 configure(descriptor, allocator)
                 if (config.implicitDeviceSynchronization) {
-                    check(wgpuAdapterHasFeature(adapter, WGPUFeatureName_ImplicitDeviceSynchronization) != 0u) {
-                        "Dawn adapter does not support ImplicitDeviceSynchronization"
-                    }
-                    val count = descriptor.requiredFeatureCount.toInt()
-                    val existing = UIntArray(count)
-                    if (count > 0) org.graphiks.kffi.MemoryBuffer(checkNotNull(descriptor.requiredFeatures), count.toULong() * 4uL).readUInts(existing)
-                    val features = (existing.toList() + WGPUFeatureName_ImplicitDeviceSynchronization).distinct().toUIntArray()
-                    val memory = allocator.allocateBuffer(features.size.toULong() * 4uL)
-                    memory.writeUInts(features)
-                    descriptor.requiredFeatureCount = features.size.toULong()
-                    descriptor.requiredFeatures = memory.handler
+                    // The wgpu engine does not advertise Dawn's ImplicitDeviceSynchronization,
+                    // so the opt-in is refused like an adapter without the feature used to be.
+                    throw IllegalStateException("Dawn adapter does not support ImplicitDeviceSynchronization")
                 }
                 val info = WGPURequestDeviceCallbackInfo.allocate(allocator, WGPUCallbackMode_AllowProcessEvents, registration)
                     .also { it.nextInChain = null }

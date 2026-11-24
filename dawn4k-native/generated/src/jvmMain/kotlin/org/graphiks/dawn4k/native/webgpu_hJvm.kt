@@ -42,11 +42,11 @@ private object KextractNativeBootstrap {
             val platform = currentPlatform()
             val bundle = bundles[platform]
             val bundleDirectory = bundle?.let { extractBundle(platform, it) }
-            val libraryPath0 = bundle?.libraryPaths?.get("webgpu_dawn")
+            val libraryPath0 = bundle?.libraryPaths?.get("wgpu_packer")
             if (bundleDirectory != null && libraryPath0 != null) {
                 java.lang.System.load(bundleDirectory.resolve(libraryPath0).toAbsolutePath().normalize().toString())
             } else {
-                java.lang.System.loadLibrary("webgpu_dawn")
+                java.lang.System.loadLibrary("wgpu_packer")
             }
             loaded = true
         }
@@ -57,43 +57,39 @@ private object KextractNativeBootstrap {
 
     private val bundles: kotlin.collections.Map<kotlin.String, Bundle> = kotlin.collections.mapOf(
         "darwin-aarch64" to Bundle(
-            key = "20d4dd3d8245bf7be40ed41041a28278db5df3e45dab47808b23edfe6f92e4d0",
+            key = "898ded315405798bf15f00fc8b68cf4467f74c46b74f12ab97a0407e56de363f",
             resources = kotlin.collections.listOf(
-                Resource("libwebgpu_dawn.dylib", "d1cc8d4ce38bcf60787826704f56c4673a0df0e1cb0c96e2f7f8767ecd14c509"),
+                Resource("libwgpu_packer.dylib", "0b998c0495283545581f5affc7fbf8acd99edacc9185e49df5c810bed6e38d1c"),
             ),
             libraryPaths = kotlin.collections.mapOf(
-                "webgpu_dawn" to "libwebgpu_dawn.dylib",
+                "wgpu_packer" to "libwgpu_packer.dylib",
             ),
         ),
         "linux-aarch64" to Bundle(
-            key = "39841aa39e81f987cd65da806c81028d9374d650161539270775ab8a227b912a",
+            key = "250c6f8194faa5600476cf4aae7afa6c4028c6969e02778078d6b5bba8afbbf5",
             resources = kotlin.collections.listOf(
-                Resource("libwebgpu_dawn.so", "e8a0500139186da7fccbaa35ae1077b4bc4b13488e45628ffcd8aa5a1d759635"),
+                Resource("libwgpu_packer.so", "855112609841b27f50ef738acc7abc1e912c7c39a88ffe457316020381cb5878"),
             ),
             libraryPaths = kotlin.collections.mapOf(
-                "webgpu_dawn" to "libwebgpu_dawn.so",
+                "wgpu_packer" to "libwgpu_packer.so",
             ),
         ),
         "linux-x86-64" to Bundle(
-            key = "345a4e331de72b199af738c8627315c22ff57fdb5bfa2d4240d536a12191145c",
+            key = "3af90d9524ac00395ef25a35c15d0961ddabdb22a0d29fd594a0f2b9857a3c3e",
             resources = kotlin.collections.listOf(
-                Resource("libwebgpu_dawn.so", "b98dcf9180fcae291f16f64e8eb7df07823b51393f1664b62b412c19c5a782f2"),
+                Resource("libwgpu_packer.so", "4e4ded22d85c962b6e4df22d0d147a1a51c2844ac8a864fd4a4064dae62f564d"),
             ),
             libraryPaths = kotlin.collections.mapOf(
-                "webgpu_dawn" to "libwebgpu_dawn.so",
+                "wgpu_packer" to "libwgpu_packer.so",
             ),
         ),
         "win32-x86-64" to Bundle(
-            key = "71d26aacec7e26f014363807ceb70083fa5048edd51eea1b1c1463eb01a6a8c3",
+            key = "38925663947f45266eab73c088959c8816a82aa4eca00718a57b547d858ce9df",
             resources = kotlin.collections.listOf(
-                Resource("msvcp140.dll", "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"),
-                Resource("msvcp140_atomic_wait.dll", "640b2aefced484d0368eea5bdd06addd0658a3a70a49256e560d6923b404a479"),
-                Resource("vcruntime140.dll", "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"),
-                Resource("vcruntime140_1.dll", "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"),
-                Resource("webgpu_dawn.dll", "f6057a520850b6691fe9a84ad95ca7dd133f6929074ee52a4ab3950156eb4001"),
+                Resource("wgpu_packer.dll", "5acf878094325dc7ebcf1bda471a68ca3af84d4a641dbe5d9e3e35963dd447b0"),
             ),
             libraryPaths = kotlin.collections.mapOf(
-                "webgpu_dawn" to "webgpu_dawn.dll",
+                "wgpu_packer" to "wgpu_packer.dll",
             ),
         ),
     )
@@ -295,28 +291,13 @@ actual value class WGPURenderPassEncoder actual constructor(actual val handler: 
 actual value class WGPURenderPipeline actual constructor(actual val handler: NativeAddress)
 
 @kotlin.jvm.JvmInline
-actual value class WGPUResourceTable actual constructor(actual val handler: NativeAddress)
-
-@kotlin.jvm.JvmInline
 actual value class WGPUSampler actual constructor(actual val handler: NativeAddress)
 
 @kotlin.jvm.JvmInline
 actual value class WGPUShaderModule actual constructor(actual val handler: NativeAddress)
 
 @kotlin.jvm.JvmInline
-actual value class WGPUSharedBufferMemory actual constructor(actual val handler: NativeAddress)
-
-@kotlin.jvm.JvmInline
-actual value class WGPUSharedFence actual constructor(actual val handler: NativeAddress)
-
-@kotlin.jvm.JvmInline
-actual value class WGPUSharedTextureMemory actual constructor(actual val handler: NativeAddress)
-
-@kotlin.jvm.JvmInline
 actual value class WGPUSurface actual constructor(actual val handler: NativeAddress)
-
-@kotlin.jvm.JvmInline
-actual value class WGPUTexelBufferView actual constructor(actual val handler: NativeAddress)
 
 @kotlin.jvm.JvmInline
 actual value class WGPUTexture actual constructor(actual val handler: NativeAddress)
@@ -618,118 +599,6 @@ actual interface WGPUCreateRenderPipelineAsyncCallbackInfo {
     }
 }
 
-actual interface WGPUDawnLoadCacheDataCallbackInfo {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var callback: NativeAddress?
-    actual var userdata1: NativeAddress?
-    actual var userdata2: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnLoadCacheDataCallbackInfo = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnLoadCacheDataCallbackInfo = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnLoadCacheDataCallbackInfo) -> Unit): ArrayHolder<WGPUDawnLoadCacheDataCallbackInfo> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUDawnLoadCacheDataCallbackInfo>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnLoadCacheDataCallbackInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var callback: NativeAddress?
-            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 8uL) }
-        override var userdata1: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var userdata2: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnLoadCacheDataCallbackInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var callback: NativeAddress?
-            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 8uL) }
-        override var userdata1: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var userdata2: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnStoreCacheDataCallbackInfo {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var callback: NativeAddress?
-    actual var userdata1: NativeAddress?
-    actual var userdata2: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnStoreCacheDataCallbackInfo = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnStoreCacheDataCallbackInfo = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnStoreCacheDataCallbackInfo) -> Unit): ArrayHolder<WGPUDawnStoreCacheDataCallbackInfo> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUDawnStoreCacheDataCallbackInfo>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnStoreCacheDataCallbackInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var callback: NativeAddress?
-            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 8uL) }
-        override var userdata1: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var userdata2: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnStoreCacheDataCallbackInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var callback: NativeAddress?
-            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 8uL) }
-        override var userdata1: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var userdata2: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPUDeviceLostCallbackInfo {
     actual var nextInChain: WGPUChainedStruct?
     actual var mode: WGPUCallbackMode
@@ -788,125 +657,6 @@ actual interface WGPUDeviceLostCallbackInfo {
         override var userdata2: NativeAddress?
             get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }
             set(value) { mem.writePointer(value ?: NativeAddress(0L), 32uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDisposeCallbackInfo {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var mode: WGPUCallbackMode
-    actual var callback: NativeAddress?
-    actual var userdata1: NativeAddress?
-    actual var userdata2: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDisposeCallbackInfo = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDisposeCallbackInfo = ByReference(allocator.allocateBuffer(40uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisposeCallbackInfo) -> Unit): ArrayHolder<WGPUDisposeCallbackInfo> {
-            val buffer = allocator.allocateBuffer(40uL * size)
-            val result = ArrayHolder<WGPUDisposeCallbackInfo>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 40L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisposeCallbackInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var mode: WGPUCallbackMode
-            get() = mem.readUInt(8uL) as WGPUCallbackMode
-            set(value) { mem.writeUInt(value.toUInt(), 8uL) }
-        override var callback: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var userdata1: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var userdata2: NativeAddress?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 32uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisposeCallbackInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var mode: WGPUCallbackMode
-            get() = mem.readUInt(8uL) as WGPUCallbackMode
-            set(value) { mem.writeUInt(value.toUInt(), 8uL) }
-        override var callback: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var userdata1: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var userdata2: NativeAddress?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 32uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPULoggingCallbackInfo {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var callback: NativeAddress?
-    actual var userdata1: NativeAddress?
-    actual var userdata2: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPULoggingCallbackInfo = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPULoggingCallbackInfo = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPULoggingCallbackInfo) -> Unit): ArrayHolder<WGPULoggingCallbackInfo> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPULoggingCallbackInfo>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPULoggingCallbackInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var callback: NativeAddress?
-            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 8uL) }
-        override var userdata1: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var userdata2: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPULoggingCallbackInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var callback: NativeAddress?
-            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 8uL) }
-        override var userdata1: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var userdata2: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
         override val handler: NativeAddress
             get() = handle
     }
@@ -1220,325 +970,6 @@ actual interface WGPUUncapturedErrorCallbackInfo {
     }
 }
 
-actual interface WGPUAdapterPropertiesD3D {
-    actual var chain: WGPUChainedStruct
-    actual var shaderModel: UInt
-    actual var adapterLUIDLowPart: UInt
-    actual var adapterLUIDHighPart: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUAdapterPropertiesD3D = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUAdapterPropertiesD3D = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAdapterPropertiesD3D) -> Unit): ArrayHolder<WGPUAdapterPropertiesD3D> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUAdapterPropertiesD3D>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUAdapterPropertiesD3D {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var shaderModel: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var adapterLUIDLowPart: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var adapterLUIDHighPart: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUAdapterPropertiesD3D {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var shaderModel: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var adapterLUIDLowPart: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var adapterLUIDHighPart: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUAdapterPropertiesDrm {
-    actual var chain: WGPUChainedStruct
-    actual var hasPrimary: UInt
-    actual var hasRender: UInt
-    actual var primaryMajor: ULong
-    actual var primaryMinor: ULong
-    actual var renderMajor: ULong
-    actual var renderMinor: ULong
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUAdapterPropertiesDrm = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUAdapterPropertiesDrm = ByReference(allocator.allocateBuffer(56uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAdapterPropertiesDrm) -> Unit): ArrayHolder<WGPUAdapterPropertiesDrm> {
-            val buffer = allocator.allocateBuffer(56uL * size)
-            val result = ArrayHolder<WGPUAdapterPropertiesDrm>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 56L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUAdapterPropertiesDrm {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 56uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var hasPrimary: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var hasRender: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var primaryMajor: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override var primaryMinor: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var renderMajor: ULong
-            get() = mem.readULong(40uL)
-            set(value) { mem.writeULong(value, 40uL) }
-        override var renderMinor: ULong
-            get() = mem.readULong(48uL)
-            set(value) { mem.writeULong(value, 48uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUAdapterPropertiesDrm {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 56uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var hasPrimary: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var hasRender: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var primaryMajor: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override var primaryMinor: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var renderMajor: ULong
-            get() = mem.readULong(40uL)
-            set(value) { mem.writeULong(value, 40uL) }
-        override var renderMinor: ULong
-            get() = mem.readULong(48uL)
-            set(value) { mem.writeULong(value, 48uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUAdapterPropertiesVk {
-    actual var chain: WGPUChainedStruct
-    actual var driverVersion: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUAdapterPropertiesVk = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUAdapterPropertiesVk = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAdapterPropertiesVk) -> Unit): ArrayHolder<WGPUAdapterPropertiesVk> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUAdapterPropertiesVk>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUAdapterPropertiesVk {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var driverVersion: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUAdapterPropertiesVk {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var driverVersion: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUAdapterPropertiesWGPU {
-    actual var chain: WGPUChainedStruct
-    actual var backendType: WGPUBackendType
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUAdapterPropertiesWGPU = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUAdapterPropertiesWGPU = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAdapterPropertiesWGPU) -> Unit): ArrayHolder<WGPUAdapterPropertiesWGPU> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUAdapterPropertiesWGPU>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUAdapterPropertiesWGPU {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var backendType: WGPUBackendType
-            get() = mem.readUInt(16uL) as WGPUBackendType
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUAdapterPropertiesWGPU {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var backendType: WGPUBackendType
-            get() = mem.readUInt(16uL) as WGPUBackendType
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUBindingResource {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var buffer: WGPUBuffer?
-    actual var offset: ULong
-    actual var size: ULong
-    actual var sampler: WGPUSampler?
-    actual var textureView: WGPUTextureView?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUBindingResource = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUBindingResource = ByReference(allocator.allocateBuffer(48uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBindingResource) -> Unit): ArrayHolder<WGPUBindingResource> {
-            val buffer = allocator.allocateBuffer(48uL * size)
-            val result = ArrayHolder<WGPUBindingResource>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 48L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUBindingResource {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var buffer: WGPUBuffer?
-            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }?.let { WGPUBuffer(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 8uL) }
-        override var offset: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var size: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override var sampler: WGPUSampler?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUSampler(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
-        override var textureView: WGPUTextureView?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }?.let { WGPUTextureView(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUBindingResource {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var buffer: WGPUBuffer?
-            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }?.let { WGPUBuffer(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 8uL) }
-        override var offset: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var size: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override var sampler: WGPUSampler?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUSampler(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
-        override var textureView: WGPUTextureView?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }?.let { WGPUTextureView(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPUBlendComponent {
     actual var operation: WGPUBlendOperation
     actual var srcFactor: WGPUBlendFactor
@@ -1644,70 +1075,6 @@ actual interface WGPUBufferBindingLayout {
     }
 }
 
-actual interface WGPUBufferHostMappedPointer {
-    actual var chain: WGPUChainedStruct
-    actual var pointer: NativeAddress?
-    actual var disposeCallback: NativeAddress?
-    actual var userdata: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUBufferHostMappedPointer = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUBufferHostMappedPointer = ByReference(allocator.allocateBuffer(40uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBufferHostMappedPointer) -> Unit): ArrayHolder<WGPUBufferHostMappedPointer> {
-            val buffer = allocator.allocateBuffer(40uL * size)
-            val result = ArrayHolder<WGPUBufferHostMappedPointer>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 40L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUBufferHostMappedPointer {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var pointer: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var disposeCallback: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var userdata: NativeAddress?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 32uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUBufferHostMappedPointer {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var pointer: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var disposeCallback: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var userdata: NativeAddress?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 32uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPUColor {
     actual var r: Double
     actual var g: Double
@@ -1759,126 +1126,6 @@ actual interface WGPUColor {
         override var a: Double
             get() = mem.readDouble(24uL)
             set(value) { mem.writeDouble(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUColorSpaceDawn {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var primaries: WGPUColorSpacePrimariesDawn
-    actual var transfer: WGPUColorSpaceTransferDawn
-    actual var yCbCrRange: WGPUColorSpaceYCbCrRangeDawn
-    actual var yCbCrMatrix: WGPUColorSpaceYCbCrMatrixDawn
-    actual var hdrReferenceWhiteLuminance: Float
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUColorSpaceDawn = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUColorSpaceDawn = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUColorSpaceDawn) -> Unit): ArrayHolder<WGPUColorSpaceDawn> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUColorSpaceDawn>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUColorSpaceDawn {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var primaries: WGPUColorSpacePrimariesDawn
-            get() = mem.readUInt(8uL) as WGPUColorSpacePrimariesDawn
-            set(value) { mem.writeUInt(value.toUInt(), 8uL) }
-        override var transfer: WGPUColorSpaceTransferDawn
-            get() = mem.readUInt(12uL) as WGPUColorSpaceTransferDawn
-            set(value) { mem.writeUInt(value.toUInt(), 12uL) }
-        override var yCbCrRange: WGPUColorSpaceYCbCrRangeDawn
-            get() = mem.readUInt(16uL) as WGPUColorSpaceYCbCrRangeDawn
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override var yCbCrMatrix: WGPUColorSpaceYCbCrMatrixDawn
-            get() = mem.readUInt(20uL) as WGPUColorSpaceYCbCrMatrixDawn
-            set(value) { mem.writeUInt(value.toUInt(), 20uL) }
-        override var hdrReferenceWhiteLuminance: Float
-            get() = mem.readFloat(24uL)
-            set(value) { mem.writeFloat(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUColorSpaceDawn {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var primaries: WGPUColorSpacePrimariesDawn
-            get() = mem.readUInt(8uL) as WGPUColorSpacePrimariesDawn
-            set(value) { mem.writeUInt(value.toUInt(), 8uL) }
-        override var transfer: WGPUColorSpaceTransferDawn
-            get() = mem.readUInt(12uL) as WGPUColorSpaceTransferDawn
-            set(value) { mem.writeUInt(value.toUInt(), 12uL) }
-        override var yCbCrRange: WGPUColorSpaceYCbCrRangeDawn
-            get() = mem.readUInt(16uL) as WGPUColorSpaceYCbCrRangeDawn
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override var yCbCrMatrix: WGPUColorSpaceYCbCrMatrixDawn
-            get() = mem.readUInt(20uL) as WGPUColorSpaceYCbCrMatrixDawn
-            set(value) { mem.writeUInt(value.toUInt(), 20uL) }
-        override var hdrReferenceWhiteLuminance: Float
-            get() = mem.readFloat(24uL)
-            set(value) { mem.writeFloat(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUColorTargetStateExpandResolveTextureDawn {
-    actual var chain: WGPUChainedStruct
-    actual var enabled: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUColorTargetStateExpandResolveTextureDawn = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUColorTargetStateExpandResolveTextureDawn = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUColorTargetStateExpandResolveTextureDawn) -> Unit): ArrayHolder<WGPUColorTargetStateExpandResolveTextureDawn> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUColorTargetStateExpandResolveTextureDawn>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUColorTargetStateExpandResolveTextureDawn {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var enabled: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUColorTargetStateExpandResolveTextureDawn {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var enabled: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
         override val handler: NativeAddress
             get() = handle
     }
@@ -2057,1297 +1304,6 @@ actual interface WGPUConstantEntry {
         override var value: Double
             get() = mem.readDouble(24uL)
             set(value) { mem.writeDouble(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUCopyTextureForBrowserOptions {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var flipY: UInt
-    actual var needsColorSpaceConversion: UInt
-    actual var srcAlphaMode: WGPUAlphaMode
-    actual var srcTransferFunctionParameters: NativeAddress?
-    actual var conversionMatrix: NativeAddress?
-    actual var dstTransferFunctionParameters: NativeAddress?
-    actual var dstAlphaMode: WGPUAlphaMode
-    actual var internalUsage: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUCopyTextureForBrowserOptions = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUCopyTextureForBrowserOptions = ByReference(allocator.allocateBuffer(56uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUCopyTextureForBrowserOptions) -> Unit): ArrayHolder<WGPUCopyTextureForBrowserOptions> {
-            val buffer = allocator.allocateBuffer(56uL * size)
-            val result = ArrayHolder<WGPUCopyTextureForBrowserOptions>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 56L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUCopyTextureForBrowserOptions {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 56uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var flipY: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override var needsColorSpaceConversion: UInt
-            get() = mem.readUInt(12uL)
-            set(value) { mem.writeUInt(value, 12uL) }
-        override var srcAlphaMode: WGPUAlphaMode
-            get() = mem.readUInt(16uL) as WGPUAlphaMode
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override var srcTransferFunctionParameters: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var conversionMatrix: NativeAddress?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 32uL) }
-        override var dstTransferFunctionParameters: NativeAddress?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
-        override var dstAlphaMode: WGPUAlphaMode
-            get() = mem.readUInt(48uL) as WGPUAlphaMode
-            set(value) { mem.writeUInt(value.toUInt(), 48uL) }
-        override var internalUsage: UInt
-            get() = mem.readUInt(52uL)
-            set(value) { mem.writeUInt(value, 52uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUCopyTextureForBrowserOptions {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 56uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var flipY: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override var needsColorSpaceConversion: UInt
-            get() = mem.readUInt(12uL)
-            set(value) { mem.writeUInt(value, 12uL) }
-        override var srcAlphaMode: WGPUAlphaMode
-            get() = mem.readUInt(16uL) as WGPUAlphaMode
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override var srcTransferFunctionParameters: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var conversionMatrix: NativeAddress?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 32uL) }
-        override var dstTransferFunctionParameters: NativeAddress?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
-        override var dstAlphaMode: WGPUAlphaMode
-            get() = mem.readUInt(48uL) as WGPUAlphaMode
-            set(value) { mem.writeUInt(value.toUInt(), 48uL) }
-        override var internalUsage: UInt
-            get() = mem.readUInt(52uL)
-            set(value) { mem.writeUInt(value, 52uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnAdapterPropertiesPowerPreference {
-    actual var chain: WGPUChainedStruct
-    actual var powerPreference: WGPUPowerPreference
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnAdapterPropertiesPowerPreference = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnAdapterPropertiesPowerPreference = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnAdapterPropertiesPowerPreference) -> Unit): ArrayHolder<WGPUDawnAdapterPropertiesPowerPreference> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUDawnAdapterPropertiesPowerPreference>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnAdapterPropertiesPowerPreference {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var powerPreference: WGPUPowerPreference
-            get() = mem.readUInt(16uL) as WGPUPowerPreference
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnAdapterPropertiesPowerPreference {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var powerPreference: WGPUPowerPreference
-            get() = mem.readUInt(16uL) as WGPUPowerPreference
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnBufferDescriptorErrorInfoFromWireClient {
-    actual var chain: WGPUChainedStruct
-    actual var outOfMemory: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnBufferDescriptorErrorInfoFromWireClient = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnBufferDescriptorErrorInfoFromWireClient = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnBufferDescriptorErrorInfoFromWireClient) -> Unit): ArrayHolder<WGPUDawnBufferDescriptorErrorInfoFromWireClient> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUDawnBufferDescriptorErrorInfoFromWireClient>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnBufferDescriptorErrorInfoFromWireClient {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var outOfMemory: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnBufferDescriptorErrorInfoFromWireClient {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var outOfMemory: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnCacheDeviceDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var isolationKey: WGPUStringView
-    actual var dawnLoadCacheDataCallbackInfo: WGPUDawnLoadCacheDataCallbackInfo
-    actual var dawnStoreCacheDataCallbackInfo: WGPUDawnStoreCacheDataCallbackInfo
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnCacheDeviceDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnCacheDeviceDescriptor = ByReference(allocator.allocateBuffer(96uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnCacheDeviceDescriptor) -> Unit): ArrayHolder<WGPUDawnCacheDeviceDescriptor> {
-            val buffer = allocator.allocateBuffer(96uL * size)
-            val result = ArrayHolder<WGPUDawnCacheDeviceDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 96L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnCacheDeviceDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 96uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var isolationKey: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 16uL, 16uL)
-            }
-        override var dawnLoadCacheDataCallbackInfo: WGPUDawnLoadCacheDataCallbackInfo
-            get() = WGPUDawnLoadCacheDataCallbackInfo.ByValue(NativeAddress(handle.rawValue + 32L))
-            set(value) {
-                val bytes = ByteArray(32)
-                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
-                mem.writeBytes(bytes, 0u, 32uL, 32uL)
-            }
-        override var dawnStoreCacheDataCallbackInfo: WGPUDawnStoreCacheDataCallbackInfo
-            get() = WGPUDawnStoreCacheDataCallbackInfo.ByValue(NativeAddress(handle.rawValue + 64L))
-            set(value) {
-                val bytes = ByteArray(32)
-                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
-                mem.writeBytes(bytes, 0u, 64uL, 32uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnCacheDeviceDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 96uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var isolationKey: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 16uL, 16uL)
-            }
-        override var dawnLoadCacheDataCallbackInfo: WGPUDawnLoadCacheDataCallbackInfo
-            get() = WGPUDawnLoadCacheDataCallbackInfo.ByValue(NativeAddress(handle.rawValue + 32L))
-            set(value) {
-                val bytes = ByteArray(32)
-                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
-                mem.writeBytes(bytes, 0u, 32uL, 32uL)
-            }
-        override var dawnStoreCacheDataCallbackInfo: WGPUDawnStoreCacheDataCallbackInfo
-            get() = WGPUDawnStoreCacheDataCallbackInfo.ByValue(NativeAddress(handle.rawValue + 64L))
-            set(value) {
-                val bytes = ByteArray(32)
-                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
-                mem.writeBytes(bytes, 0u, 64uL, 32uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnCompilationMessageUtf16 {
-    actual var chain: WGPUChainedStruct
-    actual var linePos: ULong
-    actual var offset: ULong
-    actual var length: ULong
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnCompilationMessageUtf16 = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnCompilationMessageUtf16 = ByReference(allocator.allocateBuffer(40uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnCompilationMessageUtf16) -> Unit): ArrayHolder<WGPUDawnCompilationMessageUtf16> {
-            val buffer = allocator.allocateBuffer(40uL * size)
-            val result = ArrayHolder<WGPUDawnCompilationMessageUtf16>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 40L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnCompilationMessageUtf16 {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var linePos: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var offset: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override var length: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnCompilationMessageUtf16 {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var linePos: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var offset: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override var length: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnConsumeAdapterDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var consumeAdapter: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnConsumeAdapterDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnConsumeAdapterDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnConsumeAdapterDescriptor) -> Unit): ArrayHolder<WGPUDawnConsumeAdapterDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUDawnConsumeAdapterDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnConsumeAdapterDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var consumeAdapter: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnConsumeAdapterDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var consumeAdapter: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnDeviceAllocatorControl {
-    actual var chain: WGPUChainedStruct
-    actual var allocatorHeapBlockSize: ULong
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnDeviceAllocatorControl = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnDeviceAllocatorControl = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnDeviceAllocatorControl) -> Unit): ArrayHolder<WGPUDawnDeviceAllocatorControl> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUDawnDeviceAllocatorControl>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnDeviceAllocatorControl {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var allocatorHeapBlockSize: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnDeviceAllocatorControl {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var allocatorHeapBlockSize: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnDrmFormatProperties {
-    actual var modifier: ULong
-    actual var modifierPlaneCount: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnDrmFormatProperties = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnDrmFormatProperties = ByReference(allocator.allocateBuffer(16uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnDrmFormatProperties) -> Unit): ArrayHolder<WGPUDawnDrmFormatProperties> {
-            val buffer = allocator.allocateBuffer(16uL * size)
-            val result = ArrayHolder<WGPUDawnDrmFormatProperties>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnDrmFormatProperties {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
-        override var modifier: ULong
-            get() = mem.readULong(0uL)
-            set(value) { mem.writeULong(value, 0uL) }
-        override var modifierPlaneCount: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnDrmFormatProperties {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
-        override var modifier: ULong
-            get() = mem.readULong(0uL)
-            set(value) { mem.writeULong(value, 0uL) }
-        override var modifierPlaneCount: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnEncoderInternalUsageDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var useInternalUsages: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnEncoderInternalUsageDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnEncoderInternalUsageDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnEncoderInternalUsageDescriptor) -> Unit): ArrayHolder<WGPUDawnEncoderInternalUsageDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUDawnEncoderInternalUsageDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnEncoderInternalUsageDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var useInternalUsages: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnEncoderInternalUsageDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var useInternalUsages: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnFakeBufferOOMForTesting {
-    actual var chain: WGPUChainedStruct
-    actual var fakeOOMAtWireClientMap: UInt
-    actual var fakeOOMAtNativeMap: UInt
-    actual var fakeOOMAtDevice: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnFakeBufferOOMForTesting = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnFakeBufferOOMForTesting = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnFakeBufferOOMForTesting) -> Unit): ArrayHolder<WGPUDawnFakeBufferOOMForTesting> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUDawnFakeBufferOOMForTesting>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnFakeBufferOOMForTesting {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var fakeOOMAtWireClientMap: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var fakeOOMAtNativeMap: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var fakeOOMAtDevice: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnFakeBufferOOMForTesting {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var fakeOOMAtWireClientMap: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var fakeOOMAtNativeMap: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var fakeOOMAtDevice: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnFakeDeviceInitializeErrorForTesting {
-    actual var chain: WGPUChainedStruct
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnFakeDeviceInitializeErrorForTesting = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnFakeDeviceInitializeErrorForTesting = ByReference(allocator.allocateBuffer(16uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnFakeDeviceInitializeErrorForTesting) -> Unit): ArrayHolder<WGPUDawnFakeDeviceInitializeErrorForTesting> {
-            val buffer = allocator.allocateBuffer(16uL * size)
-            val result = ArrayHolder<WGPUDawnFakeDeviceInitializeErrorForTesting>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnFakeDeviceInitializeErrorForTesting {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnFakeDeviceInitializeErrorForTesting {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnHostMappedPointerLimits {
-    actual var chain: WGPUChainedStruct
-    actual var hostMappedPointerAlignment: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnHostMappedPointerLimits = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnHostMappedPointerLimits = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnHostMappedPointerLimits) -> Unit): ArrayHolder<WGPUDawnHostMappedPointerLimits> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUDawnHostMappedPointerLimits>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnHostMappedPointerLimits {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var hostMappedPointerAlignment: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnHostMappedPointerLimits {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var hostMappedPointerAlignment: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnInjectedInvalidSType {
-    actual var chain: WGPUChainedStruct
-    actual var invalidSType: WGPUSType
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnInjectedInvalidSType = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnInjectedInvalidSType = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnInjectedInvalidSType) -> Unit): ArrayHolder<WGPUDawnInjectedInvalidSType> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUDawnInjectedInvalidSType>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnInjectedInvalidSType {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var invalidSType: WGPUSType
-            get() = mem.readUInt(16uL) as WGPUSType
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnInjectedInvalidSType {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var invalidSType: WGPUSType
-            get() = mem.readUInt(16uL) as WGPUSType
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnRenderPassSampleCount {
-    actual var chain: WGPUChainedStruct
-    actual var sampleCount: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnRenderPassSampleCount = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnRenderPassSampleCount = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnRenderPassSampleCount) -> Unit): ArrayHolder<WGPUDawnRenderPassSampleCount> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUDawnRenderPassSampleCount>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnRenderPassSampleCount {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var sampleCount: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnRenderPassSampleCount {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var sampleCount: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnShaderModuleSPIRVOptionsDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var allowNonUniformDerivatives: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnShaderModuleSPIRVOptionsDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnShaderModuleSPIRVOptionsDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnShaderModuleSPIRVOptionsDescriptor) -> Unit): ArrayHolder<WGPUDawnShaderModuleSPIRVOptionsDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUDawnShaderModuleSPIRVOptionsDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnShaderModuleSPIRVOptionsDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var allowNonUniformDerivatives: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnShaderModuleSPIRVOptionsDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var allowNonUniformDerivatives: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnShaderSourceSPIRV {
-    actual var chain: WGPUChainedStruct
-    actual var codeSize: ULong
-    actual var code: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnShaderSourceSPIRV = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnShaderSourceSPIRV = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnShaderSourceSPIRV) -> Unit): ArrayHolder<WGPUDawnShaderSourceSPIRV> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUDawnShaderSourceSPIRV>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnShaderSourceSPIRV {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var codeSize: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var code: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnShaderSourceSPIRV {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var codeSize: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var code: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnTexelCopyBufferRowAlignmentLimits {
-    actual var chain: WGPUChainedStruct
-    actual var minTexelCopyBufferRowAlignment: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnTexelCopyBufferRowAlignmentLimits = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnTexelCopyBufferRowAlignmentLimits = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnTexelCopyBufferRowAlignmentLimits) -> Unit): ArrayHolder<WGPUDawnTexelCopyBufferRowAlignmentLimits> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUDawnTexelCopyBufferRowAlignmentLimits>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnTexelCopyBufferRowAlignmentLimits {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var minTexelCopyBufferRowAlignment: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnTexelCopyBufferRowAlignmentLimits {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var minTexelCopyBufferRowAlignment: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnTextureInternalUsageDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var internalUsage: ULong
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnTextureInternalUsageDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnTextureInternalUsageDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnTextureInternalUsageDescriptor) -> Unit): ArrayHolder<WGPUDawnTextureInternalUsageDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUDawnTextureInternalUsageDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnTextureInternalUsageDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var internalUsage: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnTextureInternalUsageDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var internalUsage: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnTogglesDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var enabledToggleCount: ULong
-    actual var enabledToggles: NativeAddress?
-    actual var disabledToggleCount: ULong
-    actual var disabledToggles: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnTogglesDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnTogglesDescriptor = ByReference(allocator.allocateBuffer(48uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnTogglesDescriptor) -> Unit): ArrayHolder<WGPUDawnTogglesDescriptor> {
-            val buffer = allocator.allocateBuffer(48uL * size)
-            val result = ArrayHolder<WGPUDawnTogglesDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 48L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnTogglesDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var enabledToggleCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var enabledToggles: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var disabledToggleCount: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var disabledToggles: NativeAddress?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnTogglesDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var enabledToggleCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var enabledToggles: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var disabledToggleCount: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var disabledToggles: NativeAddress?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnWGSLBlocklist {
-    actual var chain: WGPUChainedStruct
-    actual var blocklistedFeatureCount: ULong
-    actual var blocklistedFeatures: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnWGSLBlocklist = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnWGSLBlocklist = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnWGSLBlocklist) -> Unit): ArrayHolder<WGPUDawnWGSLBlocklist> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUDawnWGSLBlocklist>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnWGSLBlocklist {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var blocklistedFeatureCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var blocklistedFeatures: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnWGSLBlocklist {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var blocklistedFeatureCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var blocklistedFeatures: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUDawnWireWGSLControl {
-    actual var chain: WGPUChainedStruct
-    actual var enableExperimental: UInt
-    actual var enableUnsafe: UInt
-    actual var enableTesting: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnWireWGSLControl = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnWireWGSLControl = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnWireWGSLControl) -> Unit): ArrayHolder<WGPUDawnWireWGSLControl> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUDawnWireWGSLControl>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnWireWGSLControl {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var enableExperimental: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var enableUnsafe: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var enableTesting: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnWireWGSLControl {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var enableExperimental: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var enableUnsafe: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var enableTesting: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUEmscriptenSurfaceSourceCanvasHTMLSelector {
-    actual var chain: WGPUChainedStruct
-    actual var selector: WGPUStringView
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUEmscriptenSurfaceSourceCanvasHTMLSelector = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUEmscriptenSurfaceSourceCanvasHTMLSelector = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUEmscriptenSurfaceSourceCanvasHTMLSelector) -> Unit): ArrayHolder<WGPUEmscriptenSurfaceSourceCanvasHTMLSelector> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUEmscriptenSurfaceSourceCanvasHTMLSelector>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUEmscriptenSurfaceSourceCanvasHTMLSelector {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var selector: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 16uL, 16uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUEmscriptenSurfaceSourceCanvasHTMLSelector {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var selector: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 16uL, 16uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUExtent2D {
-    actual var width: UInt
-    actual var height: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUExtent2D = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUExtent2D = ByReference(allocator.allocateBuffer(8uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExtent2D) -> Unit): ArrayHolder<WGPUExtent2D> {
-            val buffer = allocator.allocateBuffer(8uL * size)
-            val result = ArrayHolder<WGPUExtent2D>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 8L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUExtent2D {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
-        override var width: UInt
-            get() = mem.readUInt(0uL)
-            set(value) { mem.writeUInt(value, 0uL) }
-        override var height: UInt
-            get() = mem.readUInt(4uL)
-            set(value) { mem.writeUInt(value, 4uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUExtent2D {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
-        override var width: UInt
-            get() = mem.readUInt(0uL)
-            set(value) { mem.writeUInt(value, 0uL) }
-        override var height: UInt
-            get() = mem.readUInt(4uL)
-            set(value) { mem.writeUInt(value, 4uL) }
         override val handler: NativeAddress
             get() = handle
     }
@@ -3572,83 +1528,6 @@ actual interface WGPUInstanceLimits {
     }
 }
 
-actual interface WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER {
-    actual var unused: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER = ByReference(allocator.allocateBuffer(4uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER) -> Unit): ArrayHolder<WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER> {
-            val buffer = allocator.allocateBuffer(4uL * size)
-            val result = ArrayHolder<WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 4L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 4uL) }
-        override var unused: UInt
-            get() = mem.readUInt(0uL)
-            set(value) { mem.writeUInt(value, 0uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 4uL) }
-        override var unused: UInt
-            get() = mem.readUInt(0uL)
-            set(value) { mem.writeUInt(value, 0uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUMemoryHeapInfo {
-    actual var properties: ULong
-    actual var size: ULong
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUMemoryHeapInfo = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUMemoryHeapInfo = ByReference(allocator.allocateBuffer(16uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUMemoryHeapInfo) -> Unit): ArrayHolder<WGPUMemoryHeapInfo> {
-            val buffer = allocator.allocateBuffer(16uL * size)
-            val result = ArrayHolder<WGPUMemoryHeapInfo>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUMemoryHeapInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
-        override var properties: ULong
-            get() = mem.readULong(0uL)
-            set(value) { mem.writeULong(value, 0uL) }
-        override var size: ULong
-            get() = mem.readULong(8uL)
-            set(value) { mem.writeULong(value, 8uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUMemoryHeapInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
-        override var properties: ULong
-            get() = mem.readULong(0uL)
-            set(value) { mem.writeULong(value, 0uL) }
-        override var size: ULong
-            get() = mem.readULong(8uL)
-            set(value) { mem.writeULong(value, 8uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPUMultisampleState {
     actual var nextInChain: WGPUChainedStruct?
     actual var count: UInt
@@ -3700,48 +1579,6 @@ actual interface WGPUMultisampleState {
         override var alphaToCoverageEnabled: UInt
             get() = mem.readUInt(16uL)
             set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUOrigin2D {
-    actual var x: UInt
-    actual var y: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUOrigin2D = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUOrigin2D = ByReference(allocator.allocateBuffer(8uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUOrigin2D) -> Unit): ArrayHolder<WGPUOrigin2D> {
-            val buffer = allocator.allocateBuffer(8uL * size)
-            val result = ArrayHolder<WGPUOrigin2D>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 8L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUOrigin2D {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
-        override var x: UInt
-            get() = mem.readUInt(0uL)
-            set(value) { mem.writeUInt(value, 0uL) }
-        override var y: UInt
-            get() = mem.readUInt(4uL)
-            set(value) { mem.writeUInt(value, 4uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUOrigin2D {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
-        override var x: UInt
-            get() = mem.readUInt(0uL)
-            set(value) { mem.writeUInt(value, 0uL) }
-        override var y: UInt
-            get() = mem.readUInt(4uL)
-            set(value) { mem.writeUInt(value, 4uL) }
         override val handler: NativeAddress
             get() = handle
     }
@@ -3847,105 +1684,6 @@ actual interface WGPUPassTimestampWrites {
         override var endOfPassWriteIndex: UInt
             get() = mem.readUInt(20uL)
             set(value) { mem.writeUInt(value, 20uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUPipelineLayoutResourceTable {
-    actual var chain: WGPUChainedStruct
-    actual var usesResourceTable: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUPipelineLayoutResourceTable = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUPipelineLayoutResourceTable = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPipelineLayoutResourceTable) -> Unit): ArrayHolder<WGPUPipelineLayoutResourceTable> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUPipelineLayoutResourceTable>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUPipelineLayoutResourceTable {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var usesResourceTable: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUPipelineLayoutResourceTable {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var usesResourceTable: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUPipelineLayoutStorageAttachment {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var offset: ULong
-    actual var format: WGPUTextureFormat
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUPipelineLayoutStorageAttachment = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUPipelineLayoutStorageAttachment = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPipelineLayoutStorageAttachment) -> Unit): ArrayHolder<WGPUPipelineLayoutStorageAttachment> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUPipelineLayoutStorageAttachment>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUPipelineLayoutStorageAttachment {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var offset: ULong
-            get() = mem.readULong(8uL)
-            set(value) { mem.writeULong(value, 8uL) }
-        override var format: WGPUTextureFormat
-            get() = mem.readUInt(16uL) as WGPUTextureFormat
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUPipelineLayoutStorageAttachment {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var offset: ULong
-            get() = mem.readULong(8uL)
-            set(value) { mem.writeULong(value, 8uL) }
-        override var format: WGPUTextureFormat
-            get() = mem.readUInt(16uL) as WGPUTextureFormat
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
         override val handler: NativeAddress
             get() = handle
     }
@@ -4185,56 +1923,6 @@ actual interface WGPURenderBundleDescriptor {
     }
 }
 
-actual interface WGPURenderBundleEncoderResourceTable {
-    actual var chain: WGPUChainedStruct
-    actual var usesResourceTable: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPURenderBundleEncoderResourceTable = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPURenderBundleEncoderResourceTable = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderBundleEncoderResourceTable) -> Unit): ArrayHolder<WGPURenderBundleEncoderResourceTable> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPURenderBundleEncoderResourceTable>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderBundleEncoderResourceTable {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var usesResourceTable: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderBundleEncoderResourceTable {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var usesResourceTable: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPURenderPassDepthStencilAttachment {
     actual var nextInChain: WGPUChainedStruct?
     actual var view: WGPUTextureView?
@@ -4333,91 +2021,6 @@ actual interface WGPURenderPassDepthStencilAttachment {
     }
 }
 
-actual interface WGPURenderPassDescriptorResolveRect {
-    actual var chain: WGPUChainedStruct
-    actual var colorOffsetX: UInt
-    actual var colorOffsetY: UInt
-    actual var resolveOffsetX: UInt
-    actual var resolveOffsetY: UInt
-    actual var width: UInt
-    actual var height: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPURenderPassDescriptorResolveRect = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPURenderPassDescriptorResolveRect = ByReference(allocator.allocateBuffer(40uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassDescriptorResolveRect) -> Unit): ArrayHolder<WGPURenderPassDescriptorResolveRect> {
-            val buffer = allocator.allocateBuffer(40uL * size)
-            val result = ArrayHolder<WGPURenderPassDescriptorResolveRect>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 40L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderPassDescriptorResolveRect {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var colorOffsetX: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var colorOffsetY: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var resolveOffsetX: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override var resolveOffsetY: UInt
-            get() = mem.readUInt(28uL)
-            set(value) { mem.writeUInt(value, 28uL) }
-        override var width: UInt
-            get() = mem.readUInt(32uL)
-            set(value) { mem.writeUInt(value, 32uL) }
-        override var height: UInt
-            get() = mem.readUInt(36uL)
-            set(value) { mem.writeUInt(value, 36uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderPassDescriptorResolveRect {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var colorOffsetX: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var colorOffsetY: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var resolveOffsetX: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override var resolveOffsetY: UInt
-            get() = mem.readUInt(28uL)
-            set(value) { mem.writeUInt(value, 28uL) }
-        override var width: UInt
-            get() = mem.readUInt(32uL)
-            set(value) { mem.writeUInt(value, 32uL) }
-        override var height: UInt
-            get() = mem.readUInt(36uL)
-            set(value) { mem.writeUInt(value, 36uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPURenderPassMaxDrawCount {
     actual var chain: WGPUChainedStruct
     actual var maxDrawCount: ULong
@@ -4463,49 +2066,6 @@ actual interface WGPURenderPassMaxDrawCount {
         override var maxDrawCount: ULong
             get() = mem.readULong(16uL)
             set(value) { mem.writeULong(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPURequestAdapterWebGPUBackendOptions {
-    actual var chain: WGPUChainedStruct
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPURequestAdapterWebGPUBackendOptions = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPURequestAdapterWebGPUBackendOptions = ByReference(allocator.allocateBuffer(16uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURequestAdapterWebGPUBackendOptions) -> Unit): ArrayHolder<WGPURequestAdapterWebGPUBackendOptions> {
-            val buffer = allocator.allocateBuffer(16uL * size)
-            val result = ArrayHolder<WGPURequestAdapterWebGPUBackendOptions>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURequestAdapterWebGPUBackendOptions {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURequestAdapterWebGPUBackendOptions {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
         override val handler: NativeAddress
             get() = handle
     }
@@ -4561,63 +2121,6 @@ actual interface WGPURequestAdapterWebXROptions {
     }
 }
 
-actual interface WGPUResourceTableDescriptor {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var label: WGPUStringView
-    actual var size: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUResourceTableDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUResourceTableDescriptor = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUResourceTableDescriptor) -> Unit): ArrayHolder<WGPUResourceTableDescriptor> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUResourceTableDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUResourceTableDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var label: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override var size: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUResourceTableDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var label: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override var size: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPUSamplerBindingLayout {
     actual var nextInChain: WGPUChainedStruct?
     actual var type: WGPUSamplerBindingType
@@ -4655,56 +2158,6 @@ actual interface WGPUSamplerBindingLayout {
         override var type: WGPUSamplerBindingType
             get() = mem.readUInt(8uL) as WGPUSamplerBindingType
             set(value) { mem.writeUInt(value.toUInt(), 8uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUShaderModuleCompilationOptions {
-    actual var chain: WGPUChainedStruct
-    actual var strictMath: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUShaderModuleCompilationOptions = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUShaderModuleCompilationOptions = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderModuleCompilationOptions) -> Unit): ArrayHolder<WGPUShaderModuleCompilationOptions> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUShaderModuleCompilationOptions>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUShaderModuleCompilationOptions {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var strictMath: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUShaderModuleCompilationOptions {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var strictMath: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
         override val handler: NativeAddress
             get() = handle
     }
@@ -4825,1643 +2278,6 @@ actual interface WGPUShaderSourceWGSL {
     }
 }
 
-actual interface WGPUSharedBufferMemoryBeginAccessDescriptor {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var initialized: UInt
-    actual var fenceCount: ULong
-    actual var fences: NativeAddress?
-    actual var signaledValueCount: ULong
-    actual var signaledValues: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedBufferMemoryBeginAccessDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedBufferMemoryBeginAccessDescriptor = ByReference(allocator.allocateBuffer(48uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedBufferMemoryBeginAccessDescriptor) -> Unit): ArrayHolder<WGPUSharedBufferMemoryBeginAccessDescriptor> {
-            val buffer = allocator.allocateBuffer(48uL * size)
-            val result = ArrayHolder<WGPUSharedBufferMemoryBeginAccessDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 48L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedBufferMemoryBeginAccessDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var initialized: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override var fenceCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var fences: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var signaledValueCount: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var signaledValues: NativeAddress?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedBufferMemoryBeginAccessDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var initialized: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override var fenceCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var fences: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var signaledValueCount: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var signaledValues: NativeAddress?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedBufferMemoryEndAccessState {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var initialized: UInt
-    actual var fenceCount: ULong
-    actual var fences: NativeAddress?
-    actual var signaledValueCount: ULong
-    actual var signaledValues: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedBufferMemoryEndAccessState = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedBufferMemoryEndAccessState = ByReference(allocator.allocateBuffer(48uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedBufferMemoryEndAccessState) -> Unit): ArrayHolder<WGPUSharedBufferMemoryEndAccessState> {
-            val buffer = allocator.allocateBuffer(48uL * size)
-            val result = ArrayHolder<WGPUSharedBufferMemoryEndAccessState>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 48L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedBufferMemoryEndAccessState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var initialized: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override var fenceCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var fences: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var signaledValueCount: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var signaledValues: NativeAddress?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedBufferMemoryEndAccessState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var initialized: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override var fenceCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var fences: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var signaledValueCount: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var signaledValues: NativeAddress?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedBufferMemoryFromWindowsHandleDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var handle_2: NativeAddress?
-    actual var size: ULong
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedBufferMemoryFromWindowsHandleDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedBufferMemoryFromWindowsHandleDescriptor = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedBufferMemoryFromWindowsHandleDescriptor) -> Unit): ArrayHolder<WGPUSharedBufferMemoryFromWindowsHandleDescriptor> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUSharedBufferMemoryFromWindowsHandleDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedBufferMemoryFromWindowsHandleDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var size: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedBufferMemoryFromWindowsHandleDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var size: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedBufferMemoryHostPointerDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var pointer: NativeAddress?
-    actual var size: ULong
-    actual var disposeCallbackInfo: WGPUDisposeCallbackInfo
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedBufferMemoryHostPointerDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedBufferMemoryHostPointerDescriptor = ByReference(allocator.allocateBuffer(72uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedBufferMemoryHostPointerDescriptor) -> Unit): ArrayHolder<WGPUSharedBufferMemoryHostPointerDescriptor> {
-            val buffer = allocator.allocateBuffer(72uL * size)
-            val result = ArrayHolder<WGPUSharedBufferMemoryHostPointerDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 72L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedBufferMemoryHostPointerDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 72uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var pointer: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var size: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override var disposeCallbackInfo: WGPUDisposeCallbackInfo
-            get() = WGPUDisposeCallbackInfo.ByValue(NativeAddress(handle.rawValue + 32L))
-            set(value) {
-                val bytes = ByteArray(40)
-                MemoryBuffer(value.handler, 40uL).readBytes(bytes, 0u, 0uL, 40uL)
-                mem.writeBytes(bytes, 0u, 32uL, 40uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedBufferMemoryHostPointerDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 72uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var pointer: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var size: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override var disposeCallbackInfo: WGPUDisposeCallbackInfo
-            get() = WGPUDisposeCallbackInfo.ByValue(NativeAddress(handle.rawValue + 32L))
-            set(value) {
-                val bytes = ByteArray(40)
-                MemoryBuffer(value.handler, 40uL).readBytes(bytes, 0u, 0uL, 40uL)
-                mem.writeBytes(bytes, 0u, 32uL, 40uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedBufferMemoryProperties {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var usage: ULong
-    actual var size: ULong
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedBufferMemoryProperties = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedBufferMemoryProperties = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedBufferMemoryProperties) -> Unit): ArrayHolder<WGPUSharedBufferMemoryProperties> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedBufferMemoryProperties>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedBufferMemoryProperties {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var usage: ULong
-            get() = mem.readULong(8uL)
-            set(value) { mem.writeULong(value, 8uL) }
-        override var size: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedBufferMemoryProperties {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var usage: ULong
-            get() = mem.readULong(8uL)
-            set(value) { mem.writeULong(value, 8uL) }
-        override var size: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceDXGISharedHandleDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var handle_2: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceDXGISharedHandleDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceDXGISharedHandleDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceDXGISharedHandleDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceDXGISharedHandleDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceDXGISharedHandleDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceDXGISharedHandleDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceDXGISharedHandleDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceDXGISharedHandleExportInfo {
-    actual var chain: WGPUChainedStruct
-    actual var handle_2: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceDXGISharedHandleExportInfo = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceDXGISharedHandleExportInfo = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceDXGISharedHandleExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceDXGISharedHandleExportInfo> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceDXGISharedHandleExportInfo>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceDXGISharedHandleExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceDXGISharedHandleExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceEGLSyncDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var sync: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceEGLSyncDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceEGLSyncDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceEGLSyncDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceEGLSyncDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceEGLSyncDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceEGLSyncDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var sync: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceEGLSyncDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var sync: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceEGLSyncExportInfo {
-    actual var chain: WGPUChainedStruct
-    actual var sync: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceEGLSyncExportInfo = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceEGLSyncExportInfo = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceEGLSyncExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceEGLSyncExportInfo> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceEGLSyncExportInfo>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceEGLSyncExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var sync: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceEGLSyncExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var sync: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceMTLSharedEventDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var sharedEvent: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceMTLSharedEventDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceMTLSharedEventDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceMTLSharedEventDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceMTLSharedEventDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceMTLSharedEventDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceMTLSharedEventDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var sharedEvent: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceMTLSharedEventDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var sharedEvent: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceMTLSharedEventExportInfo {
-    actual var chain: WGPUChainedStruct
-    actual var sharedEvent: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceMTLSharedEventExportInfo = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceMTLSharedEventExportInfo = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceMTLSharedEventExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceMTLSharedEventExportInfo> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceMTLSharedEventExportInfo>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceMTLSharedEventExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var sharedEvent: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceMTLSharedEventExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var sharedEvent: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceSyncFDDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var handle_2: Int
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceSyncFDDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceSyncFDDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceSyncFDDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceSyncFDDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceSyncFDDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceSyncFDDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: Int
-            get() = mem.readInt(16uL)
-            set(value) { mem.writeInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceSyncFDDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: Int
-            get() = mem.readInt(16uL)
-            set(value) { mem.writeInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceSyncFDExportInfo {
-    actual var chain: WGPUChainedStruct
-    actual var handle_2: Int
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceSyncFDExportInfo = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceSyncFDExportInfo = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceSyncFDExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceSyncFDExportInfo> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceSyncFDExportInfo>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceSyncFDExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: Int
-            get() = mem.readInt(16uL)
-            set(value) { mem.writeInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceSyncFDExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: Int
-            get() = mem.readInt(16uL)
-            set(value) { mem.writeInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var handle_2: Int
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: Int
-            get() = mem.readInt(16uL)
-            set(value) { mem.writeInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: Int
-            get() = mem.readInt(16uL)
-            set(value) { mem.writeInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo {
-    actual var chain: WGPUChainedStruct
-    actual var handle_2: Int
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: Int
-            get() = mem.readInt(16uL)
-            set(value) { mem.writeInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: Int
-            get() = mem.readInt(16uL)
-            set(value) { mem.writeInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceVkSemaphoreZirconHandleDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var handle_2: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceVkSemaphoreZirconHandleDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceVkSemaphoreZirconHandleDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceVkSemaphoreZirconHandleDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceVkSemaphoreZirconHandleDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceVkSemaphoreZirconHandleDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceVkSemaphoreZirconHandleDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceVkSemaphoreZirconHandleDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceVkSemaphoreZirconHandleExportInfo {
-    actual var chain: WGPUChainedStruct
-    actual var handle_2: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceVkSemaphoreZirconHandleExportInfo = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceVkSemaphoreZirconHandleExportInfo = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceVkSemaphoreZirconHandleExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceVkSemaphoreZirconHandleExportInfo> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceVkSemaphoreZirconHandleExportInfo>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceVkSemaphoreZirconHandleExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceVkSemaphoreZirconHandleExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryAHardwareBufferDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var handle_2: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryAHardwareBufferDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryAHardwareBufferDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryAHardwareBufferDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryAHardwareBufferDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryAHardwareBufferDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryAHardwareBufferDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryAHardwareBufferDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryD3D11BeginState {
-    actual var chain: WGPUChainedStruct
-    actual var requiresEndAccessFence: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryD3D11BeginState = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryD3D11BeginState = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryD3D11BeginState) -> Unit): ArrayHolder<WGPUSharedTextureMemoryD3D11BeginState> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryD3D11BeginState>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryD3D11BeginState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var requiresEndAccessFence: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryD3D11BeginState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var requiresEndAccessFence: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryD3DSwapchainBeginState {
-    actual var chain: WGPUChainedStruct
-    actual var isSwapchain: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryD3DSwapchainBeginState = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryD3DSwapchainBeginState = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryD3DSwapchainBeginState) -> Unit): ArrayHolder<WGPUSharedTextureMemoryD3DSwapchainBeginState> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryD3DSwapchainBeginState>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryD3DSwapchainBeginState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var isSwapchain: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryD3DSwapchainBeginState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var isSwapchain: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryDmaBufPlane {
-    actual var fd: Int
-    actual var offset: ULong
-    actual var stride: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryDmaBufPlane = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryDmaBufPlane = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryDmaBufPlane) -> Unit): ArrayHolder<WGPUSharedTextureMemoryDmaBufPlane> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryDmaBufPlane>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryDmaBufPlane {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var fd: Int
-            get() = mem.readInt(0uL)
-            set(value) { mem.writeInt(value, 0uL) }
-        override var offset: ULong
-            get() = mem.readULong(8uL)
-            set(value) { mem.writeULong(value, 8uL) }
-        override var stride: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryDmaBufPlane {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var fd: Int
-            get() = mem.readInt(0uL)
-            set(value) { mem.writeInt(value, 0uL) }
-        override var offset: ULong
-            get() = mem.readULong(8uL)
-            set(value) { mem.writeULong(value, 8uL) }
-        override var stride: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryDXGISharedHandleDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var handle_2: NativeAddress?
-    actual var useKeyedMutex: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryDXGISharedHandleDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryDXGISharedHandleDescriptor = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryDXGISharedHandleDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryDXGISharedHandleDescriptor> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryDXGISharedHandleDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryDXGISharedHandleDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var useKeyedMutex: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryDXGISharedHandleDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var handle_2: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var useKeyedMutex: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryEGLImageDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var image: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryEGLImageDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryEGLImageDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryEGLImageDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryEGLImageDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryEGLImageDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryEGLImageDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var image: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryEGLImageDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var image: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryIOSurfaceDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var ioSurface: NativeAddress?
-    actual var allowStorageBinding: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryIOSurfaceDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryIOSurfaceDescriptor = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryIOSurfaceDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryIOSurfaceDescriptor> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryIOSurfaceDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryIOSurfaceDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var ioSurface: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var allowStorageBinding: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryIOSurfaceDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var ioSurface: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var allowStorageBinding: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryOpaqueFDDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var vkImageCreateInfo: NativeAddress?
-    actual var memoryFD: Int
-    actual var memoryTypeIndex: UInt
-    actual var allocationSize: ULong
-    actual var dedicatedAllocation: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryOpaqueFDDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryOpaqueFDDescriptor = ByReference(allocator.allocateBuffer(48uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryOpaqueFDDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryOpaqueFDDescriptor> {
-            val buffer = allocator.allocateBuffer(48uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryOpaqueFDDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 48L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryOpaqueFDDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var vkImageCreateInfo: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var memoryFD: Int
-            get() = mem.readInt(24uL)
-            set(value) { mem.writeInt(value, 24uL) }
-        override var memoryTypeIndex: UInt
-            get() = mem.readUInt(28uL)
-            set(value) { mem.writeUInt(value, 28uL) }
-        override var allocationSize: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var dedicatedAllocation: UInt
-            get() = mem.readUInt(40uL)
-            set(value) { mem.writeUInt(value, 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryOpaqueFDDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var vkImageCreateInfo: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override var memoryFD: Int
-            get() = mem.readInt(24uL)
-            set(value) { mem.writeInt(value, 24uL) }
-        override var memoryTypeIndex: UInt
-            get() = mem.readUInt(28uL)
-            set(value) { mem.writeUInt(value, 28uL) }
-        override var allocationSize: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var dedicatedAllocation: UInt
-            get() = mem.readUInt(40uL)
-            set(value) { mem.writeUInt(value, 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var dedicatedAllocation: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var dedicatedAllocation: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var dedicatedAllocation: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryVkImageLayoutBeginState {
-    actual var chain: WGPUChainedStruct
-    actual var oldLayout: Int
-    actual var newLayout: Int
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryVkImageLayoutBeginState = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryVkImageLayoutBeginState = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryVkImageLayoutBeginState) -> Unit): ArrayHolder<WGPUSharedTextureMemoryVkImageLayoutBeginState> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryVkImageLayoutBeginState>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryVkImageLayoutBeginState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var oldLayout: Int
-            get() = mem.readInt(16uL)
-            set(value) { mem.writeInt(value, 16uL) }
-        override var newLayout: Int
-            get() = mem.readInt(20uL)
-            set(value) { mem.writeInt(value, 20uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryVkImageLayoutBeginState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var oldLayout: Int
-            get() = mem.readInt(16uL)
-            set(value) { mem.writeInt(value, 16uL) }
-        override var newLayout: Int
-            get() = mem.readInt(20uL)
-            set(value) { mem.writeInt(value, 20uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryVkImageLayoutEndState {
-    actual var chain: WGPUChainedStruct
-    actual var oldLayout: Int
-    actual var newLayout: Int
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryVkImageLayoutEndState = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryVkImageLayoutEndState = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryVkImageLayoutEndState) -> Unit): ArrayHolder<WGPUSharedTextureMemoryVkImageLayoutEndState> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryVkImageLayoutEndState>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryVkImageLayoutEndState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var oldLayout: Int
-            get() = mem.readInt(16uL)
-            set(value) { mem.writeInt(value, 16uL) }
-        override var newLayout: Int
-            get() = mem.readInt(20uL)
-            set(value) { mem.writeInt(value, 20uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryVkImageLayoutEndState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var oldLayout: Int
-            get() = mem.readInt(16uL)
-            set(value) { mem.writeInt(value, 16uL) }
-        override var newLayout: Int
-            get() = mem.readInt(20uL)
-            set(value) { mem.writeInt(value, 20uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryZirconHandleDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var memoryFD: UInt
-    actual var allocationSize: ULong
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryZirconHandleDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryZirconHandleDescriptor = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryZirconHandleDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryZirconHandleDescriptor> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryZirconHandleDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryZirconHandleDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var memoryFD: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var allocationSize: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryZirconHandleDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var memoryFD: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var allocationSize: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUStaticSamplerBindingLayout {
-    actual var chain: WGPUChainedStruct
-    actual var sampler: WGPUSampler?
-    actual var sampledTextureBinding: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUStaticSamplerBindingLayout = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUStaticSamplerBindingLayout = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUStaticSamplerBindingLayout) -> Unit): ArrayHolder<WGPUStaticSamplerBindingLayout> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUStaticSamplerBindingLayout>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUStaticSamplerBindingLayout {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var sampler: WGPUSampler?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUSampler(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
-        override var sampledTextureBinding: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUStaticSamplerBindingLayout {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var sampler: WGPUSampler?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUSampler(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
-        override var sampledTextureBinding: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPUStencilFaceState {
     actual var compare: WGPUCompareFunction
     actual var failOp: WGPUStencilOperation
@@ -6569,83 +2385,6 @@ actual interface WGPUStorageTextureBindingLayout {
         override var viewDimension: WGPUTextureViewDimension
             get() = mem.readUInt(16uL) as WGPUTextureViewDimension
             set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSubgroupMatrixConfig {
-    actual var componentType: WGPUSubgroupMatrixComponentType
-    actual var resultComponentType: WGPUSubgroupMatrixComponentType
-    actual var M: UInt
-    actual var N: UInt
-    actual var K: UInt
-    actual var minSubgroupSize: UInt
-    actual var maxSubgroupSize: UInt
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSubgroupMatrixConfig = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSubgroupMatrixConfig = ByReference(allocator.allocateBuffer(28uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSubgroupMatrixConfig) -> Unit): ArrayHolder<WGPUSubgroupMatrixConfig> {
-            val buffer = allocator.allocateBuffer(28uL * size)
-            val result = ArrayHolder<WGPUSubgroupMatrixConfig>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 28L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSubgroupMatrixConfig {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 28uL) }
-        override var componentType: WGPUSubgroupMatrixComponentType
-            get() = mem.readUInt(0uL) as WGPUSubgroupMatrixComponentType
-            set(value) { mem.writeUInt(value.toUInt(), 0uL) }
-        override var resultComponentType: WGPUSubgroupMatrixComponentType
-            get() = mem.readUInt(4uL) as WGPUSubgroupMatrixComponentType
-            set(value) { mem.writeUInt(value.toUInt(), 4uL) }
-        override var M: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override var N: UInt
-            get() = mem.readUInt(12uL)
-            set(value) { mem.writeUInt(value, 12uL) }
-        override var K: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var minSubgroupSize: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var maxSubgroupSize: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSubgroupMatrixConfig {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 28uL) }
-        override var componentType: WGPUSubgroupMatrixComponentType
-            get() = mem.readUInt(0uL) as WGPUSubgroupMatrixComponentType
-            set(value) { mem.writeUInt(value.toUInt(), 0uL) }
-        override var resultComponentType: WGPUSubgroupMatrixComponentType
-            get() = mem.readUInt(4uL) as WGPUSubgroupMatrixComponentType
-            set(value) { mem.writeUInt(value.toUInt(), 4uL) }
-        override var M: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override var N: UInt
-            get() = mem.readUInt(12uL)
-            set(value) { mem.writeUInt(value, 12uL) }
-        override var K: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var minSubgroupSize: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var maxSubgroupSize: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
         override val handler: NativeAddress
             get() = handle
     }
@@ -7011,156 +2750,6 @@ actual interface WGPUSurfaceConfiguration {
         override var presentMode: WGPUPresentMode
             get() = mem.readUInt(60uL) as WGPUPresentMode
             set(value) { mem.writeUInt(value.toUInt(), 60uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSurfaceDescriptorFromWindowsCoreWindow {
-    actual var chain: WGPUChainedStruct
-    actual var coreWindow: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSurfaceDescriptorFromWindowsCoreWindow = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceDescriptorFromWindowsCoreWindow = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceDescriptorFromWindowsCoreWindow) -> Unit): ArrayHolder<WGPUSurfaceDescriptorFromWindowsCoreWindow> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSurfaceDescriptorFromWindowsCoreWindow>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceDescriptorFromWindowsCoreWindow {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var coreWindow: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceDescriptorFromWindowsCoreWindow {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var coreWindow: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel {
-    actual var chain: WGPUChainedStruct
-    actual var swapChainPanel: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel) -> Unit): ArrayHolder<WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var swapChainPanel: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var swapChainPanel: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel {
-    actual var chain: WGPUChainedStruct
-    actual var swapChainPanel: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel) -> Unit): ArrayHolder<WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var swapChainPanel: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var swapChainPanel: NativeAddress?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
         override val handler: NativeAddress
             get() = handle
     }
@@ -7543,184 +3132,6 @@ actual interface WGPUSurfaceTexture {
     }
 }
 
-actual interface WGPUTexelBufferBindingEntry {
-    actual var chain: WGPUChainedStruct
-    actual var texelBufferView: WGPUTexelBufferView?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUTexelBufferBindingEntry = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUTexelBufferBindingEntry = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTexelBufferBindingEntry) -> Unit): ArrayHolder<WGPUTexelBufferBindingEntry> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUTexelBufferBindingEntry>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUTexelBufferBindingEntry {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var texelBufferView: WGPUTexelBufferView?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUTexelBufferView(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUTexelBufferBindingEntry {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var texelBufferView: WGPUTexelBufferView?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUTexelBufferView(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUTexelBufferBindingLayout {
-    actual var chain: WGPUChainedStruct
-    actual var access: WGPUTexelBufferAccess
-    actual var format: WGPUTextureFormat
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUTexelBufferBindingLayout = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUTexelBufferBindingLayout = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTexelBufferBindingLayout) -> Unit): ArrayHolder<WGPUTexelBufferBindingLayout> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUTexelBufferBindingLayout>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUTexelBufferBindingLayout {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var access: WGPUTexelBufferAccess
-            get() = mem.readUInt(16uL) as WGPUTexelBufferAccess
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override var format: WGPUTextureFormat
-            get() = mem.readUInt(20uL) as WGPUTextureFormat
-            set(value) { mem.writeUInt(value.toUInt(), 20uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUTexelBufferBindingLayout {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var access: WGPUTexelBufferAccess
-            get() = mem.readUInt(16uL) as WGPUTexelBufferAccess
-            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
-        override var format: WGPUTextureFormat
-            get() = mem.readUInt(20uL) as WGPUTextureFormat
-            set(value) { mem.writeUInt(value.toUInt(), 20uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUTexelBufferViewDescriptor {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var label: WGPUStringView
-    actual var format: WGPUTextureFormat
-    actual var offset: ULong
-    actual var size: ULong
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUTexelBufferViewDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUTexelBufferViewDescriptor = ByReference(allocator.allocateBuffer(48uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTexelBufferViewDescriptor) -> Unit): ArrayHolder<WGPUTexelBufferViewDescriptor> {
-            val buffer = allocator.allocateBuffer(48uL * size)
-            val result = ArrayHolder<WGPUTexelBufferViewDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 48L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUTexelBufferViewDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var label: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override var format: WGPUTextureFormat
-            get() = mem.readUInt(24uL) as WGPUTextureFormat
-            set(value) { mem.writeUInt(value.toUInt(), 24uL) }
-        override var offset: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var size: ULong
-            get() = mem.readULong(40uL)
-            set(value) { mem.writeULong(value, 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUTexelBufferViewDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var label: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override var format: WGPUTextureFormat
-            get() = mem.readUInt(24uL) as WGPUTextureFormat
-            set(value) { mem.writeUInt(value.toUInt(), 24uL) }
-        override var offset: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var size: ULong
-            get() = mem.readULong(40uL)
-            set(value) { mem.writeULong(value, 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPUTexelCopyBufferLayout {
     actual var offset: ULong
     actual var bytesPerRow: UInt
@@ -7983,290 +3394,6 @@ actual interface WGPUVertexAttribute {
         override var shaderLocation: UInt
             get() = mem.readUInt(24uL)
             set(value) { mem.writeUInt(value, 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUYCbCrVkDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var vkFormat: UInt
-    actual var vkYCbCrModel: UInt
-    actual var vkYCbCrRange: UInt
-    actual var vkComponentSwizzleRed: UInt
-    actual var vkComponentSwizzleGreen: UInt
-    actual var vkComponentSwizzleBlue: UInt
-    actual var vkComponentSwizzleAlpha: UInt
-    actual var vkXChromaOffset: UInt
-    actual var vkYChromaOffset: UInt
-    actual var vkChromaFilter: WGPUFilterMode
-    actual var forceExplicitReconstruction: UInt
-    actual var externalFormat: ULong
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUYCbCrVkDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUYCbCrVkDescriptor = ByReference(allocator.allocateBuffer(72uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUYCbCrVkDescriptor) -> Unit): ArrayHolder<WGPUYCbCrVkDescriptor> {
-            val buffer = allocator.allocateBuffer(72uL * size)
-            val result = ArrayHolder<WGPUYCbCrVkDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 72L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUYCbCrVkDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 72uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var vkFormat: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var vkYCbCrModel: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var vkYCbCrRange: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override var vkComponentSwizzleRed: UInt
-            get() = mem.readUInt(28uL)
-            set(value) { mem.writeUInt(value, 28uL) }
-        override var vkComponentSwizzleGreen: UInt
-            get() = mem.readUInt(32uL)
-            set(value) { mem.writeUInt(value, 32uL) }
-        override var vkComponentSwizzleBlue: UInt
-            get() = mem.readUInt(36uL)
-            set(value) { mem.writeUInt(value, 36uL) }
-        override var vkComponentSwizzleAlpha: UInt
-            get() = mem.readUInt(40uL)
-            set(value) { mem.writeUInt(value, 40uL) }
-        override var vkXChromaOffset: UInt
-            get() = mem.readUInt(44uL)
-            set(value) { mem.writeUInt(value, 44uL) }
-        override var vkYChromaOffset: UInt
-            get() = mem.readUInt(48uL)
-            set(value) { mem.writeUInt(value, 48uL) }
-        override var vkChromaFilter: WGPUFilterMode
-            get() = mem.readUInt(52uL) as WGPUFilterMode
-            set(value) { mem.writeUInt(value.toUInt(), 52uL) }
-        override var forceExplicitReconstruction: UInt
-            get() = mem.readUInt(56uL)
-            set(value) { mem.writeUInt(value, 56uL) }
-        override var externalFormat: ULong
-            get() = mem.readULong(64uL)
-            set(value) { mem.writeULong(value, 64uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUYCbCrVkDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 72uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var vkFormat: UInt
-            get() = mem.readUInt(16uL)
-            set(value) { mem.writeUInt(value, 16uL) }
-        override var vkYCbCrModel: UInt
-            get() = mem.readUInt(20uL)
-            set(value) { mem.writeUInt(value, 20uL) }
-        override var vkYCbCrRange: UInt
-            get() = mem.readUInt(24uL)
-            set(value) { mem.writeUInt(value, 24uL) }
-        override var vkComponentSwizzleRed: UInt
-            get() = mem.readUInt(28uL)
-            set(value) { mem.writeUInt(value, 28uL) }
-        override var vkComponentSwizzleGreen: UInt
-            get() = mem.readUInt(32uL)
-            set(value) { mem.writeUInt(value, 32uL) }
-        override var vkComponentSwizzleBlue: UInt
-            get() = mem.readUInt(36uL)
-            set(value) { mem.writeUInt(value, 36uL) }
-        override var vkComponentSwizzleAlpha: UInt
-            get() = mem.readUInt(40uL)
-            set(value) { mem.writeUInt(value, 40uL) }
-        override var vkXChromaOffset: UInt
-            get() = mem.readUInt(44uL)
-            set(value) { mem.writeUInt(value, 44uL) }
-        override var vkYChromaOffset: UInt
-            get() = mem.readUInt(48uL)
-            set(value) { mem.writeUInt(value, 48uL) }
-        override var vkChromaFilter: WGPUFilterMode
-            get() = mem.readUInt(52uL) as WGPUFilterMode
-            set(value) { mem.writeUInt(value.toUInt(), 52uL) }
-        override var forceExplicitReconstruction: UInt
-            get() = mem.readUInt(56uL)
-            set(value) { mem.writeUInt(value, 56uL) }
-        override var externalFormat: ULong
-            get() = mem.readULong(64uL)
-            set(value) { mem.writeULong(value, 64uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUAdapterPropertiesMemoryHeaps {
-    actual var chain: WGPUChainedStruct
-    actual var heapCount: ULong
-    actual var heapInfo: WGPUMemoryHeapInfo?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUAdapterPropertiesMemoryHeaps = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUAdapterPropertiesMemoryHeaps = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAdapterPropertiesMemoryHeaps) -> Unit): ArrayHolder<WGPUAdapterPropertiesMemoryHeaps> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUAdapterPropertiesMemoryHeaps>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUAdapterPropertiesMemoryHeaps {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var heapCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var heapInfo: WGPUMemoryHeapInfo?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUMemoryHeapInfo(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUAdapterPropertiesMemoryHeaps {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var heapCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var heapInfo: WGPUMemoryHeapInfo?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUMemoryHeapInfo(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUAdapterPropertiesSubgroupMatrixConfigs {
-    actual var chain: WGPUChainedStruct
-    actual var configCount: ULong
-    actual var configs: WGPUSubgroupMatrixConfig?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUAdapterPropertiesSubgroupMatrixConfigs = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUAdapterPropertiesSubgroupMatrixConfigs = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAdapterPropertiesSubgroupMatrixConfigs) -> Unit): ArrayHolder<WGPUAdapterPropertiesSubgroupMatrixConfigs> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUAdapterPropertiesSubgroupMatrixConfigs>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUAdapterPropertiesSubgroupMatrixConfigs {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var configCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var configs: WGPUSubgroupMatrixConfig?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUSubgroupMatrixConfig(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUAdapterPropertiesSubgroupMatrixConfigs {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var configCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var configs: WGPUSubgroupMatrixConfig?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUSubgroupMatrixConfig(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUAHardwareBufferProperties {
-    actual var yCbCrInfo: WGPUYCbCrVkDescriptor
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUAHardwareBufferProperties = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUAHardwareBufferProperties = ByReference(allocator.allocateBuffer(72uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAHardwareBufferProperties) -> Unit): ArrayHolder<WGPUAHardwareBufferProperties> {
-            val buffer = allocator.allocateBuffer(72uL * size)
-            val result = ArrayHolder<WGPUAHardwareBufferProperties>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 72L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUAHardwareBufferProperties {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 72uL) }
-        override var yCbCrInfo: WGPUYCbCrVkDescriptor
-            get() = WGPUYCbCrVkDescriptor.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(72)
-                MemoryBuffer(value.handler, 72uL).readBytes(bytes, 0u, 0uL, 72uL)
-                mem.writeBytes(bytes, 0u, 0uL, 72uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUAHardwareBufferProperties {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 72uL) }
-        override var yCbCrInfo: WGPUYCbCrVkDescriptor
-            get() = WGPUYCbCrVkDescriptor.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(72)
-                MemoryBuffer(value.handler, 72uL).readBytes(bytes, 0u, 0uL, 72uL)
-                mem.writeBytes(bytes, 0u, 0uL, 72uL)
-            }
         override val handler: NativeAddress
             get() = handle
     }
@@ -8857,63 +3984,6 @@ actual interface WGPUComputeState {
     }
 }
 
-actual interface WGPUDawnDrmFormatCapabilities {
-    actual var chain: WGPUChainedStruct
-    actual var propertiesCount: ULong
-    actual var properties: WGPUDawnDrmFormatProperties?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnDrmFormatCapabilities = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnDrmFormatCapabilities = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnDrmFormatCapabilities) -> Unit): ArrayHolder<WGPUDawnDrmFormatCapabilities> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUDawnDrmFormatCapabilities>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnDrmFormatCapabilities {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var propertiesCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var properties: WGPUDawnDrmFormatProperties?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUDawnDrmFormatProperties(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnDrmFormatCapabilities {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var propertiesCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var properties: WGPUDawnDrmFormatProperties?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUDawnDrmFormatProperties(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPUDepthStencilState {
     actual var nextInChain: WGPUChainedStruct?
     actual var format: WGPUTextureFormat
@@ -9035,164 +4105,6 @@ actual interface WGPUDepthStencilState {
     }
 }
 
-actual interface WGPUExternalTextureDescriptor {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var label: WGPUStringView
-    actual var plane0: WGPUTextureView?
-    actual var plane1: WGPUTextureView?
-    actual var cropOrigin: WGPUOrigin2D
-    actual var cropSize: WGPUExtent2D
-    actual var apparentSize: WGPUExtent2D
-    actual var doYuvToRgbConversionOnly: UInt
-    actual var yuvToRgbConversionMatrix: NativeAddress?
-    actual var srcTransferFunctionParameters: NativeAddress?
-    actual var dstTransferFunctionParameters: NativeAddress?
-    actual var gamutConversionMatrix: NativeAddress?
-    actual var mirrored: UInt
-    actual var rotation: WGPUExternalTextureRotation
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUExternalTextureDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUExternalTextureDescriptor = ByReference(allocator.allocateBuffer(112uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExternalTextureDescriptor) -> Unit): ArrayHolder<WGPUExternalTextureDescriptor> {
-            val buffer = allocator.allocateBuffer(112uL * size)
-            val result = ArrayHolder<WGPUExternalTextureDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 112L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUExternalTextureDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 112uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var label: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override var plane0: WGPUTextureView?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUTextureView(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
-        override var plane1: WGPUTextureView?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUTextureView(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
-        override var cropOrigin: WGPUOrigin2D
-            get() = WGPUOrigin2D.ByValue(NativeAddress(handle.rawValue + 40L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 40uL, 8uL)
-            }
-        override var cropSize: WGPUExtent2D
-            get() = WGPUExtent2D.ByValue(NativeAddress(handle.rawValue + 48L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 48uL, 8uL)
-            }
-        override var apparentSize: WGPUExtent2D
-            get() = WGPUExtent2D.ByValue(NativeAddress(handle.rawValue + 56L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 56uL, 8uL)
-            }
-        override var doYuvToRgbConversionOnly: UInt
-            get() = mem.readUInt(64uL)
-            set(value) { mem.writeUInt(value, 64uL) }
-        override var yuvToRgbConversionMatrix: NativeAddress?
-            get() = mem.readPointer(72uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 72uL) }
-        override var srcTransferFunctionParameters: NativeAddress?
-            get() = mem.readPointer(80uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 80uL) }
-        override var dstTransferFunctionParameters: NativeAddress?
-            get() = mem.readPointer(88uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 88uL) }
-        override var gamutConversionMatrix: NativeAddress?
-            get() = mem.readPointer(96uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 96uL) }
-        override var mirrored: UInt
-            get() = mem.readUInt(104uL)
-            set(value) { mem.writeUInt(value, 104uL) }
-        override var rotation: WGPUExternalTextureRotation
-            get() = mem.readUInt(108uL) as WGPUExternalTextureRotation
-            set(value) { mem.writeUInt(value.toUInt(), 108uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUExternalTextureDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 112uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var label: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override var plane0: WGPUTextureView?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUTextureView(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
-        override var plane1: WGPUTextureView?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUTextureView(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
-        override var cropOrigin: WGPUOrigin2D
-            get() = WGPUOrigin2D.ByValue(NativeAddress(handle.rawValue + 40L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 40uL, 8uL)
-            }
-        override var cropSize: WGPUExtent2D
-            get() = WGPUExtent2D.ByValue(NativeAddress(handle.rawValue + 48L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 48uL, 8uL)
-            }
-        override var apparentSize: WGPUExtent2D
-            get() = WGPUExtent2D.ByValue(NativeAddress(handle.rawValue + 56L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 56uL, 8uL)
-            }
-        override var doYuvToRgbConversionOnly: UInt
-            get() = mem.readUInt(64uL)
-            set(value) { mem.writeUInt(value, 64uL) }
-        override var yuvToRgbConversionMatrix: NativeAddress?
-            get() = mem.readPointer(72uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 72uL) }
-        override var srcTransferFunctionParameters: NativeAddress?
-            get() = mem.readPointer(80uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 80uL) }
-        override var dstTransferFunctionParameters: NativeAddress?
-            get() = mem.readPointer(88uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 88uL) }
-        override var gamutConversionMatrix: NativeAddress?
-            get() = mem.readPointer(96uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 96uL) }
-        override var mirrored: UInt
-            get() = mem.readUInt(104uL)
-            set(value) { mem.writeUInt(value, 104uL) }
-        override var rotation: WGPUExternalTextureRotation
-            get() = mem.readUInt(108uL) as WGPUExternalTextureRotation
-            set(value) { mem.writeUInt(value.toUInt(), 108uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPUFutureWaitInfo {
     actual var future: WGPUFuture
     actual var completed: UInt
@@ -9238,78 +4150,6 @@ actual interface WGPUFutureWaitInfo {
         override var completed: UInt
             get() = mem.readUInt(8uL)
             set(value) { mem.writeUInt(value, 8uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUImageCopyExternalTexture {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var externalTexture: WGPUExternalTexture?
-    actual var origin: WGPUOrigin3D
-    actual var naturalSize: WGPUExtent2D
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUImageCopyExternalTexture = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUImageCopyExternalTexture = ByReference(allocator.allocateBuffer(40uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUImageCopyExternalTexture) -> Unit): ArrayHolder<WGPUImageCopyExternalTexture> {
-            val buffer = allocator.allocateBuffer(40uL * size)
-            val result = ArrayHolder<WGPUImageCopyExternalTexture>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 40L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUImageCopyExternalTexture {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var externalTexture: WGPUExternalTexture?
-            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }?.let { WGPUExternalTexture(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 8uL) }
-        override var origin: WGPUOrigin3D
-            get() = WGPUOrigin3D.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(12)
-                MemoryBuffer(value.handler, 12uL).readBytes(bytes, 0u, 0uL, 12uL)
-                mem.writeBytes(bytes, 0u, 16uL, 12uL)
-            }
-        override var naturalSize: WGPUExtent2D
-            get() = WGPUExtent2D.ByValue(NativeAddress(handle.rawValue + 28L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 28uL, 8uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUImageCopyExternalTexture {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var externalTexture: WGPUExternalTexture?
-            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }?.let { WGPUExternalTexture(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 8uL) }
-        override var origin: WGPUOrigin3D
-            get() = WGPUOrigin3D.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(12)
-                MemoryBuffer(value.handler, 12uL).readBytes(bytes, 0u, 0uL, 12uL)
-                mem.writeBytes(bytes, 0u, 16uL, 12uL)
-            }
-        override var naturalSize: WGPUExtent2D
-            get() = WGPUExtent2D.ByValue(NativeAddress(handle.rawValue + 28L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 28uL, 8uL)
-            }
         override val handler: NativeAddress
             get() = handle
     }
@@ -9630,70 +4470,6 @@ actual interface WGPULimits {
     }
 }
 
-actual interface WGPUPipelineLayoutPixelLocalStorage {
-    actual var chain: WGPUChainedStruct
-    actual var totalPixelLocalStorageSize: ULong
-    actual var storageAttachmentCount: ULong
-    actual var storageAttachments: WGPUPipelineLayoutStorageAttachment?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUPipelineLayoutPixelLocalStorage = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUPipelineLayoutPixelLocalStorage = ByReference(allocator.allocateBuffer(40uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPipelineLayoutPixelLocalStorage) -> Unit): ArrayHolder<WGPUPipelineLayoutPixelLocalStorage> {
-            val buffer = allocator.allocateBuffer(40uL * size)
-            val result = ArrayHolder<WGPUPipelineLayoutPixelLocalStorage>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 40L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUPipelineLayoutPixelLocalStorage {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var totalPixelLocalStorageSize: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var storageAttachmentCount: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override var storageAttachments: WGPUPipelineLayoutStorageAttachment?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineLayoutStorageAttachment(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUPipelineLayoutPixelLocalStorage {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var totalPixelLocalStorageSize: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var storageAttachmentCount: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override var storageAttachments: WGPUPipelineLayoutStorageAttachment?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineLayoutStorageAttachment(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPURenderBundleEncoderDescriptor {
     actual var nextInChain: WGPUChainedStruct?
     actual var label: WGPUStringView
@@ -9865,157 +4641,6 @@ actual interface WGPURenderPassColorAttachment {
                 val bytes = ByteArray(32)
                 MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
                 mem.writeBytes(bytes, 0u, 40uL, 32uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPURenderPassRenderAreaRect {
-    actual var chain: WGPUChainedStruct
-    actual var origin: WGPUOrigin2D
-    actual var size: WGPUExtent2D
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPURenderPassRenderAreaRect = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPURenderPassRenderAreaRect = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassRenderAreaRect) -> Unit): ArrayHolder<WGPURenderPassRenderAreaRect> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPURenderPassRenderAreaRect>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderPassRenderAreaRect {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var origin: WGPUOrigin2D
-            get() = WGPUOrigin2D.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 16uL, 8uL)
-            }
-        override var size: WGPUExtent2D
-            get() = WGPUExtent2D.ByValue(NativeAddress(handle.rawValue + 24L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 24uL, 8uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderPassRenderAreaRect {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var origin: WGPUOrigin2D
-            get() = WGPUOrigin2D.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 16uL, 8uL)
-            }
-        override var size: WGPUExtent2D
-            get() = WGPUExtent2D.ByValue(NativeAddress(handle.rawValue + 24L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 24uL, 8uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPURenderPassStorageAttachment {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var offset: ULong
-    actual var storage: WGPUTextureView?
-    actual var loadOp: WGPULoadOp
-    actual var storeOp: WGPUStoreOp
-    actual var clearValue: WGPUColor
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPURenderPassStorageAttachment = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPURenderPassStorageAttachment = ByReference(allocator.allocateBuffer(64uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassStorageAttachment) -> Unit): ArrayHolder<WGPURenderPassStorageAttachment> {
-            val buffer = allocator.allocateBuffer(64uL * size)
-            val result = ArrayHolder<WGPURenderPassStorageAttachment>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 64L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderPassStorageAttachment {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 64uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var offset: ULong
-            get() = mem.readULong(8uL)
-            set(value) { mem.writeULong(value, 8uL) }
-        override var storage: WGPUTextureView?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUTextureView(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
-        override var loadOp: WGPULoadOp
-            get() = mem.readUInt(24uL) as WGPULoadOp
-            set(value) { mem.writeUInt(value.toUInt(), 24uL) }
-        override var storeOp: WGPUStoreOp
-            get() = mem.readUInt(28uL) as WGPUStoreOp
-            set(value) { mem.writeUInt(value.toUInt(), 28uL) }
-        override var clearValue: WGPUColor
-            get() = WGPUColor.ByValue(NativeAddress(handle.rawValue + 32L))
-            set(value) {
-                val bytes = ByteArray(32)
-                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
-                mem.writeBytes(bytes, 0u, 32uL, 32uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderPassStorageAttachment {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 64uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var offset: ULong
-            get() = mem.readULong(8uL)
-            set(value) { mem.writeULong(value, 8uL) }
-        override var storage: WGPUTextureView?
-            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUTextureView(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
-        override var loadOp: WGPULoadOp
-            get() = mem.readUInt(24uL) as WGPULoadOp
-            set(value) { mem.writeUInt(value.toUInt(), 24uL) }
-        override var storeOp: WGPUStoreOp
-            get() = mem.readUInt(28uL) as WGPUStoreOp
-            set(value) { mem.writeUInt(value.toUInt(), 28uL) }
-        override var clearValue: WGPUColor
-            get() = WGPUColor.ByValue(NativeAddress(handle.rawValue + 32L))
-            set(value) {
-                val bytes = ByteArray(32)
-                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
-                mem.writeBytes(bytes, 0u, 32uL, 32uL)
             }
         override val handler: NativeAddress
             get() = handle
@@ -10256,427 +4881,6 @@ actual interface WGPUShaderModuleDescriptor {
                 val bytes = ByteArray(16)
                 MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
                 mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedBufferMemoryDescriptor {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var label: WGPUStringView
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedBufferMemoryDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedBufferMemoryDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedBufferMemoryDescriptor) -> Unit): ArrayHolder<WGPUSharedBufferMemoryDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedBufferMemoryDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedBufferMemoryDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var label: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedBufferMemoryDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var label: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceDescriptor {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var label: WGPUStringView
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedFenceDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var label: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var label: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedFenceExportInfo {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var type: WGPUSharedFenceType
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedFenceExportInfo = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedFenceExportInfo = ByReference(allocator.allocateBuffer(16uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceExportInfo> {
-            val buffer = allocator.allocateBuffer(16uL * size)
-            val result = ArrayHolder<WGPUSharedFenceExportInfo>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var type: WGPUSharedFenceType
-            get() = mem.readUInt(8uL) as WGPUSharedFenceType
-            set(value) { mem.writeUInt(value.toUInt(), 8uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedFenceExportInfo {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var type: WGPUSharedFenceType
-            get() = mem.readUInt(8uL) as WGPUSharedFenceType
-            set(value) { mem.writeUInt(value.toUInt(), 8uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryAHardwareBufferProperties {
-    actual var chain: WGPUChainedStruct
-    actual var yCbCrInfo: WGPUYCbCrVkDescriptor
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryAHardwareBufferProperties = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryAHardwareBufferProperties = ByReference(allocator.allocateBuffer(88uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryAHardwareBufferProperties) -> Unit): ArrayHolder<WGPUSharedTextureMemoryAHardwareBufferProperties> {
-            val buffer = allocator.allocateBuffer(88uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryAHardwareBufferProperties>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 88L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryAHardwareBufferProperties {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 88uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var yCbCrInfo: WGPUYCbCrVkDescriptor
-            get() = WGPUYCbCrVkDescriptor.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(72)
-                MemoryBuffer(value.handler, 72uL).readBytes(bytes, 0u, 0uL, 72uL)
-                mem.writeBytes(bytes, 0u, 16uL, 72uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryAHardwareBufferProperties {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 88uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var yCbCrInfo: WGPUYCbCrVkDescriptor
-            get() = WGPUYCbCrVkDescriptor.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(72)
-                MemoryBuffer(value.handler, 72uL).readBytes(bytes, 0u, 0uL, 72uL)
-                mem.writeBytes(bytes, 0u, 16uL, 72uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryBeginAccessDescriptor {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var concurrentRead: UInt
-    actual var initialized: UInt
-    actual var fenceCount: ULong
-    actual var fences: NativeAddress?
-    actual var signaledValueCount: ULong
-    actual var signaledValues: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryBeginAccessDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryBeginAccessDescriptor = ByReference(allocator.allocateBuffer(48uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryBeginAccessDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryBeginAccessDescriptor> {
-            val buffer = allocator.allocateBuffer(48uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryBeginAccessDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 48L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryBeginAccessDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var concurrentRead: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override var initialized: UInt
-            get() = mem.readUInt(12uL)
-            set(value) { mem.writeUInt(value, 12uL) }
-        override var fenceCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var fences: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var signaledValueCount: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var signaledValues: NativeAddress?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryBeginAccessDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var concurrentRead: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override var initialized: UInt
-            get() = mem.readUInt(12uL)
-            set(value) { mem.writeUInt(value, 12uL) }
-        override var fenceCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var fences: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var signaledValueCount: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var signaledValues: NativeAddress?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryDmaBufDescriptor {
-    actual var chain: WGPUChainedStruct
-    actual var size: WGPUExtent3D
-    actual var drmFormat: UInt
-    actual var drmModifier: ULong
-    actual var planeCount: ULong
-    actual var planes: WGPUSharedTextureMemoryDmaBufPlane?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryDmaBufDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryDmaBufDescriptor = ByReference(allocator.allocateBuffer(56uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryDmaBufDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryDmaBufDescriptor> {
-            val buffer = allocator.allocateBuffer(56uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryDmaBufDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 56L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryDmaBufDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 56uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var size: WGPUExtent3D
-            get() = WGPUExtent3D.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(12)
-                MemoryBuffer(value.handler, 12uL).readBytes(bytes, 0u, 0uL, 12uL)
-                mem.writeBytes(bytes, 0u, 16uL, 12uL)
-            }
-        override var drmFormat: UInt
-            get() = mem.readUInt(28uL)
-            set(value) { mem.writeUInt(value, 28uL) }
-        override var drmModifier: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var planeCount: ULong
-            get() = mem.readULong(40uL)
-            set(value) { mem.writeULong(value, 40uL) }
-        override var planes: WGPUSharedTextureMemoryDmaBufPlane?
-            get() = mem.readPointer(48uL).takeIf { it.rawValue != 0L }?.let { WGPUSharedTextureMemoryDmaBufPlane(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 48uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryDmaBufDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 56uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var size: WGPUExtent3D
-            get() = WGPUExtent3D.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(12)
-                MemoryBuffer(value.handler, 12uL).readBytes(bytes, 0u, 0uL, 12uL)
-                mem.writeBytes(bytes, 0u, 16uL, 12uL)
-            }
-        override var drmFormat: UInt
-            get() = mem.readUInt(28uL)
-            set(value) { mem.writeUInt(value, 28uL) }
-        override var drmModifier: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var planeCount: ULong
-            get() = mem.readULong(40uL)
-            set(value) { mem.writeULong(value, 40uL) }
-        override var planes: WGPUSharedTextureMemoryDmaBufPlane?
-            get() = mem.readPointer(48uL).takeIf { it.rawValue != 0L }?.let { WGPUSharedTextureMemoryDmaBufPlane(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 48uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryMetalEndAccessState {
-    actual var chain: WGPUChainedStruct
-    actual var commandsScheduledFuture: WGPUFuture
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryMetalEndAccessState = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryMetalEndAccessState = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryMetalEndAccessState) -> Unit): ArrayHolder<WGPUSharedTextureMemoryMetalEndAccessState> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryMetalEndAccessState>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryMetalEndAccessState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var commandsScheduledFuture: WGPUFuture
-            get() = WGPUFuture.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 16uL, 8uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryMetalEndAccessState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var commandsScheduledFuture: WGPUFuture
-            get() = WGPUFuture.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(8)
-                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
-                mem.writeBytes(bytes, 0u, 16uL, 8uL)
             }
         override val handler: NativeAddress
             get() = handle
@@ -11531,41 +5735,6 @@ actual interface WGPUComputePipelineDescriptor {
     }
 }
 
-actual interface WGPUDawnFormatCapabilities {
-    actual var nextInChain: WGPUChainedStruct?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUDawnFormatCapabilities = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUDawnFormatCapabilities = ByReference(allocator.allocateBuffer(8uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnFormatCapabilities) -> Unit): ArrayHolder<WGPUDawnFormatCapabilities> {
-            val buffer = allocator.allocateBuffer(8uL * size)
-            val result = ArrayHolder<WGPUDawnFormatCapabilities>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 8L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnFormatCapabilities {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnFormatCapabilities {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
 actual interface WGPUDeviceDescriptor {
     actual var nextInChain: WGPUChainedStruct?
     actual var label: WGPUStringView
@@ -11748,254 +5917,6 @@ actual interface WGPUPipelineLayoutDescriptor {
         override var immediateSize: UInt
             get() = mem.readUInt(40uL)
             set(value) { mem.writeUInt(value, 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPURenderPassPixelLocalStorage {
-    actual var chain: WGPUChainedStruct
-    actual var totalPixelLocalStorageSize: ULong
-    actual var storageAttachmentCount: ULong
-    actual var storageAttachments: WGPURenderPassStorageAttachment?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPURenderPassPixelLocalStorage = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPURenderPassPixelLocalStorage = ByReference(allocator.allocateBuffer(40uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassPixelLocalStorage) -> Unit): ArrayHolder<WGPURenderPassPixelLocalStorage> {
-            val buffer = allocator.allocateBuffer(40uL * size)
-            val result = ArrayHolder<WGPURenderPassPixelLocalStorage>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 40L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderPassPixelLocalStorage {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var totalPixelLocalStorageSize: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var storageAttachmentCount: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override var storageAttachments: WGPURenderPassStorageAttachment?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPURenderPassStorageAttachment(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderPassPixelLocalStorage {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
-        override var chain: WGPUChainedStruct
-            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 0uL, 16uL)
-            }
-        override var totalPixelLocalStorageSize: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var storageAttachmentCount: ULong
-            get() = mem.readULong(24uL)
-            set(value) { mem.writeULong(value, 24uL) }
-        override var storageAttachments: WGPURenderPassStorageAttachment?
-            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPURenderPassStorageAttachment(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryDescriptor {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var label: WGPUStringView
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryDescriptor = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryDescriptor> {
-            val buffer = allocator.allocateBuffer(24uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryDescriptor>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var label: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryDescriptor {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var label: WGPUStringView
-            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
-            set(value) {
-                val bytes = ByteArray(16)
-                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
-                mem.writeBytes(bytes, 0u, 8uL, 16uL)
-            }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryEndAccessState {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var initialized: UInt
-    actual var fenceCount: ULong
-    actual var fences: NativeAddress?
-    actual var signaledValueCount: ULong
-    actual var signaledValues: NativeAddress?
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryEndAccessState = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryEndAccessState = ByReference(allocator.allocateBuffer(48uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryEndAccessState) -> Unit): ArrayHolder<WGPUSharedTextureMemoryEndAccessState> {
-            val buffer = allocator.allocateBuffer(48uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryEndAccessState>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 48L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryEndAccessState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var initialized: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override var fenceCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var fences: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var signaledValueCount: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var signaledValues: NativeAddress?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryEndAccessState {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var initialized: UInt
-            get() = mem.readUInt(8uL)
-            set(value) { mem.writeUInt(value, 8uL) }
-        override var fenceCount: ULong
-            get() = mem.readULong(16uL)
-            set(value) { mem.writeULong(value, 16uL) }
-        override var fences: NativeAddress?
-            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
-        override var signaledValueCount: ULong
-            get() = mem.readULong(32uL)
-            set(value) { mem.writeULong(value, 32uL) }
-        override var signaledValues: NativeAddress?
-            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
-            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-}
-
-actual interface WGPUSharedTextureMemoryProperties {
-    actual var nextInChain: WGPUChainedStruct?
-    actual var usage: ULong
-    actual var size: WGPUExtent3D
-    actual var format: WGPUTextureFormat
-    actual val handler: NativeAddress
-    actual companion object {
-        actual operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryProperties = ByReference(address)
-        actual fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryProperties = ByReference(allocator.allocateBuffer(32uL).handler)
-        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryProperties) -> Unit): ArrayHolder<WGPUSharedTextureMemoryProperties> {
-            val buffer = allocator.allocateBuffer(32uL * size)
-            val result = ArrayHolder<WGPUSharedTextureMemoryProperties>(buffer.handler)
-            repeat(size.toInt()) { index ->
-                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
-            }
-            return result
-        }
-    }
-    
-    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryProperties {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var usage: ULong
-            get() = mem.readULong(8uL)
-            set(value) { mem.writeULong(value, 8uL) }
-        override var size: WGPUExtent3D
-            get() = WGPUExtent3D.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(12)
-                MemoryBuffer(value.handler, 12uL).readBytes(bytes, 0u, 0uL, 12uL)
-                mem.writeBytes(bytes, 0u, 16uL, 12uL)
-            }
-        override var format: WGPUTextureFormat
-            get() = mem.readUInt(28uL) as WGPUTextureFormat
-            set(value) { mem.writeUInt(value.toUInt(), 28uL) }
-        override val handler: NativeAddress
-            get() = handle
-    }
-    
-    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSharedTextureMemoryProperties {
-        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
-        override var nextInChain: WGPUChainedStruct?
-            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
-            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
-        override var usage: ULong
-            get() = mem.readULong(8uL)
-            set(value) { mem.writeULong(value, 8uL) }
-        override var size: WGPUExtent3D
-            get() = WGPUExtent3D.ByValue(NativeAddress(handle.rawValue + 16L))
-            set(value) {
-                val bytes = ByteArray(12)
-                MemoryBuffer(value.handler, 12uL).readBytes(bytes, 0u, 0uL, 12uL)
-                mem.writeBytes(bytes, 0u, 16uL, 12uL)
-            }
-        override var format: WGPUTextureFormat
-            get() = mem.readUInt(28uL) as WGPUTextureFormat
-            set(value) { mem.writeUInt(value.toUInt(), 28uL) }
         override val handler: NativeAddress
             get() = handle
     }
@@ -12504,30 +6425,15 @@ actual fun wgpuGetProcAddress(procName: WGPUStringView): NativeAddress? {
     return JvmDowncallEngine.callStructArgWGPUStringViewRetP(wgpuGetProcAddress_ADDR, procName.handler.rawValue).takeIf { it != 0L }?.let(::NativeAddress)
 }
 
-private val wgpuAdapterCreateDevice_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuAdapterCreateDevice") }
-actual fun wgpuAdapterCreateDevice(adapter: WGPUAdapter?, descriptor: WGPUDeviceDescriptor?): WGPUDevice? {
-    return JvmDowncallEngine.callP2PP(wgpuAdapterCreateDevice_ADDR, adapter?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUDevice)
-}
-
 private val wgpuAdapterGetFeatures_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuAdapterGetFeatures") }
 actual fun wgpuAdapterGetFeatures(adapter: WGPUAdapter?, features: WGPUSupportedFeatures?): Unit {
     JvmDowncallEngine.callV2PP(wgpuAdapterGetFeatures_ADDR, adapter?.handler?.rawValue ?: 0L, features?.handler?.rawValue ?: 0L)
     return
 }
 
-private val wgpuAdapterGetFormatCapabilities_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuAdapterGetFormatCapabilities") }
-actual fun wgpuAdapterGetFormatCapabilities(adapter: WGPUAdapter?, format: WGPUTextureFormat, capabilities: WGPUDawnFormatCapabilities?): WGPUStatus {
-    return (JvmDowncallEngine.callI3PIP(wgpuAdapterGetFormatCapabilities_ADDR, adapter?.handler?.rawValue ?: 0L, format.toInt(), capabilities?.handler?.rawValue ?: 0L).toInt()).toUInt()
-}
-
 private val wgpuAdapterGetInfo_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuAdapterGetInfo") }
 actual fun wgpuAdapterGetInfo(adapter: WGPUAdapter?, info: WGPUAdapterInfo?): WGPUStatus {
     return (JvmDowncallEngine.callI2PP(wgpuAdapterGetInfo_ADDR, adapter?.handler?.rawValue ?: 0L, info?.handler?.rawValue ?: 0L).toInt()).toUInt()
-}
-
-private val wgpuAdapterGetInstance_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuAdapterGetInstance") }
-actual fun wgpuAdapterGetInstance(adapter: WGPUAdapter?): WGPUInstance? {
-    return JvmDowncallEngine.callP1P(wgpuAdapterGetInstance_ADDR, adapter?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUInstance)
 }
 
 private val wgpuAdapterGetLimits_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuAdapterGetLimits") }
@@ -12560,18 +6466,6 @@ actual fun wgpuAdapterRelease(adapter: WGPUAdapter?): Unit {
 private val wgpuAdapterInfoFreeMembers_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuAdapterInfoFreeMembers") }
 actual fun wgpuAdapterInfoFreeMembers(adapterInfo: WGPUAdapterInfo): Unit {
     JvmDowncallEngine.callStructArgWGPUAdapterInfo(wgpuAdapterInfoFreeMembers_ADDR, adapterInfo.handler.rawValue)
-    return
-}
-
-private val wgpuAdapterPropertiesMemoryHeapsFreeMembers_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuAdapterPropertiesMemoryHeapsFreeMembers") }
-actual fun wgpuAdapterPropertiesMemoryHeapsFreeMembers(adapterPropertiesMemoryHeaps: WGPUAdapterPropertiesMemoryHeaps): Unit {
-    JvmDowncallEngine.callGeneric(wgpuAdapterPropertiesMemoryHeapsFreeMembers_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Struct("WGPUAdapterPropertiesMemoryHeaps"))), adapterPropertiesMemoryHeaps.handler.rawValue)
-    return
-}
-
-private val wgpuAdapterPropertiesSubgroupMatrixConfigsFreeMembers_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuAdapterPropertiesSubgroupMatrixConfigsFreeMembers") }
-actual fun wgpuAdapterPropertiesSubgroupMatrixConfigsFreeMembers(adapterPropertiesSubgroupMatrixConfigs: WGPUAdapterPropertiesSubgroupMatrixConfigs): Unit {
-    JvmDowncallEngine.callGeneric(wgpuAdapterPropertiesSubgroupMatrixConfigsFreeMembers_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Struct("WGPUAdapterPropertiesSubgroupMatrixConfigs"))), adapterPropertiesSubgroupMatrixConfigs.handler.rawValue)
     return
 }
 
@@ -12609,11 +6503,6 @@ private val wgpuBindGroupLayoutRelease_ADDR: Long by lazy { KextractNativeBootst
 actual fun wgpuBindGroupLayoutRelease(bindGroupLayout: WGPUBindGroupLayout?): Unit {
     JvmDowncallEngine.callV1P(wgpuBindGroupLayoutRelease_ADDR, bindGroupLayout?.handler?.rawValue ?: 0L)
     return
-}
-
-private val wgpuBufferCreateTexelView_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuBufferCreateTexelView") }
-actual fun wgpuBufferCreateTexelView(buffer: WGPUBuffer?, descriptor: WGPUTexelBufferViewDescriptor?): WGPUTexelBufferView? {
-    return JvmDowncallEngine.callP2PP(wgpuBufferCreateTexelView_ADDR, buffer?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUTexelBufferView)
 }
 
 private val wgpuBufferDestroy_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuBufferDestroy") }
@@ -12749,12 +6638,6 @@ actual fun wgpuCommandEncoderFinish(commandEncoder: WGPUCommandEncoder?, descrip
     return JvmDowncallEngine.callP2PP(wgpuCommandEncoderFinish_ADDR, commandEncoder?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUCommandBuffer)
 }
 
-private val wgpuCommandEncoderInjectValidationError_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuCommandEncoderInjectValidationError") }
-actual fun wgpuCommandEncoderInjectValidationError(commandEncoder: WGPUCommandEncoder?, message: WGPUStringView): Unit {
-    JvmDowncallEngine.callStructArgWGPUStringView(wgpuCommandEncoderInjectValidationError_ADDR, commandEncoder?.handler?.rawValue ?: 0L, message.handler.rawValue)
-    return
-}
-
 private val wgpuCommandEncoderInsertDebugMarker_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuCommandEncoderInsertDebugMarker") }
 actual fun wgpuCommandEncoderInsertDebugMarker(commandEncoder: WGPUCommandEncoder?, markerLabel: WGPUStringView): Unit {
     JvmDowncallEngine.callStructArgWGPUStringView(wgpuCommandEncoderInsertDebugMarker_ADDR, commandEncoder?.handler?.rawValue ?: 0L, markerLabel.handler.rawValue)
@@ -12782,12 +6665,6 @@ actual fun wgpuCommandEncoderResolveQuerySet(commandEncoder: WGPUCommandEncoder?
 private val wgpuCommandEncoderSetLabel_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuCommandEncoderSetLabel") }
 actual fun wgpuCommandEncoderSetLabel(commandEncoder: WGPUCommandEncoder?, label: WGPUStringView): Unit {
     JvmDowncallEngine.callStructArgWGPUStringView(wgpuCommandEncoderSetLabel_ADDR, commandEncoder?.handler?.rawValue ?: 0L, label.handler.rawValue)
-    return
-}
-
-private val wgpuCommandEncoderWriteBuffer_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuCommandEncoderWriteBuffer") }
-actual fun wgpuCommandEncoderWriteBuffer(commandEncoder: WGPUCommandEncoder?, buffer: WGPUBuffer?, bufferOffset: ULong, data: NativeAddress?, size: ULong): Unit {
-    JvmDowncallEngine.callV5PPLPL(wgpuCommandEncoderWriteBuffer_ADDR, commandEncoder?.handler?.rawValue ?: 0L, buffer?.handler?.rawValue ?: 0L, bufferOffset.toLong(), data?.rawValue ?: 0L, size.toLong())
     return
 }
 
@@ -12869,18 +6746,6 @@ actual fun wgpuComputePassEncoderSetPipeline(computePassEncoder: WGPUComputePass
     return
 }
 
-private val wgpuComputePassEncoderSetResourceTable_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuComputePassEncoderSetResourceTable") }
-actual fun wgpuComputePassEncoderSetResourceTable(computePassEncoder: WGPUComputePassEncoder?, table: WGPUResourceTable?): Unit {
-    JvmDowncallEngine.callV2PP(wgpuComputePassEncoderSetResourceTable_ADDR, computePassEncoder?.handler?.rawValue ?: 0L, table?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuComputePassEncoderWriteTimestamp_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuComputePassEncoderWriteTimestamp") }
-actual fun wgpuComputePassEncoderWriteTimestamp(computePassEncoder: WGPUComputePassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit {
-    JvmDowncallEngine.callV3PPI(wgpuComputePassEncoderWriteTimestamp_ADDR, computePassEncoder?.handler?.rawValue ?: 0L, querySet?.handler?.rawValue ?: 0L, queryIndex.toInt())
-    return
-}
-
 private val wgpuComputePassEncoderAddRef_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuComputePassEncoderAddRef") }
 actual fun wgpuComputePassEncoderAddRef(computePassEncoder: WGPUComputePassEncoder?): Unit {
     JvmDowncallEngine.callV1P(wgpuComputePassEncoderAddRef_ADDR, computePassEncoder?.handler?.rawValue ?: 0L)
@@ -12916,12 +6781,6 @@ actual fun wgpuComputePipelineRelease(computePipeline: WGPUComputePipeline?): Un
     return
 }
 
-private val wgpuDawnDrmFormatCapabilitiesFreeMembers_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDawnDrmFormatCapabilitiesFreeMembers") }
-actual fun wgpuDawnDrmFormatCapabilitiesFreeMembers(dawnDrmFormatCapabilities: WGPUDawnDrmFormatCapabilities): Unit {
-    JvmDowncallEngine.callGeneric(wgpuDawnDrmFormatCapabilitiesFreeMembers_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Struct("WGPUDawnDrmFormatCapabilities"))), dawnDrmFormatCapabilities.handler.rawValue)
-    return
-}
-
 private val wgpuDeviceCreateBindGroup_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceCreateBindGroup") }
 actual fun wgpuDeviceCreateBindGroup(device: WGPUDevice?, descriptor: WGPUBindGroupDescriptor?): WGPUBindGroup? {
     return JvmDowncallEngine.callP2PP(wgpuDeviceCreateBindGroup_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUBindGroup)
@@ -12952,44 +6811,6 @@ actual fun wgpuDeviceCreateComputePipelineAsync(allocator: MemoryAllocator, devi
     return WGPUFuture.ByValue(JvmDowncallEngine.callStructReturnWGPUFutureWGPUCreateComputePipelineAsyncCallbackInfo(wgpuDeviceCreateComputePipelineAsync_ADDR, allocator, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L, callbackInfo.handler.rawValue))
 }
 
-private val wgpuDeviceCreateErrorBuffer_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceCreateErrorBuffer") }
-actual fun wgpuDeviceCreateErrorBuffer(device: WGPUDevice?, descriptor: WGPUBufferDescriptor?): WGPUBuffer? {
-    return JvmDowncallEngine.callP2PP(wgpuDeviceCreateErrorBuffer_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUBuffer)
-}
-
-private val wgpuDeviceCreateErrorComputePipeline_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceCreateErrorComputePipeline") }
-actual fun wgpuDeviceCreateErrorComputePipeline(device: WGPUDevice?, label: WGPUStringView): WGPUComputePipeline? {
-    val _kffiGenericResult = JvmDowncallEngine.callGeneric(wgpuDeviceCreateErrorComputePipeline_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Pointer, arguments = listOf(JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Struct("WGPUStringView"))), device?.handler?.rawValue ?: 0L, label.handler.rawValue)
-    return (_kffiGenericResult as MemorySegment).address().takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUComputePipeline)
-}
-
-private val wgpuDeviceCreateErrorExternalTexture_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceCreateErrorExternalTexture") }
-actual fun wgpuDeviceCreateErrorExternalTexture(device: WGPUDevice?): WGPUExternalTexture? {
-    return JvmDowncallEngine.callP1P(wgpuDeviceCreateErrorExternalTexture_ADDR, device?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUExternalTexture)
-}
-
-private val wgpuDeviceCreateErrorRenderPipeline_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceCreateErrorRenderPipeline") }
-actual fun wgpuDeviceCreateErrorRenderPipeline(device: WGPUDevice?, label: WGPUStringView): WGPURenderPipeline? {
-    val _kffiGenericResult_2 = JvmDowncallEngine.callGeneric(wgpuDeviceCreateErrorRenderPipeline_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Pointer, arguments = listOf(JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Struct("WGPUStringView"))), device?.handler?.rawValue ?: 0L, label.handler.rawValue)
-    return (_kffiGenericResult_2 as MemorySegment).address().takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPURenderPipeline)
-}
-
-private val wgpuDeviceCreateErrorShaderModule_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceCreateErrorShaderModule") }
-actual fun wgpuDeviceCreateErrorShaderModule(device: WGPUDevice?, descriptor: WGPUShaderModuleDescriptor?, errorMessage: WGPUStringView): WGPUShaderModule? {
-    val _kffiGenericResult_3 = JvmDowncallEngine.callGeneric(wgpuDeviceCreateErrorShaderModule_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Pointer, arguments = listOf(JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Struct("WGPUStringView"))), device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L, errorMessage.handler.rawValue)
-    return (_kffiGenericResult_3 as MemorySegment).address().takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUShaderModule)
-}
-
-private val wgpuDeviceCreateErrorTexture_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceCreateErrorTexture") }
-actual fun wgpuDeviceCreateErrorTexture(device: WGPUDevice?, descriptor: WGPUTextureDescriptor?): WGPUTexture? {
-    return JvmDowncallEngine.callP2PP(wgpuDeviceCreateErrorTexture_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUTexture)
-}
-
-private val wgpuDeviceCreateExternalTexture_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceCreateExternalTexture") }
-actual fun wgpuDeviceCreateExternalTexture(device: WGPUDevice?, externalTextureDescriptor: WGPUExternalTextureDescriptor?): WGPUExternalTexture? {
-    return JvmDowncallEngine.callP2PP(wgpuDeviceCreateExternalTexture_ADDR, device?.handler?.rawValue ?: 0L, externalTextureDescriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUExternalTexture)
-}
-
 private val wgpuDeviceCreatePipelineLayout_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceCreatePipelineLayout") }
 actual fun wgpuDeviceCreatePipelineLayout(device: WGPUDevice?, descriptor: WGPUPipelineLayoutDescriptor?): WGPUPipelineLayout? {
     return JvmDowncallEngine.callP2PP(wgpuDeviceCreatePipelineLayout_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUPipelineLayout)
@@ -13015,11 +6836,6 @@ actual fun wgpuDeviceCreateRenderPipelineAsync(allocator: MemoryAllocator, devic
     return WGPUFuture.ByValue(JvmDowncallEngine.callStructReturnWGPUFutureWGPUCreateRenderPipelineAsyncCallbackInfo(wgpuDeviceCreateRenderPipelineAsync_ADDR, allocator, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L, callbackInfo.handler.rawValue))
 }
 
-private val wgpuDeviceCreateResourceTable_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceCreateResourceTable") }
-actual fun wgpuDeviceCreateResourceTable(device: WGPUDevice?, descriptor: WGPUResourceTableDescriptor?): WGPUResourceTable? {
-    return JvmDowncallEngine.callP2PP(wgpuDeviceCreateResourceTable_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUResourceTable)
-}
-
 private val wgpuDeviceCreateSampler_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceCreateSampler") }
 actual fun wgpuDeviceCreateSampler(device: WGPUDevice?, descriptor: WGPUSamplerDescriptor?): WGPUSampler? {
     return JvmDowncallEngine.callP2PP(wgpuDeviceCreateSampler_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUSampler)
@@ -13041,25 +6857,9 @@ actual fun wgpuDeviceDestroy(device: WGPUDevice?): Unit {
     return
 }
 
-private val wgpuDeviceForceLoss_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceForceLoss") }
-actual fun wgpuDeviceForceLoss(device: WGPUDevice?, type: WGPUDeviceLostReason, message: WGPUStringView): Unit {
-    JvmDowncallEngine.callGeneric(wgpuDeviceForceLoss_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.I32, JvmDowncallEngine.AbiType.Struct("WGPUStringView"))), device?.handler?.rawValue ?: 0L, type.toInt(), message.handler.rawValue)
-    return
-}
-
-private val wgpuDeviceGetAdapter_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceGetAdapter") }
-actual fun wgpuDeviceGetAdapter(device: WGPUDevice?): WGPUAdapter? {
-    return JvmDowncallEngine.callP1P(wgpuDeviceGetAdapter_ADDR, device?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUAdapter)
-}
-
 private val wgpuDeviceGetAdapterInfo_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceGetAdapterInfo") }
 actual fun wgpuDeviceGetAdapterInfo(device: WGPUDevice?, adapterInfo: WGPUAdapterInfo?): WGPUStatus {
     return (JvmDowncallEngine.callI2PP(wgpuDeviceGetAdapterInfo_ADDR, device?.handler?.rawValue ?: 0L, adapterInfo?.handler?.rawValue ?: 0L).toInt()).toUInt()
-}
-
-private val wgpuDeviceGetAHardwareBufferProperties_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceGetAHardwareBufferProperties") }
-actual fun wgpuDeviceGetAHardwareBufferProperties(device: WGPUDevice?, handle: NativeAddress?, properties: WGPUAHardwareBufferProperties?): WGPUStatus {
-    return (JvmDowncallEngine.callI3PPP(wgpuDeviceGetAHardwareBufferProperties_ADDR, device?.handler?.rawValue ?: 0L, handle?.rawValue ?: 0L, properties?.handler?.rawValue ?: 0L).toInt()).toUInt()
 }
 
 private val wgpuDeviceGetFeatures_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceGetFeatures") }
@@ -13088,27 +6888,6 @@ actual fun wgpuDeviceHasFeature(device: WGPUDevice?, feature: WGPUFeatureName): 
     return JvmDowncallEngine.callI2PI(wgpuDeviceHasFeature_ADDR, device?.handler?.rawValue ?: 0L, feature.toInt()).toInt().toUInt()
 }
 
-private val wgpuDeviceImportSharedBufferMemory_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceImportSharedBufferMemory") }
-actual fun wgpuDeviceImportSharedBufferMemory(device: WGPUDevice?, descriptor: WGPUSharedBufferMemoryDescriptor?): WGPUSharedBufferMemory? {
-    return JvmDowncallEngine.callP2PP(wgpuDeviceImportSharedBufferMemory_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUSharedBufferMemory)
-}
-
-private val wgpuDeviceImportSharedFence_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceImportSharedFence") }
-actual fun wgpuDeviceImportSharedFence(device: WGPUDevice?, descriptor: WGPUSharedFenceDescriptor?): WGPUSharedFence? {
-    return JvmDowncallEngine.callP2PP(wgpuDeviceImportSharedFence_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUSharedFence)
-}
-
-private val wgpuDeviceImportSharedTextureMemory_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceImportSharedTextureMemory") }
-actual fun wgpuDeviceImportSharedTextureMemory(device: WGPUDevice?, descriptor: WGPUSharedTextureMemoryDescriptor?): WGPUSharedTextureMemory? {
-    return JvmDowncallEngine.callP2PP(wgpuDeviceImportSharedTextureMemory_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUSharedTextureMemory)
-}
-
-private val wgpuDeviceInjectError_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceInjectError") }
-actual fun wgpuDeviceInjectError(device: WGPUDevice?, type: WGPUErrorType, message: WGPUStringView): Unit {
-    JvmDowncallEngine.callGeneric(wgpuDeviceInjectError_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.I32, JvmDowncallEngine.AbiType.Struct("WGPUStringView"))), device?.handler?.rawValue ?: 0L, type.toInt(), message.handler.rawValue)
-    return
-}
-
 private val wgpuDevicePopErrorScope_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDevicePopErrorScope") }
 actual fun wgpuDevicePopErrorScope(allocator: MemoryAllocator, device: WGPUDevice?, callbackInfo: WGPUPopErrorScopeCallbackInfo): WGPUFuture {
     return WGPUFuture.ByValue(JvmDowncallEngine.callStructReturnWGPUFutureWGPUPopErrorScopeCallbackInfo(wgpuDevicePopErrorScope_ADDR, allocator, device?.handler?.rawValue ?: 0L, callbackInfo.handler.rawValue))
@@ -13126,24 +6905,6 @@ actual fun wgpuDeviceSetLabel(device: WGPUDevice?, label: WGPUStringView): Unit 
     return
 }
 
-private val wgpuDeviceSetLoggingCallback_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceSetLoggingCallback") }
-actual fun wgpuDeviceSetLoggingCallback(device: WGPUDevice?, callbackInfo: WGPULoggingCallbackInfo): Unit {
-    JvmDowncallEngine.callGeneric(wgpuDeviceSetLoggingCallback_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Struct("WGPULoggingCallbackInfo"))), device?.handler?.rawValue ?: 0L, callbackInfo.handler.rawValue)
-    return
-}
-
-private val wgpuDeviceTick_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceTick") }
-actual fun wgpuDeviceTick(device: WGPUDevice?): Unit {
-    JvmDowncallEngine.callV1P(wgpuDeviceTick_ADDR, device?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuDeviceValidateTextureDescriptor_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceValidateTextureDescriptor") }
-actual fun wgpuDeviceValidateTextureDescriptor(device: WGPUDevice?, descriptor: WGPUTextureDescriptor?): Unit {
-    JvmDowncallEngine.callV2PP(wgpuDeviceValidateTextureDescriptor_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L)
-    return
-}
-
 private val wgpuDeviceAddRef_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceAddRef") }
 actual fun wgpuDeviceAddRef(device: WGPUDevice?): Unit {
     JvmDowncallEngine.callV1P(wgpuDeviceAddRef_ADDR, device?.handler?.rawValue ?: 0L)
@@ -13153,24 +6914,6 @@ actual fun wgpuDeviceAddRef(device: WGPUDevice?): Unit {
 private val wgpuDeviceRelease_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuDeviceRelease") }
 actual fun wgpuDeviceRelease(device: WGPUDevice?): Unit {
     JvmDowncallEngine.callV1P(wgpuDeviceRelease_ADDR, device?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuExternalTextureDestroy_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuExternalTextureDestroy") }
-actual fun wgpuExternalTextureDestroy(externalTexture: WGPUExternalTexture?): Unit {
-    JvmDowncallEngine.callV1P(wgpuExternalTextureDestroy_ADDR, externalTexture?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuExternalTextureExpire_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuExternalTextureExpire") }
-actual fun wgpuExternalTextureExpire(externalTexture: WGPUExternalTexture?): Unit {
-    JvmDowncallEngine.callV1P(wgpuExternalTextureExpire_ADDR, externalTexture?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuExternalTextureRefresh_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuExternalTextureRefresh") }
-actual fun wgpuExternalTextureRefresh(externalTexture: WGPUExternalTexture?): Unit {
-    JvmDowncallEngine.callV1P(wgpuExternalTextureRefresh_ADDR, externalTexture?.handler?.rawValue ?: 0L)
     return
 }
 
@@ -13285,18 +7028,6 @@ actual fun wgpuQuerySetAddRef(querySet: WGPUQuerySet?): Unit {
 private val wgpuQuerySetRelease_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuQuerySetRelease") }
 actual fun wgpuQuerySetRelease(querySet: WGPUQuerySet?): Unit {
     JvmDowncallEngine.callV1P(wgpuQuerySetRelease_ADDR, querySet?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuQueueCopyExternalTextureForBrowser_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuQueueCopyExternalTextureForBrowser") }
-actual fun wgpuQueueCopyExternalTextureForBrowser(queue: WGPUQueue?, source: WGPUImageCopyExternalTexture?, destination: WGPUTexelCopyTextureInfo?, copySize: WGPUExtent3D?, options: WGPUCopyTextureForBrowserOptions?): Unit {
-    JvmDowncallEngine.callGeneric(wgpuQueueCopyExternalTextureForBrowser_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Pointer)), queue?.handler?.rawValue ?: 0L, source?.handler?.rawValue ?: 0L, destination?.handler?.rawValue ?: 0L, copySize?.handler?.rawValue ?: 0L, options?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuQueueCopyTextureForBrowser_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuQueueCopyTextureForBrowser") }
-actual fun wgpuQueueCopyTextureForBrowser(queue: WGPUQueue?, source: WGPUTexelCopyTextureInfo?, destination: WGPUTexelCopyTextureInfo?, copySize: WGPUExtent3D?, options: WGPUCopyTextureForBrowserOptions?): Unit {
-    JvmDowncallEngine.callGeneric(wgpuQueueCopyTextureForBrowser_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Pointer)), queue?.handler?.rawValue ?: 0L, source?.handler?.rawValue ?: 0L, destination?.handler?.rawValue ?: 0L, copySize?.handler?.rawValue ?: 0L, options?.handler?.rawValue ?: 0L)
     return
 }
 
@@ -13508,24 +7239,6 @@ actual fun wgpuRenderPassEncoderInsertDebugMarker(renderPassEncoder: WGPURenderP
     return
 }
 
-private val wgpuRenderPassEncoderMultiDrawIndexedIndirect_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuRenderPassEncoderMultiDrawIndexedIndirect") }
-actual fun wgpuRenderPassEncoderMultiDrawIndexedIndirect(renderPassEncoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong, maxDrawCount: UInt, drawCountBuffer: WGPUBuffer?, drawCountBufferOffset: ULong): Unit {
-    JvmDowncallEngine.callGeneric(wgpuRenderPassEncoderMultiDrawIndexedIndirect_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.I64, JvmDowncallEngine.AbiType.I32, JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.I64)), renderPassEncoder?.handler?.rawValue ?: 0L, indirectBuffer?.handler?.rawValue ?: 0L, indirectOffset.toLong(), maxDrawCount.toInt(), drawCountBuffer?.handler?.rawValue ?: 0L, drawCountBufferOffset.toLong())
-    return
-}
-
-private val wgpuRenderPassEncoderMultiDrawIndirect_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuRenderPassEncoderMultiDrawIndirect") }
-actual fun wgpuRenderPassEncoderMultiDrawIndirect(renderPassEncoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong, maxDrawCount: UInt, drawCountBuffer: WGPUBuffer?, drawCountBufferOffset: ULong): Unit {
-    JvmDowncallEngine.callGeneric(wgpuRenderPassEncoderMultiDrawIndirect_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.I64, JvmDowncallEngine.AbiType.I32, JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.I64)), renderPassEncoder?.handler?.rawValue ?: 0L, indirectBuffer?.handler?.rawValue ?: 0L, indirectOffset.toLong(), maxDrawCount.toInt(), drawCountBuffer?.handler?.rawValue ?: 0L, drawCountBufferOffset.toLong())
-    return
-}
-
-private val wgpuRenderPassEncoderPixelLocalStorageBarrier_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuRenderPassEncoderPixelLocalStorageBarrier") }
-actual fun wgpuRenderPassEncoderPixelLocalStorageBarrier(renderPassEncoder: WGPURenderPassEncoder?): Unit {
-    JvmDowncallEngine.callV1P(wgpuRenderPassEncoderPixelLocalStorageBarrier_ADDR, renderPassEncoder?.handler?.rawValue ?: 0L)
-    return
-}
-
 private val wgpuRenderPassEncoderPopDebugGroup_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuRenderPassEncoderPopDebugGroup") }
 actual fun wgpuRenderPassEncoderPopDebugGroup(renderPassEncoder: WGPURenderPassEncoder?): Unit {
     JvmDowncallEngine.callV1P(wgpuRenderPassEncoderPopDebugGroup_ADDR, renderPassEncoder?.handler?.rawValue ?: 0L)
@@ -13574,12 +7287,6 @@ actual fun wgpuRenderPassEncoderSetPipeline(renderPassEncoder: WGPURenderPassEnc
     return
 }
 
-private val wgpuRenderPassEncoderSetResourceTable_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuRenderPassEncoderSetResourceTable") }
-actual fun wgpuRenderPassEncoderSetResourceTable(renderPassEncoder: WGPURenderPassEncoder?, table: WGPUResourceTable?): Unit {
-    JvmDowncallEngine.callV2PP(wgpuRenderPassEncoderSetResourceTable_ADDR, renderPassEncoder?.handler?.rawValue ?: 0L, table?.handler?.rawValue ?: 0L)
-    return
-}
-
 private val wgpuRenderPassEncoderSetScissorRect_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuRenderPassEncoderSetScissorRect") }
 actual fun wgpuRenderPassEncoderSetScissorRect(renderPassEncoder: WGPURenderPassEncoder?, x: UInt, y: UInt, width: UInt, height: UInt): Unit {
     JvmDowncallEngine.callV5PIIII(wgpuRenderPassEncoderSetScissorRect_ADDR, renderPassEncoder?.handler?.rawValue ?: 0L, x.toInt(), y.toInt(), width.toInt(), height.toInt())
@@ -13601,12 +7308,6 @@ actual fun wgpuRenderPassEncoderSetVertexBuffer(renderPassEncoder: WGPURenderPas
 private val wgpuRenderPassEncoderSetViewport_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuRenderPassEncoderSetViewport") }
 actual fun wgpuRenderPassEncoderSetViewport(renderPassEncoder: WGPURenderPassEncoder?, x: Float, y: Float, width: Float, height: Float, minDepth: Float, maxDepth: Float): Unit {
     JvmDowncallEngine.callV7PFFFFFF(wgpuRenderPassEncoderSetViewport_ADDR, renderPassEncoder?.handler?.rawValue ?: 0L, x, y, width, height, minDepth, maxDepth)
-    return
-}
-
-private val wgpuRenderPassEncoderWriteTimestamp_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuRenderPassEncoderWriteTimestamp") }
-actual fun wgpuRenderPassEncoderWriteTimestamp(renderPassEncoder: WGPURenderPassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit {
-    JvmDowncallEngine.callV3PPI(wgpuRenderPassEncoderWriteTimestamp_ADDR, renderPassEncoder?.handler?.rawValue ?: 0L, querySet?.handler?.rawValue ?: 0L, queryIndex.toInt())
     return
 }
 
@@ -13642,50 +7343,6 @@ actual fun wgpuRenderPipelineAddRef(renderPipeline: WGPURenderPipeline?): Unit {
 private val wgpuRenderPipelineRelease_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuRenderPipelineRelease") }
 actual fun wgpuRenderPipelineRelease(renderPipeline: WGPURenderPipeline?): Unit {
     JvmDowncallEngine.callV1P(wgpuRenderPipelineRelease_ADDR, renderPipeline?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuResourceTableDestroy_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuResourceTableDestroy") }
-actual fun wgpuResourceTableDestroy(resourceTable: WGPUResourceTable?): Unit {
-    JvmDowncallEngine.callV1P(wgpuResourceTableDestroy_ADDR, resourceTable?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuResourceTableGetSize_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuResourceTableGetSize") }
-actual fun wgpuResourceTableGetSize(resourceTable: WGPUResourceTable?): UInt {
-    return JvmDowncallEngine.callI1P(wgpuResourceTableGetSize_ADDR, resourceTable?.handler?.rawValue ?: 0L).toInt().toUInt()
-}
-
-private val wgpuResourceTableInsert_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuResourceTableInsert") }
-actual fun wgpuResourceTableInsert(resourceTable: WGPUResourceTable?, resource: WGPUBindingResource?): UInt {
-    return JvmDowncallEngine.callI2PP(wgpuResourceTableInsert_ADDR, resourceTable?.handler?.rawValue ?: 0L, resource?.handler?.rawValue ?: 0L).toInt().toUInt()
-}
-
-private val wgpuResourceTableRemove_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuResourceTableRemove") }
-actual fun wgpuResourceTableRemove(resourceTable: WGPUResourceTable?, slot: UInt): WGPUStatus {
-    return (JvmDowncallEngine.callI2PI(wgpuResourceTableRemove_ADDR, resourceTable?.handler?.rawValue ?: 0L, slot.toInt()).toInt()).toUInt()
-}
-
-private val wgpuResourceTableSetLabel_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuResourceTableSetLabel") }
-actual fun wgpuResourceTableSetLabel(resourceTable: WGPUResourceTable?, label: WGPUStringView): Unit {
-    JvmDowncallEngine.callStructArgWGPUStringView(wgpuResourceTableSetLabel_ADDR, resourceTable?.handler?.rawValue ?: 0L, label.handler.rawValue)
-    return
-}
-
-private val wgpuResourceTableUpdate_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuResourceTableUpdate") }
-actual fun wgpuResourceTableUpdate(resourceTable: WGPUResourceTable?, slot: UInt, resource: WGPUBindingResource?): WGPUStatus {
-    return (JvmDowncallEngine.callI3PIP(wgpuResourceTableUpdate_ADDR, resourceTable?.handler?.rawValue ?: 0L, slot.toInt(), resource?.handler?.rawValue ?: 0L).toInt()).toUInt()
-}
-
-private val wgpuResourceTableAddRef_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuResourceTableAddRef") }
-actual fun wgpuResourceTableAddRef(resourceTable: WGPUResourceTable?): Unit {
-    JvmDowncallEngine.callV1P(wgpuResourceTableAddRef_ADDR, resourceTable?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuResourceTableRelease_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuResourceTableRelease") }
-actual fun wgpuResourceTableRelease(resourceTable: WGPUResourceTable?): Unit {
-    JvmDowncallEngine.callV1P(wgpuResourceTableRelease_ADDR, resourceTable?.handler?.rawValue ?: 0L)
     return
 }
 
@@ -13727,128 +7384,6 @@ actual fun wgpuShaderModuleAddRef(shaderModule: WGPUShaderModule?): Unit {
 private val wgpuShaderModuleRelease_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuShaderModuleRelease") }
 actual fun wgpuShaderModuleRelease(shaderModule: WGPUShaderModule?): Unit {
     JvmDowncallEngine.callV1P(wgpuShaderModuleRelease_ADDR, shaderModule?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuSharedBufferMemoryBeginAccess_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedBufferMemoryBeginAccess") }
-actual fun wgpuSharedBufferMemoryBeginAccess(sharedBufferMemory: WGPUSharedBufferMemory?, buffer: WGPUBuffer?, descriptor: WGPUSharedBufferMemoryBeginAccessDescriptor?): WGPUStatus {
-    return (JvmDowncallEngine.callI3PPP(wgpuSharedBufferMemoryBeginAccess_ADDR, sharedBufferMemory?.handler?.rawValue ?: 0L, buffer?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).toInt()).toUInt()
-}
-
-private val wgpuSharedBufferMemoryCreateBuffer_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedBufferMemoryCreateBuffer") }
-actual fun wgpuSharedBufferMemoryCreateBuffer(sharedBufferMemory: WGPUSharedBufferMemory?, descriptor: WGPUBufferDescriptor?): WGPUBuffer? {
-    return JvmDowncallEngine.callP2PP(wgpuSharedBufferMemoryCreateBuffer_ADDR, sharedBufferMemory?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUBuffer)
-}
-
-private val wgpuSharedBufferMemoryEndAccess_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedBufferMemoryEndAccess") }
-actual fun wgpuSharedBufferMemoryEndAccess(sharedBufferMemory: WGPUSharedBufferMemory?, buffer: WGPUBuffer?, descriptor: WGPUSharedBufferMemoryEndAccessState?): WGPUStatus {
-    return (JvmDowncallEngine.callI3PPP(wgpuSharedBufferMemoryEndAccess_ADDR, sharedBufferMemory?.handler?.rawValue ?: 0L, buffer?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).toInt()).toUInt()
-}
-
-private val wgpuSharedBufferMemoryGetProperties_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedBufferMemoryGetProperties") }
-actual fun wgpuSharedBufferMemoryGetProperties(sharedBufferMemory: WGPUSharedBufferMemory?, properties: WGPUSharedBufferMemoryProperties?): WGPUStatus {
-    return (JvmDowncallEngine.callI2PP(wgpuSharedBufferMemoryGetProperties_ADDR, sharedBufferMemory?.handler?.rawValue ?: 0L, properties?.handler?.rawValue ?: 0L).toInt()).toUInt()
-}
-
-private val wgpuSharedBufferMemoryIsDeviceLost_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedBufferMemoryIsDeviceLost") }
-actual fun wgpuSharedBufferMemoryIsDeviceLost(sharedBufferMemory: WGPUSharedBufferMemory?): UInt {
-    return JvmDowncallEngine.callI1P(wgpuSharedBufferMemoryIsDeviceLost_ADDR, sharedBufferMemory?.handler?.rawValue ?: 0L).toInt().toUInt()
-}
-
-private val wgpuSharedBufferMemorySetLabel_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedBufferMemorySetLabel") }
-actual fun wgpuSharedBufferMemorySetLabel(sharedBufferMemory: WGPUSharedBufferMemory?, label: WGPUStringView): Unit {
-    JvmDowncallEngine.callStructArgWGPUStringView(wgpuSharedBufferMemorySetLabel_ADDR, sharedBufferMemory?.handler?.rawValue ?: 0L, label.handler.rawValue)
-    return
-}
-
-private val wgpuSharedBufferMemoryAddRef_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedBufferMemoryAddRef") }
-actual fun wgpuSharedBufferMemoryAddRef(sharedBufferMemory: WGPUSharedBufferMemory?): Unit {
-    JvmDowncallEngine.callV1P(wgpuSharedBufferMemoryAddRef_ADDR, sharedBufferMemory?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuSharedBufferMemoryRelease_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedBufferMemoryRelease") }
-actual fun wgpuSharedBufferMemoryRelease(sharedBufferMemory: WGPUSharedBufferMemory?): Unit {
-    JvmDowncallEngine.callV1P(wgpuSharedBufferMemoryRelease_ADDR, sharedBufferMemory?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuSharedBufferMemoryEndAccessStateFreeMembers_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedBufferMemoryEndAccessStateFreeMembers") }
-actual fun wgpuSharedBufferMemoryEndAccessStateFreeMembers(sharedBufferMemoryEndAccessState: WGPUSharedBufferMemoryEndAccessState): Unit {
-    JvmDowncallEngine.callGeneric(wgpuSharedBufferMemoryEndAccessStateFreeMembers_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Struct("WGPUSharedBufferMemoryEndAccessState"))), sharedBufferMemoryEndAccessState.handler.rawValue)
-    return
-}
-
-private val wgpuSharedFenceExportInfo_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedFenceExportInfo") }
-actual fun wgpuSharedFenceExportInfo(sharedFence: WGPUSharedFence?, info: WGPUSharedFenceExportInfo?): Unit {
-    JvmDowncallEngine.callV2PP(wgpuSharedFenceExportInfo_ADDR, sharedFence?.handler?.rawValue ?: 0L, info?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuSharedFenceSetLabel_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedFenceSetLabel") }
-actual fun wgpuSharedFenceSetLabel(sharedFence: WGPUSharedFence?, label: WGPUStringView): Unit {
-    JvmDowncallEngine.callStructArgWGPUStringView(wgpuSharedFenceSetLabel_ADDR, sharedFence?.handler?.rawValue ?: 0L, label.handler.rawValue)
-    return
-}
-
-private val wgpuSharedFenceAddRef_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedFenceAddRef") }
-actual fun wgpuSharedFenceAddRef(sharedFence: WGPUSharedFence?): Unit {
-    JvmDowncallEngine.callV1P(wgpuSharedFenceAddRef_ADDR, sharedFence?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuSharedFenceRelease_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedFenceRelease") }
-actual fun wgpuSharedFenceRelease(sharedFence: WGPUSharedFence?): Unit {
-    JvmDowncallEngine.callV1P(wgpuSharedFenceRelease_ADDR, sharedFence?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuSharedTextureMemoryBeginAccess_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedTextureMemoryBeginAccess") }
-actual fun wgpuSharedTextureMemoryBeginAccess(sharedTextureMemory: WGPUSharedTextureMemory?, texture: WGPUTexture?, descriptor: WGPUSharedTextureMemoryBeginAccessDescriptor?): WGPUStatus {
-    return (JvmDowncallEngine.callI3PPP(wgpuSharedTextureMemoryBeginAccess_ADDR, sharedTextureMemory?.handler?.rawValue ?: 0L, texture?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).toInt()).toUInt()
-}
-
-private val wgpuSharedTextureMemoryCreateTexture_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedTextureMemoryCreateTexture") }
-actual fun wgpuSharedTextureMemoryCreateTexture(sharedTextureMemory: WGPUSharedTextureMemory?, descriptor: WGPUTextureDescriptor?): WGPUTexture? {
-    return JvmDowncallEngine.callP2PP(wgpuSharedTextureMemoryCreateTexture_ADDR, sharedTextureMemory?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUTexture)
-}
-
-private val wgpuSharedTextureMemoryEndAccess_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedTextureMemoryEndAccess") }
-actual fun wgpuSharedTextureMemoryEndAccess(sharedTextureMemory: WGPUSharedTextureMemory?, texture: WGPUTexture?, descriptor: WGPUSharedTextureMemoryEndAccessState?): WGPUStatus {
-    return (JvmDowncallEngine.callI3PPP(wgpuSharedTextureMemoryEndAccess_ADDR, sharedTextureMemory?.handler?.rawValue ?: 0L, texture?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).toInt()).toUInt()
-}
-
-private val wgpuSharedTextureMemoryGetProperties_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedTextureMemoryGetProperties") }
-actual fun wgpuSharedTextureMemoryGetProperties(sharedTextureMemory: WGPUSharedTextureMemory?, properties: WGPUSharedTextureMemoryProperties?): WGPUStatus {
-    return (JvmDowncallEngine.callI2PP(wgpuSharedTextureMemoryGetProperties_ADDR, sharedTextureMemory?.handler?.rawValue ?: 0L, properties?.handler?.rawValue ?: 0L).toInt()).toUInt()
-}
-
-private val wgpuSharedTextureMemoryIsDeviceLost_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedTextureMemoryIsDeviceLost") }
-actual fun wgpuSharedTextureMemoryIsDeviceLost(sharedTextureMemory: WGPUSharedTextureMemory?): UInt {
-    return JvmDowncallEngine.callI1P(wgpuSharedTextureMemoryIsDeviceLost_ADDR, sharedTextureMemory?.handler?.rawValue ?: 0L).toInt().toUInt()
-}
-
-private val wgpuSharedTextureMemorySetLabel_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedTextureMemorySetLabel") }
-actual fun wgpuSharedTextureMemorySetLabel(sharedTextureMemory: WGPUSharedTextureMemory?, label: WGPUStringView): Unit {
-    JvmDowncallEngine.callStructArgWGPUStringView(wgpuSharedTextureMemorySetLabel_ADDR, sharedTextureMemory?.handler?.rawValue ?: 0L, label.handler.rawValue)
-    return
-}
-
-private val wgpuSharedTextureMemoryAddRef_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedTextureMemoryAddRef") }
-actual fun wgpuSharedTextureMemoryAddRef(sharedTextureMemory: WGPUSharedTextureMemory?): Unit {
-    JvmDowncallEngine.callV1P(wgpuSharedTextureMemoryAddRef_ADDR, sharedTextureMemory?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuSharedTextureMemoryRelease_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedTextureMemoryRelease") }
-actual fun wgpuSharedTextureMemoryRelease(sharedTextureMemory: WGPUSharedTextureMemory?): Unit {
-    JvmDowncallEngine.callV1P(wgpuSharedTextureMemoryRelease_ADDR, sharedTextureMemory?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuSharedTextureMemoryEndAccessStateFreeMembers_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuSharedTextureMemoryEndAccessStateFreeMembers") }
-actual fun wgpuSharedTextureMemoryEndAccessStateFreeMembers(sharedTextureMemoryEndAccessState: WGPUSharedTextureMemoryEndAccessState): Unit {
-    JvmDowncallEngine.callGeneric(wgpuSharedTextureMemoryEndAccessStateFreeMembers_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Struct("WGPUSharedTextureMemoryEndAccessState"))), sharedTextureMemoryEndAccessState.handler.rawValue)
     return
 }
 
@@ -13922,29 +7457,6 @@ actual fun wgpuSurfaceCapabilitiesFreeMembers(surfaceCapabilities: WGPUSurfaceCa
     return
 }
 
-private val wgpuTexelBufferViewSetLabel_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuTexelBufferViewSetLabel") }
-actual fun wgpuTexelBufferViewSetLabel(texelBufferView: WGPUTexelBufferView?, label: WGPUStringView): Unit {
-    JvmDowncallEngine.callStructArgWGPUStringView(wgpuTexelBufferViewSetLabel_ADDR, texelBufferView?.handler?.rawValue ?: 0L, label.handler.rawValue)
-    return
-}
-
-private val wgpuTexelBufferViewAddRef_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuTexelBufferViewAddRef") }
-actual fun wgpuTexelBufferViewAddRef(texelBufferView: WGPUTexelBufferView?): Unit {
-    JvmDowncallEngine.callV1P(wgpuTexelBufferViewAddRef_ADDR, texelBufferView?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuTexelBufferViewRelease_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuTexelBufferViewRelease") }
-actual fun wgpuTexelBufferViewRelease(texelBufferView: WGPUTexelBufferView?): Unit {
-    JvmDowncallEngine.callV1P(wgpuTexelBufferViewRelease_ADDR, texelBufferView?.handler?.rawValue ?: 0L)
-    return
-}
-
-private val wgpuTextureCreateErrorView_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuTextureCreateErrorView") }
-actual fun wgpuTextureCreateErrorView(texture: WGPUTexture?, descriptor: WGPUTextureViewDescriptor?): WGPUTextureView? {
-    return JvmDowncallEngine.callP2PP(wgpuTextureCreateErrorView_ADDR, texture?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUTextureView)
-}
-
 private val wgpuTextureCreateView_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuTextureCreateView") }
 actual fun wgpuTextureCreateView(texture: WGPUTexture?, descriptor: WGPUTextureViewDescriptor?): WGPUTextureView? {
     return JvmDowncallEngine.callP2PP(wgpuTextureCreateView_ADDR, texture?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUTextureView)
@@ -14007,12 +7519,6 @@ actual fun wgpuTextureSetLabel(texture: WGPUTexture?, label: WGPUStringView): Un
     return
 }
 
-private val wgpuTextureSetOwnershipForMemoryDump_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuTextureSetOwnershipForMemoryDump") }
-actual fun wgpuTextureSetOwnershipForMemoryDump(texture: WGPUTexture?, ownerGuid: ULong): Unit {
-    JvmDowncallEngine.callGeneric(wgpuTextureSetOwnershipForMemoryDump_ADDR, JvmDowncallEngine.FunctionShape(result = JvmDowncallEngine.AbiType.Void, arguments = listOf(JvmDowncallEngine.AbiType.Pointer, JvmDowncallEngine.AbiType.I64)), texture?.handler?.rawValue ?: 0L, ownerGuid.toLong())
-    return
-}
-
 private val wgpuTextureAddRef_ADDR: Long by lazy { KextractNativeBootstrap.resolve("wgpuTextureAddRef") }
 actual fun wgpuTextureAddRef(texture: WGPUTexture?): Unit {
     JvmDowncallEngine.callV1P(wgpuTextureAddRef_ADDR, texture?.handler?.rawValue ?: 0L)
@@ -14042,121 +7548,6 @@ actual fun wgpuTextureViewRelease(textureView: WGPUTextureView?): Unit {
     JvmDowncallEngine.callV1P(wgpuTextureViewRelease_ADDR, textureView?.handler?.rawValue ?: 0L)
     return
 }
-
-@OptIn(CallbackRuntimeApi::class)
-private object WGPUCallbackTrampoline {
-    val address: NativeAddress by lazy {
-        JvmUpcallEngine.allocateTrampoline(
-            dispatcherClass = WGPUCallbackTrampoline::class.java,
-            dispatchMethod = "dispatch",
-            dispatchSig = "(J)V",
-        )
-    }
-    
-    @JvmStatic
-    fun dispatch(
-        userdata: Long,
-    ) {
-        try {
-            CallbackRuntime.dispatchSafely(
-                type = WGPUCallbackType,
-                userdata = userdata.takeIf { it != 0L }?.let(::NativeAddress),
-            ) { callback ->
-                callback.invoke()
-            }
-        } catch (failure: Throwable) {
-            CallbackRuntime.reportUnroutedFailure(failure)
-        }
-    }
-}
-
-@OptIn(CallbackRuntimeApi::class)
-actual fun WGPUCallback.Companion.register(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler,
-    callback: WGPUCallback,
-): CallbackRegistration<WGPUCallback> = CallbackRuntime.register(
-    type = WGPUCallbackType,
-    trampoline = WGPUCallbackTrampoline.address,
-    policy = policy,
-    onError = onError,
-    callback = callback,
-)
-
-@OptIn(CallbackRuntimeApi::class)
-internal actual fun WGPUCallback.Companion.prepare(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler,
-    callback: WGPUCallback,
-): PreparedCallbackRegistration<WGPUCallback> = CallbackRuntime.prepare(
-    type = WGPUCallbackType,
-    trampoline = WGPUCallbackTrampoline.address,
-    policy = policy,
-    onError = onError,
-    callback = callback,
-)
-
-@OptIn(CallbackRuntimeApi::class)
-private object WGPUDawnStoreCacheDataFunctionTrampoline {
-    val address: NativeAddress by lazy {
-        JvmUpcallEngine.allocateTrampoline(
-            dispatcherClass = WGPUDawnStoreCacheDataFunctionTrampoline::class.java,
-            dispatchMethod = "dispatch",
-            dispatchSig = "(JJJJJ)V",
-        )
-    }
-    
-    @JvmStatic
-    fun dispatch(
-        key: Long,
-        keySize: Long,
-        value: Long,
-        valueSize: Long,
-        userdata: Long,
-    ) {
-        try {
-            CallbackRuntime.dispatchSafely(
-                type = WGPUDawnStoreCacheDataFunctionType,
-                userdata = userdata.takeIf { it != 0L }?.let(::NativeAddress),
-            ) { callback ->
-                callback.invoke(
-                    key.takeIf { it != 0L }?.let(::NativeAddress),
-                    keySize.toULong(),
-                    value.takeIf { it != 0L }?.let(::NativeAddress),
-                    valueSize.toULong(),
-                )
-            }
-        } catch (failure: Throwable) {
-            CallbackRuntime.reportUnroutedFailure(failure)
-        }
-    }
-}
-
-@OptIn(CallbackRuntimeApi::class)
-actual fun WGPUDawnStoreCacheDataFunction.Companion.register(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler,
-    callback: WGPUDawnStoreCacheDataFunction,
-): CallbackRegistration<WGPUDawnStoreCacheDataFunction> = CallbackRuntime.register(
-    type = WGPUDawnStoreCacheDataFunctionType,
-    trampoline = WGPUDawnStoreCacheDataFunctionTrampoline.address,
-    policy = policy,
-    onError = onError,
-    callback = callback,
-)
-
-@OptIn(CallbackRuntimeApi::class)
-internal actual fun WGPUDawnStoreCacheDataFunction.Companion.prepare(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler,
-    callback: WGPUDawnStoreCacheDataFunction,
-): PreparedCallbackRegistration<WGPUDawnStoreCacheDataFunction> = CallbackRuntime.prepare(
-    type = WGPUDawnStoreCacheDataFunctionType,
-    trampoline = WGPUDawnStoreCacheDataFunctionTrampoline.address,
-    policy = policy,
-    onError = onError,
-    callback = callback,
-)
 
 @OptIn(CallbackRuntimeApi::class)
 private object WGPUProcTrampoline {
@@ -14481,70 +7872,6 @@ internal actual fun WGPUCreateRenderPipelineAsyncCallback.Companion.prepare(
 )
 
 @OptIn(CallbackRuntimeApi::class)
-private object WGPUDawnStoreCacheDataCallbackTrampoline {
-    val address: NativeAddress by lazy {
-        JvmUpcallEngine.allocateTrampoline(
-            dispatcherClass = WGPUDawnStoreCacheDataCallbackTrampoline::class.java,
-            dispatchMethod = "dispatch",
-            dispatchSig = "(JJJJJJ)V",
-        )
-    }
-    
-    @JvmStatic
-    fun dispatch(
-        keySize: Long,
-        key: Long,
-        valueSize: Long,
-        value: Long,
-        userdata1: Long,
-        userdata2: Long,
-    ) {
-        try {
-            CallbackRuntime.dispatchSafely(
-                type = WGPUDawnStoreCacheDataCallbackType,
-                userdata = userdata2.takeIf { it != 0L }?.let(::NativeAddress),
-            ) { callback ->
-                callback.invoke(
-                    keySize.toULong(),
-                    key.takeIf { it != 0L }?.let(::NativeAddress),
-                    valueSize.toULong(),
-                    value.takeIf { it != 0L }?.let(::NativeAddress),
-                    userdata1.takeIf { it != 0L }?.let(::NativeAddress),
-                )
-            }
-        } catch (failure: Throwable) {
-            CallbackRuntime.reportUnroutedFailure(failure)
-        }
-    }
-}
-
-@OptIn(CallbackRuntimeApi::class)
-actual fun WGPUDawnStoreCacheDataCallback.Companion.register(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler,
-    callback: WGPUDawnStoreCacheDataCallback,
-): CallbackRegistration<WGPUDawnStoreCacheDataCallback> = CallbackRuntime.register(
-    type = WGPUDawnStoreCacheDataCallbackType,
-    trampoline = WGPUDawnStoreCacheDataCallbackTrampoline.address,
-    policy = policy,
-    onError = onError,
-    callback = callback,
-)
-
-@OptIn(CallbackRuntimeApi::class)
-internal actual fun WGPUDawnStoreCacheDataCallback.Companion.prepare(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler,
-    callback: WGPUDawnStoreCacheDataCallback,
-): PreparedCallbackRegistration<WGPUDawnStoreCacheDataCallback> = CallbackRuntime.prepare(
-    type = WGPUDawnStoreCacheDataCallbackType,
-    trampoline = WGPUDawnStoreCacheDataCallbackTrampoline.address,
-    policy = policy,
-    onError = onError,
-    callback = callback,
-)
-
-@OptIn(CallbackRuntimeApi::class)
 private object WGPUDeviceLostCallbackTrampoline {
     private val descriptor: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.JAVA_INT, JvmDowncallEngine.structLayout("WGPUStringView"), ValueLayout.ADDRESS, ValueLayout.ADDRESS)
     private val methodHandle: MethodHandle by lazy {
@@ -14605,128 +7932,6 @@ internal actual fun WGPUDeviceLostCallback.Companion.prepare(
 ): PreparedCallbackRegistration<WGPUDeviceLostCallback> = CallbackRuntime.prepare(
     type = WGPUDeviceLostCallbackType,
     trampoline = WGPUDeviceLostCallbackTrampoline.address,
-    policy = policy,
-    onError = onError,
-    callback = callback,
-)
-
-@OptIn(CallbackRuntimeApi::class)
-private object WGPUDisposeCallbackTrampoline {
-    val address: NativeAddress by lazy {
-        JvmUpcallEngine.allocateTrampoline(
-            dispatcherClass = WGPUDisposeCallbackTrampoline::class.java,
-            dispatchMethod = "dispatch",
-            dispatchSig = "(IJJ)V",
-        )
-    }
-    
-    @JvmStatic
-    fun dispatch(
-        status: Int,
-        userdata1: Long,
-        userdata2: Long,
-    ) {
-        try {
-            CallbackRuntime.dispatchSafely(
-                type = WGPUDisposeCallbackType,
-                userdata = userdata2.takeIf { it != 0L }?.let(::NativeAddress),
-            ) { callback ->
-                callback.invoke(
-                    status.toUInt() as WGPUCallbackStatus,
-                    userdata1.takeIf { it != 0L }?.let(::NativeAddress),
-                )
-            }
-        } catch (failure: Throwable) {
-            CallbackRuntime.reportUnroutedFailure(failure)
-        }
-    }
-}
-
-@OptIn(CallbackRuntimeApi::class)
-actual fun WGPUDisposeCallback.Companion.register(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler,
-    callback: WGPUDisposeCallback,
-): CallbackRegistration<WGPUDisposeCallback> = CallbackRuntime.register(
-    type = WGPUDisposeCallbackType,
-    trampoline = WGPUDisposeCallbackTrampoline.address,
-    policy = policy,
-    onError = onError,
-    callback = callback,
-)
-
-@OptIn(CallbackRuntimeApi::class)
-internal actual fun WGPUDisposeCallback.Companion.prepare(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler,
-    callback: WGPUDisposeCallback,
-): PreparedCallbackRegistration<WGPUDisposeCallback> = CallbackRuntime.prepare(
-    type = WGPUDisposeCallbackType,
-    trampoline = WGPUDisposeCallbackTrampoline.address,
-    policy = policy,
-    onError = onError,
-    callback = callback,
-)
-
-@OptIn(CallbackRuntimeApi::class)
-private object WGPULoggingCallbackTrampoline {
-    private val descriptor: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.JAVA_INT, JvmDowncallEngine.structLayout("WGPUStringView"), ValueLayout.ADDRESS, ValueLayout.ADDRESS)
-    private val methodHandle: MethodHandle by lazy {
-        MethodHandles.lookup().findStatic(
-            WGPULoggingCallbackTrampoline::class.java,
-            "invoke",
-            descriptor.toMethodType(),
-        )
-    }
-    val address: NativeAddress by lazy {
-        NativeAddress(Linker.nativeLinker().upcallStub(methodHandle, descriptor, Arena.global()).address())
-    }
-    
-    @JvmStatic
-    private fun invoke(
-        type: Int,
-        message: MemorySegment,
-        userdata1: MemorySegment,
-        userdata2: MemorySegment,
-    ) {
-        try {
-            CallbackRuntime.dispatchSafely(
-                type = WGPULoggingCallbackType,
-                userdata = userdata2.takeIf { it != MemorySegment.NULL }?.let { NativeAddress(it.address()) },
-            ) { callback ->
-                callback.invoke(
-                    type.toUInt() as WGPULoggingType,
-                    WGPUStringView(NativeAddress(message.address())),
-                    userdata1.takeIf { it != MemorySegment.NULL }?.let { NativeAddress(it.address()) },
-                )
-            }
-        } catch (failure: Throwable) {
-            CallbackRuntime.reportUnroutedFailure(failure)
-        }
-    }
-}
-
-@OptIn(CallbackRuntimeApi::class)
-actual fun WGPULoggingCallback.Companion.register(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler,
-    callback: WGPULoggingCallback,
-): CallbackRegistration<WGPULoggingCallback> = CallbackRuntime.register(
-    type = WGPULoggingCallbackType,
-    trampoline = WGPULoggingCallbackTrampoline.address,
-    policy = policy,
-    onError = onError,
-    callback = callback,
-)
-
-@OptIn(CallbackRuntimeApi::class)
-internal actual fun WGPULoggingCallback.Companion.prepare(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler,
-    callback: WGPULoggingCallback,
-): PreparedCallbackRegistration<WGPULoggingCallback> = CallbackRuntime.prepare(
-    type = WGPULoggingCallbackType,
-    trampoline = WGPULoggingCallbackTrampoline.address,
     policy = policy,
     onError = onError,
     callback = callback,
@@ -15149,27 +8354,31 @@ private fun __kffiJvmRegisterStructLayout5() {
 }
 private fun __kffiJvmStructFields6_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("callback", JvmDowncallEngine.FieldKind.POINTER, 8L),
-    JvmDowncallEngine.StructField("userdata1", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("userdata2", JvmDowncallEngine.FieldKind.POINTER, 24L),
+    JvmDowncallEngine.StructField("mode", JvmDowncallEngine.FieldKind.UINT32, 8L),
+    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
+    JvmDowncallEngine.StructField("callback", JvmDowncallEngine.FieldKind.POINTER, 16L),
+    JvmDowncallEngine.StructField("userdata1", JvmDowncallEngine.FieldKind.POINTER, 24L),
+    JvmDowncallEngine.StructField("userdata2", JvmDowncallEngine.FieldKind.POINTER, 32L),
 )
 private fun __kffiJvmRegisterStructLayout6() {
     JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnLoadCacheDataCallbackInfo",
-        32L, 8L,
+        "WGPUDeviceLostCallbackInfo",
+        40L, 8L,
         __kffiJvmStructFields6_0(),
     )
 }
 private fun __kffiJvmStructFields7_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("callback", JvmDowncallEngine.FieldKind.POINTER, 8L),
-    JvmDowncallEngine.StructField("userdata1", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("userdata2", JvmDowncallEngine.FieldKind.POINTER, 24L),
+    JvmDowncallEngine.StructField("mode", JvmDowncallEngine.FieldKind.UINT32, 8L),
+    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
+    JvmDowncallEngine.StructField("callback", JvmDowncallEngine.FieldKind.POINTER, 16L),
+    JvmDowncallEngine.StructField("userdata1", JvmDowncallEngine.FieldKind.POINTER, 24L),
+    JvmDowncallEngine.StructField("userdata2", JvmDowncallEngine.FieldKind.POINTER, 32L),
 )
 private fun __kffiJvmRegisterStructLayout7() {
     JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnStoreCacheDataCallbackInfo",
-        32L, 8L,
+        "WGPUPopErrorScopeCallbackInfo",
+        40L, 8L,
         __kffiJvmStructFields7_0(),
     )
 }
@@ -15183,7 +8392,7 @@ private fun __kffiJvmStructFields8_0(): kotlin.collections.List<JvmDowncallEngin
 )
 private fun __kffiJvmRegisterStructLayout8() {
     JvmDowncallEngine.registerStructLayout(
-        "WGPUDeviceLostCallbackInfo",
+        "WGPUQueueWorkDoneCallbackInfo",
         40L, 8L,
         __kffiJvmStructFields8_0(),
     )
@@ -15198,718 +8407,208 @@ private fun __kffiJvmStructFields9_0(): kotlin.collections.List<JvmDowncallEngin
 )
 private fun __kffiJvmRegisterStructLayout9() {
     JvmDowncallEngine.registerStructLayout(
-        "WGPUDisposeCallbackInfo",
+        "WGPURequestAdapterCallbackInfo",
         40L, 8L,
         __kffiJvmStructFields9_0(),
     )
 }
 private fun __kffiJvmStructFields10_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("callback", JvmDowncallEngine.FieldKind.POINTER, 8L),
-    JvmDowncallEngine.StructField("userdata1", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("userdata2", JvmDowncallEngine.FieldKind.POINTER, 24L),
+    JvmDowncallEngine.StructField("mode", JvmDowncallEngine.FieldKind.UINT32, 8L),
+    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
+    JvmDowncallEngine.StructField("callback", JvmDowncallEngine.FieldKind.POINTER, 16L),
+    JvmDowncallEngine.StructField("userdata1", JvmDowncallEngine.FieldKind.POINTER, 24L),
+    JvmDowncallEngine.StructField("userdata2", JvmDowncallEngine.FieldKind.POINTER, 32L),
 )
 private fun __kffiJvmRegisterStructLayout10() {
     JvmDowncallEngine.registerStructLayout(
-        "WGPULoggingCallbackInfo",
-        32L, 8L,
+        "WGPURequestDeviceCallbackInfo",
+        40L, 8L,
         __kffiJvmStructFields10_0(),
     )
 }
 private fun __kffiJvmStructFields11_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("mode", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("callback", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("userdata1", JvmDowncallEngine.FieldKind.POINTER, 24L),
-    JvmDowncallEngine.StructField("userdata2", JvmDowncallEngine.FieldKind.POINTER, 32L),
+    JvmDowncallEngine.StructField("callback", JvmDowncallEngine.FieldKind.POINTER, 8L),
+    JvmDowncallEngine.StructField("userdata1", JvmDowncallEngine.FieldKind.POINTER, 16L),
+    JvmDowncallEngine.StructField("userdata2", JvmDowncallEngine.FieldKind.POINTER, 24L),
 )
 private fun __kffiJvmRegisterStructLayout11() {
     JvmDowncallEngine.registerStructLayout(
-        "WGPUPopErrorScopeCallbackInfo",
-        40L, 8L,
+        "WGPUUncapturedErrorCallbackInfo",
+        32L, 8L,
         __kffiJvmStructFields11_0(),
     )
 }
 private fun __kffiJvmStructFields12_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("mode", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("callback", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("userdata1", JvmDowncallEngine.FieldKind.POINTER, 24L),
-    JvmDowncallEngine.StructField("userdata2", JvmDowncallEngine.FieldKind.POINTER, 32L),
+    JvmDowncallEngine.StructField("operation", JvmDowncallEngine.FieldKind.UINT32, 0L),
+    JvmDowncallEngine.StructField("srcFactor", JvmDowncallEngine.FieldKind.UINT32, 4L),
+    JvmDowncallEngine.StructField("dstFactor", JvmDowncallEngine.FieldKind.UINT32, 8L),
 )
 private fun __kffiJvmRegisterStructLayout12() {
     JvmDowncallEngine.registerStructLayout(
-        "WGPUQueueWorkDoneCallbackInfo",
-        40L, 8L,
+        "WGPUBlendComponent",
+        12L, 4L,
         __kffiJvmStructFields12_0(),
     )
 }
 private fun __kffiJvmStructFields13_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("mode", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("callback", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("userdata1", JvmDowncallEngine.FieldKind.POINTER, 24L),
-    JvmDowncallEngine.StructField("userdata2", JvmDowncallEngine.FieldKind.POINTER, 32L),
-)
-private fun __kffiJvmRegisterStructLayout13() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPURequestAdapterCallbackInfo",
-        40L, 8L,
-        __kffiJvmStructFields13_0(),
-    )
-}
-private fun __kffiJvmStructFields14_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("mode", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("callback", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("userdata1", JvmDowncallEngine.FieldKind.POINTER, 24L),
-    JvmDowncallEngine.StructField("userdata2", JvmDowncallEngine.FieldKind.POINTER, 32L),
-)
-private fun __kffiJvmRegisterStructLayout14() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPURequestDeviceCallbackInfo",
-        40L, 8L,
-        __kffiJvmStructFields14_0(),
-    )
-}
-private fun __kffiJvmStructFields15_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("callback", JvmDowncallEngine.FieldKind.POINTER, 8L),
-    JvmDowncallEngine.StructField("userdata1", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("userdata2", JvmDowncallEngine.FieldKind.POINTER, 24L),
-)
-private fun __kffiJvmRegisterStructLayout15() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUUncapturedErrorCallbackInfo",
-        32L, 8L,
-        __kffiJvmStructFields15_0(),
-    )
-}
-private fun __kffiJvmStructFields16_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("shaderModel", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("adapterLUIDLowPart", JvmDowncallEngine.FieldKind.UINT32, 20L),
-    JvmDowncallEngine.StructField("adapterLUIDHighPart", JvmDowncallEngine.FieldKind.UINT32, 24L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout16() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUAdapterPropertiesD3D",
-        32L, 8L,
-        __kffiJvmStructFields16_0(),
-    )
-}
-private fun __kffiJvmStructFields17_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("hasPrimary", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("hasRender", JvmDowncallEngine.FieldKind.UINT32, 20L),
-    JvmDowncallEngine.StructField("primaryMajor", JvmDowncallEngine.FieldKind.UINT64, 24L),
-    JvmDowncallEngine.StructField("primaryMinor", JvmDowncallEngine.FieldKind.UINT64, 32L),
-    JvmDowncallEngine.StructField("renderMajor", JvmDowncallEngine.FieldKind.UINT64, 40L),
-    JvmDowncallEngine.StructField("renderMinor", JvmDowncallEngine.FieldKind.UINT64, 48L),
-)
-private fun __kffiJvmRegisterStructLayout17() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUAdapterPropertiesDrm",
-        56L, 8L,
-        __kffiJvmStructFields17_0(),
-    )
-}
-private fun __kffiJvmStructFields18_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("driverVersion", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout18() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUAdapterPropertiesVk",
-        24L, 8L,
-        __kffiJvmStructFields18_0(),
-    )
-}
-private fun __kffiJvmStructFields19_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("backendType", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout19() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUAdapterPropertiesWGPU",
-        24L, 8L,
-        __kffiJvmStructFields19_0(),
-    )
-}
-private fun __kffiJvmStructFields20_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("buffer", JvmDowncallEngine.FieldKind.POINTER, 8L),
-    JvmDowncallEngine.StructField("offset", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("size", JvmDowncallEngine.FieldKind.UINT64, 24L),
-    JvmDowncallEngine.StructField("sampler", JvmDowncallEngine.FieldKind.POINTER, 32L),
-    JvmDowncallEngine.StructField("textureView", JvmDowncallEngine.FieldKind.POINTER, 40L),
-)
-private fun __kffiJvmRegisterStructLayout20() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUBindingResource",
-        48L, 8L,
-        __kffiJvmStructFields20_0(),
-    )
-}
-private fun __kffiJvmStructFields21_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("operation", JvmDowncallEngine.FieldKind.UINT32, 0L),
-    JvmDowncallEngine.StructField("srcFactor", JvmDowncallEngine.FieldKind.UINT32, 4L),
-    JvmDowncallEngine.StructField("dstFactor", JvmDowncallEngine.FieldKind.UINT32, 8L),
-)
-private fun __kffiJvmRegisterStructLayout21() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUBlendComponent",
-        12L, 4L,
-        __kffiJvmStructFields21_0(),
-    )
-}
-private fun __kffiJvmStructFields22_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("type", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("hasDynamicOffset", JvmDowncallEngine.FieldKind.UINT32, 12L),
     JvmDowncallEngine.StructField("minBindingSize", JvmDowncallEngine.FieldKind.UINT64, 16L),
 )
-private fun __kffiJvmRegisterStructLayout22() {
+private fun __kffiJvmRegisterStructLayout13() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUBufferBindingLayout",
         24L, 8L,
-        __kffiJvmStructFields22_0(),
+        __kffiJvmStructFields13_0(),
     )
 }
-private fun __kffiJvmStructFields23_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("pointer", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("disposeCallback", JvmDowncallEngine.FieldKind.POINTER, 24L),
-    JvmDowncallEngine.StructField("userdata", JvmDowncallEngine.FieldKind.POINTER, 32L),
-)
-private fun __kffiJvmRegisterStructLayout23() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUBufferHostMappedPointer",
-        40L, 8L,
-        __kffiJvmStructFields23_0(),
-    )
-}
-private fun __kffiJvmStructFields24_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields14_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("r", JvmDowncallEngine.FieldKind.FLOAT64, 0L),
     JvmDowncallEngine.StructField("g", JvmDowncallEngine.FieldKind.FLOAT64, 8L),
     JvmDowncallEngine.StructField("b", JvmDowncallEngine.FieldKind.FLOAT64, 16L),
     JvmDowncallEngine.StructField("a", JvmDowncallEngine.FieldKind.FLOAT64, 24L),
 )
-private fun __kffiJvmRegisterStructLayout24() {
+private fun __kffiJvmRegisterStructLayout14() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUColor",
         32L, 8L,
-        __kffiJvmStructFields24_0(),
+        __kffiJvmStructFields14_0(),
     )
 }
-private fun __kffiJvmStructFields25_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("primaries", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("transfer", JvmDowncallEngine.FieldKind.UINT32, 12L),
-    JvmDowncallEngine.StructField("yCbCrRange", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("yCbCrMatrix", JvmDowncallEngine.FieldKind.UINT32, 20L),
-    JvmDowncallEngine.StructField("hdrReferenceWhiteLuminance", JvmDowncallEngine.FieldKind.FLOAT32, 24L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout25() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUColorSpaceDawn",
-        32L, 8L,
-        __kffiJvmStructFields25_0(),
-    )
-}
-private fun __kffiJvmStructFields26_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("enabled", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout26() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUColorTargetStateExpandResolveTextureDawn",
-        24L, 8L,
-        __kffiJvmStructFields26_0(),
-    )
-}
-private fun __kffiJvmStructFields27_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields15_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
 )
-private fun __kffiJvmRegisterStructLayout27() {
+private fun __kffiJvmRegisterStructLayout15() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUCommandBufferDescriptor",
         24L, 8L,
-        __kffiJvmStructFields27_0(),
+        __kffiJvmStructFields15_0(),
     )
 }
-private fun __kffiJvmStructFields28_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields16_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("maxStorageBuffersInVertexStage", JvmDowncallEngine.FieldKind.UINT32, 16L),
     JvmDowncallEngine.StructField("maxStorageTexturesInVertexStage", JvmDowncallEngine.FieldKind.UINT32, 20L),
     JvmDowncallEngine.StructField("maxStorageBuffersInFragmentStage", JvmDowncallEngine.FieldKind.UINT32, 24L),
     JvmDowncallEngine.StructField("maxStorageTexturesInFragmentStage", JvmDowncallEngine.FieldKind.UINT32, 28L),
 )
-private fun __kffiJvmRegisterStructLayout28() {
+private fun __kffiJvmRegisterStructLayout16() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUCompatibilityModeLimits",
         32L, 8L,
-        __kffiJvmStructFields28_0(),
+        __kffiJvmStructFields16_0(),
     )
 }
-private fun __kffiJvmStructFields29_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields17_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("value", JvmDowncallEngine.FieldKind.FLOAT64, 24L),
 )
-private fun __kffiJvmRegisterStructLayout29() {
+private fun __kffiJvmRegisterStructLayout17() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUConstantEntry",
         32L, 8L,
-        __kffiJvmStructFields29_0(),
+        __kffiJvmStructFields17_0(),
     )
 }
-private fun __kffiJvmStructFields30_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("flipY", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("needsColorSpaceConversion", JvmDowncallEngine.FieldKind.UINT32, 12L),
-    JvmDowncallEngine.StructField("srcAlphaMode", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("srcTransferFunctionParameters", JvmDowncallEngine.FieldKind.POINTER, 24L),
-    JvmDowncallEngine.StructField("conversionMatrix", JvmDowncallEngine.FieldKind.POINTER, 32L),
-    JvmDowncallEngine.StructField("dstTransferFunctionParameters", JvmDowncallEngine.FieldKind.POINTER, 40L),
-    JvmDowncallEngine.StructField("dstAlphaMode", JvmDowncallEngine.FieldKind.UINT32, 48L),
-    JvmDowncallEngine.StructField("internalUsage", JvmDowncallEngine.FieldKind.UINT32, 52L),
-)
-private fun __kffiJvmRegisterStructLayout30() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUCopyTextureForBrowserOptions",
-        56L, 8L,
-        __kffiJvmStructFields30_0(),
-    )
-}
-private fun __kffiJvmStructFields31_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("powerPreference", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout31() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnAdapterPropertiesPowerPreference",
-        24L, 8L,
-        __kffiJvmStructFields31_0(),
-    )
-}
-private fun __kffiJvmStructFields32_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("outOfMemory", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout32() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnBufferDescriptorErrorInfoFromWireClient",
-        24L, 8L,
-        __kffiJvmStructFields32_0(),
-    )
-}
-private fun __kffiJvmStructFields33_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 16L),
-    JvmDowncallEngine.StructField("WGPUDawnLoadCacheDataCallbackInfo", JvmDowncallEngine.FieldKind.STRUCT, 32L),
-    JvmDowncallEngine.StructField("WGPUDawnStoreCacheDataCallbackInfo", JvmDowncallEngine.FieldKind.STRUCT, 64L),
-)
-private fun __kffiJvmRegisterStructLayout33() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnCacheDeviceDescriptor",
-        96L, 8L,
-        __kffiJvmStructFields33_0(),
-    )
-}
-private fun __kffiJvmStructFields34_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("linePos", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("offset", JvmDowncallEngine.FieldKind.UINT64, 24L),
-    JvmDowncallEngine.StructField("length", JvmDowncallEngine.FieldKind.UINT64, 32L),
-)
-private fun __kffiJvmRegisterStructLayout34() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnCompilationMessageUtf16",
-        40L, 8L,
-        __kffiJvmStructFields34_0(),
-    )
-}
-private fun __kffiJvmStructFields35_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("consumeAdapter", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout35() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnConsumeAdapterDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields35_0(),
-    )
-}
-private fun __kffiJvmStructFields36_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("allocatorHeapBlockSize", JvmDowncallEngine.FieldKind.UINT64, 16L),
-)
-private fun __kffiJvmRegisterStructLayout36() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnDeviceAllocatorControl",
-        24L, 8L,
-        __kffiJvmStructFields36_0(),
-    )
-}
-private fun __kffiJvmStructFields37_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("modifier", JvmDowncallEngine.FieldKind.UINT64, 0L),
-    JvmDowncallEngine.StructField("modifierPlaneCount", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout37() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnDrmFormatProperties",
-        16L, 8L,
-        __kffiJvmStructFields37_0(),
-    )
-}
-private fun __kffiJvmStructFields38_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("useInternalUsages", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout38() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnEncoderInternalUsageDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields38_0(),
-    )
-}
-private fun __kffiJvmStructFields39_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("fakeOOMAtWireClientMap", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("fakeOOMAtNativeMap", JvmDowncallEngine.FieldKind.UINT32, 20L),
-    JvmDowncallEngine.StructField("fakeOOMAtDevice", JvmDowncallEngine.FieldKind.UINT32, 24L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout39() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnFakeBufferOOMForTesting",
-        32L, 8L,
-        __kffiJvmStructFields39_0(),
-    )
-}
-private fun __kffiJvmStructFields40_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-)
-private fun __kffiJvmRegisterStructLayout40() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnFakeDeviceInitializeErrorForTesting",
-        16L, 8L,
-        __kffiJvmStructFields40_0(),
-    )
-}
-private fun __kffiJvmStructFields41_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("hostMappedPointerAlignment", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout41() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnHostMappedPointerLimits",
-        24L, 8L,
-        __kffiJvmStructFields41_0(),
-    )
-}
-private fun __kffiJvmStructFields42_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("invalidSType", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout42() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnInjectedInvalidSType",
-        24L, 8L,
-        __kffiJvmStructFields42_0(),
-    )
-}
-private fun __kffiJvmStructFields43_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("sampleCount", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout43() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnRenderPassSampleCount",
-        24L, 8L,
-        __kffiJvmStructFields43_0(),
-    )
-}
-private fun __kffiJvmStructFields44_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("allowNonUniformDerivatives", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout44() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnShaderModuleSPIRVOptionsDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields44_0(),
-    )
-}
-private fun __kffiJvmStructFields45_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("codeSize", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("code", JvmDowncallEngine.FieldKind.POINTER, 24L),
-)
-private fun __kffiJvmRegisterStructLayout45() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnShaderSourceSPIRV",
-        32L, 8L,
-        __kffiJvmStructFields45_0(),
-    )
-}
-private fun __kffiJvmStructFields46_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("minTexelCopyBufferRowAlignment", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout46() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnTexelCopyBufferRowAlignmentLimits",
-        24L, 8L,
-        __kffiJvmStructFields46_0(),
-    )
-}
-private fun __kffiJvmStructFields47_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("internalUsage", JvmDowncallEngine.FieldKind.UINT64, 16L),
-)
-private fun __kffiJvmRegisterStructLayout47() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnTextureInternalUsageDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields47_0(),
-    )
-}
-private fun __kffiJvmStructFields48_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("enabledToggleCount", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("enabledToggles", JvmDowncallEngine.FieldKind.POINTER, 24L),
-    JvmDowncallEngine.StructField("disabledToggleCount", JvmDowncallEngine.FieldKind.UINT64, 32L),
-    JvmDowncallEngine.StructField("disabledToggles", JvmDowncallEngine.FieldKind.POINTER, 40L),
-)
-private fun __kffiJvmRegisterStructLayout48() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnTogglesDescriptor",
-        48L, 8L,
-        __kffiJvmStructFields48_0(),
-    )
-}
-private fun __kffiJvmStructFields49_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("blocklistedFeatureCount", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("blocklistedFeatures", JvmDowncallEngine.FieldKind.POINTER, 24L),
-)
-private fun __kffiJvmRegisterStructLayout49() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnWGSLBlocklist",
-        32L, 8L,
-        __kffiJvmStructFields49_0(),
-    )
-}
-private fun __kffiJvmStructFields50_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("enableExperimental", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("enableUnsafe", JvmDowncallEngine.FieldKind.UINT32, 20L),
-    JvmDowncallEngine.StructField("enableTesting", JvmDowncallEngine.FieldKind.UINT32, 24L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout50() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnWireWGSLControl",
-        32L, 8L,
-        __kffiJvmStructFields50_0(),
-    )
-}
-private fun __kffiJvmStructFields51_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 16L),
-)
-private fun __kffiJvmRegisterStructLayout51() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUEmscriptenSurfaceSourceCanvasHTMLSelector",
-        32L, 8L,
-        __kffiJvmStructFields51_0(),
-    )
-}
-private fun __kffiJvmStructFields52_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("width", JvmDowncallEngine.FieldKind.UINT32, 0L),
-    JvmDowncallEngine.StructField("height", JvmDowncallEngine.FieldKind.UINT32, 4L),
-)
-private fun __kffiJvmRegisterStructLayout52() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUExtent2D",
-        8L, 4L,
-        __kffiJvmStructFields52_0(),
-    )
-}
-private fun __kffiJvmStructFields53_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields18_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("width", JvmDowncallEngine.FieldKind.UINT32, 0L),
     JvmDowncallEngine.StructField("height", JvmDowncallEngine.FieldKind.UINT32, 4L),
     JvmDowncallEngine.StructField("depthOrArrayLayers", JvmDowncallEngine.FieldKind.UINT32, 8L),
 )
-private fun __kffiJvmRegisterStructLayout53() {
+private fun __kffiJvmRegisterStructLayout18() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUExtent3D",
         12L, 4L,
-        __kffiJvmStructFields53_0(),
+        __kffiJvmStructFields18_0(),
     )
 }
-private fun __kffiJvmStructFields54_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields19_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("externalTexture", JvmDowncallEngine.FieldKind.POINTER, 16L),
 )
-private fun __kffiJvmRegisterStructLayout54() {
+private fun __kffiJvmRegisterStructLayout19() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUExternalTextureBindingEntry",
         24L, 8L,
-        __kffiJvmStructFields54_0(),
+        __kffiJvmStructFields19_0(),
     )
 }
-private fun __kffiJvmStructFields55_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields20_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
 )
-private fun __kffiJvmRegisterStructLayout55() {
+private fun __kffiJvmRegisterStructLayout20() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUExternalTextureBindingLayout",
         16L, 8L,
-        __kffiJvmStructFields55_0(),
+        __kffiJvmStructFields20_0(),
     )
 }
-private fun __kffiJvmStructFields56_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields21_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("id", JvmDowncallEngine.FieldKind.UINT64, 0L),
 )
-private fun __kffiJvmRegisterStructLayout56() {
+private fun __kffiJvmRegisterStructLayout21() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUFuture",
         8L, 8L,
-        __kffiJvmStructFields56_0(),
+        __kffiJvmStructFields21_0(),
     )
 }
-private fun __kffiJvmStructFields57_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields22_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("timedWaitAnyMaxCount", JvmDowncallEngine.FieldKind.UINT64, 8L),
 )
-private fun __kffiJvmRegisterStructLayout57() {
+private fun __kffiJvmRegisterStructLayout22() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUInstanceLimits",
         16L, 8L,
-        __kffiJvmStructFields57_0(),
+        __kffiJvmStructFields22_0(),
     )
 }
-private fun __kffiJvmStructFields58_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("unused", JvmDowncallEngine.FieldKind.UINT32, 0L),
-)
-private fun __kffiJvmRegisterStructLayout58() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER",
-        4L, 4L,
-        __kffiJvmStructFields58_0(),
-    )
-}
-private fun __kffiJvmStructFields59_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("properties", JvmDowncallEngine.FieldKind.UINT64, 0L),
-    JvmDowncallEngine.StructField("size", JvmDowncallEngine.FieldKind.UINT64, 8L),
-)
-private fun __kffiJvmRegisterStructLayout59() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUMemoryHeapInfo",
-        16L, 8L,
-        __kffiJvmStructFields59_0(),
-    )
-}
-private fun __kffiJvmStructFields60_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields23_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("count", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("mask", JvmDowncallEngine.FieldKind.UINT32, 12L),
     JvmDowncallEngine.StructField("alphaToCoverageEnabled", JvmDowncallEngine.FieldKind.UINT32, 16L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout60() {
+private fun __kffiJvmRegisterStructLayout23() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUMultisampleState",
         24L, 8L,
-        __kffiJvmStructFields60_0(),
+        __kffiJvmStructFields23_0(),
     )
 }
-private fun __kffiJvmStructFields61_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("x", JvmDowncallEngine.FieldKind.UINT32, 0L),
-    JvmDowncallEngine.StructField("y", JvmDowncallEngine.FieldKind.UINT32, 4L),
-)
-private fun __kffiJvmRegisterStructLayout61() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUOrigin2D",
-        8L, 4L,
-        __kffiJvmStructFields61_0(),
-    )
-}
-private fun __kffiJvmStructFields62_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields24_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("x", JvmDowncallEngine.FieldKind.UINT32, 0L),
     JvmDowncallEngine.StructField("y", JvmDowncallEngine.FieldKind.UINT32, 4L),
     JvmDowncallEngine.StructField("z", JvmDowncallEngine.FieldKind.UINT32, 8L),
 )
-private fun __kffiJvmRegisterStructLayout62() {
+private fun __kffiJvmRegisterStructLayout24() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUOrigin3D",
         12L, 4L,
-        __kffiJvmStructFields62_0(),
+        __kffiJvmStructFields24_0(),
     )
 }
-private fun __kffiJvmStructFields63_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields25_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("querySet", JvmDowncallEngine.FieldKind.POINTER, 8L),
     JvmDowncallEngine.StructField("beginningOfPassWriteIndex", JvmDowncallEngine.FieldKind.UINT32, 16L),
     JvmDowncallEngine.StructField("endOfPassWriteIndex", JvmDowncallEngine.FieldKind.UINT32, 20L),
 )
-private fun __kffiJvmRegisterStructLayout63() {
+private fun __kffiJvmRegisterStructLayout25() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUPassTimestampWrites",
         24L, 8L,
-        __kffiJvmStructFields63_0(),
+        __kffiJvmStructFields25_0(),
     )
 }
-private fun __kffiJvmStructFields64_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("usesResourceTable", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout64() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUPipelineLayoutResourceTable",
-        24L, 8L,
-        __kffiJvmStructFields64_0(),
-    )
-}
-private fun __kffiJvmStructFields65_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("offset", JvmDowncallEngine.FieldKind.UINT64, 8L),
-    JvmDowncallEngine.StructField("format", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout65() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUPipelineLayoutStorageAttachment",
-        24L, 8L,
-        __kffiJvmStructFields65_0(),
-    )
-}
-private fun __kffiJvmStructFields66_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields26_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("topology", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("stripIndexFormat", JvmDowncallEngine.FieldKind.UINT32, 12L),
@@ -15918,61 +8617,49 @@ private fun __kffiJvmStructFields66_0(): kotlin.collections.List<JvmDowncallEngi
     JvmDowncallEngine.StructField("unclippedDepth", JvmDowncallEngine.FieldKind.UINT32, 24L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout66() {
+private fun __kffiJvmRegisterStructLayout26() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUPrimitiveState",
         32L, 8L,
-        __kffiJvmStructFields66_0(),
+        __kffiJvmStructFields26_0(),
     )
 }
-private fun __kffiJvmStructFields67_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields27_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("type", JvmDowncallEngine.FieldKind.UINT32, 24L),
     JvmDowncallEngine.StructField("count", JvmDowncallEngine.FieldKind.UINT32, 28L),
 )
-private fun __kffiJvmRegisterStructLayout67() {
+private fun __kffiJvmRegisterStructLayout27() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUQuerySetDescriptor",
         32L, 8L,
-        __kffiJvmStructFields67_0(),
+        __kffiJvmStructFields27_0(),
     )
 }
-private fun __kffiJvmStructFields68_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields28_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
 )
-private fun __kffiJvmRegisterStructLayout68() {
+private fun __kffiJvmRegisterStructLayout28() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUQueueDescriptor",
         24L, 8L,
-        __kffiJvmStructFields68_0(),
+        __kffiJvmStructFields28_0(),
     )
 }
-private fun __kffiJvmStructFields69_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields29_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
 )
-private fun __kffiJvmRegisterStructLayout69() {
+private fun __kffiJvmRegisterStructLayout29() {
     JvmDowncallEngine.registerStructLayout(
         "WGPURenderBundleDescriptor",
         24L, 8L,
-        __kffiJvmStructFields69_0(),
+        __kffiJvmStructFields29_0(),
     )
 }
-private fun __kffiJvmStructFields70_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("usesResourceTable", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout70() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPURenderBundleEncoderResourceTable",
-        24L, 8L,
-        __kffiJvmStructFields70_0(),
-    )
-}
-private fun __kffiJvmStructFields71_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields30_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("view", JvmDowncallEngine.FieldKind.POINTER, 8L),
     JvmDowncallEngine.StructField("depthLoadOp", JvmDowncallEngine.FieldKind.UINT32, 16L),
@@ -15984,571 +8671,133 @@ private fun __kffiJvmStructFields71_0(): kotlin.collections.List<JvmDowncallEngi
     JvmDowncallEngine.StructField("stencilClearValue", JvmDowncallEngine.FieldKind.UINT32, 40L),
     JvmDowncallEngine.StructField("stencilReadOnly", JvmDowncallEngine.FieldKind.UINT32, 44L),
 )
-private fun __kffiJvmRegisterStructLayout71() {
+private fun __kffiJvmRegisterStructLayout30() {
     JvmDowncallEngine.registerStructLayout(
         "WGPURenderPassDepthStencilAttachment",
         48L, 8L,
-        __kffiJvmStructFields71_0(),
+        __kffiJvmStructFields30_0(),
     )
 }
-private fun __kffiJvmStructFields72_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("colorOffsetX", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("colorOffsetY", JvmDowncallEngine.FieldKind.UINT32, 20L),
-    JvmDowncallEngine.StructField("resolveOffsetX", JvmDowncallEngine.FieldKind.UINT32, 24L),
-    JvmDowncallEngine.StructField("resolveOffsetY", JvmDowncallEngine.FieldKind.UINT32, 28L),
-    JvmDowncallEngine.StructField("width", JvmDowncallEngine.FieldKind.UINT32, 32L),
-    JvmDowncallEngine.StructField("height", JvmDowncallEngine.FieldKind.UINT32, 36L),
-)
-private fun __kffiJvmRegisterStructLayout72() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPURenderPassDescriptorResolveRect",
-        40L, 8L,
-        __kffiJvmStructFields72_0(),
-    )
-}
-private fun __kffiJvmStructFields73_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields31_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("maxDrawCount", JvmDowncallEngine.FieldKind.UINT64, 16L),
 )
-private fun __kffiJvmRegisterStructLayout73() {
+private fun __kffiJvmRegisterStructLayout31() {
     JvmDowncallEngine.registerStructLayout(
         "WGPURenderPassMaxDrawCount",
         24L, 8L,
-        __kffiJvmStructFields73_0(),
+        __kffiJvmStructFields31_0(),
     )
 }
-private fun __kffiJvmStructFields74_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-)
-private fun __kffiJvmRegisterStructLayout74() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPURequestAdapterWebGPUBackendOptions",
-        16L, 8L,
-        __kffiJvmStructFields74_0(),
-    )
-}
-private fun __kffiJvmStructFields75_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields32_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("xrCompatible", JvmDowncallEngine.FieldKind.UINT32, 16L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout75() {
+private fun __kffiJvmRegisterStructLayout32() {
     JvmDowncallEngine.registerStructLayout(
         "WGPURequestAdapterWebXROptions",
         24L, 8L,
-        __kffiJvmStructFields75_0(),
+        __kffiJvmStructFields32_0(),
     )
 }
-private fun __kffiJvmStructFields76_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
-    JvmDowncallEngine.StructField("size", JvmDowncallEngine.FieldKind.UINT32, 24L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout76() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUResourceTableDescriptor",
-        32L, 8L,
-        __kffiJvmStructFields76_0(),
-    )
-}
-private fun __kffiJvmStructFields77_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields33_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("type", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout77() {
+private fun __kffiJvmRegisterStructLayout33() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSamplerBindingLayout",
         16L, 8L,
-        __kffiJvmStructFields77_0(),
+        __kffiJvmStructFields33_0(),
     )
 }
-private fun __kffiJvmStructFields78_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("strictMath", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout78() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUShaderModuleCompilationOptions",
-        24L, 8L,
-        __kffiJvmStructFields78_0(),
-    )
-}
-private fun __kffiJvmStructFields79_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields34_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("codeSize", JvmDowncallEngine.FieldKind.UINT32, 16L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
     JvmDowncallEngine.StructField("code", JvmDowncallEngine.FieldKind.POINTER, 24L),
 )
-private fun __kffiJvmRegisterStructLayout79() {
+private fun __kffiJvmRegisterStructLayout34() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUShaderSourceSPIRV",
         32L, 8L,
-        __kffiJvmStructFields79_0(),
+        __kffiJvmStructFields34_0(),
     )
 }
-private fun __kffiJvmStructFields80_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields35_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 16L),
 )
-private fun __kffiJvmRegisterStructLayout80() {
+private fun __kffiJvmRegisterStructLayout35() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUShaderSourceWGSL",
         32L, 8L,
-        __kffiJvmStructFields80_0(),
+        __kffiJvmStructFields35_0(),
     )
 }
-private fun __kffiJvmStructFields81_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("initialized", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("fenceCount", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("fences", JvmDowncallEngine.FieldKind.POINTER, 24L),
-    JvmDowncallEngine.StructField("signaledValueCount", JvmDowncallEngine.FieldKind.UINT64, 32L),
-    JvmDowncallEngine.StructField("signaledValues", JvmDowncallEngine.FieldKind.POINTER, 40L),
-)
-private fun __kffiJvmRegisterStructLayout81() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedBufferMemoryBeginAccessDescriptor",
-        48L, 8L,
-        __kffiJvmStructFields81_0(),
-    )
-}
-private fun __kffiJvmStructFields82_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("initialized", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("fenceCount", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("fences", JvmDowncallEngine.FieldKind.POINTER, 24L),
-    JvmDowncallEngine.StructField("signaledValueCount", JvmDowncallEngine.FieldKind.UINT64, 32L),
-    JvmDowncallEngine.StructField("signaledValues", JvmDowncallEngine.FieldKind.POINTER, 40L),
-)
-private fun __kffiJvmRegisterStructLayout82() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedBufferMemoryEndAccessState",
-        48L, 8L,
-        __kffiJvmStructFields82_0(),
-    )
-}
-private fun __kffiJvmStructFields83_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("handle", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("size", JvmDowncallEngine.FieldKind.UINT64, 24L),
-)
-private fun __kffiJvmRegisterStructLayout83() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedBufferMemoryFromWindowsHandleDescriptor",
-        32L, 8L,
-        __kffiJvmStructFields83_0(),
-    )
-}
-private fun __kffiJvmStructFields84_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("pointer", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("size", JvmDowncallEngine.FieldKind.UINT64, 24L),
-    JvmDowncallEngine.StructField("WGPUDisposeCallbackInfo", JvmDowncallEngine.FieldKind.STRUCT, 32L),
-)
-private fun __kffiJvmRegisterStructLayout84() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedBufferMemoryHostPointerDescriptor",
-        72L, 8L,
-        __kffiJvmStructFields84_0(),
-    )
-}
-private fun __kffiJvmStructFields85_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("usage", JvmDowncallEngine.FieldKind.UINT64, 8L),
-    JvmDowncallEngine.StructField("size", JvmDowncallEngine.FieldKind.UINT64, 16L),
-)
-private fun __kffiJvmRegisterStructLayout85() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedBufferMemoryProperties",
-        24L, 8L,
-        __kffiJvmStructFields85_0(),
-    )
-}
-private fun __kffiJvmStructFields86_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("handle", JvmDowncallEngine.FieldKind.POINTER, 16L),
-)
-private fun __kffiJvmRegisterStructLayout86() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceDXGISharedHandleDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields86_0(),
-    )
-}
-private fun __kffiJvmStructFields87_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("handle", JvmDowncallEngine.FieldKind.POINTER, 16L),
-)
-private fun __kffiJvmRegisterStructLayout87() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceDXGISharedHandleExportInfo",
-        24L, 8L,
-        __kffiJvmStructFields87_0(),
-    )
-}
-private fun __kffiJvmStructFields88_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("sync", JvmDowncallEngine.FieldKind.POINTER, 16L),
-)
-private fun __kffiJvmRegisterStructLayout88() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceEGLSyncDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields88_0(),
-    )
-}
-private fun __kffiJvmStructFields89_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("sync", JvmDowncallEngine.FieldKind.POINTER, 16L),
-)
-private fun __kffiJvmRegisterStructLayout89() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceEGLSyncExportInfo",
-        24L, 8L,
-        __kffiJvmStructFields89_0(),
-    )
-}
-private fun __kffiJvmStructFields90_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("sharedEvent", JvmDowncallEngine.FieldKind.POINTER, 16L),
-)
-private fun __kffiJvmRegisterStructLayout90() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceMTLSharedEventDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields90_0(),
-    )
-}
-private fun __kffiJvmStructFields91_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("sharedEvent", JvmDowncallEngine.FieldKind.POINTER, 16L),
-)
-private fun __kffiJvmRegisterStructLayout91() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceMTLSharedEventExportInfo",
-        24L, 8L,
-        __kffiJvmStructFields91_0(),
-    )
-}
-private fun __kffiJvmStructFields92_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("handle", JvmDowncallEngine.FieldKind.INT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout92() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceSyncFDDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields92_0(),
-    )
-}
-private fun __kffiJvmStructFields93_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("handle", JvmDowncallEngine.FieldKind.INT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout93() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceSyncFDExportInfo",
-        24L, 8L,
-        __kffiJvmStructFields93_0(),
-    )
-}
-private fun __kffiJvmStructFields94_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("handle", JvmDowncallEngine.FieldKind.INT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout94() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields94_0(),
-    )
-}
-private fun __kffiJvmStructFields95_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("handle", JvmDowncallEngine.FieldKind.INT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout95() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo",
-        24L, 8L,
-        __kffiJvmStructFields95_0(),
-    )
-}
-private fun __kffiJvmStructFields96_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("handle", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout96() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceVkSemaphoreZirconHandleDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields96_0(),
-    )
-}
-private fun __kffiJvmStructFields97_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("handle", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout97() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceVkSemaphoreZirconHandleExportInfo",
-        24L, 8L,
-        __kffiJvmStructFields97_0(),
-    )
-}
-private fun __kffiJvmStructFields98_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("handle", JvmDowncallEngine.FieldKind.POINTER, 16L),
-)
-private fun __kffiJvmRegisterStructLayout98() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryAHardwareBufferDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields98_0(),
-    )
-}
-private fun __kffiJvmStructFields99_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("requiresEndAccessFence", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout99() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryD3D11BeginState",
-        24L, 8L,
-        __kffiJvmStructFields99_0(),
-    )
-}
-private fun __kffiJvmStructFields100_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("isSwapchain", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout100() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryD3DSwapchainBeginState",
-        24L, 8L,
-        __kffiJvmStructFields100_0(),
-    )
-}
-private fun __kffiJvmStructFields101_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("fd", JvmDowncallEngine.FieldKind.INT32, 0L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("offset", JvmDowncallEngine.FieldKind.UINT64, 8L),
-    JvmDowncallEngine.StructField("stride", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout101() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryDmaBufPlane",
-        24L, 8L,
-        __kffiJvmStructFields101_0(),
-    )
-}
-private fun __kffiJvmStructFields102_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("handle", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("useKeyedMutex", JvmDowncallEngine.FieldKind.UINT32, 24L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout102() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryDXGISharedHandleDescriptor",
-        32L, 8L,
-        __kffiJvmStructFields102_0(),
-    )
-}
-private fun __kffiJvmStructFields103_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("image", JvmDowncallEngine.FieldKind.POINTER, 16L),
-)
-private fun __kffiJvmRegisterStructLayout103() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryEGLImageDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields103_0(),
-    )
-}
-private fun __kffiJvmStructFields104_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("ioSurface", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("allowStorageBinding", JvmDowncallEngine.FieldKind.UINT32, 24L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout104() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryIOSurfaceDescriptor",
-        32L, 8L,
-        __kffiJvmStructFields104_0(),
-    )
-}
-private fun __kffiJvmStructFields105_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("vkImageCreateInfo", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("memoryFD", JvmDowncallEngine.FieldKind.INT32, 24L),
-    JvmDowncallEngine.StructField("memoryTypeIndex", JvmDowncallEngine.FieldKind.UINT32, 28L),
-    JvmDowncallEngine.StructField("allocationSize", JvmDowncallEngine.FieldKind.UINT64, 32L),
-    JvmDowncallEngine.StructField("dedicatedAllocation", JvmDowncallEngine.FieldKind.UINT32, 40L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout105() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryOpaqueFDDescriptor",
-        48L, 8L,
-        __kffiJvmStructFields105_0(),
-    )
-}
-private fun __kffiJvmStructFields106_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("dedicatedAllocation", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout106() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields106_0(),
-    )
-}
-private fun __kffiJvmStructFields107_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("oldLayout", JvmDowncallEngine.FieldKind.INT32, 16L),
-    JvmDowncallEngine.StructField("newLayout", JvmDowncallEngine.FieldKind.INT32, 20L),
-)
-private fun __kffiJvmRegisterStructLayout107() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryVkImageLayoutBeginState",
-        24L, 8L,
-        __kffiJvmStructFields107_0(),
-    )
-}
-private fun __kffiJvmStructFields108_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("oldLayout", JvmDowncallEngine.FieldKind.INT32, 16L),
-    JvmDowncallEngine.StructField("newLayout", JvmDowncallEngine.FieldKind.INT32, 20L),
-)
-private fun __kffiJvmRegisterStructLayout108() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryVkImageLayoutEndState",
-        24L, 8L,
-        __kffiJvmStructFields108_0(),
-    )
-}
-private fun __kffiJvmStructFields109_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("memoryFD", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("allocationSize", JvmDowncallEngine.FieldKind.UINT64, 24L),
-)
-private fun __kffiJvmRegisterStructLayout109() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryZirconHandleDescriptor",
-        32L, 8L,
-        __kffiJvmStructFields109_0(),
-    )
-}
-private fun __kffiJvmStructFields110_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("sampler", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("sampledTextureBinding", JvmDowncallEngine.FieldKind.UINT32, 24L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout110() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUStaticSamplerBindingLayout",
-        32L, 8L,
-        __kffiJvmStructFields110_0(),
-    )
-}
-private fun __kffiJvmStructFields111_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields36_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("compare", JvmDowncallEngine.FieldKind.UINT32, 0L),
     JvmDowncallEngine.StructField("failOp", JvmDowncallEngine.FieldKind.UINT32, 4L),
     JvmDowncallEngine.StructField("depthFailOp", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("passOp", JvmDowncallEngine.FieldKind.UINT32, 12L),
 )
-private fun __kffiJvmRegisterStructLayout111() {
+private fun __kffiJvmRegisterStructLayout36() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUStencilFaceState",
         16L, 4L,
-        __kffiJvmStructFields111_0(),
+        __kffiJvmStructFields36_0(),
     )
 }
-private fun __kffiJvmStructFields112_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields37_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("access", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("format", JvmDowncallEngine.FieldKind.UINT32, 12L),
     JvmDowncallEngine.StructField("viewDimension", JvmDowncallEngine.FieldKind.UINT32, 16L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout112() {
+private fun __kffiJvmRegisterStructLayout37() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUStorageTextureBindingLayout",
         24L, 8L,
-        __kffiJvmStructFields112_0(),
+        __kffiJvmStructFields37_0(),
     )
 }
-private fun __kffiJvmStructFields113_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("componentType", JvmDowncallEngine.FieldKind.UINT32, 0L),
-    JvmDowncallEngine.StructField("resultComponentType", JvmDowncallEngine.FieldKind.UINT32, 4L),
-    JvmDowncallEngine.StructField("M", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("N", JvmDowncallEngine.FieldKind.UINT32, 12L),
-    JvmDowncallEngine.StructField("K", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("minSubgroupSize", JvmDowncallEngine.FieldKind.UINT32, 20L),
-    JvmDowncallEngine.StructField("maxSubgroupSize", JvmDowncallEngine.FieldKind.UINT32, 24L),
-)
-private fun __kffiJvmRegisterStructLayout113() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSubgroupMatrixConfig",
-        28L, 4L,
-        __kffiJvmStructFields113_0(),
-    )
-}
-private fun __kffiJvmStructFields114_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields38_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("featureCount", JvmDowncallEngine.FieldKind.UINT64, 0L),
     JvmDowncallEngine.StructField("features", JvmDowncallEngine.FieldKind.POINTER, 8L),
 )
-private fun __kffiJvmRegisterStructLayout114() {
+private fun __kffiJvmRegisterStructLayout38() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSupportedFeatures",
         16L, 8L,
-        __kffiJvmStructFields114_0(),
+        __kffiJvmStructFields38_0(),
     )
 }
-private fun __kffiJvmStructFields115_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields39_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("featureCount", JvmDowncallEngine.FieldKind.UINT64, 0L),
     JvmDowncallEngine.StructField("features", JvmDowncallEngine.FieldKind.POINTER, 8L),
 )
-private fun __kffiJvmRegisterStructLayout115() {
+private fun __kffiJvmRegisterStructLayout39() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSupportedInstanceFeatures",
         16L, 8L,
-        __kffiJvmStructFields115_0(),
+        __kffiJvmStructFields39_0(),
     )
 }
-private fun __kffiJvmStructFields116_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields40_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("featureCount", JvmDowncallEngine.FieldKind.UINT64, 0L),
     JvmDowncallEngine.StructField("features", JvmDowncallEngine.FieldKind.POINTER, 8L),
 )
-private fun __kffiJvmRegisterStructLayout116() {
+private fun __kffiJvmRegisterStructLayout40() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSupportedWGSLLanguageFeatures",
         16L, 8L,
-        __kffiJvmStructFields116_0(),
+        __kffiJvmStructFields40_0(),
     )
 }
-private fun __kffiJvmStructFields117_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields41_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("usages", JvmDowncallEngine.FieldKind.UINT64, 8L),
     JvmDowncallEngine.StructField("formatCount", JvmDowncallEngine.FieldKind.UINT64, 16L),
@@ -16558,26 +8807,26 @@ private fun __kffiJvmStructFields117_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("alphaModeCount", JvmDowncallEngine.FieldKind.UINT64, 48L),
     JvmDowncallEngine.StructField("alphaModes", JvmDowncallEngine.FieldKind.POINTER, 56L),
 )
-private fun __kffiJvmRegisterStructLayout117() {
+private fun __kffiJvmRegisterStructLayout41() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSurfaceCapabilities",
         64L, 8L,
-        __kffiJvmStructFields117_0(),
+        __kffiJvmStructFields41_0(),
     )
 }
-private fun __kffiJvmStructFields118_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields42_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("colorSpace", JvmDowncallEngine.FieldKind.UINT32, 16L),
     JvmDowncallEngine.StructField("toneMappingMode", JvmDowncallEngine.FieldKind.UINT32, 20L),
 )
-private fun __kffiJvmRegisterStructLayout118() {
+private fun __kffiJvmRegisterStructLayout42() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSurfaceColorManagement",
         24L, 8L,
-        __kffiJvmStructFields118_0(),
+        __kffiJvmStructFields42_0(),
     )
 }
-private fun __kffiJvmStructFields119_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields43_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("device", JvmDowncallEngine.FieldKind.POINTER, 8L),
     JvmDowncallEngine.StructField("format", JvmDowncallEngine.FieldKind.UINT32, 16L),
@@ -16590,220 +8839,149 @@ private fun __kffiJvmStructFields119_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("alphaMode", JvmDowncallEngine.FieldKind.UINT32, 56L),
     JvmDowncallEngine.StructField("presentMode", JvmDowncallEngine.FieldKind.UINT32, 60L),
 )
-private fun __kffiJvmRegisterStructLayout119() {
+private fun __kffiJvmRegisterStructLayout43() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSurfaceConfiguration",
         64L, 8L,
-        __kffiJvmStructFields119_0(),
+        __kffiJvmStructFields43_0(),
     )
 }
-private fun __kffiJvmStructFields120_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("coreWindow", JvmDowncallEngine.FieldKind.POINTER, 16L),
-)
-private fun __kffiJvmRegisterStructLayout120() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSurfaceDescriptorFromWindowsCoreWindow",
-        24L, 8L,
-        __kffiJvmStructFields120_0(),
-    )
-}
-private fun __kffiJvmStructFields121_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("swapChainPanel", JvmDowncallEngine.FieldKind.POINTER, 16L),
-)
-private fun __kffiJvmRegisterStructLayout121() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel",
-        24L, 8L,
-        __kffiJvmStructFields121_0(),
-    )
-}
-private fun __kffiJvmStructFields122_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("swapChainPanel", JvmDowncallEngine.FieldKind.POINTER, 16L),
-)
-private fun __kffiJvmRegisterStructLayout122() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel",
-        24L, 8L,
-        __kffiJvmStructFields122_0(),
-    )
-}
-private fun __kffiJvmStructFields123_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields44_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("window", JvmDowncallEngine.FieldKind.POINTER, 16L),
 )
-private fun __kffiJvmRegisterStructLayout123() {
+private fun __kffiJvmRegisterStructLayout44() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSurfaceSourceAndroidNativeWindow",
         24L, 8L,
-        __kffiJvmStructFields123_0(),
+        __kffiJvmStructFields44_0(),
     )
 }
-private fun __kffiJvmStructFields124_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields45_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("layer", JvmDowncallEngine.FieldKind.POINTER, 16L),
 )
-private fun __kffiJvmRegisterStructLayout124() {
+private fun __kffiJvmRegisterStructLayout45() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSurfaceSourceMetalLayer",
         24L, 8L,
-        __kffiJvmStructFields124_0(),
+        __kffiJvmStructFields45_0(),
     )
 }
-private fun __kffiJvmStructFields125_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields46_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("display", JvmDowncallEngine.FieldKind.POINTER, 16L),
     JvmDowncallEngine.StructField("surface", JvmDowncallEngine.FieldKind.POINTER, 24L),
 )
-private fun __kffiJvmRegisterStructLayout125() {
+private fun __kffiJvmRegisterStructLayout46() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSurfaceSourceWaylandSurface",
         32L, 8L,
-        __kffiJvmStructFields125_0(),
+        __kffiJvmStructFields46_0(),
     )
 }
-private fun __kffiJvmStructFields126_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields47_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("hinstance", JvmDowncallEngine.FieldKind.POINTER, 16L),
     JvmDowncallEngine.StructField("hwnd", JvmDowncallEngine.FieldKind.POINTER, 24L),
 )
-private fun __kffiJvmRegisterStructLayout126() {
+private fun __kffiJvmRegisterStructLayout47() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSurfaceSourceWindowsHWND",
         32L, 8L,
-        __kffiJvmStructFields126_0(),
+        __kffiJvmStructFields47_0(),
     )
 }
-private fun __kffiJvmStructFields127_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields48_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("connection", JvmDowncallEngine.FieldKind.POINTER, 16L),
     JvmDowncallEngine.StructField("window", JvmDowncallEngine.FieldKind.UINT32, 24L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout127() {
+private fun __kffiJvmRegisterStructLayout48() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSurfaceSourceXCBWindow",
         32L, 8L,
-        __kffiJvmStructFields127_0(),
+        __kffiJvmStructFields48_0(),
     )
 }
-private fun __kffiJvmStructFields128_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields49_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("display", JvmDowncallEngine.FieldKind.POINTER, 16L),
     JvmDowncallEngine.StructField("window", JvmDowncallEngine.FieldKind.UINT64, 24L),
 )
-private fun __kffiJvmRegisterStructLayout128() {
+private fun __kffiJvmRegisterStructLayout49() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSurfaceSourceXlibWindow",
         32L, 8L,
-        __kffiJvmStructFields128_0(),
+        __kffiJvmStructFields49_0(),
     )
 }
-private fun __kffiJvmStructFields129_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields50_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("texture", JvmDowncallEngine.FieldKind.POINTER, 8L),
     JvmDowncallEngine.StructField("status", JvmDowncallEngine.FieldKind.UINT32, 16L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout129() {
+private fun __kffiJvmRegisterStructLayout50() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSurfaceTexture",
         24L, 8L,
-        __kffiJvmStructFields129_0(),
+        __kffiJvmStructFields50_0(),
     )
 }
-private fun __kffiJvmStructFields130_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("texelBufferView", JvmDowncallEngine.FieldKind.POINTER, 16L),
-)
-private fun __kffiJvmRegisterStructLayout130() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUTexelBufferBindingEntry",
-        24L, 8L,
-        __kffiJvmStructFields130_0(),
-    )
-}
-private fun __kffiJvmStructFields131_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("access", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("format", JvmDowncallEngine.FieldKind.UINT32, 20L),
-)
-private fun __kffiJvmRegisterStructLayout131() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUTexelBufferBindingLayout",
-        24L, 8L,
-        __kffiJvmStructFields131_0(),
-    )
-}
-private fun __kffiJvmStructFields132_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
-    JvmDowncallEngine.StructField("format", JvmDowncallEngine.FieldKind.UINT32, 24L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("offset", JvmDowncallEngine.FieldKind.UINT64, 32L),
-    JvmDowncallEngine.StructField("size", JvmDowncallEngine.FieldKind.UINT64, 40L),
-)
-private fun __kffiJvmRegisterStructLayout132() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUTexelBufferViewDescriptor",
-        48L, 8L,
-        __kffiJvmStructFields132_0(),
-    )
-}
-private fun __kffiJvmStructFields133_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields51_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("offset", JvmDowncallEngine.FieldKind.UINT64, 0L),
     JvmDowncallEngine.StructField("bytesPerRow", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("rowsPerImage", JvmDowncallEngine.FieldKind.UINT32, 12L),
 )
-private fun __kffiJvmRegisterStructLayout133() {
+private fun __kffiJvmRegisterStructLayout51() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUTexelCopyBufferLayout",
         16L, 8L,
-        __kffiJvmStructFields133_0(),
+        __kffiJvmStructFields51_0(),
     )
 }
-private fun __kffiJvmStructFields134_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields52_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("sampleType", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("viewDimension", JvmDowncallEngine.FieldKind.UINT32, 12L),
     JvmDowncallEngine.StructField("multisampled", JvmDowncallEngine.FieldKind.UINT32, 16L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout134() {
+private fun __kffiJvmRegisterStructLayout52() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUTextureBindingLayout",
         24L, 8L,
-        __kffiJvmStructFields134_0(),
+        __kffiJvmStructFields52_0(),
     )
 }
-private fun __kffiJvmStructFields135_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields53_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("textureBindingViewDimension", JvmDowncallEngine.FieldKind.UINT32, 16L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout135() {
+private fun __kffiJvmRegisterStructLayout53() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUTextureBindingViewDimension",
         24L, 8L,
-        __kffiJvmStructFields135_0(),
+        __kffiJvmStructFields53_0(),
     )
 }
-private fun __kffiJvmStructFields136_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields54_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("r", JvmDowncallEngine.FieldKind.UINT32, 0L),
     JvmDowncallEngine.StructField("g", JvmDowncallEngine.FieldKind.UINT32, 4L),
     JvmDowncallEngine.StructField("b", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("a", JvmDowncallEngine.FieldKind.UINT32, 12L),
 )
-private fun __kffiJvmRegisterStructLayout136() {
+private fun __kffiJvmRegisterStructLayout54() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUTextureComponentSwizzle",
         16L, 4L,
-        __kffiJvmStructFields136_0(),
+        __kffiJvmStructFields54_0(),
     )
 }
-private fun __kffiJvmStructFields137_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields55_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("format", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
@@ -16811,71 +8989,14 @@ private fun __kffiJvmStructFields137_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("shaderLocation", JvmDowncallEngine.FieldKind.UINT32, 24L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout137() {
+private fun __kffiJvmRegisterStructLayout55() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUVertexAttribute",
         32L, 8L,
-        __kffiJvmStructFields137_0(),
+        __kffiJvmStructFields55_0(),
     )
 }
-private fun __kffiJvmStructFields138_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("vkFormat", JvmDowncallEngine.FieldKind.UINT32, 16L),
-    JvmDowncallEngine.StructField("vkYCbCrModel", JvmDowncallEngine.FieldKind.UINT32, 20L),
-    JvmDowncallEngine.StructField("vkYCbCrRange", JvmDowncallEngine.FieldKind.UINT32, 24L),
-    JvmDowncallEngine.StructField("vkComponentSwizzleRed", JvmDowncallEngine.FieldKind.UINT32, 28L),
-    JvmDowncallEngine.StructField("vkComponentSwizzleGreen", JvmDowncallEngine.FieldKind.UINT32, 32L),
-    JvmDowncallEngine.StructField("vkComponentSwizzleBlue", JvmDowncallEngine.FieldKind.UINT32, 36L),
-    JvmDowncallEngine.StructField("vkComponentSwizzleAlpha", JvmDowncallEngine.FieldKind.UINT32, 40L),
-    JvmDowncallEngine.StructField("vkXChromaOffset", JvmDowncallEngine.FieldKind.UINT32, 44L),
-    JvmDowncallEngine.StructField("vkYChromaOffset", JvmDowncallEngine.FieldKind.UINT32, 48L),
-    JvmDowncallEngine.StructField("vkChromaFilter", JvmDowncallEngine.FieldKind.UINT32, 52L),
-    JvmDowncallEngine.StructField("forceExplicitReconstruction", JvmDowncallEngine.FieldKind.UINT32, 56L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("externalFormat", JvmDowncallEngine.FieldKind.UINT64, 64L),
-)
-private fun __kffiJvmRegisterStructLayout138() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUYCbCrVkDescriptor",
-        72L, 8L,
-        __kffiJvmStructFields138_0(),
-    )
-}
-private fun __kffiJvmStructFields139_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("heapCount", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("heapInfo", JvmDowncallEngine.FieldKind.POINTER, 24L),
-)
-private fun __kffiJvmRegisterStructLayout139() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUAdapterPropertiesMemoryHeaps",
-        32L, 8L,
-        __kffiJvmStructFields139_0(),
-    )
-}
-private fun __kffiJvmStructFields140_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("configCount", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("configs", JvmDowncallEngine.FieldKind.POINTER, 24L),
-)
-private fun __kffiJvmRegisterStructLayout140() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUAdapterPropertiesSubgroupMatrixConfigs",
-        32L, 8L,
-        __kffiJvmStructFields140_0(),
-    )
-}
-private fun __kffiJvmStructFields141_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUYCbCrVkDescriptor", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-)
-private fun __kffiJvmRegisterStructLayout141() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUAHardwareBufferProperties",
-        72L, 8L,
-        __kffiJvmStructFields141_0(),
-    )
-}
-private fun __kffiJvmStructFields142_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields56_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("binding", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
@@ -16885,14 +9006,14 @@ private fun __kffiJvmStructFields142_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("sampler", JvmDowncallEngine.FieldKind.POINTER, 40L),
     JvmDowncallEngine.StructField("textureView", JvmDowncallEngine.FieldKind.POINTER, 48L),
 )
-private fun __kffiJvmRegisterStructLayout142() {
+private fun __kffiJvmRegisterStructLayout56() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUBindGroupEntry",
         56L, 8L,
-        __kffiJvmStructFields142_0(),
+        __kffiJvmStructFields56_0(),
     )
 }
-private fun __kffiJvmStructFields143_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields57_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("binding", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
@@ -16904,25 +9025,25 @@ private fun __kffiJvmStructFields143_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("WGPUTextureBindingLayout", JvmDowncallEngine.FieldKind.STRUCT, 72L),
     JvmDowncallEngine.StructField("WGPUStorageTextureBindingLayout", JvmDowncallEngine.FieldKind.STRUCT, 96L),
 )
-private fun __kffiJvmRegisterStructLayout143() {
+private fun __kffiJvmRegisterStructLayout57() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUBindGroupLayoutEntry",
         120L, 8L,
-        __kffiJvmStructFields143_0(),
+        __kffiJvmStructFields57_0(),
     )
 }
-private fun __kffiJvmStructFields144_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields58_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUBlendComponent", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("WGPUBlendComponent", JvmDowncallEngine.FieldKind.STRUCT, 12L),
 )
-private fun __kffiJvmRegisterStructLayout144() {
+private fun __kffiJvmRegisterStructLayout58() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUBlendState",
         24L, 4L,
-        __kffiJvmStructFields144_0(),
+        __kffiJvmStructFields58_0(),
     )
 }
-private fun __kffiJvmStructFields145_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields59_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("usage", JvmDowncallEngine.FieldKind.UINT64, 24L),
@@ -16930,25 +9051,25 @@ private fun __kffiJvmStructFields145_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("mappedAtCreation", JvmDowncallEngine.FieldKind.UINT32, 40L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout145() {
+private fun __kffiJvmRegisterStructLayout59() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUBufferDescriptor",
         48L, 8L,
-        __kffiJvmStructFields145_0(),
+        __kffiJvmStructFields59_0(),
     )
 }
-private fun __kffiJvmStructFields146_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields60_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
 )
-private fun __kffiJvmRegisterStructLayout146() {
+private fun __kffiJvmRegisterStructLayout60() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUCommandEncoderDescriptor",
         24L, 8L,
-        __kffiJvmStructFields146_0(),
+        __kffiJvmStructFields60_0(),
     )
 }
-private fun __kffiJvmStructFields147_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields61_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("type", JvmDowncallEngine.FieldKind.UINT32, 24L),
@@ -16958,52 +9079,40 @@ private fun __kffiJvmStructFields147_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("offset", JvmDowncallEngine.FieldKind.UINT64, 48L),
     JvmDowncallEngine.StructField("length", JvmDowncallEngine.FieldKind.UINT64, 56L),
 )
-private fun __kffiJvmRegisterStructLayout147() {
+private fun __kffiJvmRegisterStructLayout61() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUCompilationMessage",
         64L, 8L,
-        __kffiJvmStructFields147_0(),
+        __kffiJvmStructFields61_0(),
     )
 }
-private fun __kffiJvmStructFields148_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields62_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("timestampWrites", JvmDowncallEngine.FieldKind.POINTER, 24L),
 )
-private fun __kffiJvmRegisterStructLayout148() {
+private fun __kffiJvmRegisterStructLayout62() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUComputePassDescriptor",
         32L, 8L,
-        __kffiJvmStructFields148_0(),
+        __kffiJvmStructFields62_0(),
     )
 }
-private fun __kffiJvmStructFields149_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields63_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("module", JvmDowncallEngine.FieldKind.POINTER, 8L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 16L),
     JvmDowncallEngine.StructField("constantCount", JvmDowncallEngine.FieldKind.UINT64, 32L),
     JvmDowncallEngine.StructField("constants", JvmDowncallEngine.FieldKind.POINTER, 40L),
 )
-private fun __kffiJvmRegisterStructLayout149() {
+private fun __kffiJvmRegisterStructLayout63() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUComputeState",
         48L, 8L,
-        __kffiJvmStructFields149_0(),
+        __kffiJvmStructFields63_0(),
     )
 }
-private fun __kffiJvmStructFields150_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("propertiesCount", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("properties", JvmDowncallEngine.FieldKind.POINTER, 24L),
-)
-private fun __kffiJvmRegisterStructLayout150() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnDrmFormatCapabilities",
-        32L, 8L,
-        __kffiJvmStructFields150_0(),
-    )
-}
-private fun __kffiJvmStructFields151_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields64_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("format", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("depthWriteEnabled", JvmDowncallEngine.FieldKind.UINT32, 12L),
@@ -17016,77 +9125,39 @@ private fun __kffiJvmStructFields151_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("depthBiasSlopeScale", JvmDowncallEngine.FieldKind.FLOAT32, 64L),
     JvmDowncallEngine.StructField("depthBiasClamp", JvmDowncallEngine.FieldKind.FLOAT32, 68L),
 )
-private fun __kffiJvmRegisterStructLayout151() {
+private fun __kffiJvmRegisterStructLayout64() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUDepthStencilState",
         72L, 8L,
-        __kffiJvmStructFields151_0(),
+        __kffiJvmStructFields64_0(),
     )
 }
-private fun __kffiJvmStructFields152_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
-    JvmDowncallEngine.StructField("plane0", JvmDowncallEngine.FieldKind.POINTER, 24L),
-    JvmDowncallEngine.StructField("plane1", JvmDowncallEngine.FieldKind.POINTER, 32L),
-    JvmDowncallEngine.StructField("WGPUOrigin2D", JvmDowncallEngine.FieldKind.STRUCT, 40L),
-    JvmDowncallEngine.StructField("WGPUExtent2D", JvmDowncallEngine.FieldKind.STRUCT, 48L),
-    JvmDowncallEngine.StructField("WGPUExtent2D", JvmDowncallEngine.FieldKind.STRUCT, 56L),
-    JvmDowncallEngine.StructField("doYuvToRgbConversionOnly", JvmDowncallEngine.FieldKind.UINT32, 64L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("yuvToRgbConversionMatrix", JvmDowncallEngine.FieldKind.POINTER, 72L),
-    JvmDowncallEngine.StructField("srcTransferFunctionParameters", JvmDowncallEngine.FieldKind.POINTER, 80L),
-    JvmDowncallEngine.StructField("dstTransferFunctionParameters", JvmDowncallEngine.FieldKind.POINTER, 88L),
-    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.POINTER, 96L),
-    JvmDowncallEngine.StructField("mirrored", JvmDowncallEngine.FieldKind.UINT32, 104L),
-    JvmDowncallEngine.StructField("rotation", JvmDowncallEngine.FieldKind.UINT32, 108L),
-)
-private fun __kffiJvmRegisterStructLayout152() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUExternalTextureDescriptor",
-        112L, 8L,
-        __kffiJvmStructFields152_0(),
-    )
-}
-private fun __kffiJvmStructFields153_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields65_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUFuture", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("completed", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout153() {
+private fun __kffiJvmRegisterStructLayout65() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUFutureWaitInfo",
         16L, 8L,
-        __kffiJvmStructFields153_0(),
+        __kffiJvmStructFields65_0(),
     )
 }
-private fun __kffiJvmStructFields154_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("externalTexture", JvmDowncallEngine.FieldKind.POINTER, 8L),
-    JvmDowncallEngine.StructField("WGPUOrigin3D", JvmDowncallEngine.FieldKind.STRUCT, 16L),
-    JvmDowncallEngine.StructField("WGPUExtent2D", JvmDowncallEngine.FieldKind.STRUCT, 28L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout154() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUImageCopyExternalTexture",
-        40L, 8L,
-        __kffiJvmStructFields154_0(),
-    )
-}
-private fun __kffiJvmStructFields155_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields66_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("requiredFeatureCount", JvmDowncallEngine.FieldKind.UINT64, 8L),
     JvmDowncallEngine.StructField("requiredFeatures", JvmDowncallEngine.FieldKind.POINTER, 16L),
     JvmDowncallEngine.StructField("requiredLimits", JvmDowncallEngine.FieldKind.POINTER, 24L),
 )
-private fun __kffiJvmRegisterStructLayout155() {
+private fun __kffiJvmRegisterStructLayout66() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUInstanceDescriptor",
         32L, 8L,
-        __kffiJvmStructFields155_0(),
+        __kffiJvmStructFields66_0(),
     )
 }
-private fun __kffiJvmStructFields156_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields67_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("maxTextureDimension1D", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("maxTextureDimension2D", JvmDowncallEngine.FieldKind.UINT32, 12L),
@@ -17122,27 +9193,14 @@ private fun __kffiJvmStructFields156_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("maxComputeWorkgroupsPerDimension", JvmDowncallEngine.FieldKind.UINT32, 144L),
     JvmDowncallEngine.StructField("maxImmediateSize", JvmDowncallEngine.FieldKind.UINT32, 148L),
 )
-private fun __kffiJvmRegisterStructLayout156() {
+private fun __kffiJvmRegisterStructLayout67() {
     JvmDowncallEngine.registerStructLayout(
         "WGPULimits",
         152L, 8L,
-        __kffiJvmStructFields156_0(),
+        __kffiJvmStructFields67_0(),
     )
 }
-private fun __kffiJvmStructFields157_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("totalPixelLocalStorageSize", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("storageAttachmentCount", JvmDowncallEngine.FieldKind.UINT64, 24L),
-    JvmDowncallEngine.StructField("storageAttachments", JvmDowncallEngine.FieldKind.POINTER, 32L),
-)
-private fun __kffiJvmRegisterStructLayout157() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUPipelineLayoutPixelLocalStorage",
-        40L, 8L,
-        __kffiJvmStructFields157_0(),
-    )
-}
-private fun __kffiJvmStructFields158_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields68_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("colorFormatCount", JvmDowncallEngine.FieldKind.UINT64, 24L),
@@ -17152,14 +9210,14 @@ private fun __kffiJvmStructFields158_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("depthReadOnly", JvmDowncallEngine.FieldKind.UINT32, 48L),
     JvmDowncallEngine.StructField("stencilReadOnly", JvmDowncallEngine.FieldKind.UINT32, 52L),
 )
-private fun __kffiJvmRegisterStructLayout158() {
+private fun __kffiJvmRegisterStructLayout68() {
     JvmDowncallEngine.registerStructLayout(
         "WGPURenderBundleEncoderDescriptor",
         56L, 8L,
-        __kffiJvmStructFields158_0(),
+        __kffiJvmStructFields68_0(),
     )
 }
-private fun __kffiJvmStructFields159_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields69_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("view", JvmDowncallEngine.FieldKind.POINTER, 8L),
     JvmDowncallEngine.StructField("depthSlice", JvmDowncallEngine.FieldKind.UINT32, 16L),
@@ -17169,41 +9227,14 @@ private fun __kffiJvmStructFields159_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("storeOp", JvmDowncallEngine.FieldKind.UINT32, 36L),
     JvmDowncallEngine.StructField("WGPUColor", JvmDowncallEngine.FieldKind.STRUCT, 40L),
 )
-private fun __kffiJvmRegisterStructLayout159() {
+private fun __kffiJvmRegisterStructLayout69() {
     JvmDowncallEngine.registerStructLayout(
         "WGPURenderPassColorAttachment",
         72L, 8L,
-        __kffiJvmStructFields159_0(),
+        __kffiJvmStructFields69_0(),
     )
 }
-private fun __kffiJvmStructFields160_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("WGPUOrigin2D", JvmDowncallEngine.FieldKind.STRUCT, 16L),
-    JvmDowncallEngine.StructField("WGPUExtent2D", JvmDowncallEngine.FieldKind.STRUCT, 24L),
-)
-private fun __kffiJvmRegisterStructLayout160() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPURenderPassRenderAreaRect",
-        32L, 8L,
-        __kffiJvmStructFields160_0(),
-    )
-}
-private fun __kffiJvmStructFields161_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("offset", JvmDowncallEngine.FieldKind.UINT64, 8L),
-    JvmDowncallEngine.StructField("storage", JvmDowncallEngine.FieldKind.POINTER, 16L),
-    JvmDowncallEngine.StructField("loadOp", JvmDowncallEngine.FieldKind.UINT32, 24L),
-    JvmDowncallEngine.StructField("storeOp", JvmDowncallEngine.FieldKind.UINT32, 28L),
-    JvmDowncallEngine.StructField("WGPUColor", JvmDowncallEngine.FieldKind.STRUCT, 32L),
-)
-private fun __kffiJvmRegisterStructLayout161() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPURenderPassStorageAttachment",
-        64L, 8L,
-        __kffiJvmStructFields161_0(),
-    )
-}
-private fun __kffiJvmStructFields162_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields70_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("featureLevel", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("powerPreference", JvmDowncallEngine.FieldKind.UINT32, 12L),
@@ -17211,14 +9242,14 @@ private fun __kffiJvmStructFields162_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("backendType", JvmDowncallEngine.FieldKind.UINT32, 20L),
     JvmDowncallEngine.StructField("compatibleSurface", JvmDowncallEngine.FieldKind.POINTER, 24L),
 )
-private fun __kffiJvmRegisterStructLayout162() {
+private fun __kffiJvmRegisterStructLayout70() {
     JvmDowncallEngine.registerStructLayout(
         "WGPURequestAdapterOptions",
         32L, 8L,
-        __kffiJvmStructFields162_0(),
+        __kffiJvmStructFields70_0(),
     )
 }
-private fun __kffiJvmStructFields163_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields71_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("addressModeU", JvmDowncallEngine.FieldKind.UINT32, 24L),
@@ -17233,159 +9264,72 @@ private fun __kffiJvmStructFields163_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("maxAnisotropy", JvmDowncallEngine.FieldKind.UINT16, 60L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 2L),
 )
-private fun __kffiJvmRegisterStructLayout163() {
+private fun __kffiJvmRegisterStructLayout71() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSamplerDescriptor",
         64L, 8L,
-        __kffiJvmStructFields163_0(),
+        __kffiJvmStructFields71_0(),
     )
 }
-private fun __kffiJvmStructFields164_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields72_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
 )
-private fun __kffiJvmRegisterStructLayout164() {
+private fun __kffiJvmRegisterStructLayout72() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUShaderModuleDescriptor",
         24L, 8L,
-        __kffiJvmStructFields164_0(),
+        __kffiJvmStructFields72_0(),
     )
 }
-private fun __kffiJvmStructFields165_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields73_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
 )
-private fun __kffiJvmRegisterStructLayout165() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedBufferMemoryDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields165_0(),
-    )
-}
-private fun __kffiJvmStructFields166_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
-)
-private fun __kffiJvmRegisterStructLayout166() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields166_0(),
-    )
-}
-private fun __kffiJvmStructFields167_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("type", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-)
-private fun __kffiJvmRegisterStructLayout167() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedFenceExportInfo",
-        16L, 8L,
-        __kffiJvmStructFields167_0(),
-    )
-}
-private fun __kffiJvmStructFields168_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("WGPUYCbCrVkDescriptor", JvmDowncallEngine.FieldKind.STRUCT, 16L),
-)
-private fun __kffiJvmRegisterStructLayout168() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryAHardwareBufferProperties",
-        88L, 8L,
-        __kffiJvmStructFields168_0(),
-    )
-}
-private fun __kffiJvmStructFields169_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("concurrentRead", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("initialized", JvmDowncallEngine.FieldKind.UINT32, 12L),
-    JvmDowncallEngine.StructField("fenceCount", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("fences", JvmDowncallEngine.FieldKind.POINTER, 24L),
-    JvmDowncallEngine.StructField("signaledValueCount", JvmDowncallEngine.FieldKind.UINT64, 32L),
-    JvmDowncallEngine.StructField("signaledValues", JvmDowncallEngine.FieldKind.POINTER, 40L),
-)
-private fun __kffiJvmRegisterStructLayout169() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryBeginAccessDescriptor",
-        48L, 8L,
-        __kffiJvmStructFields169_0(),
-    )
-}
-private fun __kffiJvmStructFields170_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("WGPUExtent3D", JvmDowncallEngine.FieldKind.STRUCT, 16L),
-    JvmDowncallEngine.StructField("drmFormat", JvmDowncallEngine.FieldKind.UINT32, 28L),
-    JvmDowncallEngine.StructField("drmModifier", JvmDowncallEngine.FieldKind.UINT64, 32L),
-    JvmDowncallEngine.StructField("planeCount", JvmDowncallEngine.FieldKind.UINT64, 40L),
-    JvmDowncallEngine.StructField("planes", JvmDowncallEngine.FieldKind.POINTER, 48L),
-)
-private fun __kffiJvmRegisterStructLayout170() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryDmaBufDescriptor",
-        56L, 8L,
-        __kffiJvmStructFields170_0(),
-    )
-}
-private fun __kffiJvmStructFields171_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("WGPUFuture", JvmDowncallEngine.FieldKind.STRUCT, 16L),
-)
-private fun __kffiJvmRegisterStructLayout171() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryMetalEndAccessState",
-        24L, 8L,
-        __kffiJvmStructFields171_0(),
-    )
-}
-private fun __kffiJvmStructFields172_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
-)
-private fun __kffiJvmRegisterStructLayout172() {
+private fun __kffiJvmRegisterStructLayout73() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUSurfaceDescriptor",
         24L, 8L,
-        __kffiJvmStructFields172_0(),
+        __kffiJvmStructFields73_0(),
     )
 }
-private fun __kffiJvmStructFields173_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields74_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUTexelCopyBufferLayout", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("buffer", JvmDowncallEngine.FieldKind.POINTER, 16L),
 )
-private fun __kffiJvmRegisterStructLayout173() {
+private fun __kffiJvmRegisterStructLayout74() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUTexelCopyBufferInfo",
         24L, 8L,
-        __kffiJvmStructFields173_0(),
+        __kffiJvmStructFields74_0(),
     )
 }
-private fun __kffiJvmStructFields174_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields75_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("texture", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("mipLevel", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("WGPUOrigin3D", JvmDowncallEngine.FieldKind.STRUCT, 12L),
     JvmDowncallEngine.StructField("aspect", JvmDowncallEngine.FieldKind.UINT32, 24L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout174() {
+private fun __kffiJvmRegisterStructLayout75() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUTexelCopyTextureInfo",
         32L, 8L,
-        __kffiJvmStructFields174_0(),
+        __kffiJvmStructFields75_0(),
     )
 }
-private fun __kffiJvmStructFields175_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields76_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
     JvmDowncallEngine.StructField("WGPUTextureComponentSwizzle", JvmDowncallEngine.FieldKind.STRUCT, 16L),
 )
-private fun __kffiJvmRegisterStructLayout175() {
+private fun __kffiJvmRegisterStructLayout76() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUTextureComponentSwizzleDescriptor",
         32L, 8L,
-        __kffiJvmStructFields175_0(),
+        __kffiJvmStructFields76_0(),
     )
 }
-private fun __kffiJvmStructFields176_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields77_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("usage", JvmDowncallEngine.FieldKind.UINT64, 24L),
@@ -17398,14 +9342,14 @@ private fun __kffiJvmStructFields176_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("viewFormatCount", JvmDowncallEngine.FieldKind.UINT64, 64L),
     JvmDowncallEngine.StructField("viewFormats", JvmDowncallEngine.FieldKind.POINTER, 72L),
 )
-private fun __kffiJvmRegisterStructLayout176() {
+private fun __kffiJvmRegisterStructLayout77() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUTextureDescriptor",
         80L, 8L,
-        __kffiJvmStructFields176_0(),
+        __kffiJvmStructFields77_0(),
     )
 }
-private fun __kffiJvmStructFields177_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields78_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("stepMode", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
@@ -17413,14 +9357,14 @@ private fun __kffiJvmStructFields177_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("attributeCount", JvmDowncallEngine.FieldKind.UINT64, 24L),
     JvmDowncallEngine.StructField("attributes", JvmDowncallEngine.FieldKind.POINTER, 32L),
 )
-private fun __kffiJvmRegisterStructLayout177() {
+private fun __kffiJvmRegisterStructLayout78() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUVertexBufferLayout",
         40L, 8L,
-        __kffiJvmStructFields177_0(),
+        __kffiJvmStructFields78_0(),
     )
 }
-private fun __kffiJvmStructFields178_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields79_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 24L),
@@ -17433,90 +9377,80 @@ private fun __kffiJvmStructFields178_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("subgroupMinSize", JvmDowncallEngine.FieldKind.UINT32, 88L),
     JvmDowncallEngine.StructField("subgroupMaxSize", JvmDowncallEngine.FieldKind.UINT32, 92L),
 )
-private fun __kffiJvmRegisterStructLayout178() {
+private fun __kffiJvmRegisterStructLayout79() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUAdapterInfo",
         96L, 8L,
-        __kffiJvmStructFields178_0(),
+        __kffiJvmStructFields79_0(),
     )
 }
-private fun __kffiJvmStructFields179_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields80_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("layout", JvmDowncallEngine.FieldKind.POINTER, 24L),
     JvmDowncallEngine.StructField("entryCount", JvmDowncallEngine.FieldKind.UINT64, 32L),
     JvmDowncallEngine.StructField("entries", JvmDowncallEngine.FieldKind.POINTER, 40L),
 )
-private fun __kffiJvmRegisterStructLayout179() {
+private fun __kffiJvmRegisterStructLayout80() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUBindGroupDescriptor",
         48L, 8L,
-        __kffiJvmStructFields179_0(),
+        __kffiJvmStructFields80_0(),
     )
 }
-private fun __kffiJvmStructFields180_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields81_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("entryCount", JvmDowncallEngine.FieldKind.UINT64, 24L),
     JvmDowncallEngine.StructField("entries", JvmDowncallEngine.FieldKind.POINTER, 32L),
 )
-private fun __kffiJvmRegisterStructLayout180() {
+private fun __kffiJvmRegisterStructLayout81() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUBindGroupLayoutDescriptor",
         40L, 8L,
-        __kffiJvmStructFields180_0(),
+        __kffiJvmStructFields81_0(),
     )
 }
-private fun __kffiJvmStructFields181_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields82_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("format", JvmDowncallEngine.FieldKind.UINT32, 8L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
     JvmDowncallEngine.StructField("blend", JvmDowncallEngine.FieldKind.POINTER, 16L),
     JvmDowncallEngine.StructField("writeMask", JvmDowncallEngine.FieldKind.UINT64, 24L),
 )
-private fun __kffiJvmRegisterStructLayout181() {
+private fun __kffiJvmRegisterStructLayout82() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUColorTargetState",
         32L, 8L,
-        __kffiJvmStructFields181_0(),
+        __kffiJvmStructFields82_0(),
     )
 }
-private fun __kffiJvmStructFields182_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields83_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("messageCount", JvmDowncallEngine.FieldKind.UINT64, 8L),
     JvmDowncallEngine.StructField("messages", JvmDowncallEngine.FieldKind.POINTER, 16L),
 )
-private fun __kffiJvmRegisterStructLayout182() {
+private fun __kffiJvmRegisterStructLayout83() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUCompilationInfo",
         24L, 8L,
-        __kffiJvmStructFields182_0(),
+        __kffiJvmStructFields83_0(),
     )
 }
-private fun __kffiJvmStructFields183_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields84_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("layout", JvmDowncallEngine.FieldKind.POINTER, 24L),
     JvmDowncallEngine.StructField("WGPUComputeState", JvmDowncallEngine.FieldKind.STRUCT, 32L),
 )
-private fun __kffiJvmRegisterStructLayout183() {
+private fun __kffiJvmRegisterStructLayout84() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUComputePipelineDescriptor",
         80L, 8L,
-        __kffiJvmStructFields183_0(),
+        __kffiJvmStructFields84_0(),
     )
 }
-private fun __kffiJvmStructFields184_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-)
-private fun __kffiJvmRegisterStructLayout184() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUDawnFormatCapabilities",
-        8L, 8L,
-        __kffiJvmStructFields184_0(),
-    )
-}
-private fun __kffiJvmStructFields185_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields85_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("requiredFeatureCount", JvmDowncallEngine.FieldKind.UINT64, 24L),
@@ -17526,14 +9460,14 @@ private fun __kffiJvmStructFields185_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("WGPUDeviceLostCallbackInfo", JvmDowncallEngine.FieldKind.STRUCT, 72L),
     JvmDowncallEngine.StructField("WGPUUncapturedErrorCallbackInfo", JvmDowncallEngine.FieldKind.STRUCT, 112L),
 )
-private fun __kffiJvmRegisterStructLayout185() {
+private fun __kffiJvmRegisterStructLayout85() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUDeviceDescriptor",
         144L, 8L,
-        __kffiJvmStructFields185_0(),
+        __kffiJvmStructFields85_0(),
     )
 }
-private fun __kffiJvmStructFields186_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields86_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("bindGroupLayoutCount", JvmDowncallEngine.FieldKind.UINT64, 24L),
@@ -17541,67 +9475,14 @@ private fun __kffiJvmStructFields186_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("immediateSize", JvmDowncallEngine.FieldKind.UINT32, 40L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
 )
-private fun __kffiJvmRegisterStructLayout186() {
+private fun __kffiJvmRegisterStructLayout86() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUPipelineLayoutDescriptor",
         48L, 8L,
-        __kffiJvmStructFields186_0(),
+        __kffiJvmStructFields86_0(),
     )
 }
-private fun __kffiJvmStructFields187_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("WGPUChainedStruct", JvmDowncallEngine.FieldKind.STRUCT, 0L),
-    JvmDowncallEngine.StructField("totalPixelLocalStorageSize", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("storageAttachmentCount", JvmDowncallEngine.FieldKind.UINT64, 24L),
-    JvmDowncallEngine.StructField("storageAttachments", JvmDowncallEngine.FieldKind.POINTER, 32L),
-)
-private fun __kffiJvmRegisterStructLayout187() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPURenderPassPixelLocalStorage",
-        40L, 8L,
-        __kffiJvmStructFields187_0(),
-    )
-}
-private fun __kffiJvmStructFields188_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
-)
-private fun __kffiJvmRegisterStructLayout188() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryDescriptor",
-        24L, 8L,
-        __kffiJvmStructFields188_0(),
-    )
-}
-private fun __kffiJvmStructFields189_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("initialized", JvmDowncallEngine.FieldKind.UINT32, 8L),
-    JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
-    JvmDowncallEngine.StructField("fenceCount", JvmDowncallEngine.FieldKind.UINT64, 16L),
-    JvmDowncallEngine.StructField("fences", JvmDowncallEngine.FieldKind.POINTER, 24L),
-    JvmDowncallEngine.StructField("signaledValueCount", JvmDowncallEngine.FieldKind.UINT64, 32L),
-    JvmDowncallEngine.StructField("signaledValues", JvmDowncallEngine.FieldKind.POINTER, 40L),
-)
-private fun __kffiJvmRegisterStructLayout189() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryEndAccessState",
-        48L, 8L,
-        __kffiJvmStructFields189_0(),
-    )
-}
-private fun __kffiJvmStructFields190_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
-    JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
-    JvmDowncallEngine.StructField("usage", JvmDowncallEngine.FieldKind.UINT64, 8L),
-    JvmDowncallEngine.StructField("WGPUExtent3D", JvmDowncallEngine.FieldKind.STRUCT, 16L),
-    JvmDowncallEngine.StructField("format", JvmDowncallEngine.FieldKind.UINT32, 28L),
-)
-private fun __kffiJvmRegisterStructLayout190() {
-    JvmDowncallEngine.registerStructLayout(
-        "WGPUSharedTextureMemoryProperties",
-        32L, 8L,
-        __kffiJvmStructFields190_0(),
-    )
-}
-private fun __kffiJvmStructFields191_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields87_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("format", JvmDowncallEngine.FieldKind.UINT32, 24L),
@@ -17614,14 +9495,14 @@ private fun __kffiJvmStructFields191_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 4L),
     JvmDowncallEngine.StructField("usage", JvmDowncallEngine.FieldKind.UINT64, 56L),
 )
-private fun __kffiJvmRegisterStructLayout191() {
+private fun __kffiJvmRegisterStructLayout87() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUTextureViewDescriptor",
         64L, 8L,
-        __kffiJvmStructFields191_0(),
+        __kffiJvmStructFields87_0(),
     )
 }
-private fun __kffiJvmStructFields192_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields88_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("module", JvmDowncallEngine.FieldKind.POINTER, 8L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 16L),
@@ -17630,14 +9511,14 @@ private fun __kffiJvmStructFields192_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("bufferCount", JvmDowncallEngine.FieldKind.UINT64, 48L),
     JvmDowncallEngine.StructField("buffers", JvmDowncallEngine.FieldKind.POINTER, 56L),
 )
-private fun __kffiJvmRegisterStructLayout192() {
+private fun __kffiJvmRegisterStructLayout88() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUVertexState",
         64L, 8L,
-        __kffiJvmStructFields192_0(),
+        __kffiJvmStructFields88_0(),
     )
 }
-private fun __kffiJvmStructFields193_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields89_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("module", JvmDowncallEngine.FieldKind.POINTER, 8L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 16L),
@@ -17646,14 +9527,14 @@ private fun __kffiJvmStructFields193_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("targetCount", JvmDowncallEngine.FieldKind.UINT64, 48L),
     JvmDowncallEngine.StructField("targets", JvmDowncallEngine.FieldKind.POINTER, 56L),
 )
-private fun __kffiJvmRegisterStructLayout193() {
+private fun __kffiJvmRegisterStructLayout89() {
     JvmDowncallEngine.registerStructLayout(
         "WGPUFragmentState",
         64L, 8L,
-        __kffiJvmStructFields193_0(),
+        __kffiJvmStructFields89_0(),
     )
 }
-private fun __kffiJvmStructFields194_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields90_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("colorAttachmentCount", JvmDowncallEngine.FieldKind.UINT64, 24L),
@@ -17662,14 +9543,14 @@ private fun __kffiJvmStructFields194_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("occlusionQuerySet", JvmDowncallEngine.FieldKind.POINTER, 48L),
     JvmDowncallEngine.StructField("timestampWrites", JvmDowncallEngine.FieldKind.POINTER, 56L),
 )
-private fun __kffiJvmRegisterStructLayout194() {
+private fun __kffiJvmRegisterStructLayout90() {
     JvmDowncallEngine.registerStructLayout(
         "WGPURenderPassDescriptor",
         64L, 8L,
-        __kffiJvmStructFields194_0(),
+        __kffiJvmStructFields90_0(),
     )
 }
-private fun __kffiJvmStructFields195_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
+private fun __kffiJvmStructFields91_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("nextInChain", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("WGPUStringView", JvmDowncallEngine.FieldKind.STRUCT, 8L),
     JvmDowncallEngine.StructField("layout", JvmDowncallEngine.FieldKind.POINTER, 24L),
@@ -17679,11 +9560,11 @@ private fun __kffiJvmStructFields195_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("WGPUMultisampleState", JvmDowncallEngine.FieldKind.STRUCT, 136L),
     JvmDowncallEngine.StructField("fragment", JvmDowncallEngine.FieldKind.POINTER, 160L),
 )
-private fun __kffiJvmRegisterStructLayout195() {
+private fun __kffiJvmRegisterStructLayout91() {
     JvmDowncallEngine.registerStructLayout(
         "WGPURenderPipelineDescriptor",
         168L, 8L,
-        __kffiJvmStructFields195_0(),
+        __kffiJvmStructFields91_0(),
     )
 }
 private val __kffiJvmStructLayouts: Unit = run {
@@ -17779,109 +9660,5 @@ private val __kffiJvmStructLayouts: Unit = run {
     __kffiJvmRegisterStructLayout89()
     __kffiJvmRegisterStructLayout90()
     __kffiJvmRegisterStructLayout91()
-    __kffiJvmRegisterStructLayout92()
-    __kffiJvmRegisterStructLayout93()
-    __kffiJvmRegisterStructLayout94()
-    __kffiJvmRegisterStructLayout95()
-    __kffiJvmRegisterStructLayout96()
-    __kffiJvmRegisterStructLayout97()
-    __kffiJvmRegisterStructLayout98()
-    __kffiJvmRegisterStructLayout99()
-    __kffiJvmRegisterStructLayout100()
-    __kffiJvmRegisterStructLayout101()
-    __kffiJvmRegisterStructLayout102()
-    __kffiJvmRegisterStructLayout103()
-    __kffiJvmRegisterStructLayout104()
-    __kffiJvmRegisterStructLayout105()
-    __kffiJvmRegisterStructLayout106()
-    __kffiJvmRegisterStructLayout107()
-    __kffiJvmRegisterStructLayout108()
-    __kffiJvmRegisterStructLayout109()
-    __kffiJvmRegisterStructLayout110()
-    __kffiJvmRegisterStructLayout111()
-    __kffiJvmRegisterStructLayout112()
-    __kffiJvmRegisterStructLayout113()
-    __kffiJvmRegisterStructLayout114()
-    __kffiJvmRegisterStructLayout115()
-    __kffiJvmRegisterStructLayout116()
-    __kffiJvmRegisterStructLayout117()
-    __kffiJvmRegisterStructLayout118()
-    __kffiJvmRegisterStructLayout119()
-    __kffiJvmRegisterStructLayout120()
-    __kffiJvmRegisterStructLayout121()
-    __kffiJvmRegisterStructLayout122()
-    __kffiJvmRegisterStructLayout123()
-    __kffiJvmRegisterStructLayout124()
-    __kffiJvmRegisterStructLayout125()
-    __kffiJvmRegisterStructLayout126()
-    __kffiJvmRegisterStructLayout127()
-    __kffiJvmRegisterStructLayout128()
-    __kffiJvmRegisterStructLayout129()
-    __kffiJvmRegisterStructLayout130()
-    __kffiJvmRegisterStructLayout131()
-    __kffiJvmRegisterStructLayout132()
-    __kffiJvmRegisterStructLayout133()
-    __kffiJvmRegisterStructLayout134()
-    __kffiJvmRegisterStructLayout135()
-    __kffiJvmRegisterStructLayout136()
-    __kffiJvmRegisterStructLayout137()
-    __kffiJvmRegisterStructLayout138()
-    __kffiJvmRegisterStructLayout139()
-    __kffiJvmRegisterStructLayout140()
-    __kffiJvmRegisterStructLayout141()
-    __kffiJvmRegisterStructLayout142()
-    __kffiJvmRegisterStructLayout143()
-    __kffiJvmRegisterStructLayout144()
-    __kffiJvmRegisterStructLayout145()
-    __kffiJvmRegisterStructLayout146()
-    __kffiJvmRegisterStructLayout147()
-    __kffiJvmRegisterStructLayout148()
-    __kffiJvmRegisterStructLayout149()
-    __kffiJvmRegisterStructLayout150()
-    __kffiJvmRegisterStructLayout151()
-    __kffiJvmRegisterStructLayout152()
-    __kffiJvmRegisterStructLayout153()
-    __kffiJvmRegisterStructLayout154()
-    __kffiJvmRegisterStructLayout155()
-    __kffiJvmRegisterStructLayout156()
-    __kffiJvmRegisterStructLayout157()
-    __kffiJvmRegisterStructLayout158()
-    __kffiJvmRegisterStructLayout159()
-    __kffiJvmRegisterStructLayout160()
-    __kffiJvmRegisterStructLayout161()
-    __kffiJvmRegisterStructLayout162()
-    __kffiJvmRegisterStructLayout163()
-    __kffiJvmRegisterStructLayout164()
-    __kffiJvmRegisterStructLayout165()
-    __kffiJvmRegisterStructLayout166()
-    __kffiJvmRegisterStructLayout167()
-    __kffiJvmRegisterStructLayout168()
-    __kffiJvmRegisterStructLayout169()
-    __kffiJvmRegisterStructLayout170()
-    __kffiJvmRegisterStructLayout171()
-    __kffiJvmRegisterStructLayout172()
-    __kffiJvmRegisterStructLayout173()
-    __kffiJvmRegisterStructLayout174()
-    __kffiJvmRegisterStructLayout175()
-    __kffiJvmRegisterStructLayout176()
-    __kffiJvmRegisterStructLayout177()
-    __kffiJvmRegisterStructLayout178()
-    __kffiJvmRegisterStructLayout179()
-    __kffiJvmRegisterStructLayout180()
-    __kffiJvmRegisterStructLayout181()
-    __kffiJvmRegisterStructLayout182()
-    __kffiJvmRegisterStructLayout183()
-    __kffiJvmRegisterStructLayout184()
-    __kffiJvmRegisterStructLayout185()
-    __kffiJvmRegisterStructLayout186()
-    __kffiJvmRegisterStructLayout187()
-    __kffiJvmRegisterStructLayout188()
-    __kffiJvmRegisterStructLayout189()
-    __kffiJvmRegisterStructLayout190()
-    __kffiJvmRegisterStructLayout191()
-    __kffiJvmRegisterStructLayout192()
-    __kffiJvmRegisterStructLayout193()
-    __kffiJvmRegisterStructLayout194()
-    __kffiJvmRegisterStructLayout195()
 }
 

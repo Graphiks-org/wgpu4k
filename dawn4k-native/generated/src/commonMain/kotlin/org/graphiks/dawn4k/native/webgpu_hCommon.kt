@@ -36,14 +36,6 @@ const val WGPUColorWriteMask_Blue : WGPUColorWriteMask = 4uL
 const val WGPUColorWriteMask_Alpha : WGPUColorWriteMask = 8uL
 const val WGPUColorWriteMask_All : WGPUColorWriteMask = 15uL
 
-typealias WGPUHeapProperty = ULong
-const val WGPUHeapProperty_None : WGPUHeapProperty = 0uL
-const val WGPUHeapProperty_DeviceLocal : WGPUHeapProperty = 1uL
-const val WGPUHeapProperty_HostVisible : WGPUHeapProperty = 2uL
-const val WGPUHeapProperty_HostCoherent : WGPUHeapProperty = 4uL
-const val WGPUHeapProperty_HostUncached : WGPUHeapProperty = 8uL
-const val WGPUHeapProperty_HostCached : WGPUHeapProperty = 16uL
-
 typealias WGPUMapMode = ULong
 const val WGPUMapMode_None : WGPUMapMode = 0uL
 const val WGPUMapMode_Read : WGPUMapMode = 1uL
@@ -112,21 +104,11 @@ expect value class WGPURenderPassEncoder(val handler: NativeAddress)
 
 expect value class WGPURenderPipeline(val handler: NativeAddress)
 
-expect value class WGPUResourceTable(val handler: NativeAddress)
-
 expect value class WGPUSampler(val handler: NativeAddress)
 
 expect value class WGPUShaderModule(val handler: NativeAddress)
 
-expect value class WGPUSharedBufferMemory(val handler: NativeAddress)
-
-expect value class WGPUSharedFence(val handler: NativeAddress)
-
-expect value class WGPUSharedTextureMemory(val handler: NativeAddress)
-
 expect value class WGPUSurface(val handler: NativeAddress)
-
-expect value class WGPUTexelBufferView(val handler: NativeAddress)
 
 expect value class WGPUTexture(val handler: NativeAddress)
 
@@ -140,66 +122,203 @@ const val WGPUAdapterType_Unknown : WGPUAdapterType = 4u
 const val WGPUAdapterType_Force32 : WGPUAdapterType = 2147483647u
 
 typealias WGPUAddressMode = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUAddressMode_Undefined : WGPUAddressMode = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUAddressMode_ClampToEdge : WGPUAddressMode = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUAddressMode_Repeat : WGPUAddressMode = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUAddressMode_MirrorRepeat : WGPUAddressMode = 3u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUAddressMode_Force32 : WGPUAddressMode = 2147483647u
 
-typealias WGPUAlphaMode = UInt
-const val WGPUAlphaMode_Opaque : WGPUAlphaMode = 1u
-const val WGPUAlphaMode_Premultiplied : WGPUAlphaMode = 2u
-const val WGPUAlphaMode_Unpremultiplied : WGPUAlphaMode = 3u
-const val WGPUAlphaMode_Force32 : WGPUAlphaMode = 2147483647u
-
 typealias WGPUBackendType = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBackendType_Undefined : WGPUBackendType = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBackendType_Null : WGPUBackendType = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBackendType_WebGPU : WGPUBackendType = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBackendType_D3D11 : WGPUBackendType = 3u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBackendType_D3D12 : WGPUBackendType = 4u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBackendType_Metal : WGPUBackendType = 5u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBackendType_Vulkan : WGPUBackendType = 6u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBackendType_OpenGL : WGPUBackendType = 7u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBackendType_OpenGLES : WGPUBackendType = 8u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBackendType_Force32 : WGPUBackendType = 2147483647u
 
 typealias WGPUBlendFactor = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_Undefined : WGPUBlendFactor = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_Zero : WGPUBlendFactor = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_One : WGPUBlendFactor = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_Src : WGPUBlendFactor = 3u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_OneMinusSrc : WGPUBlendFactor = 4u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_SrcAlpha : WGPUBlendFactor = 5u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_OneMinusSrcAlpha : WGPUBlendFactor = 6u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_Dst : WGPUBlendFactor = 7u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_OneMinusDst : WGPUBlendFactor = 8u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_DstAlpha : WGPUBlendFactor = 9u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_OneMinusDstAlpha : WGPUBlendFactor = 10u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_SrcAlphaSaturated : WGPUBlendFactor = 11u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_Constant : WGPUBlendFactor = 12u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_OneMinusConstant : WGPUBlendFactor = 13u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_Src1 : WGPUBlendFactor = 14u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_OneMinusSrc1 : WGPUBlendFactor = 15u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_Src1Alpha : WGPUBlendFactor = 16u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_OneMinusSrc1Alpha : WGPUBlendFactor = 17u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendFactor_Force32 : WGPUBlendFactor = 2147483647u
 
 typealias WGPUBlendOperation = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendOperation_Undefined : WGPUBlendOperation = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendOperation_Add : WGPUBlendOperation = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendOperation_Subtract : WGPUBlendOperation = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendOperation_ReverseSubtract : WGPUBlendOperation = 3u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendOperation_Min : WGPUBlendOperation = 4u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendOperation_Max : WGPUBlendOperation = 5u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBlendOperation_Force32 : WGPUBlendOperation = 2147483647u
 
 typealias WGPUBufferBindingType = UInt
+/**
+ * `0`. Indicates that this @ref WGPUBufferBindingLayout member of
+ * its parent @ref WGPUBindGroupLayoutEntry is not used.
+ * (See also @ref SentinelValues.)
+ */
 const val WGPUBufferBindingType_BindingNotUsed : WGPUBufferBindingType = 0u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBufferBindingType_Undefined : WGPUBufferBindingType = 1u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBufferBindingType_Uniform : WGPUBufferBindingType = 2u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBufferBindingType_Storage : WGPUBufferBindingType = 3u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBufferBindingType_ReadOnlyStorage : WGPUBufferBindingType = 4u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUBufferBindingType_Force32 : WGPUBufferBindingType = 2147483647u
 
 typealias WGPUBufferMapState = UInt
@@ -209,62 +328,90 @@ const val WGPUBufferMapState_Mapped : WGPUBufferMapState = 3u
 const val WGPUBufferMapState_Force32 : WGPUBufferMapState = 2147483647u
 
 typealias WGPUCallbackMode = UInt
+/**
+ * Callbacks created with `WGPUCallbackMode_WaitAnyOnly`:
+ * - fire when the asynchronous operation's future is passed to a call to @ref wgpuInstanceWaitAny
+ * AND the operation has already completed or it completes inside the call to @ref wgpuInstanceWaitAny.
+ */
 const val WGPUCallbackMode_WaitAnyOnly : WGPUCallbackMode = 1u
+/**
+ * Callbacks created with `WGPUCallbackMode_AllowProcessEvents`:
+ * - fire for the same reasons as callbacks created with `WGPUCallbackMode_WaitAnyOnly`
+ * - fire inside a call to @ref wgpuInstanceProcessEvents if the asynchronous operation is complete.
+ */
 const val WGPUCallbackMode_AllowProcessEvents : WGPUCallbackMode = 2u
+/**
+ * Callbacks created with `WGPUCallbackMode_AllowSpontaneous`:
+ * - fire for the same reasons as callbacks created with `WGPUCallbackMode_AllowProcessEvents`
+ * - **may** fire spontaneously on an arbitrary or application thread, when the WebGPU implementations discovers that the asynchronous operation is complete.
+ *
+ * Implementations _should_ fire spontaneous callbacks as soon as possible.
+ *
+ * @note Because spontaneous callbacks may fire at an arbitrary time on an arbitrary thread, applications should take extra care when acquiring locks or mutating state inside the callback. It undefined behavior to re-entrantly call into the webgpu.h API if the callback fires while inside the callstack of another webgpu.h function that is not `wgpuInstanceWaitAny` or `wgpuInstanceProcessEvents`.
+ */
 const val WGPUCallbackMode_AllowSpontaneous : WGPUCallbackMode = 3u
+/**
+ * Callbacks created with `WGPUCallbackMode_AllowSpontaneous`:
+ * - fire for the same reasons as callbacks created with `WGPUCallbackMode_AllowProcessEvents`
+ * - **may** fire spontaneously on an arbitrary or application thread, when the WebGPU implementations discovers that the asynchronous operation is complete.
+ *
+ * Implementations _should_ fire spontaneous callbacks as soon as possible.
+ *
+ * @note Because spontaneous callbacks may fire at an arbitrary time on an arbitrary thread, applications should take extra care when acquiring locks or mutating state inside the callback. It undefined behavior to re-entrantly call into the webgpu.h API if the callback fires while inside the callstack of another webgpu.h function that is not `wgpuInstanceWaitAny` or `wgpuInstanceProcessEvents`.
+ */
 const val WGPUCallbackMode_Force32 : WGPUCallbackMode = 2147483647u
 
-typealias WGPUCallbackStatus = UInt
-const val WGPUCallbackStatus_Success : WGPUCallbackStatus = 1u
-const val WGPUCallbackStatus_Error : WGPUCallbackStatus = 2u
-const val WGPUCallbackStatus_Force32 : WGPUCallbackStatus = 2147483647u
-
-typealias WGPUColorSpacePrimariesDawn = UInt
-const val WGPUColorSpacePrimariesDawn_SRGB : WGPUColorSpacePrimariesDawn = 1u
-const val WGPUColorSpacePrimariesDawn_Rec709 : WGPUColorSpacePrimariesDawn = 1u
-const val WGPUColorSpacePrimariesDawn_Rec601 : WGPUColorSpacePrimariesDawn = 2u
-const val WGPUColorSpacePrimariesDawn_Rec2020 : WGPUColorSpacePrimariesDawn = 3u
-const val WGPUColorSpacePrimariesDawn_DisplayP3 : WGPUColorSpacePrimariesDawn = 4u
-const val WGPUColorSpacePrimariesDawn_Force32 : WGPUColorSpacePrimariesDawn = 2147483647u
-
-typealias WGPUColorSpaceTransferDawn = UInt
-const val WGPUColorSpaceTransferDawn_Identity : WGPUColorSpaceTransferDawn = 1u
-const val WGPUColorSpaceTransferDawn_SRGB : WGPUColorSpaceTransferDawn = 2u
-const val WGPUColorSpaceTransferDawn_DisplayP3 : WGPUColorSpaceTransferDawn = 3u
-const val WGPUColorSpaceTransferDawn_SMPTE_170M : WGPUColorSpaceTransferDawn = 4u
-const val WGPUColorSpaceTransferDawn_HLG : WGPUColorSpaceTransferDawn = 5u
-const val WGPUColorSpaceTransferDawn_PQ : WGPUColorSpaceTransferDawn = 6u
-const val WGPUColorSpaceTransferDawn_BT_1886 : WGPUColorSpaceTransferDawn = 7u
-const val WGPUColorSpaceTransferDawn_Force32 : WGPUColorSpaceTransferDawn = 2147483647u
-
-typealias WGPUColorSpaceYCbCrMatrixDawn = UInt
-const val WGPUColorSpaceYCbCrMatrixDawn_Identity : WGPUColorSpaceYCbCrMatrixDawn = 1u
-const val WGPUColorSpaceYCbCrMatrixDawn_Rec601 : WGPUColorSpaceYCbCrMatrixDawn = 2u
-const val WGPUColorSpaceYCbCrMatrixDawn_Rec709 : WGPUColorSpaceYCbCrMatrixDawn = 3u
-const val WGPUColorSpaceYCbCrMatrixDawn_Rec2020 : WGPUColorSpaceYCbCrMatrixDawn = 4u
-const val WGPUColorSpaceYCbCrMatrixDawn_Force32 : WGPUColorSpaceYCbCrMatrixDawn = 2147483647u
-
-typealias WGPUColorSpaceYCbCrRangeDawn = UInt
-const val WGPUColorSpaceYCbCrRangeDawn_Identity : WGPUColorSpaceYCbCrRangeDawn = 1u
-const val WGPUColorSpaceYCbCrRangeDawn_Narrow : WGPUColorSpaceYCbCrRangeDawn = 2u
-const val WGPUColorSpaceYCbCrRangeDawn_Full : WGPUColorSpaceYCbCrRangeDawn = 3u
-const val WGPUColorSpaceYCbCrRangeDawn_Force32 : WGPUColorSpaceYCbCrRangeDawn = 2147483647u
-
 typealias WGPUCompareFunction = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCompareFunction_Undefined : WGPUCompareFunction = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCompareFunction_Never : WGPUCompareFunction = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCompareFunction_Less : WGPUCompareFunction = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCompareFunction_Equal : WGPUCompareFunction = 3u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCompareFunction_LessEqual : WGPUCompareFunction = 4u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCompareFunction_Greater : WGPUCompareFunction = 5u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCompareFunction_NotEqual : WGPUCompareFunction = 6u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCompareFunction_GreaterEqual : WGPUCompareFunction = 7u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCompareFunction_Always : WGPUCompareFunction = 8u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCompareFunction_Force32 : WGPUCompareFunction = 2147483647u
 
 typealias WGPUCompilationInfoRequestStatus = UInt
 const val WGPUCompilationInfoRequestStatus_Success : WGPUCompilationInfoRequestStatus = 1u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUCompilationInfoRequestStatus_CallbackCancelled : WGPUCompilationInfoRequestStatus = 2u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUCompilationInfoRequestStatus_Force32 : WGPUCompilationInfoRequestStatus = 2147483647u
 
 typealias WGPUCompilationMessageType = UInt
@@ -274,42 +421,120 @@ const val WGPUCompilationMessageType_Info : WGPUCompilationMessageType = 3u
 const val WGPUCompilationMessageType_Force32 : WGPUCompilationMessageType = 2147483647u
 
 typealias WGPUComponentSwizzle = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUComponentSwizzle_Undefined : WGPUComponentSwizzle = 0u
+/**
+ * Force its value to 0.
+ */
 const val WGPUComponentSwizzle_Zero : WGPUComponentSwizzle = 1u
+/**
+ * Force its value to 1.
+ */
 const val WGPUComponentSwizzle_One : WGPUComponentSwizzle = 2u
+/**
+ * Take its value from the red channel of the texture.
+ */
 const val WGPUComponentSwizzle_R : WGPUComponentSwizzle = 3u
+/**
+ * Take its value from the green channel of the texture.
+ */
 const val WGPUComponentSwizzle_G : WGPUComponentSwizzle = 4u
+/**
+ * Take its value from the blue channel of the texture.
+ */
 const val WGPUComponentSwizzle_B : WGPUComponentSwizzle = 5u
+/**
+ * Take its value from the alpha channel of the texture.
+ */
 const val WGPUComponentSwizzle_A : WGPUComponentSwizzle = 6u
+/**
+ * Take its value from the alpha channel of the texture.
+ */
 const val WGPUComponentSwizzle_Force32 : WGPUComponentSwizzle = 2147483647u
 
 typealias WGPUCompositeAlphaMode = UInt
+/**
+ * `0`. Lets the WebGPU implementation choose the best mode (supported, and with the best performance) between @ref WGPUCompositeAlphaMode_Opaque or @ref WGPUCompositeAlphaMode_Inherit.
+ */
 const val WGPUCompositeAlphaMode_Auto : WGPUCompositeAlphaMode = 0u
+/**
+ * The alpha component of the image is ignored and teated as if it is always 1.0.
+ */
 const val WGPUCompositeAlphaMode_Opaque : WGPUCompositeAlphaMode = 1u
+/**
+ * The alpha component is respected and non-alpha components are assumed to be already multiplied with the alpha component. For example, (0.5, 0, 0, 0.5) is semi-transparent bright red.
+ */
 const val WGPUCompositeAlphaMode_Premultiplied : WGPUCompositeAlphaMode = 2u
+/**
+ * The alpha component is respected and non-alpha components are assumed to NOT be already multiplied with the alpha component. For example, (1.0, 0, 0, 0.5) is semi-transparent bright red.
+ */
 const val WGPUCompositeAlphaMode_Unpremultiplied : WGPUCompositeAlphaMode = 3u
+/**
+ * The handling of the alpha component is unknown to WebGPU and should be handled by the application using system-specific APIs. This mode may be unavailable (for example on Wasm).
+ */
 const val WGPUCompositeAlphaMode_Inherit : WGPUCompositeAlphaMode = 4u
+/**
+ * The handling of the alpha component is unknown to WebGPU and should be handled by the application using system-specific APIs. This mode may be unavailable (for example on Wasm).
+ */
 const val WGPUCompositeAlphaMode_Force32 : WGPUCompositeAlphaMode = 2147483647u
 
 typealias WGPUCreatePipelineAsyncStatus = UInt
 const val WGPUCreatePipelineAsyncStatus_Success : WGPUCreatePipelineAsyncStatus = 1u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUCreatePipelineAsyncStatus_CallbackCancelled : WGPUCreatePipelineAsyncStatus = 2u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUCreatePipelineAsyncStatus_ValidationError : WGPUCreatePipelineAsyncStatus = 3u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUCreatePipelineAsyncStatus_InternalError : WGPUCreatePipelineAsyncStatus = 4u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUCreatePipelineAsyncStatus_Force32 : WGPUCreatePipelineAsyncStatus = 2147483647u
 
 typealias WGPUCullMode = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCullMode_Undefined : WGPUCullMode = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCullMode_None : WGPUCullMode = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCullMode_Front : WGPUCullMode = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCullMode_Back : WGPUCullMode = 3u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUCullMode_Force32 : WGPUCullMode = 2147483647u
 
 typealias WGPUDeviceLostReason = UInt
 const val WGPUDeviceLostReason_Unknown : WGPUDeviceLostReason = 1u
 const val WGPUDeviceLostReason_Destroyed : WGPUDeviceLostReason = 2u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUDeviceLostReason_CallbackCancelled : WGPUDeviceLostReason = 3u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUDeviceLostReason_FailedCreation : WGPUDeviceLostReason = 4u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUDeviceLostReason_Force32 : WGPUDeviceLostReason = 2147483647u
 
 typealias WGPUErrorFilter = UInt
@@ -326,17 +551,22 @@ const val WGPUErrorType_Internal : WGPUErrorType = 4u
 const val WGPUErrorType_Unknown : WGPUErrorType = 5u
 const val WGPUErrorType_Force32 : WGPUErrorType = 2147483647u
 
-typealias WGPUExternalTextureRotation = UInt
-const val WGPUExternalTextureRotation_Rotate0Degrees : WGPUExternalTextureRotation = 1u
-const val WGPUExternalTextureRotation_Rotate90Degrees : WGPUExternalTextureRotation = 2u
-const val WGPUExternalTextureRotation_Rotate180Degrees : WGPUExternalTextureRotation = 3u
-const val WGPUExternalTextureRotation_Rotate270Degrees : WGPUExternalTextureRotation = 4u
-const val WGPUExternalTextureRotation_Force32 : WGPUExternalTextureRotation = 2147483647u
-
 typealias WGPUFeatureLevel = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUFeatureLevel_Undefined : WGPUFeatureLevel = 0u
+/**
+ * "Compatibility" profile which can be supported on OpenGL ES 3.1 and D3D11.
+ */
 const val WGPUFeatureLevel_Compatibility : WGPUFeatureLevel = 1u
+/**
+ * "Core" profile which can be supported on Vulkan/Metal/D3D12 (at least).
+ */
 const val WGPUFeatureLevel_Core : WGPUFeatureLevel = 2u
+/**
+ * "Core" profile which can be supported on Vulkan/Metal/D3D12 (at least).
+ */
 const val WGPUFeatureLevel_Force32 : WGPUFeatureLevel = 2147483647u
 
 typealias WGPUFeatureName = UInt
@@ -364,167 +594,263 @@ const val WGPUFeatureName_PrimitiveIndex : WGPUFeatureName = 21u
 const val WGPUFeatureName_TextureComponentSwizzle : WGPUFeatureName = 22u
 const val WGPUFeatureName_SubgroupSizeControl : WGPUFeatureName = 23u
 const val WGPUFeatureName_TextureCompressionUnaligned : WGPUFeatureName = 24u
-const val WGPUFeatureName_DawnInternalUsages : WGPUFeatureName = 327680u
-const val WGPUFeatureName_DawnMultiPlanarFormats : WGPUFeatureName = 327681u
-const val WGPUFeatureName_DawnNative : WGPUFeatureName = 327682u
-const val WGPUFeatureName_ChromiumExperimentalTimestampQueryInsidePasses : WGPUFeatureName = 327683u
-const val WGPUFeatureName_ImplicitDeviceSynchronization : WGPUFeatureName = 327684u
-const val WGPUFeatureName_TransientAttachments : WGPUFeatureName = 327686u
-const val WGPUFeatureName_MSAARenderToSingleSampled : WGPUFeatureName = 327687u
-const val WGPUFeatureName_D3D11MultithreadProtected : WGPUFeatureName = 327688u
-const val WGPUFeatureName_ANGLETextureSharing : WGPUFeatureName = 327689u
-const val WGPUFeatureName_PixelLocalStorageCoherent : WGPUFeatureName = 327690u
-const val WGPUFeatureName_PixelLocalStorageNonCoherent : WGPUFeatureName = 327691u
-const val WGPUFeatureName_Unorm16TextureFormats : WGPUFeatureName = 327692u
-const val WGPUFeatureName_MultiPlanarFormatExtendedUsages : WGPUFeatureName = 327693u
-const val WGPUFeatureName_MultiPlanarFormatP010 : WGPUFeatureName = 327694u
-const val WGPUFeatureName_HostMappedPointer : WGPUFeatureName = 327695u
-const val WGPUFeatureName_MultiPlanarRenderTargets : WGPUFeatureName = 327696u
-const val WGPUFeatureName_MultiPlanarFormatNv12a : WGPUFeatureName = 327697u
-const val WGPUFeatureName_FramebufferFetch : WGPUFeatureName = 327698u
-const val WGPUFeatureName_BufferMapExtendedUsages : WGPUFeatureName = 327699u
-const val WGPUFeatureName_AdapterPropertiesMemoryHeaps : WGPUFeatureName = 327700u
-const val WGPUFeatureName_AdapterPropertiesD3D : WGPUFeatureName = 327701u
-const val WGPUFeatureName_AdapterPropertiesVk : WGPUFeatureName = 327702u
-const val WGPUFeatureName_DawnFormatCapabilities : WGPUFeatureName = 327703u
-const val WGPUFeatureName_DawnDrmFormatCapabilities : WGPUFeatureName = 327704u
-const val WGPUFeatureName_MultiPlanarFormatNv16 : WGPUFeatureName = 327705u
-const val WGPUFeatureName_MultiPlanarFormatNv24 : WGPUFeatureName = 327706u
-const val WGPUFeatureName_MultiPlanarFormatP210 : WGPUFeatureName = 327707u
-const val WGPUFeatureName_MultiPlanarFormatP410 : WGPUFeatureName = 327708u
-const val WGPUFeatureName_SharedTextureMemoryVkDedicatedAllocation : WGPUFeatureName = 327709u
-const val WGPUFeatureName_SharedTextureMemoryAHardwareBuffer : WGPUFeatureName = 327710u
-const val WGPUFeatureName_SharedTextureMemoryDmaBuf : WGPUFeatureName = 327711u
-const val WGPUFeatureName_SharedTextureMemoryOpaqueFD : WGPUFeatureName = 327712u
-const val WGPUFeatureName_SharedTextureMemoryZirconHandle : WGPUFeatureName = 327713u
-const val WGPUFeatureName_SharedTextureMemoryDXGISharedHandle : WGPUFeatureName = 327714u
-const val WGPUFeatureName_SharedTextureMemoryD3D11Texture2D : WGPUFeatureName = 327715u
-const val WGPUFeatureName_SharedTextureMemoryIOSurface : WGPUFeatureName = 327716u
-const val WGPUFeatureName_SharedTextureMemoryEGLImage : WGPUFeatureName = 327717u
-const val WGPUFeatureName_SharedFenceVkSemaphoreOpaqueFD : WGPUFeatureName = 327718u
-const val WGPUFeatureName_SharedFenceSyncFD : WGPUFeatureName = 327719u
-const val WGPUFeatureName_SharedFenceVkSemaphoreZirconHandle : WGPUFeatureName = 327720u
-const val WGPUFeatureName_SharedFenceDXGISharedHandle : WGPUFeatureName = 327721u
-const val WGPUFeatureName_SharedFenceMTLSharedEvent : WGPUFeatureName = 327722u
-const val WGPUFeatureName_SharedBufferMemoryD3D12Resource : WGPUFeatureName = 327723u
-const val WGPUFeatureName_StaticSamplers : WGPUFeatureName = 327724u
-const val WGPUFeatureName_YCbCrVulkanSamplers : WGPUFeatureName = 327725u
-const val WGPUFeatureName_ShaderModuleCompilationOptions : WGPUFeatureName = 327726u
-const val WGPUFeatureName_DawnLoadResolveTexture : WGPUFeatureName = 327727u
-const val WGPUFeatureName_DawnPartialLoadResolveTexture : WGPUFeatureName = 327728u
-const val WGPUFeatureName_MultiDrawIndirect : WGPUFeatureName = 327729u
-const val WGPUFeatureName_DawnTexelCopyBufferRowAlignment : WGPUFeatureName = 327730u
-const val WGPUFeatureName_FlexibleTextureViews : WGPUFeatureName = 327731u
-const val WGPUFeatureName_ChromiumExperimentalSubgroupMatrix : WGPUFeatureName = 327732u
-const val WGPUFeatureName_SharedFenceEGLSync : WGPUFeatureName = 327733u
-const val WGPUFeatureName_DawnDeviceAllocatorControl : WGPUFeatureName = 327734u
-const val WGPUFeatureName_AdapterPropertiesWGPU : WGPUFeatureName = 327735u
-const val WGPUFeatureName_SharedBufferMemoryFromWindowsHandle : WGPUFeatureName = 327736u
-const val WGPUFeatureName_SharedTextureMemoryD3D12Resource : WGPUFeatureName = 327737u
-const val WGPUFeatureName_ChromiumExperimentalSamplingResourceTable : WGPUFeatureName = 327738u
-const val WGPUFeatureName_AtomicVec2uMinMax : WGPUFeatureName = 327739u
-const val WGPUFeatureName_Unorm16FormatsForExternalTexture : WGPUFeatureName = 327740u
-const val WGPUFeatureName_OpaqueYCbCrAndroidForExternalTexture : WGPUFeatureName = 327741u
-const val WGPUFeatureName_Unorm16Filterable : WGPUFeatureName = 327742u
-const val WGPUFeatureName_RenderPassRenderArea : WGPUFeatureName = 327743u
-const val WGPUFeatureName_AdapterPropertiesDrm : WGPUFeatureName = 327744u
-const val WGPUFeatureName_DawnAllowUndefinedLoadStoreOp : WGPUFeatureName = 327745u
-const val WGPUFeatureName_BufferMapWriteExtendedUsages : WGPUFeatureName = 327746u
-const val WGPUFeatureName_SharedBufferMemoryHostPointer : WGPUFeatureName = 327747u
+const val WGPUFeatureName_AtomicVec2uMinMax : WGPUFeatureName = 25u
 const val WGPUFeatureName_Force32 : WGPUFeatureName = 2147483647u
 
 typealias WGPUFilterMode = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUFilterMode_Undefined : WGPUFilterMode = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUFilterMode_Nearest : WGPUFilterMode = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUFilterMode_Linear : WGPUFilterMode = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUFilterMode_Force32 : WGPUFilterMode = 2147483647u
 
 typealias WGPUFrontFace = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUFrontFace_Undefined : WGPUFrontFace = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUFrontFace_CCW : WGPUFrontFace = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUFrontFace_CW : WGPUFrontFace = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUFrontFace_Force32 : WGPUFrontFace = 2147483647u
 
 typealias WGPUIndexFormat = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUIndexFormat_Undefined : WGPUIndexFormat = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUIndexFormat_Uint16 : WGPUIndexFormat = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUIndexFormat_Uint32 : WGPUIndexFormat = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUIndexFormat_Force32 : WGPUIndexFormat = 2147483647u
 
 typealias WGPUInstanceFeatureName = UInt
+/**
+ * Enable use of ::wgpuInstanceWaitAny with `timeoutNS > 0`.
+ */
 const val WGPUInstanceFeatureName_TimedWaitAny : WGPUInstanceFeatureName = 1u
+/**
+ * Enable passing SPIR-V shaders to @ref wgpuDeviceCreateShaderModule,
+ * via @ref WGPUShaderSourceSPIRV.
+ */
 const val WGPUInstanceFeatureName_ShaderSourceSPIRV : WGPUInstanceFeatureName = 2u
+/**
+ * Normally, a @ref WGPUAdapter can only create a single device. If this is
+ * available and enabled, then adapters won't immediately expire when they
+ * create a device, so can be reused to make multiple devices. They may
+ * still expire for other reasons.
+ */
 const val WGPUInstanceFeatureName_MultipleDevicesPerAdapter : WGPUInstanceFeatureName = 3u
+/**
+ * Normally, a @ref WGPUAdapter can only create a single device. If this is
+ * available and enabled, then adapters won't immediately expire when they
+ * create a device, so can be reused to make multiple devices. They may
+ * still expire for other reasons.
+ */
 const val WGPUInstanceFeatureName_Force32 : WGPUInstanceFeatureName = 2147483647u
 
 typealias WGPULoadOp = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPULoadOp_Undefined : WGPULoadOp = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPULoadOp_Load : WGPULoadOp = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPULoadOp_Clear : WGPULoadOp = 2u
-const val WGPULoadOp_ExpandResolveTexture : WGPULoadOp = 327683u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPULoadOp_Force32 : WGPULoadOp = 2147483647u
-
-typealias WGPULoggingType = UInt
-const val WGPULoggingType_Verbose : WGPULoggingType = 1u
-const val WGPULoggingType_Info : WGPULoggingType = 2u
-const val WGPULoggingType_Warning : WGPULoggingType = 3u
-const val WGPULoggingType_Error : WGPULoggingType = 4u
-const val WGPULoggingType_Force32 : WGPULoggingType = 2147483647u
 
 typealias WGPUMapAsyncStatus = UInt
 const val WGPUMapAsyncStatus_Success : WGPUMapAsyncStatus = 1u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUMapAsyncStatus_CallbackCancelled : WGPUMapAsyncStatus = 2u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUMapAsyncStatus_Error : WGPUMapAsyncStatus = 3u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUMapAsyncStatus_Aborted : WGPUMapAsyncStatus = 4u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUMapAsyncStatus_Force32 : WGPUMapAsyncStatus = 2147483647u
 
 typealias WGPUMipmapFilterMode = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUMipmapFilterMode_Undefined : WGPUMipmapFilterMode = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUMipmapFilterMode_Nearest : WGPUMipmapFilterMode = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUMipmapFilterMode_Linear : WGPUMipmapFilterMode = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUMipmapFilterMode_Force32 : WGPUMipmapFilterMode = 2147483647u
 
 typealias WGPUOptionalBool = UInt
+/**
+ * `0`.
+ */
 const val WGPUOptionalBool_False : WGPUOptionalBool = 0u
+/**
+ * `0`.
+ */
 const val WGPUOptionalBool_True : WGPUOptionalBool = 1u
+/**
+ * `0`.
+ */
 const val WGPUOptionalBool_Undefined : WGPUOptionalBool = 2u
+/**
+ * `0`.
+ */
 const val WGPUOptionalBool_Force32 : WGPUOptionalBool = 2147483647u
 
 typealias WGPUPopErrorScopeStatus = UInt
+/**
+ * The error scope stack was successfully popped and a result was reported.
+ */
 const val WGPUPopErrorScopeStatus_Success : WGPUPopErrorScopeStatus = 1u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUPopErrorScopeStatus_CallbackCancelled : WGPUPopErrorScopeStatus = 2u
+/**
+ * The error scope stack could not be popped, because it was empty.
+ */
 const val WGPUPopErrorScopeStatus_Error : WGPUPopErrorScopeStatus = 3u
+/**
+ * The error scope stack could not be popped, because it was empty.
+ */
 const val WGPUPopErrorScopeStatus_Force32 : WGPUPopErrorScopeStatus = 2147483647u
 
 typealias WGPUPowerPreference = UInt
+/**
+ * `0`. No preference. (See also @ref SentinelValues.)
+ */
 const val WGPUPowerPreference_Undefined : WGPUPowerPreference = 0u
+/**
+ * `0`. No preference. (See also @ref SentinelValues.)
+ */
 const val WGPUPowerPreference_LowPower : WGPUPowerPreference = 1u
+/**
+ * `0`. No preference. (See also @ref SentinelValues.)
+ */
 const val WGPUPowerPreference_HighPerformance : WGPUPowerPreference = 2u
+/**
+ * `0`. No preference. (See also @ref SentinelValues.)
+ */
 const val WGPUPowerPreference_Force32 : WGPUPowerPreference = 2147483647u
 
 typealias WGPUPredefinedColorSpace = UInt
 const val WGPUPredefinedColorSpace_SRGB : WGPUPredefinedColorSpace = 1u
 const val WGPUPredefinedColorSpace_DisplayP3 : WGPUPredefinedColorSpace = 2u
-const val WGPUPredefinedColorSpace_SRGBLinear : WGPUPredefinedColorSpace = 327683u
-const val WGPUPredefinedColorSpace_DisplayP3Linear : WGPUPredefinedColorSpace = 327684u
-const val WGPUPredefinedColorSpace_Rec2020Linear : WGPUPredefinedColorSpace = 327685u
 const val WGPUPredefinedColorSpace_Force32 : WGPUPredefinedColorSpace = 2147483647u
 
 typealias WGPUPresentMode = UInt
+/**
+ * `0`. Present mode is not specified. Use the default.
+ */
 const val WGPUPresentMode_Undefined : WGPUPresentMode = 0u
+/**
+ * The presentation of the image to the user waits for the next vertical blanking period to update in a first-in, first-out manner.
+ * Tearing cannot be observed and frame-loop will be limited to the display's refresh rate.
+ * This is the only mode that's always available.
+ */
 const val WGPUPresentMode_Fifo : WGPUPresentMode = 1u
+/**
+ * The presentation of the image to the user tries to wait for the next vertical blanking period but may decide to not wait if a frame is presented late.
+ * Tearing can sometimes be observed but late-frame don't produce a full-frame stutter in the presentation.
+ * This is still a first-in, first-out mechanism so a frame-loop will be limited to the display's refresh rate.
+ */
 const val WGPUPresentMode_FifoRelaxed : WGPUPresentMode = 2u
+/**
+ * The presentation of the image to the user is updated immediately without waiting for a vertical blank.
+ * Tearing can be observed but latency is minimized.
+ */
 const val WGPUPresentMode_Immediate : WGPUPresentMode = 3u
+/**
+ * The presentation of the image to the user waits for the next vertical blanking period to update to the latest provided image.
+ * Tearing cannot be observed and a frame-loop is not limited to the display's refresh rate.
+ */
 const val WGPUPresentMode_Mailbox : WGPUPresentMode = 4u
+/**
+ * The presentation of the image to the user waits for the next vertical blanking period to update to the latest provided image.
+ * Tearing cannot be observed and a frame-loop is not limited to the display's refresh rate.
+ */
 const val WGPUPresentMode_Force32 : WGPUPresentMode = 2147483647u
 
 typealias WGPUPrimitiveTopology = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUPrimitiveTopology_Undefined : WGPUPrimitiveTopology = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUPrimitiveTopology_PointList : WGPUPrimitiveTopology = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUPrimitiveTopology_LineList : WGPUPrimitiveTopology = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUPrimitiveTopology_LineStrip : WGPUPrimitiveTopology = 3u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUPrimitiveTopology_TriangleList : WGPUPrimitiveTopology = 4u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUPrimitiveTopology_TriangleStrip : WGPUPrimitiveTopology = 5u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUPrimitiveTopology_Force32 : WGPUPrimitiveTopology = 2147483647u
 
 typealias WGPUQueryType = UInt
@@ -534,39 +860,82 @@ const val WGPUQueryType_Force32 : WGPUQueryType = 2147483647u
 
 typealias WGPUQueueWorkDoneStatus = UInt
 const val WGPUQueueWorkDoneStatus_Success : WGPUQueueWorkDoneStatus = 1u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPUQueueWorkDoneStatus_CallbackCancelled : WGPUQueueWorkDoneStatus = 2u
+/**
+ * There was some deterministic error. (Note this is currently never used,
+ * but it will be relevant when it's possible to create a queue object.)
+ */
 const val WGPUQueueWorkDoneStatus_Error : WGPUQueueWorkDoneStatus = 3u
+/**
+ * There was some deterministic error. (Note this is currently never used,
+ * but it will be relevant when it's possible to create a queue object.)
+ */
 const val WGPUQueueWorkDoneStatus_Force32 : WGPUQueueWorkDoneStatus = 2147483647u
 
 typealias WGPURequestAdapterStatus = UInt
 const val WGPURequestAdapterStatus_Success : WGPURequestAdapterStatus = 1u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPURequestAdapterStatus_CallbackCancelled : WGPURequestAdapterStatus = 2u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPURequestAdapterStatus_Unavailable : WGPURequestAdapterStatus = 3u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPURequestAdapterStatus_Error : WGPURequestAdapterStatus = 4u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPURequestAdapterStatus_Force32 : WGPURequestAdapterStatus = 2147483647u
 
 typealias WGPURequestDeviceStatus = UInt
 const val WGPURequestDeviceStatus_Success : WGPURequestDeviceStatus = 1u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPURequestDeviceStatus_CallbackCancelled : WGPURequestDeviceStatus = 2u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPURequestDeviceStatus_Error : WGPURequestDeviceStatus = 3u
+/**
+ * See @ref CallbackStatuses.
+ */
 const val WGPURequestDeviceStatus_Force32 : WGPURequestDeviceStatus = 2147483647u
 
 typealias WGPUSamplerBindingType = UInt
+/**
+ * `0`. Indicates that this @ref WGPUSamplerBindingLayout member of
+ * its parent @ref WGPUBindGroupLayoutEntry is not used.
+ * (See also @ref SentinelValues.)
+ */
 const val WGPUSamplerBindingType_BindingNotUsed : WGPUSamplerBindingType = 0u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUSamplerBindingType_Undefined : WGPUSamplerBindingType = 1u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUSamplerBindingType_Filtering : WGPUSamplerBindingType = 2u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUSamplerBindingType_NonFiltering : WGPUSamplerBindingType = 3u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUSamplerBindingType_Comparison : WGPUSamplerBindingType = 4u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUSamplerBindingType_Force32 : WGPUSamplerBindingType = 2147483647u
-
-typealias WGPUSharedFenceType = UInt
-const val WGPUSharedFenceType_VkSemaphoreOpaqueFD : WGPUSharedFenceType = 1u
-const val WGPUSharedFenceType_SyncFD : WGPUSharedFenceType = 2u
-const val WGPUSharedFenceType_VkSemaphoreZirconHandle : WGPUSharedFenceType = 3u
-const val WGPUSharedFenceType_DXGISharedHandle : WGPUSharedFenceType = 4u
-const val WGPUSharedFenceType_MTLSharedEvent : WGPUSharedFenceType = 5u
-const val WGPUSharedFenceType_EGLSync : WGPUSharedFenceType = 6u
-const val WGPUSharedFenceType_Force32 : WGPUSharedFenceType = 2147483647u
 
 typealias WGPUStatus = UInt
 const val WGPUStatus_Success : WGPUStatus = 1u
@@ -574,29 +943,91 @@ const val WGPUStatus_Error : WGPUStatus = 2u
 const val WGPUStatus_Force32 : WGPUStatus = 2147483647u
 
 typealias WGPUStencilOperation = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStencilOperation_Undefined : WGPUStencilOperation = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStencilOperation_Keep : WGPUStencilOperation = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStencilOperation_Zero : WGPUStencilOperation = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStencilOperation_Replace : WGPUStencilOperation = 3u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStencilOperation_Invert : WGPUStencilOperation = 4u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStencilOperation_IncrementClamp : WGPUStencilOperation = 5u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStencilOperation_DecrementClamp : WGPUStencilOperation = 6u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStencilOperation_IncrementWrap : WGPUStencilOperation = 7u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStencilOperation_DecrementWrap : WGPUStencilOperation = 8u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStencilOperation_Force32 : WGPUStencilOperation = 2147483647u
 
 typealias WGPUStorageTextureAccess = UInt
+/**
+ * `0`. Indicates that this @ref WGPUStorageTextureBindingLayout member of
+ * its parent @ref WGPUBindGroupLayoutEntry is not used.
+ * (See also @ref SentinelValues.)
+ */
 const val WGPUStorageTextureAccess_BindingNotUsed : WGPUStorageTextureAccess = 0u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStorageTextureAccess_Undefined : WGPUStorageTextureAccess = 1u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStorageTextureAccess_WriteOnly : WGPUStorageTextureAccess = 2u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStorageTextureAccess_ReadOnly : WGPUStorageTextureAccess = 3u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStorageTextureAccess_ReadWrite : WGPUStorageTextureAccess = 4u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStorageTextureAccess_Force32 : WGPUStorageTextureAccess = 2147483647u
 
 typealias WGPUStoreOp = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStoreOp_Undefined : WGPUStoreOp = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStoreOp_Store : WGPUStoreOp = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStoreOp_Discard : WGPUStoreOp = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUStoreOp_Force32 : WGPUStoreOp = 2147483647u
 
 typealias WGPUSType = UInt
@@ -616,263 +1047,564 @@ const val WGPUSType_ExternalTextureBindingLayout : WGPUSType = 13u
 const val WGPUSType_ExternalTextureBindingEntry : WGPUSType = 14u
 const val WGPUSType_CompatibilityModeLimits : WGPUSType = 15u
 const val WGPUSType_TextureBindingViewDimension : WGPUSType = 16u
-const val WGPUSType_EmscriptenSurfaceSourceCanvasHTMLSelector : WGPUSType = 262144u
-const val WGPUSType_SurfaceDescriptorFromWindowsCoreWindow : WGPUSType = 327680u
-const val WGPUSType_SurfaceDescriptorFromWindowsUWPSwapChainPanel : WGPUSType = 327683u
-const val WGPUSType_DawnTextureInternalUsageDescriptor : WGPUSType = 327684u
-const val WGPUSType_DawnEncoderInternalUsageDescriptor : WGPUSType = 327685u
-const val WGPUSType_DawnInstanceDescriptor : WGPUSType = 327686u
-const val WGPUSType_DawnCacheDeviceDescriptor : WGPUSType = 327687u
-const val WGPUSType_DawnAdapterPropertiesPowerPreference : WGPUSType = 327688u
-const val WGPUSType_DawnBufferDescriptorErrorInfoFromWireClient : WGPUSType = 327689u
-const val WGPUSType_DawnTogglesDescriptor : WGPUSType = 327690u
-const val WGPUSType_DawnShaderModuleSPIRVOptionsDescriptor : WGPUSType = 327691u
-const val WGPUSType_RequestAdapterOptionsLUID : WGPUSType = 327692u
-const val WGPUSType_RequestAdapterOptionsGetGLProc : WGPUSType = 327693u
-const val WGPUSType_RequestAdapterOptionsD3D11Device : WGPUSType = 327694u
-const val WGPUSType_DawnRenderPassSampleCount : WGPUSType = 327695u
-const val WGPUSType_RenderPassPixelLocalStorage : WGPUSType = 327696u
-const val WGPUSType_PipelineLayoutPixelLocalStorage : WGPUSType = 327697u
-const val WGPUSType_BufferHostMappedPointer : WGPUSType = 327698u
-const val WGPUSType_AdapterPropertiesMemoryHeaps : WGPUSType = 327699u
-const val WGPUSType_AdapterPropertiesD3D : WGPUSType = 327700u
-const val WGPUSType_AdapterPropertiesVk : WGPUSType = 327701u
-const val WGPUSType_DawnWireWGSLControl : WGPUSType = 327702u
-const val WGPUSType_DawnWGSLBlocklist : WGPUSType = 327703u
-const val WGPUSType_DawnDrmFormatCapabilities : WGPUSType = 327704u
-const val WGPUSType_ShaderModuleCompilationOptions : WGPUSType = 327705u
-const val WGPUSType_ColorTargetStateExpandResolveTextureDawn : WGPUSType = 327706u
-const val WGPUSType_RenderPassRenderAreaRect : WGPUSType = 327707u
-const val WGPUSType_SharedTextureMemoryVkDedicatedAllocationDescriptor : WGPUSType = 327708u
-const val WGPUSType_SharedTextureMemoryAHardwareBufferDescriptor : WGPUSType = 327709u
-const val WGPUSType_SharedTextureMemoryDmaBufDescriptor : WGPUSType = 327710u
-const val WGPUSType_SharedTextureMemoryOpaqueFDDescriptor : WGPUSType = 327711u
-const val WGPUSType_SharedTextureMemoryZirconHandleDescriptor : WGPUSType = 327712u
-const val WGPUSType_SharedTextureMemoryDXGISharedHandleDescriptor : WGPUSType = 327713u
-const val WGPUSType_SharedTextureMemoryD3D11Texture2DDescriptor : WGPUSType = 327714u
-const val WGPUSType_SharedTextureMemoryIOSurfaceDescriptor : WGPUSType = 327715u
-const val WGPUSType_SharedTextureMemoryEGLImageDescriptor : WGPUSType = 327716u
-const val WGPUSType_SharedTextureMemoryInitializedBeginState : WGPUSType = 327717u
-const val WGPUSType_SharedTextureMemoryInitializedEndState : WGPUSType = 327718u
-const val WGPUSType_SharedTextureMemoryVkImageLayoutBeginState : WGPUSType = 327719u
-const val WGPUSType_SharedTextureMemoryVkImageLayoutEndState : WGPUSType = 327720u
-const val WGPUSType_SharedTextureMemoryD3DSwapchainBeginState : WGPUSType = 327721u
-const val WGPUSType_SharedFenceVkSemaphoreOpaqueFDDescriptor : WGPUSType = 327722u
-const val WGPUSType_SharedFenceVkSemaphoreOpaqueFDExportInfo : WGPUSType = 327723u
-const val WGPUSType_SharedFenceSyncFDDescriptor : WGPUSType = 327724u
-const val WGPUSType_SharedFenceSyncFDExportInfo : WGPUSType = 327725u
-const val WGPUSType_SharedFenceVkSemaphoreZirconHandleDescriptor : WGPUSType = 327726u
-const val WGPUSType_SharedFenceVkSemaphoreZirconHandleExportInfo : WGPUSType = 327727u
-const val WGPUSType_SharedFenceDXGISharedHandleDescriptor : WGPUSType = 327728u
-const val WGPUSType_SharedFenceDXGISharedHandleExportInfo : WGPUSType = 327729u
-const val WGPUSType_SharedFenceMTLSharedEventDescriptor : WGPUSType = 327730u
-const val WGPUSType_SharedFenceMTLSharedEventExportInfo : WGPUSType = 327731u
-const val WGPUSType_SharedBufferMemoryD3D12ResourceDescriptor : WGPUSType = 327732u
-const val WGPUSType_StaticSamplerBindingLayout : WGPUSType = 327733u
-const val WGPUSType_YCbCrVkDescriptor : WGPUSType = 327734u
-const val WGPUSType_SharedTextureMemoryAHardwareBufferProperties : WGPUSType = 327735u
-const val WGPUSType_AHardwareBufferProperties : WGPUSType = 327736u
-const val WGPUSType_DawnTexelCopyBufferRowAlignmentLimits : WGPUSType = 327738u
-const val WGPUSType_AdapterPropertiesSubgroupMatrixConfigs : WGPUSType = 327739u
-const val WGPUSType_SharedFenceEGLSyncDescriptor : WGPUSType = 327740u
-const val WGPUSType_SharedFenceEGLSyncExportInfo : WGPUSType = 327741u
-const val WGPUSType_DawnInjectedInvalidSType : WGPUSType = 327742u
-const val WGPUSType_DawnCompilationMessageUtf16 : WGPUSType = 327743u
-const val WGPUSType_DawnFakeBufferOOMForTesting : WGPUSType = 327744u
-const val WGPUSType_SurfaceDescriptorFromWindowsWinUISwapChainPanel : WGPUSType = 327745u
-const val WGPUSType_DawnDeviceAllocatorControl : WGPUSType = 327746u
-const val WGPUSType_DawnHostMappedPointerLimits : WGPUSType = 327747u
-const val WGPUSType_RenderPassDescriptorResolveRect : WGPUSType = 327748u
-const val WGPUSType_RequestAdapterWebGPUBackendOptions : WGPUSType = 327749u
-const val WGPUSType_DawnFakeDeviceInitializeErrorForTesting : WGPUSType = 327750u
-const val WGPUSType_SharedTextureMemoryD3D11BeginState : WGPUSType = 327751u
-const val WGPUSType_DawnConsumeAdapterDescriptor : WGPUSType = 327752u
-const val WGPUSType_TexelBufferBindingEntry : WGPUSType = 327753u
-const val WGPUSType_TexelBufferBindingLayout : WGPUSType = 327754u
-const val WGPUSType_SharedTextureMemoryMetalEndAccessState : WGPUSType = 327755u
-const val WGPUSType_AdapterPropertiesWGPU : WGPUSType = 327756u
-const val WGPUSType_SharedBufferMemoryFromWindowsHandleDescriptor : WGPUSType = 327757u
-const val WGPUSType_SharedTextureMemoryD3D12ResourceDescriptor : WGPUSType = 327758u
-const val WGPUSType_RequestAdapterOptionsAngleVirtualizationGroup : WGPUSType = 327759u
-const val WGPUSType_PipelineLayoutResourceTable : WGPUSType = 327760u
-const val WGPUSType_AdapterPropertiesDrm : WGPUSType = 327761u
-const val WGPUSType_RenderBundleEncoderResourceTable : WGPUSType = 327762u
-const val WGPUSType_DawnShaderSourceSPIRV : WGPUSType = 327763u
-const val WGPUSType_SharedBufferMemoryHostPointerDescriptor : WGPUSType = 327764u
 const val WGPUSType_Force32 : WGPUSType = 2147483647u
 
-typealias WGPUSubgroupMatrixComponentType = UInt
-const val WGPUSubgroupMatrixComponentType_F32 : WGPUSubgroupMatrixComponentType = 1u
-const val WGPUSubgroupMatrixComponentType_F16 : WGPUSubgroupMatrixComponentType = 2u
-const val WGPUSubgroupMatrixComponentType_U32 : WGPUSubgroupMatrixComponentType = 3u
-const val WGPUSubgroupMatrixComponentType_I32 : WGPUSubgroupMatrixComponentType = 4u
-const val WGPUSubgroupMatrixComponentType_U8 : WGPUSubgroupMatrixComponentType = 5u
-const val WGPUSubgroupMatrixComponentType_I8 : WGPUSubgroupMatrixComponentType = 6u
-const val WGPUSubgroupMatrixComponentType_Force32 : WGPUSubgroupMatrixComponentType = 2147483647u
-
 typealias WGPUSurfaceGetCurrentTextureStatus = UInt
+/**
+ * Yay! Everything is good and we can render this frame.
+ */
 const val WGPUSurfaceGetCurrentTextureStatus_SuccessOptimal : WGPUSurfaceGetCurrentTextureStatus = 1u
+/**
+ * Still OK - the surface can present the frame, but in a suboptimal way. The surface may need reconfiguration.
+ */
 const val WGPUSurfaceGetCurrentTextureStatus_SuccessSuboptimal : WGPUSurfaceGetCurrentTextureStatus = 2u
+/**
+ * Some operation timed out while trying to acquire the frame.
+ */
 const val WGPUSurfaceGetCurrentTextureStatus_Timeout : WGPUSurfaceGetCurrentTextureStatus = 3u
+/**
+ * The surface is too different to be used, compared to when it was originally created.
+ */
 const val WGPUSurfaceGetCurrentTextureStatus_Outdated : WGPUSurfaceGetCurrentTextureStatus = 4u
+/**
+ * The connection to whatever owns the surface was lost, or generally needs to be fully reinitialized.
+ */
 const val WGPUSurfaceGetCurrentTextureStatus_Lost : WGPUSurfaceGetCurrentTextureStatus = 5u
+/**
+ * There was some deterministic error (for example, the surface is not configured, or there was an @ref OutStructChainError). Should produce @ref ImplementationDefinedLogging containing details.
+ */
 const val WGPUSurfaceGetCurrentTextureStatus_Error : WGPUSurfaceGetCurrentTextureStatus = 6u
+/**
+ * There was some deterministic error (for example, the surface is not configured, or there was an @ref OutStructChainError). Should produce @ref ImplementationDefinedLogging containing details.
+ */
 const val WGPUSurfaceGetCurrentTextureStatus_Force32 : WGPUSurfaceGetCurrentTextureStatus = 2147483647u
 
-typealias WGPUTexelBufferAccess = UInt
-const val WGPUTexelBufferAccess_Undefined : WGPUTexelBufferAccess = 0u
-const val WGPUTexelBufferAccess_ReadOnly : WGPUTexelBufferAccess = 1u
-const val WGPUTexelBufferAccess_ReadWrite : WGPUTexelBufferAccess = 2u
-const val WGPUTexelBufferAccess_Force32 : WGPUTexelBufferAccess = 2147483647u
-
 typealias WGPUTextureAspect = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureAspect_Undefined : WGPUTextureAspect = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureAspect_All : WGPUTextureAspect = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureAspect_StencilOnly : WGPUTextureAspect = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureAspect_DepthOnly : WGPUTextureAspect = 3u
-const val WGPUTextureAspect_Plane0Only : WGPUTextureAspect = 327680u
-const val WGPUTextureAspect_Plane1Only : WGPUTextureAspect = 327681u
-const val WGPUTextureAspect_Plane2Only : WGPUTextureAspect = 327682u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureAspect_Force32 : WGPUTextureAspect = 2147483647u
 
 typealias WGPUTextureDimension = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureDimension_Undefined : WGPUTextureDimension = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureDimension_1D : WGPUTextureDimension = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureDimension_2D : WGPUTextureDimension = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureDimension_3D : WGPUTextureDimension = 3u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureDimension_Force32 : WGPUTextureDimension = 2147483647u
 
 typealias WGPUTextureFormat = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_Undefined : WGPUTextureFormat = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_R8Unorm : WGPUTextureFormat = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_R8Snorm : WGPUTextureFormat = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_R8Uint : WGPUTextureFormat = 3u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_R8Sint : WGPUTextureFormat = 4u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_R16Unorm : WGPUTextureFormat = 5u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_R16Snorm : WGPUTextureFormat = 6u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_R16Uint : WGPUTextureFormat = 7u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_R16Sint : WGPUTextureFormat = 8u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_R16Float : WGPUTextureFormat = 9u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG8Unorm : WGPUTextureFormat = 10u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG8Snorm : WGPUTextureFormat = 11u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG8Uint : WGPUTextureFormat = 12u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG8Sint : WGPUTextureFormat = 13u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_R32Float : WGPUTextureFormat = 14u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_R32Uint : WGPUTextureFormat = 15u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_R32Sint : WGPUTextureFormat = 16u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG16Unorm : WGPUTextureFormat = 17u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG16Snorm : WGPUTextureFormat = 18u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG16Uint : WGPUTextureFormat = 19u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG16Sint : WGPUTextureFormat = 20u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG16Float : WGPUTextureFormat = 21u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA8Unorm : WGPUTextureFormat = 22u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA8UnormSrgb : WGPUTextureFormat = 23u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA8Snorm : WGPUTextureFormat = 24u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA8Uint : WGPUTextureFormat = 25u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA8Sint : WGPUTextureFormat = 26u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BGRA8Unorm : WGPUTextureFormat = 27u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BGRA8UnormSrgb : WGPUTextureFormat = 28u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGB10A2Uint : WGPUTextureFormat = 29u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGB10A2Unorm : WGPUTextureFormat = 30u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG11B10Ufloat : WGPUTextureFormat = 31u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGB9E5Ufloat : WGPUTextureFormat = 32u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG32Float : WGPUTextureFormat = 33u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG32Uint : WGPUTextureFormat = 34u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RG32Sint : WGPUTextureFormat = 35u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA16Unorm : WGPUTextureFormat = 36u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA16Snorm : WGPUTextureFormat = 37u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA16Uint : WGPUTextureFormat = 38u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA16Sint : WGPUTextureFormat = 39u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA16Float : WGPUTextureFormat = 40u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA32Float : WGPUTextureFormat = 41u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA32Uint : WGPUTextureFormat = 42u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_RGBA32Sint : WGPUTextureFormat = 43u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_Stencil8 : WGPUTextureFormat = 44u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_Depth16Unorm : WGPUTextureFormat = 45u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_Depth24Plus : WGPUTextureFormat = 46u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_Depth24PlusStencil8 : WGPUTextureFormat = 47u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_Depth32Float : WGPUTextureFormat = 48u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_Depth32FloatStencil8 : WGPUTextureFormat = 49u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC1RGBAUnorm : WGPUTextureFormat = 50u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC1RGBAUnormSrgb : WGPUTextureFormat = 51u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC2RGBAUnorm : WGPUTextureFormat = 52u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC2RGBAUnormSrgb : WGPUTextureFormat = 53u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC3RGBAUnorm : WGPUTextureFormat = 54u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC3RGBAUnormSrgb : WGPUTextureFormat = 55u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC4RUnorm : WGPUTextureFormat = 56u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC4RSnorm : WGPUTextureFormat = 57u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC5RGUnorm : WGPUTextureFormat = 58u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC5RGSnorm : WGPUTextureFormat = 59u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC6HRGBUfloat : WGPUTextureFormat = 60u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC6HRGBFloat : WGPUTextureFormat = 61u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC7RGBAUnorm : WGPUTextureFormat = 62u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_BC7RGBAUnormSrgb : WGPUTextureFormat = 63u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ETC2RGB8Unorm : WGPUTextureFormat = 64u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ETC2RGB8UnormSrgb : WGPUTextureFormat = 65u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ETC2RGB8A1Unorm : WGPUTextureFormat = 66u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ETC2RGB8A1UnormSrgb : WGPUTextureFormat = 67u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ETC2RGBA8Unorm : WGPUTextureFormat = 68u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ETC2RGBA8UnormSrgb : WGPUTextureFormat = 69u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_EACR11Unorm : WGPUTextureFormat = 70u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_EACR11Snorm : WGPUTextureFormat = 71u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_EACRG11Unorm : WGPUTextureFormat = 72u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_EACRG11Snorm : WGPUTextureFormat = 73u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC4x4Unorm : WGPUTextureFormat = 74u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC4x4UnormSrgb : WGPUTextureFormat = 75u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC5x4Unorm : WGPUTextureFormat = 76u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC5x4UnormSrgb : WGPUTextureFormat = 77u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC5x5Unorm : WGPUTextureFormat = 78u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC5x5UnormSrgb : WGPUTextureFormat = 79u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC6x5Unorm : WGPUTextureFormat = 80u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC6x5UnormSrgb : WGPUTextureFormat = 81u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC6x6Unorm : WGPUTextureFormat = 82u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC6x6UnormSrgb : WGPUTextureFormat = 83u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC8x5Unorm : WGPUTextureFormat = 84u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC8x5UnormSrgb : WGPUTextureFormat = 85u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC8x6Unorm : WGPUTextureFormat = 86u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC8x6UnormSrgb : WGPUTextureFormat = 87u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC8x8Unorm : WGPUTextureFormat = 88u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC8x8UnormSrgb : WGPUTextureFormat = 89u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC10x5Unorm : WGPUTextureFormat = 90u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC10x5UnormSrgb : WGPUTextureFormat = 91u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC10x6Unorm : WGPUTextureFormat = 92u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC10x6UnormSrgb : WGPUTextureFormat = 93u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC10x8Unorm : WGPUTextureFormat = 94u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC10x8UnormSrgb : WGPUTextureFormat = 95u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC10x10Unorm : WGPUTextureFormat = 96u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC10x10UnormSrgb : WGPUTextureFormat = 97u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC12x10Unorm : WGPUTextureFormat = 98u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC12x10UnormSrgb : WGPUTextureFormat = 99u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC12x12Unorm : WGPUTextureFormat = 100u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_ASTC12x12UnormSrgb : WGPUTextureFormat = 101u
-const val WGPUTextureFormat_R8BG8Biplanar420Unorm : WGPUTextureFormat = 327680u
-const val WGPUTextureFormat_R10X6BG10X6Biplanar420Unorm : WGPUTextureFormat = 327681u
-const val WGPUTextureFormat_R8BG8A8Triplanar420Unorm : WGPUTextureFormat = 327682u
-const val WGPUTextureFormat_R8BG8Biplanar422Unorm : WGPUTextureFormat = 327683u
-const val WGPUTextureFormat_R8BG8Biplanar444Unorm : WGPUTextureFormat = 327684u
-const val WGPUTextureFormat_R10X6BG10X6Biplanar422Unorm : WGPUTextureFormat = 327685u
-const val WGPUTextureFormat_R10X6BG10X6Biplanar444Unorm : WGPUTextureFormat = 327686u
-const val WGPUTextureFormat_OpaqueYCbCrAndroid : WGPUTextureFormat = 327687u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureFormat_Force32 : WGPUTextureFormat = 2147483647u
 
 typealias WGPUTextureSampleType = UInt
+/**
+ * `0`. Indicates that this @ref WGPUTextureBindingLayout member of
+ * its parent @ref WGPUBindGroupLayoutEntry is not used.
+ * (See also @ref SentinelValues.)
+ */
 const val WGPUTextureSampleType_BindingNotUsed : WGPUTextureSampleType = 0u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureSampleType_Undefined : WGPUTextureSampleType = 1u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureSampleType_Float : WGPUTextureSampleType = 2u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureSampleType_UnfilterableFloat : WGPUTextureSampleType = 3u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureSampleType_Depth : WGPUTextureSampleType = 4u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureSampleType_Sint : WGPUTextureSampleType = 5u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureSampleType_Uint : WGPUTextureSampleType = 6u
+/**
+ * `1`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureSampleType_Force32 : WGPUTextureSampleType = 2147483647u
 
 typealias WGPUTextureViewDimension = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureViewDimension_Undefined : WGPUTextureViewDimension = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureViewDimension_1D : WGPUTextureViewDimension = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureViewDimension_2D : WGPUTextureViewDimension = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureViewDimension_2DArray : WGPUTextureViewDimension = 3u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureViewDimension_Cube : WGPUTextureViewDimension = 4u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureViewDimension_CubeArray : WGPUTextureViewDimension = 5u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureViewDimension_3D : WGPUTextureViewDimension = 6u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUTextureViewDimension_Force32 : WGPUTextureViewDimension = 2147483647u
 
 typealias WGPUToneMappingMode = UInt
@@ -926,15 +1658,41 @@ const val WGPUVertexFormat_Snorm10_10_10_2 : WGPUVertexFormat = 42u
 const val WGPUVertexFormat_Force32 : WGPUVertexFormat = 2147483647u
 
 typealias WGPUVertexStepMode = UInt
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUVertexStepMode_Undefined : WGPUVertexStepMode = 0u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUVertexStepMode_Vertex : WGPUVertexStepMode = 1u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUVertexStepMode_Instance : WGPUVertexStepMode = 2u
+/**
+ * `0`. Indicates no value is passed for this argument. See @ref SentinelValues.
+ */
 const val WGPUVertexStepMode_Force32 : WGPUVertexStepMode = 2147483647u
 
 typealias WGPUWaitStatus = UInt
+/**
+ * At least one WGPUFuture completed successfully.
+ */
 const val WGPUWaitStatus_Success : WGPUWaitStatus = 1u
+/**
+ * The wait operation succeeded, but no WGPUFutures completed within the timeout.
+ */
 const val WGPUWaitStatus_TimedOut : WGPUWaitStatus = 2u
+/**
+ * The call was invalid for some reason (see @ref Wait-Any).
+ * Should produce @ref ImplementationDefinedLogging containing details.
+ */
 const val WGPUWaitStatus_Error : WGPUWaitStatus = 3u
+/**
+ * The call was invalid for some reason (see @ref Wait-Any).
+ * Should produce @ref ImplementationDefinedLogging containing details.
+ */
 const val WGPUWaitStatus_Force32 : WGPUWaitStatus = 2147483647u
 
 typealias WGPUWGSLLanguageFeatureName = UInt
@@ -952,14 +1710,6 @@ const val WGPUWGSLLanguageFeatureName_ImmediateAddressSpace : WGPUWGSLLanguageFe
 const val WGPUWGSLLanguageFeatureName_BufferView : WGPUWGSLLanguageFeatureName = 12u
 const val WGPUWGSLLanguageFeatureName_SwizzleAssignment : WGPUWGSLLanguageFeatureName = 13u
 const val WGPUWGSLLanguageFeatureName_FragmentDepth : WGPUWGSLLanguageFeatureName = 14u
-const val WGPUWGSLLanguageFeatureName_ChromiumTestingUnimplemented : WGPUWGSLLanguageFeatureName = 327680u
-const val WGPUWGSLLanguageFeatureName_ChromiumTestingUnsafeExperimental : WGPUWGSLLanguageFeatureName = 327681u
-const val WGPUWGSLLanguageFeatureName_ChromiumTestingExperimental : WGPUWGSLLanguageFeatureName = 327682u
-const val WGPUWGSLLanguageFeatureName_ChromiumTestingShippedWithKillswitch : WGPUWGSLLanguageFeatureName = 327683u
-const val WGPUWGSLLanguageFeatureName_ChromiumTestingShipped : WGPUWGSLLanguageFeatureName = 327684u
-const val WGPUWGSLLanguageFeatureName_SizedBindingArray : WGPUWGSLLanguageFeatureName = 327685u
-const val WGPUWGSLLanguageFeatureName_TexelBuffers : WGPUWGSLLanguageFeatureName = 327686u
-const val WGPUWGSLLanguageFeatureName_ChromiumPrint : WGPUWGSLLanguageFeatureName = 327687u
 const val WGPUWGSLLanguageFeatureName_Force32 : WGPUWGSLLanguageFeatureName = 2147483647u
 
 expect interface WGPUChainedStruct {
@@ -1029,32 +1779,6 @@ expect interface WGPUCreateRenderPipelineAsyncCallbackInfo {
     }
 }
 
-expect interface WGPUDawnLoadCacheDataCallbackInfo {
-    var nextInChain: WGPUChainedStruct?
-    var callback: NativeAddress?
-    var userdata1: NativeAddress?
-    var userdata2: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnLoadCacheDataCallbackInfo
-        fun allocate(allocator: MemoryAllocator): WGPUDawnLoadCacheDataCallbackInfo
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnLoadCacheDataCallbackInfo) -> Unit): ArrayHolder<WGPUDawnLoadCacheDataCallbackInfo>
-    }
-}
-
-expect interface WGPUDawnStoreCacheDataCallbackInfo {
-    var nextInChain: WGPUChainedStruct?
-    var callback: NativeAddress?
-    var userdata1: NativeAddress?
-    var userdata2: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnStoreCacheDataCallbackInfo
-        fun allocate(allocator: MemoryAllocator): WGPUDawnStoreCacheDataCallbackInfo
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnStoreCacheDataCallbackInfo) -> Unit): ArrayHolder<WGPUDawnStoreCacheDataCallbackInfo>
-    }
-}
-
 expect interface WGPUDeviceLostCallbackInfo {
     var nextInChain: WGPUChainedStruct?
     var mode: WGPUCallbackMode
@@ -1066,33 +1790,6 @@ expect interface WGPUDeviceLostCallbackInfo {
         operator fun invoke(address: NativeAddress): WGPUDeviceLostCallbackInfo
         fun allocate(allocator: MemoryAllocator): WGPUDeviceLostCallbackInfo
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDeviceLostCallbackInfo) -> Unit): ArrayHolder<WGPUDeviceLostCallbackInfo>
-    }
-}
-
-expect interface WGPUDisposeCallbackInfo {
-    var nextInChain: WGPUChainedStruct?
-    var mode: WGPUCallbackMode
-    var callback: NativeAddress?
-    var userdata1: NativeAddress?
-    var userdata2: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDisposeCallbackInfo
-        fun allocate(allocator: MemoryAllocator): WGPUDisposeCallbackInfo
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisposeCallbackInfo) -> Unit): ArrayHolder<WGPUDisposeCallbackInfo>
-    }
-}
-
-expect interface WGPULoggingCallbackInfo {
-    var nextInChain: WGPUChainedStruct?
-    var callback: NativeAddress?
-    var userdata1: NativeAddress?
-    var userdata2: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPULoggingCallbackInfo
-        fun allocate(allocator: MemoryAllocator): WGPULoggingCallbackInfo
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPULoggingCallbackInfo) -> Unit): ArrayHolder<WGPULoggingCallbackInfo>
     }
 }
 
@@ -1165,72 +1862,6 @@ expect interface WGPUUncapturedErrorCallbackInfo {
     }
 }
 
-expect interface WGPUAdapterPropertiesD3D {
-    var chain: WGPUChainedStruct
-    var shaderModel: UInt
-    var adapterLUIDLowPart: UInt
-    var adapterLUIDHighPart: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUAdapterPropertiesD3D
-        fun allocate(allocator: MemoryAllocator): WGPUAdapterPropertiesD3D
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAdapterPropertiesD3D) -> Unit): ArrayHolder<WGPUAdapterPropertiesD3D>
-    }
-}
-
-expect interface WGPUAdapterPropertiesDrm {
-    var chain: WGPUChainedStruct
-    var hasPrimary: UInt
-    var hasRender: UInt
-    var primaryMajor: ULong
-    var primaryMinor: ULong
-    var renderMajor: ULong
-    var renderMinor: ULong
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUAdapterPropertiesDrm
-        fun allocate(allocator: MemoryAllocator): WGPUAdapterPropertiesDrm
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAdapterPropertiesDrm) -> Unit): ArrayHolder<WGPUAdapterPropertiesDrm>
-    }
-}
-
-expect interface WGPUAdapterPropertiesVk {
-    var chain: WGPUChainedStruct
-    var driverVersion: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUAdapterPropertiesVk
-        fun allocate(allocator: MemoryAllocator): WGPUAdapterPropertiesVk
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAdapterPropertiesVk) -> Unit): ArrayHolder<WGPUAdapterPropertiesVk>
-    }
-}
-
-expect interface WGPUAdapterPropertiesWGPU {
-    var chain: WGPUChainedStruct
-    var backendType: WGPUBackendType
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUAdapterPropertiesWGPU
-        fun allocate(allocator: MemoryAllocator): WGPUAdapterPropertiesWGPU
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAdapterPropertiesWGPU) -> Unit): ArrayHolder<WGPUAdapterPropertiesWGPU>
-    }
-}
-
-expect interface WGPUBindingResource {
-    var nextInChain: WGPUChainedStruct?
-    var buffer: WGPUBuffer?
-    var offset: ULong
-    var size: ULong
-    var sampler: WGPUSampler?
-    var textureView: WGPUTextureView?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUBindingResource
-        fun allocate(allocator: MemoryAllocator): WGPUBindingResource
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBindingResource) -> Unit): ArrayHolder<WGPUBindingResource>
-    }
-}
-
 expect interface WGPUBlendComponent {
     var operation: WGPUBlendOperation
     var srcFactor: WGPUBlendFactor
@@ -1256,19 +1887,6 @@ expect interface WGPUBufferBindingLayout {
     }
 }
 
-expect interface WGPUBufferHostMappedPointer {
-    var chain: WGPUChainedStruct
-    var pointer: NativeAddress?
-    var disposeCallback: NativeAddress?
-    var userdata: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUBufferHostMappedPointer
-        fun allocate(allocator: MemoryAllocator): WGPUBufferHostMappedPointer
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBufferHostMappedPointer) -> Unit): ArrayHolder<WGPUBufferHostMappedPointer>
-    }
-}
-
 expect interface WGPUColor {
     var r: Double
     var g: Double
@@ -1279,32 +1897,6 @@ expect interface WGPUColor {
         operator fun invoke(address: NativeAddress): WGPUColor
         fun allocate(allocator: MemoryAllocator): WGPUColor
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUColor) -> Unit): ArrayHolder<WGPUColor>
-    }
-}
-
-expect interface WGPUColorSpaceDawn {
-    var nextInChain: WGPUChainedStruct?
-    var primaries: WGPUColorSpacePrimariesDawn
-    var transfer: WGPUColorSpaceTransferDawn
-    var yCbCrRange: WGPUColorSpaceYCbCrRangeDawn
-    var yCbCrMatrix: WGPUColorSpaceYCbCrMatrixDawn
-    var hdrReferenceWhiteLuminance: Float
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUColorSpaceDawn
-        fun allocate(allocator: MemoryAllocator): WGPUColorSpaceDawn
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUColorSpaceDawn) -> Unit): ArrayHolder<WGPUColorSpaceDawn>
-    }
-}
-
-expect interface WGPUColorTargetStateExpandResolveTextureDawn {
-    var chain: WGPUChainedStruct
-    var enabled: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUColorTargetStateExpandResolveTextureDawn
-        fun allocate(allocator: MemoryAllocator): WGPUColorTargetStateExpandResolveTextureDawn
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUColorTargetStateExpandResolveTextureDawn) -> Unit): ArrayHolder<WGPUColorTargetStateExpandResolveTextureDawn>
     }
 }
 
@@ -1342,278 +1934,6 @@ expect interface WGPUConstantEntry {
         operator fun invoke(address: NativeAddress): WGPUConstantEntry
         fun allocate(allocator: MemoryAllocator): WGPUConstantEntry
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUConstantEntry) -> Unit): ArrayHolder<WGPUConstantEntry>
-    }
-}
-
-expect interface WGPUCopyTextureForBrowserOptions {
-    var nextInChain: WGPUChainedStruct?
-    var flipY: UInt
-    var needsColorSpaceConversion: UInt
-    var srcAlphaMode: WGPUAlphaMode
-    var srcTransferFunctionParameters: NativeAddress?
-    var conversionMatrix: NativeAddress?
-    var dstTransferFunctionParameters: NativeAddress?
-    var dstAlphaMode: WGPUAlphaMode
-    var internalUsage: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUCopyTextureForBrowserOptions
-        fun allocate(allocator: MemoryAllocator): WGPUCopyTextureForBrowserOptions
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUCopyTextureForBrowserOptions) -> Unit): ArrayHolder<WGPUCopyTextureForBrowserOptions>
-    }
-}
-
-expect interface WGPUDawnAdapterPropertiesPowerPreference {
-    var chain: WGPUChainedStruct
-    var powerPreference: WGPUPowerPreference
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnAdapterPropertiesPowerPreference
-        fun allocate(allocator: MemoryAllocator): WGPUDawnAdapterPropertiesPowerPreference
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnAdapterPropertiesPowerPreference) -> Unit): ArrayHolder<WGPUDawnAdapterPropertiesPowerPreference>
-    }
-}
-
-expect interface WGPUDawnBufferDescriptorErrorInfoFromWireClient {
-    var chain: WGPUChainedStruct
-    var outOfMemory: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnBufferDescriptorErrorInfoFromWireClient
-        fun allocate(allocator: MemoryAllocator): WGPUDawnBufferDescriptorErrorInfoFromWireClient
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnBufferDescriptorErrorInfoFromWireClient) -> Unit): ArrayHolder<WGPUDawnBufferDescriptorErrorInfoFromWireClient>
-    }
-}
-
-expect interface WGPUDawnCacheDeviceDescriptor {
-    var chain: WGPUChainedStruct
-    var isolationKey: WGPUStringView
-    var dawnLoadCacheDataCallbackInfo: WGPUDawnLoadCacheDataCallbackInfo
-    var dawnStoreCacheDataCallbackInfo: WGPUDawnStoreCacheDataCallbackInfo
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnCacheDeviceDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUDawnCacheDeviceDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnCacheDeviceDescriptor) -> Unit): ArrayHolder<WGPUDawnCacheDeviceDescriptor>
-    }
-}
-
-expect interface WGPUDawnCompilationMessageUtf16 {
-    var chain: WGPUChainedStruct
-    var linePos: ULong
-    var offset: ULong
-    var length: ULong
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnCompilationMessageUtf16
-        fun allocate(allocator: MemoryAllocator): WGPUDawnCompilationMessageUtf16
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnCompilationMessageUtf16) -> Unit): ArrayHolder<WGPUDawnCompilationMessageUtf16>
-    }
-}
-
-expect interface WGPUDawnConsumeAdapterDescriptor {
-    var chain: WGPUChainedStruct
-    var consumeAdapter: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnConsumeAdapterDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUDawnConsumeAdapterDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnConsumeAdapterDescriptor) -> Unit): ArrayHolder<WGPUDawnConsumeAdapterDescriptor>
-    }
-}
-
-expect interface WGPUDawnDeviceAllocatorControl {
-    var chain: WGPUChainedStruct
-    var allocatorHeapBlockSize: ULong
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnDeviceAllocatorControl
-        fun allocate(allocator: MemoryAllocator): WGPUDawnDeviceAllocatorControl
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnDeviceAllocatorControl) -> Unit): ArrayHolder<WGPUDawnDeviceAllocatorControl>
-    }
-}
-
-expect interface WGPUDawnDrmFormatProperties {
-    var modifier: ULong
-    var modifierPlaneCount: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnDrmFormatProperties
-        fun allocate(allocator: MemoryAllocator): WGPUDawnDrmFormatProperties
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnDrmFormatProperties) -> Unit): ArrayHolder<WGPUDawnDrmFormatProperties>
-    }
-}
-
-expect interface WGPUDawnEncoderInternalUsageDescriptor {
-    var chain: WGPUChainedStruct
-    var useInternalUsages: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnEncoderInternalUsageDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUDawnEncoderInternalUsageDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnEncoderInternalUsageDescriptor) -> Unit): ArrayHolder<WGPUDawnEncoderInternalUsageDescriptor>
-    }
-}
-
-expect interface WGPUDawnFakeBufferOOMForTesting {
-    var chain: WGPUChainedStruct
-    var fakeOOMAtWireClientMap: UInt
-    var fakeOOMAtNativeMap: UInt
-    var fakeOOMAtDevice: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnFakeBufferOOMForTesting
-        fun allocate(allocator: MemoryAllocator): WGPUDawnFakeBufferOOMForTesting
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnFakeBufferOOMForTesting) -> Unit): ArrayHolder<WGPUDawnFakeBufferOOMForTesting>
-    }
-}
-
-expect interface WGPUDawnFakeDeviceInitializeErrorForTesting {
-    var chain: WGPUChainedStruct
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnFakeDeviceInitializeErrorForTesting
-        fun allocate(allocator: MemoryAllocator): WGPUDawnFakeDeviceInitializeErrorForTesting
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnFakeDeviceInitializeErrorForTesting) -> Unit): ArrayHolder<WGPUDawnFakeDeviceInitializeErrorForTesting>
-    }
-}
-
-expect interface WGPUDawnHostMappedPointerLimits {
-    var chain: WGPUChainedStruct
-    var hostMappedPointerAlignment: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnHostMappedPointerLimits
-        fun allocate(allocator: MemoryAllocator): WGPUDawnHostMappedPointerLimits
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnHostMappedPointerLimits) -> Unit): ArrayHolder<WGPUDawnHostMappedPointerLimits>
-    }
-}
-
-expect interface WGPUDawnInjectedInvalidSType {
-    var chain: WGPUChainedStruct
-    var invalidSType: WGPUSType
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnInjectedInvalidSType
-        fun allocate(allocator: MemoryAllocator): WGPUDawnInjectedInvalidSType
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnInjectedInvalidSType) -> Unit): ArrayHolder<WGPUDawnInjectedInvalidSType>
-    }
-}
-
-expect interface WGPUDawnRenderPassSampleCount {
-    var chain: WGPUChainedStruct
-    var sampleCount: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnRenderPassSampleCount
-        fun allocate(allocator: MemoryAllocator): WGPUDawnRenderPassSampleCount
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnRenderPassSampleCount) -> Unit): ArrayHolder<WGPUDawnRenderPassSampleCount>
-    }
-}
-
-expect interface WGPUDawnShaderModuleSPIRVOptionsDescriptor {
-    var chain: WGPUChainedStruct
-    var allowNonUniformDerivatives: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnShaderModuleSPIRVOptionsDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUDawnShaderModuleSPIRVOptionsDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnShaderModuleSPIRVOptionsDescriptor) -> Unit): ArrayHolder<WGPUDawnShaderModuleSPIRVOptionsDescriptor>
-    }
-}
-
-expect interface WGPUDawnShaderSourceSPIRV {
-    var chain: WGPUChainedStruct
-    var codeSize: ULong
-    var code: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnShaderSourceSPIRV
-        fun allocate(allocator: MemoryAllocator): WGPUDawnShaderSourceSPIRV
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnShaderSourceSPIRV) -> Unit): ArrayHolder<WGPUDawnShaderSourceSPIRV>
-    }
-}
-
-expect interface WGPUDawnTexelCopyBufferRowAlignmentLimits {
-    var chain: WGPUChainedStruct
-    var minTexelCopyBufferRowAlignment: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnTexelCopyBufferRowAlignmentLimits
-        fun allocate(allocator: MemoryAllocator): WGPUDawnTexelCopyBufferRowAlignmentLimits
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnTexelCopyBufferRowAlignmentLimits) -> Unit): ArrayHolder<WGPUDawnTexelCopyBufferRowAlignmentLimits>
-    }
-}
-
-expect interface WGPUDawnTextureInternalUsageDescriptor {
-    var chain: WGPUChainedStruct
-    var internalUsage: ULong
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnTextureInternalUsageDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUDawnTextureInternalUsageDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnTextureInternalUsageDescriptor) -> Unit): ArrayHolder<WGPUDawnTextureInternalUsageDescriptor>
-    }
-}
-
-expect interface WGPUDawnTogglesDescriptor {
-    var chain: WGPUChainedStruct
-    var enabledToggleCount: ULong
-    var enabledToggles: NativeAddress?
-    var disabledToggleCount: ULong
-    var disabledToggles: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnTogglesDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUDawnTogglesDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnTogglesDescriptor) -> Unit): ArrayHolder<WGPUDawnTogglesDescriptor>
-    }
-}
-
-expect interface WGPUDawnWGSLBlocklist {
-    var chain: WGPUChainedStruct
-    var blocklistedFeatureCount: ULong
-    var blocklistedFeatures: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnWGSLBlocklist
-        fun allocate(allocator: MemoryAllocator): WGPUDawnWGSLBlocklist
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnWGSLBlocklist) -> Unit): ArrayHolder<WGPUDawnWGSLBlocklist>
-    }
-}
-
-expect interface WGPUDawnWireWGSLControl {
-    var chain: WGPUChainedStruct
-    var enableExperimental: UInt
-    var enableUnsafe: UInt
-    var enableTesting: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnWireWGSLControl
-        fun allocate(allocator: MemoryAllocator): WGPUDawnWireWGSLControl
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnWireWGSLControl) -> Unit): ArrayHolder<WGPUDawnWireWGSLControl>
-    }
-}
-
-expect interface WGPUEmscriptenSurfaceSourceCanvasHTMLSelector {
-    var chain: WGPUChainedStruct
-    var selector: WGPUStringView
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUEmscriptenSurfaceSourceCanvasHTMLSelector
-        fun allocate(allocator: MemoryAllocator): WGPUEmscriptenSurfaceSourceCanvasHTMLSelector
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUEmscriptenSurfaceSourceCanvasHTMLSelector) -> Unit): ArrayHolder<WGPUEmscriptenSurfaceSourceCanvasHTMLSelector>
-    }
-}
-
-expect interface WGPUExtent2D {
-    var width: UInt
-    var height: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUExtent2D
-        fun allocate(allocator: MemoryAllocator): WGPUExtent2D
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExtent2D) -> Unit): ArrayHolder<WGPUExtent2D>
     }
 }
 
@@ -1671,27 +1991,6 @@ expect interface WGPUInstanceLimits {
     }
 }
 
-expect interface WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER {
-    var unused: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER
-        fun allocate(allocator: MemoryAllocator): WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER) -> Unit): ArrayHolder<WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER>
-    }
-}
-
-expect interface WGPUMemoryHeapInfo {
-    var properties: ULong
-    var size: ULong
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUMemoryHeapInfo
-        fun allocate(allocator: MemoryAllocator): WGPUMemoryHeapInfo
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUMemoryHeapInfo) -> Unit): ArrayHolder<WGPUMemoryHeapInfo>
-    }
-}
-
 expect interface WGPUMultisampleState {
     var nextInChain: WGPUChainedStruct?
     var count: UInt
@@ -1702,17 +2001,6 @@ expect interface WGPUMultisampleState {
         operator fun invoke(address: NativeAddress): WGPUMultisampleState
         fun allocate(allocator: MemoryAllocator): WGPUMultisampleState
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUMultisampleState) -> Unit): ArrayHolder<WGPUMultisampleState>
-    }
-}
-
-expect interface WGPUOrigin2D {
-    var x: UInt
-    var y: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUOrigin2D
-        fun allocate(allocator: MemoryAllocator): WGPUOrigin2D
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUOrigin2D) -> Unit): ArrayHolder<WGPUOrigin2D>
     }
 }
 
@@ -1738,29 +2026,6 @@ expect interface WGPUPassTimestampWrites {
         operator fun invoke(address: NativeAddress): WGPUPassTimestampWrites
         fun allocate(allocator: MemoryAllocator): WGPUPassTimestampWrites
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPassTimestampWrites) -> Unit): ArrayHolder<WGPUPassTimestampWrites>
-    }
-}
-
-expect interface WGPUPipelineLayoutResourceTable {
-    var chain: WGPUChainedStruct
-    var usesResourceTable: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUPipelineLayoutResourceTable
-        fun allocate(allocator: MemoryAllocator): WGPUPipelineLayoutResourceTable
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPipelineLayoutResourceTable) -> Unit): ArrayHolder<WGPUPipelineLayoutResourceTable>
-    }
-}
-
-expect interface WGPUPipelineLayoutStorageAttachment {
-    var nextInChain: WGPUChainedStruct?
-    var offset: ULong
-    var format: WGPUTextureFormat
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUPipelineLayoutStorageAttachment
-        fun allocate(allocator: MemoryAllocator): WGPUPipelineLayoutStorageAttachment
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPipelineLayoutStorageAttachment) -> Unit): ArrayHolder<WGPUPipelineLayoutStorageAttachment>
     }
 }
 
@@ -1814,17 +2079,6 @@ expect interface WGPURenderBundleDescriptor {
     }
 }
 
-expect interface WGPURenderBundleEncoderResourceTable {
-    var chain: WGPUChainedStruct
-    var usesResourceTable: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPURenderBundleEncoderResourceTable
-        fun allocate(allocator: MemoryAllocator): WGPURenderBundleEncoderResourceTable
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderBundleEncoderResourceTable) -> Unit): ArrayHolder<WGPURenderBundleEncoderResourceTable>
-    }
-}
-
 expect interface WGPURenderPassDepthStencilAttachment {
     var nextInChain: WGPUChainedStruct?
     var view: WGPUTextureView?
@@ -1844,22 +2098,6 @@ expect interface WGPURenderPassDepthStencilAttachment {
     }
 }
 
-expect interface WGPURenderPassDescriptorResolveRect {
-    var chain: WGPUChainedStruct
-    var colorOffsetX: UInt
-    var colorOffsetY: UInt
-    var resolveOffsetX: UInt
-    var resolveOffsetY: UInt
-    var width: UInt
-    var height: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPURenderPassDescriptorResolveRect
-        fun allocate(allocator: MemoryAllocator): WGPURenderPassDescriptorResolveRect
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassDescriptorResolveRect) -> Unit): ArrayHolder<WGPURenderPassDescriptorResolveRect>
-    }
-}
-
 expect interface WGPURenderPassMaxDrawCount {
     var chain: WGPUChainedStruct
     var maxDrawCount: ULong
@@ -1868,16 +2106,6 @@ expect interface WGPURenderPassMaxDrawCount {
         operator fun invoke(address: NativeAddress): WGPURenderPassMaxDrawCount
         fun allocate(allocator: MemoryAllocator): WGPURenderPassMaxDrawCount
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassMaxDrawCount) -> Unit): ArrayHolder<WGPURenderPassMaxDrawCount>
-    }
-}
-
-expect interface WGPURequestAdapterWebGPUBackendOptions {
-    var chain: WGPUChainedStruct
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPURequestAdapterWebGPUBackendOptions
-        fun allocate(allocator: MemoryAllocator): WGPURequestAdapterWebGPUBackendOptions
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURequestAdapterWebGPUBackendOptions) -> Unit): ArrayHolder<WGPURequestAdapterWebGPUBackendOptions>
     }
 }
 
@@ -1892,18 +2120,6 @@ expect interface WGPURequestAdapterWebXROptions {
     }
 }
 
-expect interface WGPUResourceTableDescriptor {
-    var nextInChain: WGPUChainedStruct?
-    var label: WGPUStringView
-    var size: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUResourceTableDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUResourceTableDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUResourceTableDescriptor) -> Unit): ArrayHolder<WGPUResourceTableDescriptor>
-    }
-}
-
 expect interface WGPUSamplerBindingLayout {
     var nextInChain: WGPUChainedStruct?
     var type: WGPUSamplerBindingType
@@ -1912,17 +2128,6 @@ expect interface WGPUSamplerBindingLayout {
         operator fun invoke(address: NativeAddress): WGPUSamplerBindingLayout
         fun allocate(allocator: MemoryAllocator): WGPUSamplerBindingLayout
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSamplerBindingLayout) -> Unit): ArrayHolder<WGPUSamplerBindingLayout>
-    }
-}
-
-expect interface WGPUShaderModuleCompilationOptions {
-    var chain: WGPUChainedStruct
-    var strictMath: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUShaderModuleCompilationOptions
-        fun allocate(allocator: MemoryAllocator): WGPUShaderModuleCompilationOptions
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderModuleCompilationOptions) -> Unit): ArrayHolder<WGPUShaderModuleCompilationOptions>
     }
 }
 
@@ -1949,359 +2154,6 @@ expect interface WGPUShaderSourceWGSL {
     }
 }
 
-expect interface WGPUSharedBufferMemoryBeginAccessDescriptor {
-    var nextInChain: WGPUChainedStruct?
-    var initialized: UInt
-    var fenceCount: ULong
-    var fences: NativeAddress?
-    var signaledValueCount: ULong
-    var signaledValues: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedBufferMemoryBeginAccessDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedBufferMemoryBeginAccessDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedBufferMemoryBeginAccessDescriptor) -> Unit): ArrayHolder<WGPUSharedBufferMemoryBeginAccessDescriptor>
-    }
-}
-
-expect interface WGPUSharedBufferMemoryEndAccessState {
-    var nextInChain: WGPUChainedStruct?
-    var initialized: UInt
-    var fenceCount: ULong
-    var fences: NativeAddress?
-    var signaledValueCount: ULong
-    var signaledValues: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedBufferMemoryEndAccessState
-        fun allocate(allocator: MemoryAllocator): WGPUSharedBufferMemoryEndAccessState
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedBufferMemoryEndAccessState) -> Unit): ArrayHolder<WGPUSharedBufferMemoryEndAccessState>
-    }
-}
-
-expect interface WGPUSharedBufferMemoryFromWindowsHandleDescriptor {
-    var chain: WGPUChainedStruct
-    var handle_2: NativeAddress?
-    var size: ULong
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedBufferMemoryFromWindowsHandleDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedBufferMemoryFromWindowsHandleDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedBufferMemoryFromWindowsHandleDescriptor) -> Unit): ArrayHolder<WGPUSharedBufferMemoryFromWindowsHandleDescriptor>
-    }
-}
-
-expect interface WGPUSharedBufferMemoryHostPointerDescriptor {
-    var chain: WGPUChainedStruct
-    var pointer: NativeAddress?
-    var size: ULong
-    var disposeCallbackInfo: WGPUDisposeCallbackInfo
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedBufferMemoryHostPointerDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedBufferMemoryHostPointerDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedBufferMemoryHostPointerDescriptor) -> Unit): ArrayHolder<WGPUSharedBufferMemoryHostPointerDescriptor>
-    }
-}
-
-expect interface WGPUSharedBufferMemoryProperties {
-    var nextInChain: WGPUChainedStruct?
-    var usage: ULong
-    var size: ULong
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedBufferMemoryProperties
-        fun allocate(allocator: MemoryAllocator): WGPUSharedBufferMemoryProperties
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedBufferMemoryProperties) -> Unit): ArrayHolder<WGPUSharedBufferMemoryProperties>
-    }
-}
-
-expect interface WGPUSharedFenceDXGISharedHandleDescriptor {
-    var chain: WGPUChainedStruct
-    var handle_2: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceDXGISharedHandleDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceDXGISharedHandleDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceDXGISharedHandleDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceDXGISharedHandleDescriptor>
-    }
-}
-
-expect interface WGPUSharedFenceDXGISharedHandleExportInfo {
-    var chain: WGPUChainedStruct
-    var handle_2: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceDXGISharedHandleExportInfo
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceDXGISharedHandleExportInfo
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceDXGISharedHandleExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceDXGISharedHandleExportInfo>
-    }
-}
-
-expect interface WGPUSharedFenceEGLSyncDescriptor {
-    var chain: WGPUChainedStruct
-    var sync: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceEGLSyncDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceEGLSyncDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceEGLSyncDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceEGLSyncDescriptor>
-    }
-}
-
-expect interface WGPUSharedFenceEGLSyncExportInfo {
-    var chain: WGPUChainedStruct
-    var sync: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceEGLSyncExportInfo
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceEGLSyncExportInfo
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceEGLSyncExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceEGLSyncExportInfo>
-    }
-}
-
-expect interface WGPUSharedFenceMTLSharedEventDescriptor {
-    var chain: WGPUChainedStruct
-    var sharedEvent: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceMTLSharedEventDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceMTLSharedEventDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceMTLSharedEventDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceMTLSharedEventDescriptor>
-    }
-}
-
-expect interface WGPUSharedFenceMTLSharedEventExportInfo {
-    var chain: WGPUChainedStruct
-    var sharedEvent: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceMTLSharedEventExportInfo
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceMTLSharedEventExportInfo
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceMTLSharedEventExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceMTLSharedEventExportInfo>
-    }
-}
-
-expect interface WGPUSharedFenceSyncFDDescriptor {
-    var chain: WGPUChainedStruct
-    var handle_2: Int
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceSyncFDDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceSyncFDDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceSyncFDDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceSyncFDDescriptor>
-    }
-}
-
-expect interface WGPUSharedFenceSyncFDExportInfo {
-    var chain: WGPUChainedStruct
-    var handle_2: Int
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceSyncFDExportInfo
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceSyncFDExportInfo
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceSyncFDExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceSyncFDExportInfo>
-    }
-}
-
-expect interface WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor {
-    var chain: WGPUChainedStruct
-    var handle_2: Int
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor>
-    }
-}
-
-expect interface WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo {
-    var chain: WGPUChainedStruct
-    var handle_2: Int
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo>
-    }
-}
-
-expect interface WGPUSharedFenceVkSemaphoreZirconHandleDescriptor {
-    var chain: WGPUChainedStruct
-    var handle_2: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceVkSemaphoreZirconHandleDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceVkSemaphoreZirconHandleDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceVkSemaphoreZirconHandleDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceVkSemaphoreZirconHandleDescriptor>
-    }
-}
-
-expect interface WGPUSharedFenceVkSemaphoreZirconHandleExportInfo {
-    var chain: WGPUChainedStruct
-    var handle_2: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceVkSemaphoreZirconHandleExportInfo
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceVkSemaphoreZirconHandleExportInfo
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceVkSemaphoreZirconHandleExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceVkSemaphoreZirconHandleExportInfo>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryAHardwareBufferDescriptor {
-    var chain: WGPUChainedStruct
-    var handle_2: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryAHardwareBufferDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryAHardwareBufferDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryAHardwareBufferDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryAHardwareBufferDescriptor>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryD3D11BeginState {
-    var chain: WGPUChainedStruct
-    var requiresEndAccessFence: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryD3D11BeginState
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryD3D11BeginState
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryD3D11BeginState) -> Unit): ArrayHolder<WGPUSharedTextureMemoryD3D11BeginState>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryD3DSwapchainBeginState {
-    var chain: WGPUChainedStruct
-    var isSwapchain: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryD3DSwapchainBeginState
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryD3DSwapchainBeginState
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryD3DSwapchainBeginState) -> Unit): ArrayHolder<WGPUSharedTextureMemoryD3DSwapchainBeginState>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryDmaBufPlane {
-    var fd: Int
-    var offset: ULong
-    var stride: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryDmaBufPlane
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryDmaBufPlane
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryDmaBufPlane) -> Unit): ArrayHolder<WGPUSharedTextureMemoryDmaBufPlane>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryDXGISharedHandleDescriptor {
-    var chain: WGPUChainedStruct
-    var handle_2: NativeAddress?
-    var useKeyedMutex: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryDXGISharedHandleDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryDXGISharedHandleDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryDXGISharedHandleDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryDXGISharedHandleDescriptor>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryEGLImageDescriptor {
-    var chain: WGPUChainedStruct
-    var image: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryEGLImageDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryEGLImageDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryEGLImageDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryEGLImageDescriptor>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryIOSurfaceDescriptor {
-    var chain: WGPUChainedStruct
-    var ioSurface: NativeAddress?
-    var allowStorageBinding: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryIOSurfaceDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryIOSurfaceDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryIOSurfaceDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryIOSurfaceDescriptor>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryOpaqueFDDescriptor {
-    var chain: WGPUChainedStruct
-    var vkImageCreateInfo: NativeAddress?
-    var memoryFD: Int
-    var memoryTypeIndex: UInt
-    var allocationSize: ULong
-    var dedicatedAllocation: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryOpaqueFDDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryOpaqueFDDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryOpaqueFDDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryOpaqueFDDescriptor>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor {
-    var chain: WGPUChainedStruct
-    var dedicatedAllocation: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryVkImageLayoutBeginState {
-    var chain: WGPUChainedStruct
-    var oldLayout: Int
-    var newLayout: Int
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryVkImageLayoutBeginState
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryVkImageLayoutBeginState
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryVkImageLayoutBeginState) -> Unit): ArrayHolder<WGPUSharedTextureMemoryVkImageLayoutBeginState>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryVkImageLayoutEndState {
-    var chain: WGPUChainedStruct
-    var oldLayout: Int
-    var newLayout: Int
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryVkImageLayoutEndState
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryVkImageLayoutEndState
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryVkImageLayoutEndState) -> Unit): ArrayHolder<WGPUSharedTextureMemoryVkImageLayoutEndState>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryZirconHandleDescriptor {
-    var chain: WGPUChainedStruct
-    var memoryFD: UInt
-    var allocationSize: ULong
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryZirconHandleDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryZirconHandleDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryZirconHandleDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryZirconHandleDescriptor>
-    }
-}
-
-expect interface WGPUStaticSamplerBindingLayout {
-    var chain: WGPUChainedStruct
-    var sampler: WGPUSampler?
-    var sampledTextureBinding: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUStaticSamplerBindingLayout
-        fun allocate(allocator: MemoryAllocator): WGPUStaticSamplerBindingLayout
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUStaticSamplerBindingLayout) -> Unit): ArrayHolder<WGPUStaticSamplerBindingLayout>
-    }
-}
-
 expect interface WGPUStencilFaceState {
     var compare: WGPUCompareFunction
     var failOp: WGPUStencilOperation
@@ -2325,22 +2177,6 @@ expect interface WGPUStorageTextureBindingLayout {
         operator fun invoke(address: NativeAddress): WGPUStorageTextureBindingLayout
         fun allocate(allocator: MemoryAllocator): WGPUStorageTextureBindingLayout
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUStorageTextureBindingLayout) -> Unit): ArrayHolder<WGPUStorageTextureBindingLayout>
-    }
-}
-
-expect interface WGPUSubgroupMatrixConfig {
-    var componentType: WGPUSubgroupMatrixComponentType
-    var resultComponentType: WGPUSubgroupMatrixComponentType
-    var M: UInt
-    var N: UInt
-    var K: UInt
-    var minSubgroupSize: UInt
-    var maxSubgroupSize: UInt
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSubgroupMatrixConfig
-        fun allocate(allocator: MemoryAllocator): WGPUSubgroupMatrixConfig
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSubgroupMatrixConfig) -> Unit): ArrayHolder<WGPUSubgroupMatrixConfig>
     }
 }
 
@@ -2422,39 +2258,6 @@ expect interface WGPUSurfaceConfiguration {
         operator fun invoke(address: NativeAddress): WGPUSurfaceConfiguration
         fun allocate(allocator: MemoryAllocator): WGPUSurfaceConfiguration
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceConfiguration) -> Unit): ArrayHolder<WGPUSurfaceConfiguration>
-    }
-}
-
-expect interface WGPUSurfaceDescriptorFromWindowsCoreWindow {
-    var chain: WGPUChainedStruct
-    var coreWindow: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSurfaceDescriptorFromWindowsCoreWindow
-        fun allocate(allocator: MemoryAllocator): WGPUSurfaceDescriptorFromWindowsCoreWindow
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceDescriptorFromWindowsCoreWindow) -> Unit): ArrayHolder<WGPUSurfaceDescriptorFromWindowsCoreWindow>
-    }
-}
-
-expect interface WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel {
-    var chain: WGPUChainedStruct
-    var swapChainPanel: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel
-        fun allocate(allocator: MemoryAllocator): WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel) -> Unit): ArrayHolder<WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel>
-    }
-}
-
-expect interface WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel {
-    var chain: WGPUChainedStruct
-    var swapChainPanel: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel
-        fun allocate(allocator: MemoryAllocator): WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel) -> Unit): ArrayHolder<WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel>
     }
 }
 
@@ -2540,43 +2343,6 @@ expect interface WGPUSurfaceTexture {
     }
 }
 
-expect interface WGPUTexelBufferBindingEntry {
-    var chain: WGPUChainedStruct
-    var texelBufferView: WGPUTexelBufferView?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUTexelBufferBindingEntry
-        fun allocate(allocator: MemoryAllocator): WGPUTexelBufferBindingEntry
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTexelBufferBindingEntry) -> Unit): ArrayHolder<WGPUTexelBufferBindingEntry>
-    }
-}
-
-expect interface WGPUTexelBufferBindingLayout {
-    var chain: WGPUChainedStruct
-    var access: WGPUTexelBufferAccess
-    var format: WGPUTextureFormat
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUTexelBufferBindingLayout
-        fun allocate(allocator: MemoryAllocator): WGPUTexelBufferBindingLayout
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTexelBufferBindingLayout) -> Unit): ArrayHolder<WGPUTexelBufferBindingLayout>
-    }
-}
-
-expect interface WGPUTexelBufferViewDescriptor {
-    var nextInChain: WGPUChainedStruct?
-    var label: WGPUStringView
-    var format: WGPUTextureFormat
-    var offset: ULong
-    var size: ULong
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUTexelBufferViewDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUTexelBufferViewDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTexelBufferViewDescriptor) -> Unit): ArrayHolder<WGPUTexelBufferViewDescriptor>
-    }
-}
-
 expect interface WGPUTexelCopyBufferLayout {
     var offset: ULong
     var bytesPerRow: UInt
@@ -2636,62 +2402,6 @@ expect interface WGPUVertexAttribute {
         operator fun invoke(address: NativeAddress): WGPUVertexAttribute
         fun allocate(allocator: MemoryAllocator): WGPUVertexAttribute
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUVertexAttribute) -> Unit): ArrayHolder<WGPUVertexAttribute>
-    }
-}
-
-expect interface WGPUYCbCrVkDescriptor {
-    var chain: WGPUChainedStruct
-    var vkFormat: UInt
-    var vkYCbCrModel: UInt
-    var vkYCbCrRange: UInt
-    var vkComponentSwizzleRed: UInt
-    var vkComponentSwizzleGreen: UInt
-    var vkComponentSwizzleBlue: UInt
-    var vkComponentSwizzleAlpha: UInt
-    var vkXChromaOffset: UInt
-    var vkYChromaOffset: UInt
-    var vkChromaFilter: WGPUFilterMode
-    var forceExplicitReconstruction: UInt
-    var externalFormat: ULong
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUYCbCrVkDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUYCbCrVkDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUYCbCrVkDescriptor) -> Unit): ArrayHolder<WGPUYCbCrVkDescriptor>
-    }
-}
-
-expect interface WGPUAdapterPropertiesMemoryHeaps {
-    var chain: WGPUChainedStruct
-    var heapCount: ULong
-    var heapInfo: WGPUMemoryHeapInfo?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUAdapterPropertiesMemoryHeaps
-        fun allocate(allocator: MemoryAllocator): WGPUAdapterPropertiesMemoryHeaps
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAdapterPropertiesMemoryHeaps) -> Unit): ArrayHolder<WGPUAdapterPropertiesMemoryHeaps>
-    }
-}
-
-expect interface WGPUAdapterPropertiesSubgroupMatrixConfigs {
-    var chain: WGPUChainedStruct
-    var configCount: ULong
-    var configs: WGPUSubgroupMatrixConfig?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUAdapterPropertiesSubgroupMatrixConfigs
-        fun allocate(allocator: MemoryAllocator): WGPUAdapterPropertiesSubgroupMatrixConfigs
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAdapterPropertiesSubgroupMatrixConfigs) -> Unit): ArrayHolder<WGPUAdapterPropertiesSubgroupMatrixConfigs>
-    }
-}
-
-expect interface WGPUAHardwareBufferProperties {
-    var yCbCrInfo: WGPUYCbCrVkDescriptor
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUAHardwareBufferProperties
-        fun allocate(allocator: MemoryAllocator): WGPUAHardwareBufferProperties
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAHardwareBufferProperties) -> Unit): ArrayHolder<WGPUAHardwareBufferProperties>
     }
 }
 
@@ -2806,18 +2516,6 @@ expect interface WGPUComputeState {
     }
 }
 
-expect interface WGPUDawnDrmFormatCapabilities {
-    var chain: WGPUChainedStruct
-    var propertiesCount: ULong
-    var properties: WGPUDawnDrmFormatProperties?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnDrmFormatCapabilities
-        fun allocate(allocator: MemoryAllocator): WGPUDawnDrmFormatCapabilities
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnDrmFormatCapabilities) -> Unit): ArrayHolder<WGPUDawnDrmFormatCapabilities>
-    }
-}
-
 expect interface WGPUDepthStencilState {
     var nextInChain: WGPUChainedStruct?
     var format: WGPUTextureFormat
@@ -2838,29 +2536,6 @@ expect interface WGPUDepthStencilState {
     }
 }
 
-expect interface WGPUExternalTextureDescriptor {
-    var nextInChain: WGPUChainedStruct?
-    var label: WGPUStringView
-    var plane0: WGPUTextureView?
-    var plane1: WGPUTextureView?
-    var cropOrigin: WGPUOrigin2D
-    var cropSize: WGPUExtent2D
-    var apparentSize: WGPUExtent2D
-    var doYuvToRgbConversionOnly: UInt
-    var yuvToRgbConversionMatrix: NativeAddress?
-    var srcTransferFunctionParameters: NativeAddress?
-    var dstTransferFunctionParameters: NativeAddress?
-    var gamutConversionMatrix: NativeAddress?
-    var mirrored: UInt
-    var rotation: WGPUExternalTextureRotation
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUExternalTextureDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUExternalTextureDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExternalTextureDescriptor) -> Unit): ArrayHolder<WGPUExternalTextureDescriptor>
-    }
-}
-
 expect interface WGPUFutureWaitInfo {
     var future: WGPUFuture
     var completed: UInt
@@ -2869,19 +2544,6 @@ expect interface WGPUFutureWaitInfo {
         operator fun invoke(address: NativeAddress): WGPUFutureWaitInfo
         fun allocate(allocator: MemoryAllocator): WGPUFutureWaitInfo
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUFutureWaitInfo) -> Unit): ArrayHolder<WGPUFutureWaitInfo>
-    }
-}
-
-expect interface WGPUImageCopyExternalTexture {
-    var nextInChain: WGPUChainedStruct?
-    var externalTexture: WGPUExternalTexture?
-    var origin: WGPUOrigin3D
-    var naturalSize: WGPUExtent2D
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUImageCopyExternalTexture
-        fun allocate(allocator: MemoryAllocator): WGPUImageCopyExternalTexture
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUImageCopyExternalTexture) -> Unit): ArrayHolder<WGPUImageCopyExternalTexture>
     }
 }
 
@@ -2940,19 +2602,6 @@ expect interface WGPULimits {
     }
 }
 
-expect interface WGPUPipelineLayoutPixelLocalStorage {
-    var chain: WGPUChainedStruct
-    var totalPixelLocalStorageSize: ULong
-    var storageAttachmentCount: ULong
-    var storageAttachments: WGPUPipelineLayoutStorageAttachment?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUPipelineLayoutPixelLocalStorage
-        fun allocate(allocator: MemoryAllocator): WGPUPipelineLayoutPixelLocalStorage
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPipelineLayoutPixelLocalStorage) -> Unit): ArrayHolder<WGPUPipelineLayoutPixelLocalStorage>
-    }
-}
-
 expect interface WGPURenderBundleEncoderDescriptor {
     var nextInChain: WGPUChainedStruct?
     var label: WGPUStringView
@@ -2983,33 +2632,6 @@ expect interface WGPURenderPassColorAttachment {
         operator fun invoke(address: NativeAddress): WGPURenderPassColorAttachment
         fun allocate(allocator: MemoryAllocator): WGPURenderPassColorAttachment
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassColorAttachment) -> Unit): ArrayHolder<WGPURenderPassColorAttachment>
-    }
-}
-
-expect interface WGPURenderPassRenderAreaRect {
-    var chain: WGPUChainedStruct
-    var origin: WGPUOrigin2D
-    var size: WGPUExtent2D
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPURenderPassRenderAreaRect
-        fun allocate(allocator: MemoryAllocator): WGPURenderPassRenderAreaRect
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassRenderAreaRect) -> Unit): ArrayHolder<WGPURenderPassRenderAreaRect>
-    }
-}
-
-expect interface WGPURenderPassStorageAttachment {
-    var nextInChain: WGPUChainedStruct?
-    var offset: ULong
-    var storage: WGPUTextureView?
-    var loadOp: WGPULoadOp
-    var storeOp: WGPUStoreOp
-    var clearValue: WGPUColor
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPURenderPassStorageAttachment
-        fun allocate(allocator: MemoryAllocator): WGPURenderPassStorageAttachment
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassStorageAttachment) -> Unit): ArrayHolder<WGPURenderPassStorageAttachment>
     }
 }
 
@@ -3057,92 +2679,6 @@ expect interface WGPUShaderModuleDescriptor {
         operator fun invoke(address: NativeAddress): WGPUShaderModuleDescriptor
         fun allocate(allocator: MemoryAllocator): WGPUShaderModuleDescriptor
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderModuleDescriptor) -> Unit): ArrayHolder<WGPUShaderModuleDescriptor>
-    }
-}
-
-expect interface WGPUSharedBufferMemoryDescriptor {
-    var nextInChain: WGPUChainedStruct?
-    var label: WGPUStringView
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedBufferMemoryDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedBufferMemoryDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedBufferMemoryDescriptor) -> Unit): ArrayHolder<WGPUSharedBufferMemoryDescriptor>
-    }
-}
-
-expect interface WGPUSharedFenceDescriptor {
-    var nextInChain: WGPUChainedStruct?
-    var label: WGPUStringView
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceDescriptor) -> Unit): ArrayHolder<WGPUSharedFenceDescriptor>
-    }
-}
-
-expect interface WGPUSharedFenceExportInfo {
-    var nextInChain: WGPUChainedStruct?
-    var type: WGPUSharedFenceType
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedFenceExportInfo
-        fun allocate(allocator: MemoryAllocator): WGPUSharedFenceExportInfo
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedFenceExportInfo) -> Unit): ArrayHolder<WGPUSharedFenceExportInfo>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryAHardwareBufferProperties {
-    var chain: WGPUChainedStruct
-    var yCbCrInfo: WGPUYCbCrVkDescriptor
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryAHardwareBufferProperties
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryAHardwareBufferProperties
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryAHardwareBufferProperties) -> Unit): ArrayHolder<WGPUSharedTextureMemoryAHardwareBufferProperties>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryBeginAccessDescriptor {
-    var nextInChain: WGPUChainedStruct?
-    var concurrentRead: UInt
-    var initialized: UInt
-    var fenceCount: ULong
-    var fences: NativeAddress?
-    var signaledValueCount: ULong
-    var signaledValues: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryBeginAccessDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryBeginAccessDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryBeginAccessDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryBeginAccessDescriptor>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryDmaBufDescriptor {
-    var chain: WGPUChainedStruct
-    var size: WGPUExtent3D
-    var drmFormat: UInt
-    var drmModifier: ULong
-    var planeCount: ULong
-    var planes: WGPUSharedTextureMemoryDmaBufPlane?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryDmaBufDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryDmaBufDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryDmaBufDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryDmaBufDescriptor>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryMetalEndAccessState {
-    var chain: WGPUChainedStruct
-    var commandsScheduledFuture: WGPUFuture
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryMetalEndAccessState
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryMetalEndAccessState
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryMetalEndAccessState) -> Unit): ArrayHolder<WGPUSharedTextureMemoryMetalEndAccessState>
     }
 }
 
@@ -3310,16 +2846,6 @@ expect interface WGPUComputePipelineDescriptor {
     }
 }
 
-expect interface WGPUDawnFormatCapabilities {
-    var nextInChain: WGPUChainedStruct?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUDawnFormatCapabilities
-        fun allocate(allocator: MemoryAllocator): WGPUDawnFormatCapabilities
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnFormatCapabilities) -> Unit): ArrayHolder<WGPUDawnFormatCapabilities>
-    }
-}
-
 expect interface WGPUDeviceDescriptor {
     var nextInChain: WGPUChainedStruct?
     var label: WGPUStringView
@@ -3348,58 +2874,6 @@ expect interface WGPUPipelineLayoutDescriptor {
         operator fun invoke(address: NativeAddress): WGPUPipelineLayoutDescriptor
         fun allocate(allocator: MemoryAllocator): WGPUPipelineLayoutDescriptor
         fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPipelineLayoutDescriptor) -> Unit): ArrayHolder<WGPUPipelineLayoutDescriptor>
-    }
-}
-
-expect interface WGPURenderPassPixelLocalStorage {
-    var chain: WGPUChainedStruct
-    var totalPixelLocalStorageSize: ULong
-    var storageAttachmentCount: ULong
-    var storageAttachments: WGPURenderPassStorageAttachment?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPURenderPassPixelLocalStorage
-        fun allocate(allocator: MemoryAllocator): WGPURenderPassPixelLocalStorage
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassPixelLocalStorage) -> Unit): ArrayHolder<WGPURenderPassPixelLocalStorage>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryDescriptor {
-    var nextInChain: WGPUChainedStruct?
-    var label: WGPUStringView
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryDescriptor
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryDescriptor
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryDescriptor) -> Unit): ArrayHolder<WGPUSharedTextureMemoryDescriptor>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryEndAccessState {
-    var nextInChain: WGPUChainedStruct?
-    var initialized: UInt
-    var fenceCount: ULong
-    var fences: NativeAddress?
-    var signaledValueCount: ULong
-    var signaledValues: NativeAddress?
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryEndAccessState
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryEndAccessState
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryEndAccessState) -> Unit): ArrayHolder<WGPUSharedTextureMemoryEndAccessState>
-    }
-}
-
-expect interface WGPUSharedTextureMemoryProperties {
-    var nextInChain: WGPUChainedStruct?
-    var usage: ULong
-    var size: WGPUExtent3D
-    var format: WGPUTextureFormat
-    val handler: NativeAddress
-    companion object {
-        operator fun invoke(address: NativeAddress): WGPUSharedTextureMemoryProperties
-        fun allocate(allocator: MemoryAllocator): WGPUSharedTextureMemoryProperties
-        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSharedTextureMemoryProperties) -> Unit): ArrayHolder<WGPUSharedTextureMemoryProperties>
     }
 }
 
@@ -3497,15 +2971,9 @@ expect fun wgpuHasInstanceFeature(feature: WGPUInstanceFeatureName): UInt
 
 expect fun wgpuGetProcAddress(procName: WGPUStringView): NativeAddress?
 
-expect fun wgpuAdapterCreateDevice(adapter: WGPUAdapter?, descriptor: WGPUDeviceDescriptor?): WGPUDevice?
-
 expect fun wgpuAdapterGetFeatures(adapter: WGPUAdapter?, features: WGPUSupportedFeatures?): Unit
 
-expect fun wgpuAdapterGetFormatCapabilities(adapter: WGPUAdapter?, format: WGPUTextureFormat, capabilities: WGPUDawnFormatCapabilities?): WGPUStatus
-
 expect fun wgpuAdapterGetInfo(adapter: WGPUAdapter?, info: WGPUAdapterInfo?): WGPUStatus
-
-expect fun wgpuAdapterGetInstance(adapter: WGPUAdapter?): WGPUInstance?
 
 expect fun wgpuAdapterGetLimits(adapter: WGPUAdapter?, limits: WGPULimits?): WGPUStatus
 
@@ -3519,10 +2987,6 @@ expect fun wgpuAdapterRelease(adapter: WGPUAdapter?): Unit
 
 expect fun wgpuAdapterInfoFreeMembers(adapterInfo: WGPUAdapterInfo): Unit
 
-expect fun wgpuAdapterPropertiesMemoryHeapsFreeMembers(adapterPropertiesMemoryHeaps: WGPUAdapterPropertiesMemoryHeaps): Unit
-
-expect fun wgpuAdapterPropertiesSubgroupMatrixConfigsFreeMembers(adapterPropertiesSubgroupMatrixConfigs: WGPUAdapterPropertiesSubgroupMatrixConfigs): Unit
-
 expect fun wgpuBindGroupSetLabel(bindGroup: WGPUBindGroup?, label: WGPUStringView): Unit
 
 expect fun wgpuBindGroupAddRef(bindGroup: WGPUBindGroup?): Unit
@@ -3534,8 +2998,6 @@ expect fun wgpuBindGroupLayoutSetLabel(bindGroupLayout: WGPUBindGroupLayout?, la
 expect fun wgpuBindGroupLayoutAddRef(bindGroupLayout: WGPUBindGroupLayout?): Unit
 
 expect fun wgpuBindGroupLayoutRelease(bindGroupLayout: WGPUBindGroupLayout?): Unit
-
-expect fun wgpuBufferCreateTexelView(buffer: WGPUBuffer?, descriptor: WGPUTexelBufferViewDescriptor?): WGPUTexelBufferView?
 
 expect fun wgpuBufferDestroy(buffer: WGPUBuffer?): Unit
 
@@ -3585,8 +3047,6 @@ expect fun wgpuCommandEncoderCopyTextureToTexture(commandEncoder: WGPUCommandEnc
 
 expect fun wgpuCommandEncoderFinish(commandEncoder: WGPUCommandEncoder?, descriptor: WGPUCommandBufferDescriptor?): WGPUCommandBuffer?
 
-expect fun wgpuCommandEncoderInjectValidationError(commandEncoder: WGPUCommandEncoder?, message: WGPUStringView): Unit
-
 expect fun wgpuCommandEncoderInsertDebugMarker(commandEncoder: WGPUCommandEncoder?, markerLabel: WGPUStringView): Unit
 
 expect fun wgpuCommandEncoderPopDebugGroup(commandEncoder: WGPUCommandEncoder?): Unit
@@ -3596,8 +3056,6 @@ expect fun wgpuCommandEncoderPushDebugGroup(commandEncoder: WGPUCommandEncoder?,
 expect fun wgpuCommandEncoderResolveQuerySet(commandEncoder: WGPUCommandEncoder?, querySet: WGPUQuerySet?, firstQuery: UInt, queryCount: UInt, destination: WGPUBuffer?, destinationOffset: ULong): Unit
 
 expect fun wgpuCommandEncoderSetLabel(commandEncoder: WGPUCommandEncoder?, label: WGPUStringView): Unit
-
-expect fun wgpuCommandEncoderWriteBuffer(commandEncoder: WGPUCommandEncoder?, buffer: WGPUBuffer?, bufferOffset: ULong, data: NativeAddress?, size: ULong): Unit
 
 expect fun wgpuCommandEncoderWriteTimestamp(commandEncoder: WGPUCommandEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit
 
@@ -3625,10 +3083,6 @@ expect fun wgpuComputePassEncoderSetLabel(computePassEncoder: WGPUComputePassEnc
 
 expect fun wgpuComputePassEncoderSetPipeline(computePassEncoder: WGPUComputePassEncoder?, pipeline: WGPUComputePipeline?): Unit
 
-expect fun wgpuComputePassEncoderSetResourceTable(computePassEncoder: WGPUComputePassEncoder?, table: WGPUResourceTable?): Unit
-
-expect fun wgpuComputePassEncoderWriteTimestamp(computePassEncoder: WGPUComputePassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit
-
 expect fun wgpuComputePassEncoderAddRef(computePassEncoder: WGPUComputePassEncoder?): Unit
 
 expect fun wgpuComputePassEncoderRelease(computePassEncoder: WGPUComputePassEncoder?): Unit
@@ -3640,8 +3094,6 @@ expect fun wgpuComputePipelineSetLabel(computePipeline: WGPUComputePipeline?, la
 expect fun wgpuComputePipelineAddRef(computePipeline: WGPUComputePipeline?): Unit
 
 expect fun wgpuComputePipelineRelease(computePipeline: WGPUComputePipeline?): Unit
-
-expect fun wgpuDawnDrmFormatCapabilitiesFreeMembers(dawnDrmFormatCapabilities: WGPUDawnDrmFormatCapabilities): Unit
 
 expect fun wgpuDeviceCreateBindGroup(device: WGPUDevice?, descriptor: WGPUBindGroupDescriptor?): WGPUBindGroup?
 
@@ -3655,20 +3107,6 @@ expect fun wgpuDeviceCreateComputePipeline(device: WGPUDevice?, descriptor: WGPU
 
 expect fun wgpuDeviceCreateComputePipelineAsync(allocator: MemoryAllocator, device: WGPUDevice?, descriptor: WGPUComputePipelineDescriptor?, callbackInfo: WGPUCreateComputePipelineAsyncCallbackInfo): WGPUFuture
 
-expect fun wgpuDeviceCreateErrorBuffer(device: WGPUDevice?, descriptor: WGPUBufferDescriptor?): WGPUBuffer?
-
-expect fun wgpuDeviceCreateErrorComputePipeline(device: WGPUDevice?, label: WGPUStringView): WGPUComputePipeline?
-
-expect fun wgpuDeviceCreateErrorExternalTexture(device: WGPUDevice?): WGPUExternalTexture?
-
-expect fun wgpuDeviceCreateErrorRenderPipeline(device: WGPUDevice?, label: WGPUStringView): WGPURenderPipeline?
-
-expect fun wgpuDeviceCreateErrorShaderModule(device: WGPUDevice?, descriptor: WGPUShaderModuleDescriptor?, errorMessage: WGPUStringView): WGPUShaderModule?
-
-expect fun wgpuDeviceCreateErrorTexture(device: WGPUDevice?, descriptor: WGPUTextureDescriptor?): WGPUTexture?
-
-expect fun wgpuDeviceCreateExternalTexture(device: WGPUDevice?, externalTextureDescriptor: WGPUExternalTextureDescriptor?): WGPUExternalTexture?
-
 expect fun wgpuDeviceCreatePipelineLayout(device: WGPUDevice?, descriptor: WGPUPipelineLayoutDescriptor?): WGPUPipelineLayout?
 
 expect fun wgpuDeviceCreateQuerySet(device: WGPUDevice?, descriptor: WGPUQuerySetDescriptor?): WGPUQuerySet?
@@ -3679,8 +3117,6 @@ expect fun wgpuDeviceCreateRenderPipeline(device: WGPUDevice?, descriptor: WGPUR
 
 expect fun wgpuDeviceCreateRenderPipelineAsync(allocator: MemoryAllocator, device: WGPUDevice?, descriptor: WGPURenderPipelineDescriptor?, callbackInfo: WGPUCreateRenderPipelineAsyncCallbackInfo): WGPUFuture
 
-expect fun wgpuDeviceCreateResourceTable(device: WGPUDevice?, descriptor: WGPUResourceTableDescriptor?): WGPUResourceTable?
-
 expect fun wgpuDeviceCreateSampler(device: WGPUDevice?, descriptor: WGPUSamplerDescriptor?): WGPUSampler?
 
 expect fun wgpuDeviceCreateShaderModule(device: WGPUDevice?, descriptor: WGPUShaderModuleDescriptor?): WGPUShaderModule?
@@ -3689,13 +3125,7 @@ expect fun wgpuDeviceCreateTexture(device: WGPUDevice?, descriptor: WGPUTextureD
 
 expect fun wgpuDeviceDestroy(device: WGPUDevice?): Unit
 
-expect fun wgpuDeviceForceLoss(device: WGPUDevice?, type: WGPUDeviceLostReason, message: WGPUStringView): Unit
-
-expect fun wgpuDeviceGetAdapter(device: WGPUDevice?): WGPUAdapter?
-
 expect fun wgpuDeviceGetAdapterInfo(device: WGPUDevice?, adapterInfo: WGPUAdapterInfo?): WGPUStatus
-
-expect fun wgpuDeviceGetAHardwareBufferProperties(device: WGPUDevice?, handle: NativeAddress?, properties: WGPUAHardwareBufferProperties?): WGPUStatus
 
 expect fun wgpuDeviceGetFeatures(device: WGPUDevice?, features: WGPUSupportedFeatures?): Unit
 
@@ -3707,35 +3137,15 @@ expect fun wgpuDeviceGetQueue(device: WGPUDevice?): WGPUQueue?
 
 expect fun wgpuDeviceHasFeature(device: WGPUDevice?, feature: WGPUFeatureName): UInt
 
-expect fun wgpuDeviceImportSharedBufferMemory(device: WGPUDevice?, descriptor: WGPUSharedBufferMemoryDescriptor?): WGPUSharedBufferMemory?
-
-expect fun wgpuDeviceImportSharedFence(device: WGPUDevice?, descriptor: WGPUSharedFenceDescriptor?): WGPUSharedFence?
-
-expect fun wgpuDeviceImportSharedTextureMemory(device: WGPUDevice?, descriptor: WGPUSharedTextureMemoryDescriptor?): WGPUSharedTextureMemory?
-
-expect fun wgpuDeviceInjectError(device: WGPUDevice?, type: WGPUErrorType, message: WGPUStringView): Unit
-
 expect fun wgpuDevicePopErrorScope(allocator: MemoryAllocator, device: WGPUDevice?, callbackInfo: WGPUPopErrorScopeCallbackInfo): WGPUFuture
 
 expect fun wgpuDevicePushErrorScope(device: WGPUDevice?, filter: WGPUErrorFilter): Unit
 
 expect fun wgpuDeviceSetLabel(device: WGPUDevice?, label: WGPUStringView): Unit
 
-expect fun wgpuDeviceSetLoggingCallback(device: WGPUDevice?, callbackInfo: WGPULoggingCallbackInfo): Unit
-
-expect fun wgpuDeviceTick(device: WGPUDevice?): Unit
-
-expect fun wgpuDeviceValidateTextureDescriptor(device: WGPUDevice?, descriptor: WGPUTextureDescriptor?): Unit
-
 expect fun wgpuDeviceAddRef(device: WGPUDevice?): Unit
 
 expect fun wgpuDeviceRelease(device: WGPUDevice?): Unit
-
-expect fun wgpuExternalTextureDestroy(externalTexture: WGPUExternalTexture?): Unit
-
-expect fun wgpuExternalTextureExpire(externalTexture: WGPUExternalTexture?): Unit
-
-expect fun wgpuExternalTextureRefresh(externalTexture: WGPUExternalTexture?): Unit
 
 expect fun wgpuExternalTextureSetLabel(externalTexture: WGPUExternalTexture?, label: WGPUStringView): Unit
 
@@ -3776,10 +3186,6 @@ expect fun wgpuQuerySetSetLabel(querySet: WGPUQuerySet?, label: WGPUStringView):
 expect fun wgpuQuerySetAddRef(querySet: WGPUQuerySet?): Unit
 
 expect fun wgpuQuerySetRelease(querySet: WGPUQuerySet?): Unit
-
-expect fun wgpuQueueCopyExternalTextureForBrowser(queue: WGPUQueue?, source: WGPUImageCopyExternalTexture?, destination: WGPUTexelCopyTextureInfo?, copySize: WGPUExtent3D?, options: WGPUCopyTextureForBrowserOptions?): Unit
-
-expect fun wgpuQueueCopyTextureForBrowser(queue: WGPUQueue?, source: WGPUTexelCopyTextureInfo?, destination: WGPUTexelCopyTextureInfo?, copySize: WGPUExtent3D?, options: WGPUCopyTextureForBrowserOptions?): Unit
 
 expect fun wgpuQueueOnSubmittedWorkDone(allocator: MemoryAllocator, queue: WGPUQueue?, callbackInfo: WGPUQueueWorkDoneCallbackInfo): WGPUFuture
 
@@ -3851,12 +3257,6 @@ expect fun wgpuRenderPassEncoderExecuteBundles(renderPassEncoder: WGPURenderPass
 
 expect fun wgpuRenderPassEncoderInsertDebugMarker(renderPassEncoder: WGPURenderPassEncoder?, markerLabel: WGPUStringView): Unit
 
-expect fun wgpuRenderPassEncoderMultiDrawIndexedIndirect(renderPassEncoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong, maxDrawCount: UInt, drawCountBuffer: WGPUBuffer?, drawCountBufferOffset: ULong): Unit
-
-expect fun wgpuRenderPassEncoderMultiDrawIndirect(renderPassEncoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong, maxDrawCount: UInt, drawCountBuffer: WGPUBuffer?, drawCountBufferOffset: ULong): Unit
-
-expect fun wgpuRenderPassEncoderPixelLocalStorageBarrier(renderPassEncoder: WGPURenderPassEncoder?): Unit
-
 expect fun wgpuRenderPassEncoderPopDebugGroup(renderPassEncoder: WGPURenderPassEncoder?): Unit
 
 expect fun wgpuRenderPassEncoderPushDebugGroup(renderPassEncoder: WGPURenderPassEncoder?, groupLabel: WGPUStringView): Unit
@@ -3873,8 +3273,6 @@ expect fun wgpuRenderPassEncoderSetLabel(renderPassEncoder: WGPURenderPassEncode
 
 expect fun wgpuRenderPassEncoderSetPipeline(renderPassEncoder: WGPURenderPassEncoder?, pipeline: WGPURenderPipeline?): Unit
 
-expect fun wgpuRenderPassEncoderSetResourceTable(renderPassEncoder: WGPURenderPassEncoder?, table: WGPUResourceTable?): Unit
-
 expect fun wgpuRenderPassEncoderSetScissorRect(renderPassEncoder: WGPURenderPassEncoder?, x: UInt, y: UInt, width: UInt, height: UInt): Unit
 
 expect fun wgpuRenderPassEncoderSetStencilReference(renderPassEncoder: WGPURenderPassEncoder?, reference: UInt): Unit
@@ -3882,8 +3280,6 @@ expect fun wgpuRenderPassEncoderSetStencilReference(renderPassEncoder: WGPURende
 expect fun wgpuRenderPassEncoderSetVertexBuffer(renderPassEncoder: WGPURenderPassEncoder?, slot: UInt, buffer: WGPUBuffer?, offset: ULong, size: ULong): Unit
 
 expect fun wgpuRenderPassEncoderSetViewport(renderPassEncoder: WGPURenderPassEncoder?, x: Float, y: Float, width: Float, height: Float, minDepth: Float, maxDepth: Float): Unit
-
-expect fun wgpuRenderPassEncoderWriteTimestamp(renderPassEncoder: WGPURenderPassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit
 
 expect fun wgpuRenderPassEncoderAddRef(renderPassEncoder: WGPURenderPassEncoder?): Unit
 
@@ -3896,22 +3292,6 @@ expect fun wgpuRenderPipelineSetLabel(renderPipeline: WGPURenderPipeline?, label
 expect fun wgpuRenderPipelineAddRef(renderPipeline: WGPURenderPipeline?): Unit
 
 expect fun wgpuRenderPipelineRelease(renderPipeline: WGPURenderPipeline?): Unit
-
-expect fun wgpuResourceTableDestroy(resourceTable: WGPUResourceTable?): Unit
-
-expect fun wgpuResourceTableGetSize(resourceTable: WGPUResourceTable?): UInt
-
-expect fun wgpuResourceTableInsert(resourceTable: WGPUResourceTable?, resource: WGPUBindingResource?): UInt
-
-expect fun wgpuResourceTableRemove(resourceTable: WGPUResourceTable?, slot: UInt): WGPUStatus
-
-expect fun wgpuResourceTableSetLabel(resourceTable: WGPUResourceTable?, label: WGPUStringView): Unit
-
-expect fun wgpuResourceTableUpdate(resourceTable: WGPUResourceTable?, slot: UInt, resource: WGPUBindingResource?): WGPUStatus
-
-expect fun wgpuResourceTableAddRef(resourceTable: WGPUResourceTable?): Unit
-
-expect fun wgpuResourceTableRelease(resourceTable: WGPUResourceTable?): Unit
 
 expect fun wgpuSamplerSetLabel(sampler: WGPUSampler?, label: WGPUStringView): Unit
 
@@ -3926,50 +3306,6 @@ expect fun wgpuShaderModuleSetLabel(shaderModule: WGPUShaderModule?, label: WGPU
 expect fun wgpuShaderModuleAddRef(shaderModule: WGPUShaderModule?): Unit
 
 expect fun wgpuShaderModuleRelease(shaderModule: WGPUShaderModule?): Unit
-
-expect fun wgpuSharedBufferMemoryBeginAccess(sharedBufferMemory: WGPUSharedBufferMemory?, buffer: WGPUBuffer?, descriptor: WGPUSharedBufferMemoryBeginAccessDescriptor?): WGPUStatus
-
-expect fun wgpuSharedBufferMemoryCreateBuffer(sharedBufferMemory: WGPUSharedBufferMemory?, descriptor: WGPUBufferDescriptor?): WGPUBuffer?
-
-expect fun wgpuSharedBufferMemoryEndAccess(sharedBufferMemory: WGPUSharedBufferMemory?, buffer: WGPUBuffer?, descriptor: WGPUSharedBufferMemoryEndAccessState?): WGPUStatus
-
-expect fun wgpuSharedBufferMemoryGetProperties(sharedBufferMemory: WGPUSharedBufferMemory?, properties: WGPUSharedBufferMemoryProperties?): WGPUStatus
-
-expect fun wgpuSharedBufferMemoryIsDeviceLost(sharedBufferMemory: WGPUSharedBufferMemory?): UInt
-
-expect fun wgpuSharedBufferMemorySetLabel(sharedBufferMemory: WGPUSharedBufferMemory?, label: WGPUStringView): Unit
-
-expect fun wgpuSharedBufferMemoryAddRef(sharedBufferMemory: WGPUSharedBufferMemory?): Unit
-
-expect fun wgpuSharedBufferMemoryRelease(sharedBufferMemory: WGPUSharedBufferMemory?): Unit
-
-expect fun wgpuSharedBufferMemoryEndAccessStateFreeMembers(sharedBufferMemoryEndAccessState: WGPUSharedBufferMemoryEndAccessState): Unit
-
-expect fun wgpuSharedFenceExportInfo(sharedFence: WGPUSharedFence?, info: WGPUSharedFenceExportInfo?): Unit
-
-expect fun wgpuSharedFenceSetLabel(sharedFence: WGPUSharedFence?, label: WGPUStringView): Unit
-
-expect fun wgpuSharedFenceAddRef(sharedFence: WGPUSharedFence?): Unit
-
-expect fun wgpuSharedFenceRelease(sharedFence: WGPUSharedFence?): Unit
-
-expect fun wgpuSharedTextureMemoryBeginAccess(sharedTextureMemory: WGPUSharedTextureMemory?, texture: WGPUTexture?, descriptor: WGPUSharedTextureMemoryBeginAccessDescriptor?): WGPUStatus
-
-expect fun wgpuSharedTextureMemoryCreateTexture(sharedTextureMemory: WGPUSharedTextureMemory?, descriptor: WGPUTextureDescriptor?): WGPUTexture?
-
-expect fun wgpuSharedTextureMemoryEndAccess(sharedTextureMemory: WGPUSharedTextureMemory?, texture: WGPUTexture?, descriptor: WGPUSharedTextureMemoryEndAccessState?): WGPUStatus
-
-expect fun wgpuSharedTextureMemoryGetProperties(sharedTextureMemory: WGPUSharedTextureMemory?, properties: WGPUSharedTextureMemoryProperties?): WGPUStatus
-
-expect fun wgpuSharedTextureMemoryIsDeviceLost(sharedTextureMemory: WGPUSharedTextureMemory?): UInt
-
-expect fun wgpuSharedTextureMemorySetLabel(sharedTextureMemory: WGPUSharedTextureMemory?, label: WGPUStringView): Unit
-
-expect fun wgpuSharedTextureMemoryAddRef(sharedTextureMemory: WGPUSharedTextureMemory?): Unit
-
-expect fun wgpuSharedTextureMemoryRelease(sharedTextureMemory: WGPUSharedTextureMemory?): Unit
-
-expect fun wgpuSharedTextureMemoryEndAccessStateFreeMembers(sharedTextureMemoryEndAccessState: WGPUSharedTextureMemoryEndAccessState): Unit
 
 expect fun wgpuSupportedFeaturesFreeMembers(supportedFeatures: WGPUSupportedFeatures): Unit
 
@@ -3995,14 +3331,6 @@ expect fun wgpuSurfaceRelease(surface: WGPUSurface?): Unit
 
 expect fun wgpuSurfaceCapabilitiesFreeMembers(surfaceCapabilities: WGPUSurfaceCapabilities): Unit
 
-expect fun wgpuTexelBufferViewSetLabel(texelBufferView: WGPUTexelBufferView?, label: WGPUStringView): Unit
-
-expect fun wgpuTexelBufferViewAddRef(texelBufferView: WGPUTexelBufferView?): Unit
-
-expect fun wgpuTexelBufferViewRelease(texelBufferView: WGPUTexelBufferView?): Unit
-
-expect fun wgpuTextureCreateErrorView(texture: WGPUTexture?, descriptor: WGPUTextureViewDescriptor?): WGPUTextureView?
-
 expect fun wgpuTextureCreateView(texture: WGPUTexture?, descriptor: WGPUTextureViewDescriptor?): WGPUTextureView?
 
 expect fun wgpuTextureDestroy(texture: WGPUTexture?): Unit
@@ -4027,8 +3355,6 @@ expect fun wgpuTextureGetWidth(texture: WGPUTexture?): UInt
 
 expect fun wgpuTextureSetLabel(texture: WGPUTexture?, label: WGPUStringView): Unit
 
-expect fun wgpuTextureSetOwnershipForMemoryDump(texture: WGPUTexture?, ownerGuid: ULong): Unit
-
 expect fun wgpuTextureAddRef(texture: WGPUTexture?): Unit
 
 expect fun wgpuTextureRelease(texture: WGPUTexture?): Unit
@@ -4038,60 +3364,6 @@ expect fun wgpuTextureViewSetLabel(textureView: WGPUTextureView?, label: WGPUStr
 expect fun wgpuTextureViewAddRef(textureView: WGPUTextureView?): Unit
 
 expect fun wgpuTextureViewRelease(textureView: WGPUTextureView?): Unit
-
-fun interface WGPUCallback : Callback {
-    fun invoke()
-    companion object
-}
-
-@CallbackRuntimeApi
-internal val WGPUCallbackType: CallbackType<WGPUCallback> = CallbackType(
-    canonicalId = "typedef:WGPUCallback",
-    hasRoutingUserdata = true,
-)
-
-expect fun WGPUCallback.Companion.register(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
-    callback: WGPUCallback,
-): CallbackRegistration<WGPUCallback>
-
-@CallbackRuntimeApi
-internal expect fun WGPUCallback.Companion.prepare(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
-    callback: WGPUCallback,
-): PreparedCallbackRegistration<WGPUCallback>
-
-fun interface WGPUDawnStoreCacheDataFunction : Callback {
-    fun invoke(
-        key: NativeAddress?,
-        keySize: ULong,
-        value: NativeAddress?,
-        valueSize: ULong,
-    )
-
-    companion object
-}
-
-@CallbackRuntimeApi
-internal val WGPUDawnStoreCacheDataFunctionType: CallbackType<WGPUDawnStoreCacheDataFunction> = CallbackType(
-    canonicalId = "typedef:WGPUDawnStoreCacheDataFunction",
-    hasRoutingUserdata = true,
-)
-
-expect fun WGPUDawnStoreCacheDataFunction.Companion.register(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
-    callback: WGPUDawnStoreCacheDataFunction,
-): CallbackRegistration<WGPUDawnStoreCacheDataFunction>
-
-@CallbackRuntimeApi
-internal expect fun WGPUDawnStoreCacheDataFunction.Companion.prepare(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
-    callback: WGPUDawnStoreCacheDataFunction,
-): PreparedCallbackRegistration<WGPUDawnStoreCacheDataFunction>
 
 fun interface WGPUProc : Callback {
     fun invoke()
@@ -4242,37 +3514,6 @@ internal expect fun WGPUCreateRenderPipelineAsyncCallback.Companion.prepare(
     callback: WGPUCreateRenderPipelineAsyncCallback,
 ): PreparedCallbackRegistration<WGPUCreateRenderPipelineAsyncCallback>
 
-fun interface WGPUDawnStoreCacheDataCallback : Callback {
-    fun invoke(
-        keySize: ULong,
-        key: NativeAddress?,
-        valueSize: ULong,
-        value: NativeAddress?,
-        userdata1: NativeAddress?,
-    )
-
-    companion object
-}
-
-@CallbackRuntimeApi
-internal val WGPUDawnStoreCacheDataCallbackType: CallbackType<WGPUDawnStoreCacheDataCallback> = CallbackType(
-    canonicalId = "typedef:WGPUDawnStoreCacheDataCallback",
-    hasRoutingUserdata = true,
-)
-
-expect fun WGPUDawnStoreCacheDataCallback.Companion.register(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
-    callback: WGPUDawnStoreCacheDataCallback,
-): CallbackRegistration<WGPUDawnStoreCacheDataCallback>
-
-@CallbackRuntimeApi
-internal expect fun WGPUDawnStoreCacheDataCallback.Companion.prepare(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
-    callback: WGPUDawnStoreCacheDataCallback,
-): PreparedCallbackRegistration<WGPUDawnStoreCacheDataCallback>
-
 fun interface WGPUDeviceLostCallback : Callback {
     fun invoke(
         device: NativeAddress?,
@@ -4302,59 +3543,6 @@ internal expect fun WGPUDeviceLostCallback.Companion.prepare(
     onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
     callback: WGPUDeviceLostCallback,
 ): PreparedCallbackRegistration<WGPUDeviceLostCallback>
-
-fun interface WGPUDisposeCallback : Callback {
-    fun invoke(status: WGPUCallbackStatus, userdata1: NativeAddress?)
-    companion object
-}
-
-@CallbackRuntimeApi
-internal val WGPUDisposeCallbackType: CallbackType<WGPUDisposeCallback> = CallbackType(
-    canonicalId = "typedef:WGPUDisposeCallback",
-    hasRoutingUserdata = true,
-)
-
-expect fun WGPUDisposeCallback.Companion.register(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
-    callback: WGPUDisposeCallback,
-): CallbackRegistration<WGPUDisposeCallback>
-
-@CallbackRuntimeApi
-internal expect fun WGPUDisposeCallback.Companion.prepare(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
-    callback: WGPUDisposeCallback,
-): PreparedCallbackRegistration<WGPUDisposeCallback>
-
-fun interface WGPULoggingCallback : Callback {
-    fun invoke(
-        type: WGPULoggingType,
-        message: WGPUStringView,
-        userdata1: NativeAddress?,
-    )
-
-    companion object
-}
-
-@CallbackRuntimeApi
-internal val WGPULoggingCallbackType: CallbackType<WGPULoggingCallback> = CallbackType(
-    canonicalId = "typedef:WGPULoggingCallback",
-    hasRoutingUserdata = true,
-)
-
-expect fun WGPULoggingCallback.Companion.register(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
-    callback: WGPULoggingCallback,
-): CallbackRegistration<WGPULoggingCallback>
-
-@CallbackRuntimeApi
-internal expect fun WGPULoggingCallback.Companion.prepare(
-    policy: CallbackPolicy,
-    onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
-    callback: WGPULoggingCallback,
-): PreparedCallbackRegistration<WGPULoggingCallback>
 
 fun interface WGPUPopErrorScopeCallback : Callback {
     fun invoke(
@@ -4731,23 +3919,6 @@ fun WGPUUncapturedErrorCallbackInfo.Companion.allocate(
     registration: CallbackRegistration<WGPUUncapturedErrorCallback>,
     userdata1: NativeAddress? = null,
 ): WGPUUncapturedErrorCallbackInfo {
-    val info = allocate(allocator)
-    info.callback = registration.callback
-    info.userdata2 = registration.userdata
-    info.userdata1 = userdata1
-    return info
-}
-
-/**
- * CONSUMED_DURING_CALL: the owning native call copies the callback-info value or containing descriptor, so the allocator scope may close after the call while the registration remains live.
- *
- * This factory does not own [registration].
- */
-fun WGPULoggingCallbackInfo.Companion.allocate(
-    allocator: MemoryAllocator,
-    registration: CallbackRegistration<WGPULoggingCallback>,
-    userdata1: NativeAddress? = null,
-): WGPULoggingCallbackInfo {
     val info = allocate(allocator)
     info.callback = registration.callback
     info.userdata2 = registration.userdata

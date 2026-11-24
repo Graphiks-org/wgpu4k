@@ -8,7 +8,7 @@ package org.graphiks.dawn4k
  */
 data class DawnConfig(
     val backend: DawnBackend? = null,
-    /** Opt into Dawn's native synchronization for concurrent non-encoding calls. */
+    /** Opt into Dawn's native synchronization for concurrent non-encoding calls. The wgpu engine does not advertise this Dawn-only feature, so opting in fails the device request. */
     val implicitDeviceSynchronization: Boolean = false,
 )
 
