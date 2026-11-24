@@ -1,8 +1,8 @@
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryExtension
 import com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtension
-import org.graphiks.dawn4k.build.DownloadDawnTask
-import org.graphiks.dawn4k.build.DumpGeneratedAbiTask
-import org.graphiks.dawn4k.build.GenerateDawnBindingsTask
+import org.graphiks.wgpu.build.DownloadWgpuTask
+import org.graphiks.wgpu.build.DumpGeneratedAbiTask
+import org.graphiks.wgpu.build.GenerateWgpuBindingsTask
 import org.gradle.api.tasks.Sync
 import org.gradle.api.tasks.testing.Test
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
@@ -10,7 +10,7 @@ import java.security.MessageDigest
 
 plugins {
     id("ygdrasil.conventions.kmp-library")
-    id("ygdrasil.conventions.dawn-jvm-runtime")
+    id("ygdrasil.conventions.wgpu-jvm-runtime")
     id("ygdrasil.conventions.kmp-publish")
     id("ygdrasil.conventions.kmp-dokka")
     alias(libs.plugins.dokka.mkdocs)
@@ -35,8 +35,8 @@ extensions.configure<KotlinMultiplatformAndroidComponentsExtension> {
     )
 }
 
-val dawnTargets: List<String> =
-    (project.findProperty("dawn.targets") as? String)
+val wgpuTargets: List<String> =
+    (project.findProperty("wgpu.targets") as? String)
         ?.split(',')
         ?.map { it.trim() }
         ?.filter { it.isNotEmpty() }
@@ -50,36 +50,36 @@ val dawnTargets: List<String> =
         )
 
 val nativeDir = layout.buildDirectory.dir("native")
-val dawnLockFile = rootProject.layout.projectDirectory.file("bindings/wgpu.lock.json")
+val wgpuLockFile = rootProject.layout.projectDirectory.file("bindings/wgpu.lock.json")
 
 fun includeDir(target: String) = layout.buildDirectory.dir("native/$target/static/include")
 fun libDir(target: String) = layout.buildDirectory.dir("native/$target/static/lib")
 
-val prepareDawn = tasks.register<DownloadDawnTask>("prepareDawn") {
-    group = "dawn"
-    description = "Download, verify and extract the pinned Dawn prebuilt archives."
-    lockFile.set(dawnLockFile)
-    targets.set(dawnTargets)
+val prepareWgpu = tasks.register<DownloadWgpuTask>("prepareWgpu") {
+    group = "wgpu"
+    description = "Download, verify and extract the pinned wgpu prebuilt archives."
+    lockFile.set(wgpuLockFile)
+    targets.set(wgpuTargets)
     outputDir.set(nativeDir)
 }
 
-val prepareLinuxDawnCarrier = tasks.register<Exec>("prepareLinuxDawnCarrier") {
-    group = "dawn"
-    description = "Build or verify the relocatable Linux Dawn cinterop carrier."
-    dependsOn(prepareDawn)
+val prepareLinuxWgpuCarrier = tasks.register<Exec>("prepareLinuxWgpuCarrier") {
+    group = "wgpu"
+    description = "Build or verify the relocatable Linux wgpu cinterop carrier."
+    dependsOn(prepareWgpu)
     val script = rootProject.file("scripts/build-dawn-linux-bundle.py")
     val prepared = layout.buildDirectory.dir("native/linuxX64/shared")
-    val output = layout.buildDirectory.dir("dawnCarrier/linuxX64")
-    val bundle = providers.gradleProperty("dawn.nativeBundle.linuxX64")
+    val output = layout.buildDirectory.dir("wgpuCarrier/linuxX64")
+    val bundle = providers.gradleProperty("wgpu.nativeBundle.linuxX64")
     inputs.file(script)
-    inputs.file(dawnLockFile)
+    inputs.file(wgpuLockFile)
     inputs.dir(prepared)
     bundle.orNull?.let { inputs.dir(it) }
     outputs.dir(output)
     doFirst {
         commandLine(buildList {
             addAll(listOf("python3", script.absolutePath, "--prepared", prepared.get().asFile.absolutePath,
-                "--lock", dawnLockFile.asFile.absolutePath, "--output", output.get().asFile.absolutePath))
+                "--lock", wgpuLockFile.asFile.absolutePath, "--output", output.get().asFile.absolutePath))
             bundle.orNull?.let { addAll(listOf("--bundle", file(it).absolutePath)) }
         })
     }
@@ -90,9 +90,9 @@ val prepareLinuxDawnCarrier = tasks.register<Exec>("prepareLinuxDawnCarrier") {
  * JVM bootstrap expects (`darwin-aarch64`, `linux-x86-64`), using their original names.
  */
 val stageJvmNativeResources = tasks.register<Sync>("stageJvmNativeResources") {
-    group = "dawn"
-    description = "Stage the verified Dawn shared libraries for the generated JVM bootstrap."
-    dependsOn(prepareDawn)
+    group = "wgpu"
+    description = "Stage the verified wgpu shared libraries for the generated JVM bootstrap."
+    dependsOn(prepareWgpu)
     into(layout.buildDirectory.dir("generated/nativeResources"))
     from(layout.buildDirectory.dir("native/macosArm64/shared/lib")) {
         include("libwgpu_packer.dylib")
@@ -130,21 +130,21 @@ val stageJvmNativeResources = tasks.register<Sync>("stageJvmNativeResources") {
             val keys = manifest.readLines().filter { it.isNotEmpty() }.map { it.substringBefore('=') }
             val staged = windows.listFiles { file -> file.isFile && file.name.endsWith(".dll") }.orEmpty().map { it.name }
             check(keys.size == keys.distinct().size && keys.toSet() == (staged - "wgpu_packer.dll").toSet()) {
-                "Dawn Windows runtime dependency manifest does not match the staged DLLs: manifest=$keys staged=$staged"
+                "wgpu Windows runtime dependency manifest does not match the staged DLLs: manifest=$keys staged=$staged"
             }
         }
     }
 }
 
 /**
- * Regenerate the raw Dawn bindings into `build/regenerated/src`. This is deliberately
+ * Regenerate the raw wgpu bindings into `build/regenerated/src`. This is deliberately
  * independent from ordinary compilation: review the diff, then promote the output into
  * the versioned `generated/src`.
  */
-val generateBindingsFromHeader = tasks.register<GenerateDawnBindingsTask>("generateBindingsFromHeader") {
-    group = "dawn"
-    description = "Regenerate raw Dawn bindings with the pinned kextract tool into build/regenerated/src."
-    dependsOn(prepareDawn, stageJvmNativeResources)
+val generateBindingsFromHeader = tasks.register<GenerateWgpuBindingsTask>("generateBindingsFromHeader") {
+    group = "wgpu"
+    description = "Regenerate raw wgpu bindings with the pinned kextract tool into build/regenerated/src."
+    dependsOn(prepareWgpu, stageJvmNativeResources)
     kextractHome.set(layout.buildDirectory.dir("tooling/kextract/checkout/build/kextract"))
     headerFile.set(layout.buildDirectory.file("native/macosArm64/shared/include/webgpu.h"))
     includeDir.set(layout.buildDirectory.dir("native/macosArm64/shared/include"))
@@ -202,35 +202,35 @@ kotlin {
         "macosArm64", "iosArm64", "iosSimulatorArm64",
     ).forEach { appleTarget ->
         (targets.getByName(appleTarget) as KotlinNativeTarget).apply {
-            compilations.getByName("main").cinterops.create("dawn") {
-                defFile(project.file("src/nativeInterop/cinterop/dawn.def"))
+            compilations.getByName("main").cinterops.create("wgpu") {
+                defFile(project.file("src/nativeInterop/cinterop/wgpu.def"))
                 includeDirs(includeDir(appleTarget), project.file("src/nativeInterop/cinterop"))
                 extraOpts("-libraryPath", libDir(appleTarget).get().asFile.absolutePath)
             }.also { interop ->
                 tasks.named(interop.interopProcessingTaskName) {
                     inputs.file(libDir(appleTarget).map { it.file("libwgpu_packer.a") })
-                        .withPropertyName("embeddedDawnArchive").withPathSensitivity(PathSensitivity.RELATIVE)
+                        .withPropertyName("embeddedWgpuArchive").withPathSensitivity(PathSensitivity.RELATIVE)
                 }
             }
         }
     }
 
     if (ygdrasil.conventions.linuxX64TargetEnabled(providers)) linuxX64 {
-        compilations.getByName("main").cinterops.create("dawn") {
-            defFile(project.file("src/nativeInterop/cinterop/dawn.def"))
+        compilations.getByName("main").cinterops.create("wgpu") {
+            defFile(project.file("src/nativeInterop/cinterop/wgpu.def"))
             includeDirs(layout.buildDirectory.dir("native/linuxX64/shared/include"), project.file("src/nativeInterop/cinterop"))
-            extraOpts("-libraryPath", layout.buildDirectory.dir("dawnCarrier/linuxX64").get().asFile.absolutePath)
+            extraOpts("-libraryPath", layout.buildDirectory.dir("wgpuCarrier/linuxX64").get().asFile.absolutePath)
         }
     }
 }
 
-tasks.matching { it.name.startsWith("cinteropDawn") }.configureEach {
-    dependsOn(prepareDawn)
+tasks.matching { it.name.startsWith("cinteropWgpu") }.configureEach {
+    dependsOn(prepareWgpu)
 }
-tasks.matching { it.name == "cinteropDawnLinuxX64" }.configureEach {
-    dependsOn(prepareLinuxDawnCarrier)
-    inputs.dir(prepareLinuxDawnCarrier.map { layout.buildDirectory.dir("dawnCarrier/linuxX64").get() })
-        .withPropertyName("embeddedDawnCarrier").withPathSensitivity(PathSensitivity.RELATIVE)
+tasks.matching { it.name == "cinteropWgpuLinuxX64" }.configureEach {
+    dependsOn(prepareLinuxWgpuCarrier)
+    inputs.dir(prepareLinuxWgpuCarrier.map { layout.buildDirectory.dir("wgpuCarrier/linuxX64").get() })
+        .withPropertyName("embeddedWgpuCarrier").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 tasks.named("jvmProcessResources") {

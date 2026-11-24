@@ -10,8 +10,8 @@ import java.io.ByteArrayOutputStream
 import javax.inject.Inject
 
 plugins {
-    id("ygdrasil.conventions.dawn-jvm-runtime")
-    id("ygdrasil.conventions.dawn-native-linkage")
+    id("ygdrasil.conventions.wgpu-jvm-runtime")
+    id("ygdrasil.conventions.wgpu-native-linkage")
     kotlin("multiplatform")
     alias(libs.plugins.kotlin.serialization)
     id("com.android.kotlin.multiplatform.library")
@@ -254,7 +254,7 @@ distributions {
     }
 }
 tasks.matching { it.name in setOf("installDist", "distZip", "distTar") }.configureEach {
-    dependsOn(":wgpu4k-native:prepareDawn")
+    dependsOn(":wgpu4k-native:prepareWgpu")
 }
 tasks.named<CreateStartScripts>("startScripts") {
     doLast {
@@ -332,10 +332,10 @@ tasks.withType<Test>().configureEach {
     val missingDisplayTest = providers.environmentVariable("DAWN_MISSING_DISPLAY_TEST").orElse("0").get()
     val waylandTests = providers.environmentVariable("DAWN_WAYLAND_TESTS").orElse("0").get()
     val waylandPendingTests = providers.environmentVariable("DAWN_WAYLAND_PENDING_TESTS").orElse("0").get()
-    inputs.property("dawn.desktopTests", desktopTests)
-    inputs.property("dawn.missingDisplayTest", missingDisplayTest)
-    inputs.property("dawn.waylandTests", waylandTests)
-    inputs.property("dawn.waylandPendingTests", waylandPendingTests)
+    inputs.property("wgpu.desktopTests", desktopTests)
+    inputs.property("wgpu.missingDisplayTest", missingDisplayTest)
+    inputs.property("wgpu.waylandTests", waylandTests)
+    inputs.property("wgpu.waylandPendingTests", waylandPendingTests)
     if (waylandTests == "1" && linuxHost) dependsOn(testWaylandBridge)
     val liveDesktop = desktopTests == "1" || missingDisplayTest == "1" || waylandTests == "1"
     outputs.upToDateWhen { !liveDesktop }

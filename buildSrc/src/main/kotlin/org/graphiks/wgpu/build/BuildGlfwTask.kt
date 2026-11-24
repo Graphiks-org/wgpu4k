@@ -1,4 +1,4 @@
-package org.graphiks.dawn4k.build
+package org.graphiks.wgpu.build
 
 import kotlinx.serialization.json.*
 import org.gradle.api.DefaultTask

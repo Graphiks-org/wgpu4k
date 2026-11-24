@@ -5,8 +5,8 @@ import org.jetbrains.kotlin.gradle.targets.jvm.KotlinJvmTarget
 
 plugins {
     id("ygdrasil.conventions.kmp-library")
-    id("ygdrasil.conventions.dawn-jvm-runtime")
-    id("ygdrasil.conventions.dawn-native-linkage")
+    id("ygdrasil.conventions.wgpu-jvm-runtime")
+    id("ygdrasil.conventions.wgpu-native-linkage")
 }
 
 extensions.configure<KotlinMultiplatformAndroidComponentsExtension> {

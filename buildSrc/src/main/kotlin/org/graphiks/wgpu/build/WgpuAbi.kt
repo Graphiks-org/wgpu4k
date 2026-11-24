@@ -1,4 +1,4 @@
-package org.graphiks.dawn4k.build
+package org.graphiks.wgpu.build
 
 /** A single type layout measured either from C or from the generated bindings. */
 data class AbiType(
@@ -16,14 +16,14 @@ data class AbiDump(
 )
 
 /**
- * Parsers and comparator for the dawn ABI oracle.
+ * Parsers and comparator for the wgpu ABI oracle.
  *
  * The C side prints stable `key=value` lines (`T.size`, `T.align`, `T.field.offset`,
  * `pointerSize`). The generated side is read from the JVM registrations emitted by
  * kextract, which bake the exact size, alignment and field offsets into
  * `registerStructLayout` calls.
  */
-object DawnAbi {
+object WgpuAbi {
 
     fun parseOracleOutput(text: String): AbiDump {
         var pointerSize = 8

@@ -1,4 +1,4 @@
-package org.graphiks.dawn4k.build
+package org.graphiks.wgpu.build
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
@@ -27,7 +27,7 @@ import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 
 /**
- * Download, verify and atomically promote the pinned Dawn archives.
+ * Download, verify and atomically promote the pinned wgpu archives.
  *
  * The task refuses to extract anything before the archive checksum matches both the
  * lock file and the release `SHA256SUMS`, rejects absolute/traversing entry names and
@@ -36,7 +36,7 @@ import java.security.MessageDigest
  * before promoting the temporary extraction into `build/native/<target>/<linkage>/`.
  */
 @DisableCachingByDefault(because = "Downloads and extracts large pinned native archives; outputs are cheap to reproduce")
-abstract class DownloadDawnTask : DefaultTask() {
+abstract class DownloadWgpuTask : DefaultTask() {
 
     @get:Input
     abstract val targets: ListProperty<String>
@@ -50,10 +50,10 @@ abstract class DownloadDawnTask : DefaultTask() {
 
     @TaskAction
     fun prepare() {
-        val lock = DawnArtifacts.parseLock(lockFile.get().asFile.readText())
+        val lock = WgpuArtifacts.parseLock(lockFile.get().asFile.readText())
         val selected = lock.selectArchives(targets.get().toSet())
 
-        val remoteChecksums = parseChecksums(downloadText(DawnArtifacts.checksumsUrl(lock)))
+        val remoteChecksums = parseChecksums(downloadText(WgpuArtifacts.checksumsUrl(lock)))
         for (archive in selected) {
             val expected = remoteChecksums[archive.name]
                 ?: throw GradleException("Remote SHA256SUMS is missing ${archive.name}")
@@ -74,13 +74,13 @@ abstract class DownloadDawnTask : DefaultTask() {
         }
     }
 
-    private fun prepareArchive(lock: DawnLock, archive: DawnArchive, scratchRoot: Path, outputRoot: Path) {
+    private fun prepareArchive(lock: WgpuLock, archive: WgpuArchive, scratchRoot: Path, outputRoot: Path) {
         val downloadDir = scratchRoot.resolve("downloads")
         val extractRoot = scratchRoot.resolve("extract")
         Files.createDirectories(downloadDir)
 
         val tarball = downloadDir.resolve(archive.name)
-        downloadTo(DawnArtifacts.archiveUrl(lock, archive), tarball)
+        downloadTo(WgpuArtifacts.archiveUrl(lock, archive), tarball)
 
         val localSha = sha256(tarball)
         if (localSha != archive.sha256) {
@@ -145,7 +145,7 @@ abstract class DownloadDawnTask : DefaultTask() {
         }
     }
 
-    private fun verifyManifest(directory: Path, lock: DawnLock, archive: DawnArchive) {
+    private fun verifyManifest(directory: Path, lock: WgpuLock, archive: WgpuArchive) {
         val manifestFile = directory.resolve("manifest.json")
         if (!Files.isRegularFile(manifestFile)) {
             throw GradleException("Archive ${archive.name} is missing manifest.json")
@@ -195,7 +195,7 @@ abstract class DownloadDawnTask : DefaultTask() {
     }
 
     private fun scratchRoot(): Path =
-        project.rootProject.layout.projectDirectory.dir(".dawn").asFile.toPath()
+        project.rootProject.layout.projectDirectory.dir(".wgpu").asFile.toPath()
 
     private fun downloadText(url: String): String {
         val connection = URI(url).toURL().openConnection()

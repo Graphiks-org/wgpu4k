@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Build the pinned kextract distribution and regenerate the raw Dawn bindings.
+# Build the pinned kextract distribution and regenerate the raw wgpu bindings.
 #
 # The kextract checkout lives in a dedicated, git-ignored directory; no user
 # checkout is ever touched. The tool is built with an explicit, validated
 # LLVM home (default: `brew --prefix llvm`, override with LLVM_HOME or
-# --llvm-home). The generated output lands in dawn4k-native/build/regenerated/src
-# for review; promotion into dawn4k-native/generated/src is a manual step.
+# --llvm-home). The generated output lands in wgpu4k-native/build/regenerated/src
+# for review; promotion into wgpu4k-native/generated/src is a manual step.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd -P)"
@@ -26,7 +26,7 @@ if [ -z "$llvm_home" ] || [ ! -d "$llvm_home/lib/clang" ]; then
     exit 2
 fi
 
-tool_root="$root/dawn4k-native/build/tooling/kextract"
+tool_root="$root/wgpu4k-native/build/tooling/kextract"
 checkout="$tool_root/checkout"
 mkdir -p "$tool_root"
 
@@ -53,7 +53,7 @@ echo "Building kextract $commit with LLVM at $llvm_home"
 launcher="$checkout/build/kextract/bin/kextract"
 [ -x "$launcher" ] || { echo "kextract image not produced at $launcher" >&2; exit 1; }
 
-echo "Regenerating Dawn bindings"
-"$root/gradlew" -p "$root" :dawn4k-native:generateBindingsFromHeader
+echo "Regenerating wgpu bindings"
+"$root/gradlew" -p "$root" :wgpu4k-native:generateBindingsFromHeader
 
-echo "Review $root/dawn4k-native/build/regenerated/src, then promote it into $root/dawn4k-native/generated/src."
+echo "Review $root/wgpu4k-native/build/regenerated/src, then promote it into $root/wgpu4k-native/generated/src."

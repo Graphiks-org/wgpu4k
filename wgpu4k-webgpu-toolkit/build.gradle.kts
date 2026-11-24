@@ -2,19 +2,19 @@ import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryExtension
 import com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtension
 import org.gradle.api.tasks.testing.AbstractTestTask
 import org.gradle.api.tasks.testing.Test
-import org.graphiks.dawn4k.build.BuildGlfwTask
-import org.graphiks.dawn4k.build.PrepareGlfwTask
+import org.graphiks.wgpu.build.BuildGlfwTask
+import org.graphiks.wgpu.build.PrepareGlfwTask
 import org.jetbrains.kotlin.gradle.targets.jvm.KotlinJvmTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeHostTest
 
 plugins {
     id("ygdrasil.conventions.kmp-library")
-    id("ygdrasil.conventions.dawn-jvm-runtime")
+    id("ygdrasil.conventions.wgpu-jvm-runtime")
     id("ygdrasil.conventions.kmp-publish")
     id("ygdrasil.conventions.kmp-dokka")
     alias(libs.plugins.dokka.mkdocs)
-    id("ygdrasil.conventions.dawn-native-linkage")
+    id("ygdrasil.conventions.wgpu-native-linkage")
 }
 
 // GLFW is built from the pinned source and linked into the desktop native targets,
@@ -206,7 +206,7 @@ tasks.withType<Test>().configureEach {
     jvmArgs("--enable-native-access=ALL-UNNAMED")
     // GLFW owns the process main thread on macOS, so the desktop tests must start there.
     if (System.getProperty("os.name").lowercase().contains("mac")) jvmArgs("-XstartOnFirstThread")
-    inputs.property("dawn.desktopTests", providers.environmentVariable("DAWN_DESKTOP_TESTS").orElse("0"))
+    inputs.property("wgpu.desktopTests", providers.environmentVariable("DAWN_DESKTOP_TESTS").orElse("0"))
     outputs.upToDateWhen { false }
     outputs.doNotCacheIf("GLFW window availability is checked at execution time") { true }
 }

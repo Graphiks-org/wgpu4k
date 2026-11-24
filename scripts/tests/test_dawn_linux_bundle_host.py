@@ -47,7 +47,7 @@ class DawnLinuxBundleHostTest(unittest.TestCase):
             "linkage": "shared", "artifacts": artifacts,
         }))
         self.archive = b"verified foreign archive"
-        (self.source / "libdawn4k_dawn.a").write_bytes(self.archive)
+        (self.source / "libwgpu4k_wgpu.a").write_bytes(self.archive)
         (self.source / "bundle.json").write_text(json.dumps({
             "target": "linuxX64", "crates": wgpu["crates"], "headersRevision": wgpu["headersRevision"],
             "headerSha256": artifacts[0]["sha256"],
@@ -63,7 +63,7 @@ class DawnLinuxBundleHostTest(unittest.TestCase):
             self.bundle.main()
 
     def assert_copied_bundle(self):
-        self.assertEqual(self.archive, (self.output / "libdawn4k_dawn.a").read_bytes())
+        self.assertEqual(self.archive, (self.output / "libwgpu4k_wgpu.a").read_bytes())
         self.assertEqual((self.source / "bundle.json").read_bytes(), (self.output / "bundle.json").read_bytes())
 
     def test_native_host_verifies_and_copies_foreign_bundle(self):

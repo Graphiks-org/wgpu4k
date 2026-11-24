@@ -7,8 +7,8 @@ import org.jetbrains.kotlin.gradle.testing.internal.KotlinTestReport
 plugins {
     kotlin("multiplatform")
     alias(libs.plugins.kotlin.serialization)
-    id("ygdrasil.conventions.dawn-jvm-runtime")
-    id("ygdrasil.conventions.dawn-native-linkage")
+    id("ygdrasil.conventions.wgpu-jvm-runtime")
+    id("ygdrasil.conventions.wgpu-native-linkage")
 }
 
 kotlin {
@@ -34,7 +34,7 @@ kotlin {
 
 tasks.withType<Test>().configureEach { jvmArgs("--enable-native-access=ALL-UNNAMED") }
 
-val advisoryResults = providers.gradleProperty("dawn.acid.ignoreFailures").map { it.toBoolean() }.orElse(false)
+val advisoryResults = providers.gradleProperty("wgpu.acid.ignoreFailures").map { it.toBoolean() }.orElse(false)
 tasks.withType<KotlinTestReport>().configureEach {
     // Kotlin resets this flag when it wires aggregate reporting into the task graph.
     doFirst { ignoreFailures = advisoryResults.get() }

@@ -9,13 +9,13 @@ local.properties
 .worktrees/
 _site/
 docs/docs/api/
-# Dawn prebuild scratch
-/.dawn/
-# Extracted Android native libraries (produced from the verified Dawn archives)
+# wgpu prebuild scratch
+/.wgpu/
+# Extracted Android native libraries (produced from the verified wgpu archives)
 /wgpu4k-native/src/androidMain/jniLibs/
-# buildSrc sources live in package org/graphiks/dawn4k/build/, which the `build/` rule would otherwise ignore
-!buildSrc/src/main/kotlin/org/graphiks/dawn4k/build/
-!buildSrc/src/test/kotlin/org/graphiks/dawn4k/build/
+# buildSrc sources live in package org/graphiks/wgpu/build/, which the `build/` rule would otherwise ignore
+!buildSrc/src/main/kotlin/org/graphiks/wgpu/build/
+!buildSrc/src/test/kotlin/org/graphiks/wgpu/build/
 # Planning artifacts (superpowers plans/specs, cadrage) stay out of the repository
 docs/superpowers/
 docs/planning/

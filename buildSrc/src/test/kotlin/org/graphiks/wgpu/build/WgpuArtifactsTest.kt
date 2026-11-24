@@ -1,9 +1,9 @@
-package org.graphiks.dawn4k.build
+package org.graphiks.wgpu.build
 
 import kotlin.test.*
 
-class DawnArtifactsTest {
-    private val lock = DawnArtifacts.parseLock(
+class WgpuArtifactsTest {
+    private val lock = WgpuArtifacts.parseLock(
         """
         {"release":"v30.0.2.0","crates":"30.0.2","headersRevision":"2023-11-01",
          "archives":[{"target":"macosArm64","linkage":"static","name":"wgpu-30.0.2.0-macosArm64-static.tar.gz",
@@ -25,11 +25,11 @@ class DawnArtifactsTest {
         val archive = lock.archives.single()
         assertEquals(
             "https://github.com/Graphiks-org/wgpu-packer/releases/download/v30.0.2.0/wgpu-30.0.2.0-macosArm64-static.tar.gz",
-            DawnArtifacts.archiveUrl(lock, archive),
+            WgpuArtifacts.archiveUrl(lock, archive),
         )
         assertEquals(
             "https://github.com/Graphiks-org/wgpu-packer/releases/download/v30.0.2.0/SHA256SUMS",
-            DawnArtifacts.checksumsUrl(lock),
+            WgpuArtifacts.checksumsUrl(lock),
         )
     }
 }

@@ -57,7 +57,7 @@ LOADER = r'''
 #include <sys/syscall.h>
 #include <unistd.h>
 #include "dawn_header.h"
-extern const unsigned char dawn4k_elf_start[], dawn4k_elf_end[];
+extern const unsigned char wgpu4k_elf_start[], wgpu4k_elf_end[];
 static pthread_once_t once = PTHREAD_ONCE_INIT;
 static void * library;
 static char failure[1024];
@@ -79,8 +79,8 @@ static void load_library(void) {
         fd = mkstemp(path); temporary = 1;
     }
     if (fd < 0) { snprintf(failure, sizeof(failure), "Dawn runtime: %s", strerror(errno)); return; }
-    const unsigned char *data = dawn4k_elf_start;
-    size_t remaining = (size_t)(dawn4k_elf_end - dawn4k_elf_start);
+    const unsigned char *data = wgpu4k_elf_start;
+    size_t remaining = (size_t)(wgpu4k_elf_end - wgpu4k_elf_start);
     while (remaining) {
         ssize_t written = write(fd, data, remaining);
         if (written < 0 && errno == EINTR) continue;
@@ -122,25 +122,25 @@ def build_carrier(header, library, output):
                         '    if (failure[0]) { fputs(failure, stderr); abort(); }\n'
                         f'    {returned}p_{name}({names});\n}}')
     source = LOADER + "\n" + "\n".join(declarations) + "\nstatic void initialize(void) {\n    load_library();\n    if (!library) return;\n" + "\n".join(resolutions) + "\n}\n" + (
-        'const char * dawn4kDawnLoadError(void) { pthread_once(&once, initialize); return failure[0] ? failure : NULL; }\n'
+        'const char * wgpu4kWgpuLoadError(void) { pthread_once(&once, initialize); return failure[0] ? failure : NULL; }\n'
     ) + "\n".join(wrappers) + "\n"
     (output / "carrier.c").write_text(source)
     # incbin avoids a huge generated C array and retains byte-for-byte ELF identity.
     encoded_path = str(Path(library).resolve()).replace("\\", "\\\\").replace('"', '\\"')
-    (output / "payload.S").write_text('.section .rodata\n.balign 16\n.global dawn4k_elf_start, dawn4k_elf_end\ndawn4k_elf_start:\n.incbin "' + encoded_path + '"\ndawn4k_elf_end:\n.section .note.GNU-stack,"",@progbits\n')
-    include = header.parent.parent if header.parent.name == "dawn" else header.parent
+    (output / "payload.S").write_text('.section .rodata\n.balign 16\n.global wgpu4k_elf_start, wgpu4k_elf_end\nwgpu4k_elf_start:\n.incbin "' + encoded_path + '"\nwgpu4k_elf_end:\n.section .note.GNU-stack,"",@progbits\n')
+    include = header.parent
     compiler = os.environ.get("CC", "cc")
     subprocess.run([compiler, "-c", "-O2", "-fPIC", "-Wall", "-Wextra", "-Werror", "-Wstrict-aliasing=2", "-I" + str(include), str(output / "carrier.c"), "-o", str(output / "carrier.o")], check=True)
     subprocess.run([compiler, "-c", str(output / "payload.S"), "-o", str(output / "payload.o")], check=True)
-    subprocess.run([os.environ.get("AR", "ar"), "rcs", str(output / "libdawn4k_dawn.a"), str(output / "carrier.o"), str(output / "payload.o")], check=True)
-    symbols = subprocess.check_output([os.environ.get("NM", "nm"), "-g", "--defined-only", str(output / "libdawn4k_dawn.a")], text=True)
+    subprocess.run([os.environ.get("AR", "ar"), "rcs", str(output / "libwgpu4k_wgpu.a"), str(output / "carrier.o"), str(output / "payload.o")], check=True)
+    symbols = subprocess.check_output([os.environ.get("NM", "nm"), "-g", "--defined-only", str(output / "libwgpu4k_wgpu.a")], text=True)
     actual = set(re.findall(r"\b(wgpu\w+)$", symbols, re.M))
     if actual != {name for _, name, _, _ in functions}:
         raise ValueError("Carrier export parity mismatch")
 
 
 def write_identity(output, identity):
-    document = {**identity, "archiveSha256": sha256(Path(output) / "libdawn4k_dawn.a")}
+    document = {**identity, "archiveSha256": sha256(Path(output) / "libwgpu4k_wgpu.a")}
     (Path(output) / "bundle.json").write_text(json.dumps(document, indent=2) + "\n")
 
 
@@ -148,7 +148,7 @@ def verify_bundle(bundle, identity):
     document = json.loads((Path(bundle) / "bundle.json").read_text())
     if any(document.get(key) != value for key, value in identity.items()):
         raise ValueError("Dawn bundle source identity mismatch")
-    if document.get("archiveSha256") != sha256(Path(bundle) / "libdawn4k_dawn.a"):
+    if document.get("archiveSha256") != sha256(Path(bundle) / "libwgpu4k_wgpu.a"):
         raise ValueError("Dawn bundle archive checksum mismatch")
 
 
@@ -173,7 +173,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     if args.bundle:
         verify_bundle(args.bundle, identity)
-        for name in ("libdawn4k_dawn.a", "bundle.json"):
+        for name in ("libwgpu4k_wgpu.a", "bundle.json"):
             shutil.copyfile(args.bundle / name, args.output / name)
     else:
         if platform.system() != "Linux" or platform.machine() not in ("x86_64", "amd64"):

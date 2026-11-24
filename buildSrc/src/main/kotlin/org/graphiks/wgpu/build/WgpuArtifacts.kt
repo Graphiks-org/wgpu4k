@@ -1,4 +1,4 @@
-package org.graphiks.dawn4k.build
+package org.graphiks.wgpu.build
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
@@ -6,31 +6,31 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import java.nio.file.Path
 
-/** One pinned Dawn archive: a (target, linkage) pair with its expected archive checksum. */
-data class DawnArchive(
+/** One pinned wgpu archive: a (target, linkage) pair with its expected archive checksum. */
+data class WgpuArchive(
     val target: String,
     val linkage: String,
     val name: String,
     val sha256: String,
 )
 
-/** Immutable identity of the Dawn release consumed by this build. */
-data class DawnLock(
+/** Immutable identity of the wgpu release consumed by this build. */
+data class WgpuLock(
     val release: String,
     val crates: String,
     val headersRevision: String,
-    val archives: List<DawnArchive>,
+    val archives: List<WgpuArchive>,
 ) {
     /**
      * Select every archive for the requested targets. A target may ship a single linkage
      * (for example Android, which is only consumed as a shared library); desktop targets
      * ship both. An unknown target is rejected by name.
      */
-    fun selectArchives(targets: Set<String>): List<DawnArchive> {
-        require(targets.isNotEmpty()) { "No dawn.targets requested" }
+    fun selectArchives(targets: Set<String>): List<WgpuArchive> {
+        require(targets.isNotEmpty()) { "No wgpu.targets requested" }
         val known = archives.map { it.target }.toSet()
         val unknown = targets - known
-        require(unknown.isEmpty()) { "Unknown dawn target(s): ${unknown.sorted().joinToString(", ")}" }
+        require(unknown.isEmpty()) { "Unknown wgpu target(s): ${unknown.sorted().joinToString(", ")}" }
         return targets.sorted().flatMap { target ->
             val targetArchives = archives.filter { it.target == target }
             require(targetArchives.isNotEmpty()) { "Target $target has no archive" }
@@ -39,21 +39,21 @@ data class DawnLock(
     }
 }
 
-object DawnArtifacts {
+object WgpuArtifacts {
     const val RELEASE_BASE_URL = "https://github.com/Graphiks-org/wgpu-packer/releases/download"
 
-    fun parseLock(json: String): DawnLock {
+    fun parseLock(json: String): WgpuLock {
         val root = Json.parseToJsonElement(json).jsonObject
         val archives = root.getValue("archives").jsonArray.map { element ->
             val entry = element.jsonObject
-            DawnArchive(
+            WgpuArchive(
                 target = entry.getValue("target").jsonPrimitive.content,
                 linkage = entry.getValue("linkage").jsonPrimitive.content,
                 name = entry.getValue("name").jsonPrimitive.content,
                 sha256 = entry.getValue("sha256").jsonPrimitive.content,
             )
         }
-        return DawnLock(
+        return WgpuLock(
             release = root.getValue("release").jsonPrimitive.content,
             crates = root.getValue("crates").jsonPrimitive.content,
             headersRevision = root.getValue("headersRevision").jsonPrimitive.content,
@@ -61,10 +61,10 @@ object DawnArtifacts {
         )
     }
 
-    fun archiveUrl(lock: DawnLock, archive: DawnArchive): String =
+    fun archiveUrl(lock: WgpuLock, archive: WgpuArchive): String =
         "$RELEASE_BASE_URL/${lock.release}/${archive.name}"
 
-    fun checksumsUrl(lock: DawnLock): String = "$RELEASE_BASE_URL/${lock.release}/SHA256SUMS"
+    fun checksumsUrl(lock: WgpuLock): String = "$RELEASE_BASE_URL/${lock.release}/SHA256SUMS"
 }
 
 /**

@@ -1,4 +1,4 @@
-package org.graphiks.dawn4k.build
+package org.graphiks.wgpu.build
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonArray
@@ -33,7 +33,7 @@ abstract class DumpGeneratedAbiTask : DefaultTask() {
 
     @TaskAction
     fun dump() {
-        val dump = DawnAbi.parseGeneratedJvmAbi(generatedJvmSource.get().asFile.readText())
+        val dump = WgpuAbi.parseGeneratedJvmAbi(generatedJvmSource.get().asFile.readText())
         val reportFile = report.get().asFile
         reportFile.parentFile?.mkdirs()
         reportFile.writeText(prettyJson.encodeToString(

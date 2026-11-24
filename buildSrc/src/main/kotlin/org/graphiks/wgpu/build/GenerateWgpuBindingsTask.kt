@@ -1,4 +1,4 @@
-package org.graphiks.dawn4k.build
+package org.graphiks.wgpu.build
 
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
@@ -18,14 +18,14 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 /**
- * Run the pinned kextract distribution over the prepared Dawn header.
+ * Run the pinned kextract distribution over the prepared wgpu header.
  *
  * Ordinary compilation never depends on this task: it regenerates into
  * `build/regenerated/src` so a human can review the diff before promoting the output
  * into the versioned `generated/src`.
  */
 @DisableCachingByDefault(because = "Invokes an external native generator; output is reviewed then promoted by hand")
-abstract class GenerateDawnBindingsTask : DefaultTask() {
+abstract class GenerateWgpuBindingsTask : DefaultTask() {
 
     /** The built kextract image root (contains `bin/kextract`, `lib/`, `runtime/`). */
     @get:InputDirectory
@@ -70,7 +70,7 @@ abstract class GenerateDawnBindingsTask : DefaultTask() {
         if (!Files.isExecutable(launcher)) {
             throw GradleException(
                 "kextract launcher not found at $launcher. " +
-                    "Run scripts/generate-dawn-bindings.sh to build the pinned tool first.",
+                    "Run scripts/generate-wgpu-bindings.sh to build the pinned tool first.",
             )
         }
 

@@ -1,4 +1,4 @@
-package org.graphiks.dawn4k.build
+package org.graphiks.wgpu.build
 
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.testkit.runner.TaskOutcome
@@ -23,12 +23,12 @@ class PrepareGlfwTaskTest {
 
     @Test fun verifiedArchiveIsPreparedThroughGradleTestKit() {
         val archive = archive()
-        File(directory.root, "dawn4k-native").mkdirs()
-        File(directory.root, "settings.gradle.kts").writeText("rootProject.name = \"glfw-fixture\"\ninclude(\":dawn4k-native\")\n")
+        File(directory.root, "wgpu4k-native").mkdirs()
+        File(directory.root, "settings.gradle.kts").writeText("rootProject.name = \"glfw-fixture\"\ninclude(\":wgpu4k-native\")\n")
         File(directory.root, "glfw.lock.json").writeText("""{"version":"3.5.1","source":{"url":"${archive.toURI()}","sha256":"${sha256(archive)}","root":"glfw-3.5.1"}}""")
         File(directory.root, "build.gradle.kts").writeText("""
-            import org.graphiks.dawn4k.build.PrepareGlfwTask
-            plugins { id("ygdrasil.conventions.dawn-native-linkage") }
+            import org.graphiks.wgpu.build.PrepareGlfwTask
+            plugins { id("ygdrasil.conventions.wgpu-native-linkage") }
             kotlin { jvm() }
             tasks.register<PrepareGlfwTask>("prepareFixture") {
                 lockFile.set(layout.projectDirectory.file("glfw.lock.json"))
@@ -49,7 +49,7 @@ class PrepareGlfwTaskTest {
     @Test fun crossCinteropDoesNotNeedHostWindowHeaders() {
         val include = File(directory.root, "include/GLFW").apply { mkdirs() }
         File(include, "glfw3.h").writeText("typedef struct GLFWwindow GLFWwindow;\n")
-        val header = File(System.getProperty("test.repo.root"), "dawn4k-webgpu-toolkit/src/nativeInterop/cinterop/glfw_native_handles.h")
+        val header = File(System.getProperty("test.repo.root"), "wgpu4k-webgpu-toolkit/src/nativeInterop/cinterop/glfw_native_handles.h")
         val compiler = if (System.getProperty("os.name").lowercase().contains("windows")) "clang.exe" else "clang"
         val command = ProcessBuilder(compiler, "-fsyntax-only", "-x", "c", "-I${include.parentFile}", header.absolutePath)
             .redirectErrorStream(true).start()

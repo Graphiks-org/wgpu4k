@@ -39,9 +39,9 @@ WGPU_EXPORT void wgpuObserve(long * value) WGPU_FUNCTION_ATTRIBUTE;
 
     def consumer(self, output, code):
         src = self.root / "consumer.c"
-        src.write_text('#include "fake.h"\n#include <pthread.h>\n#include <stdio.h>\n#include <string.h>\n#include <assert.h>\nextern const char * dawn4kDawnLoadError(void);\n' + code)
+        src.write_text('#include "fake.h"\n#include <pthread.h>\n#include <stdio.h>\n#include <string.h>\n#include <assert.h>\nextern const char * wgpu4kWgpuLoadError(void);\n' + code)
         binary = self.root / "consumer"
-        self.run_cc(src, output / "libdawn4k_dawn.a", "-ldl", "-lpthread", "-o", binary)
+        self.run_cc(src, output / "libwgpu4k_wgpu.a", "-ldl", "-lpthread", "-o", binary)
         result = subprocess.run([str(binary)], capture_output=True, text=True)
         self.assertEqual(0, result.returncode, result.stderr)
         return result.stdout
@@ -62,14 +62,14 @@ int main(void) {
     pthread_t threads[8];
     for (int i=0; i<8; ++i) assert(!pthread_create(&threads[i], NULL, worker, NULL));
     for (int i=0; i<8; ++i) assert(!pthread_join(threads[i], NULL));
-    assert(!dawn4kDawnLoadError()); puts("portable forwarding passed");
+    assert(!wgpu4kWgpuLoadError()); puts("portable forwarding passed");
 }
 """)
         self.assertIn("portable forwarding passed", stdout)
 
     def test_missing_export_is_reported_before_first_downcall(self):
         output = self.build("Result wgpuResult(long n, Callback cb) { return (Result){n, cb(n), n}; }")
-        self.assertIn("wgpuObserve", self.consumer(output, 'int main(void) { const char *e=dawn4kDawnLoadError(); assert(e); puts(e); }'))
+        self.assertIn("wgpuObserve", self.consumer(output, 'int main(void) { const char *e=wgpu4kWgpuLoadError(); assert(e); puts(e); }'))
 
     def test_later_proc_fd_load_cannot_alias_the_dawn_handle(self):
         output = self.build("Result wgpuResult(long n, Callback cb) { return (Result){n, cb(n), n}; }\nvoid wgpuObserve(long *n) { *n += 3; }")
@@ -82,7 +82,7 @@ int main(void) {
 #include <fcntl.h>
 #include <unistd.h>
 int main(void) {
-    assert(!dawn4kDawnLoadError());
+    assert(!wgpu4kWgpuLoadError());
     int fd = open(LIBRARY, O_RDONLY); assert(fd >= 0);
     char path[100]; snprintf(path, sizeof(path), "/proc/self/fd/%d", fd);
     void *probe = dlopen(path, RTLD_NOW); assert(probe);
@@ -98,7 +98,7 @@ int main(void) {
         library.write_bytes(b"invalid ELF")
         output = self.root / "bundle"
         self.bundle.build_carrier(self.header, library, output)
-        self.assertIn("Dawn", self.consumer(output, 'int main(void) { const char *e=dawn4kDawnLoadError(); assert(e); puts(e); }'))
+        self.assertIn("Dawn", self.consumer(output, 'int main(void) { const char *e=wgpu4kWgpuLoadError(); assert(e); puts(e); }'))
 
     def test_unparsed_export_is_rejected(self):
         self.header.write_text(self.header.read_text() + '\nWGPU_EXPORT int wgpuVariadic(int n, ...) WGPU_FUNCTION_ATTRIBUTE;\n')
@@ -110,7 +110,7 @@ int main(void) {
         identity = {"target": "linuxX64", "headerSha256": "header", "librarySha256": "library", "generatorSha256": "generator"}
         self.bundle.write_identity(output, identity)
         self.bundle.verify_bundle(output, identity)
-        with (output / "libdawn4k_dawn.a").open("ab") as stream:
+        with (output / "libwgpu4k_wgpu.a").open("ab") as stream:
             stream.write(b"modified")
         with self.assertRaisesRegex(ValueError, "checksum"):
             self.bundle.verify_bundle(output, identity)
