@@ -26,7 +26,7 @@ dokka {
 extensions.configure<KotlinMultiplatformAndroidComponentsExtension> {
     finalizeDsl(
         org.gradle.api.Action<KotlinMultiplatformAndroidLibraryExtension> {
-            namespace = "org.graphiks.dawn4k.bindings"
+            namespace = "org.graphiks.wgpu.bindings"
             optimization.consumerKeepRules.apply {
                 publish = true
                 file("consumer-rules.pro")
@@ -116,7 +116,7 @@ val stageJvmNativeResources = tasks.register<Sync>("stageJvmNativeResources") {
             // wgpu-packer ships no VC runtime DLLs, so this list is empty today; the loader
             // and the tests enumerate the manifest keys in file order.
             val runtimeDependencies = emptyList<String>()
-            val manifest = destinationDir.resolve("dawn4k/windows-runtime.properties")
+            val manifest = destinationDir.resolve("wgpu4k/windows-runtime.properties")
             manifest.parentFile.mkdirs()
             manifest.writeText(runtimeDependencies.joinToString("\n", postfix = "\n") { name ->
                 val digest = MessageDigest.getInstance("SHA-256").digest(windows.resolve(name).readBytes())
@@ -151,13 +151,13 @@ val generateBindingsFromHeader = tasks.register<GenerateWgpuBindingsTask>("gener
     callbackBindings.set(rootProject.layout.projectDirectory.file("bindings/callback-bindings.yml"))
     kextractVersion.set(rootProject.layout.projectDirectory.file("bindings/kextract.version"))
     jvmNativeResourcesDir.set(layout.buildDirectory.dir("generated/nativeResources"))
-    targetPackage.set("org.graphiks.dawn4k.native")
+    targetPackage.set("org.graphiks.wgpu.native")
     libraryName.set("wgpu_packer")
     outputDir.set(layout.buildDirectory.dir("regenerated/src"))
 }
 
 val generatedJvmFile =
-    layout.projectDirectory.file("generated/src/jvmMain/kotlin/org/graphiks/dawn4k/native/webgpu_hJvm.kt")
+    layout.projectDirectory.file("generated/src/jvmMain/kotlin/org/graphiks/wgpu/native/webgpu_hJvm.kt")
 
 val abiHost: String = run {
     val os = System.getProperty("os.name").lowercase()

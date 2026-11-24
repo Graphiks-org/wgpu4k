@@ -1,6 +1,6 @@
 name: ToolkitExamples
 options:
-  bundleIdPrefix: org.graphiks.dawn4k.toolkit.examples
+  bundleIdPrefix: org.graphiks.wgpu.toolkit.examples
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -27,21 +27,21 @@ targets:
                 UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: org.graphiks.dawn4k.toolkit.examples.ios
+        PRODUCT_BUNDLE_IDENTIFIER: org.graphiks.wgpu.toolkit.examples.ios
         FRAMEWORK_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"]
-        LIBRARY_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/../../dawn4k-native/build/native/$(DAWN_NATIVE_TARGET)/static/lib"]
-        OTHER_LDFLAGS: ["$(inherited)", "-lwebgpu_dawn", "-lc++", "-framework", Metal, "-framework", QuartzCore, "-framework", CoreGraphics, "-framework", IOKit, "-framework", IOSurface]
-        INFOPLIST_KEY_CFBundleDisplayName: Dawn4k toolkit
+        LIBRARY_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/../../wgpu4k-native/build/native/$(WGPU_NATIVE_TARGET)/static/lib"]
+        OTHER_LDFLAGS: ["$(inherited)", "-lc++", "-framework", Metal, "-framework", QuartzCore, "-framework", CoreGraphics, "-framework", IOKit, "-framework", IOSurface]
+        INFOPLIST_KEY_CFBundleDisplayName: Wgpu4k toolkit
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        "DAWN_NATIVE_TARGET[sdk=iphonesimulator*][arch=arm64]": iosSimulatorArm64
-        "DAWN_NATIVE_TARGET[sdk=iphonesimulator*][arch=x86_64]": iosX64
-        "DAWN_NATIVE_TARGET[sdk=iphoneos*]": iosArm64
+        "WGPU_NATIVE_TARGET[sdk=iphonesimulator*][arch=arm64]": iosSimulatorArm64
+        "WGPU_NATIVE_TARGET[sdk=iphonesimulator*][arch=x86_64]": iosX64
+        "WGPU_NATIVE_TARGET[sdk=iphoneos*]": iosArm64
     preBuildScripts:
       - name: Build Kotlin toolkit framework
         basedOnDependencyAnalysis: false
         script: |
           cd "$SRCROOT/../.."
-          ./gradlew :dawn4k-toolkit-examples:embedAndSignAppleFrameworkForXcode --console=plain
+          ./gradlew :wgpu4k-toolkit-examples:embedAndSignAppleFrameworkForXcode --console=plain
   ToolkitIOSUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -49,46 +49,6 @@ targets:
     sources: [ToolkitUITests]
     dependencies:
       - target: ToolkitIOS
-  ToolkitTVOS:
-    type: application
-    platform: tvOS
-    deploymentTarget: "15.0"
-    sources: [ToolkitApp]
-    dependencies:
-      - framework: $(BUILT_PRODUCTS_DIR)/ToolkitExamples.framework
-        embed: false
-    info:
-      path: ToolkitTVOS-Info.plist
-      properties:
-        UIApplicationSceneManifest:
-          UIApplicationSupportsMultipleScenes: false
-          UISceneConfigurations:
-            UIWindowSceneSessionRoleApplication:
-              - UISceneConfigurationName: Default Configuration
-                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: org.graphiks.dawn4k.toolkit.examples.tvos
-        FRAMEWORK_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"]
-        LIBRARY_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/../../dawn4k-native/build/native/$(DAWN_NATIVE_TARGET)/static/lib"]
-        OTHER_LDFLAGS: ["$(inherited)", "-lwebgpu_dawn", "-lc++", "-framework", Metal, "-framework", QuartzCore, "-framework", CoreGraphics, "-framework", IOKit, "-framework", IOSurface]
-        INFOPLIST_KEY_CFBundleDisplayName: Dawn4k toolkit
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        "DAWN_NATIVE_TARGET[sdk=appletvsimulator*]": tvosSimulatorArm64
-        "DAWN_NATIVE_TARGET[sdk=appletvos*]": tvosArm64
-    preBuildScripts:
-      - name: Build Kotlin toolkit framework
-        basedOnDependencyAnalysis: false
-        script: |
-          cd "$SRCROOT/../.."
-          ./gradlew :dawn4k-toolkit-examples:embedAndSignAppleFrameworkForXcode --console=plain
-  ToolkitTVOSUITests:
-    type: bundle.ui-testing
-    platform: tvOS
-    deploymentTarget: "15.0"
-    sources: [ToolkitUITests]
-    dependencies:
-      - target: ToolkitTVOS
 schemes:
   ToolkitIOS:
     build:
@@ -97,10 +57,3 @@ schemes:
         ToolkitIOSUITests: [test]
     test:
       targets: [ToolkitIOSUITests]
-  ToolkitTVOS:
-    build:
-      targets:
-        ToolkitTVOS: all
-        ToolkitTVOSUITests: [test]
-    test:
-      targets: [ToolkitTVOSUITests]

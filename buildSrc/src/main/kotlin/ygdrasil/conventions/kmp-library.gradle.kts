@@ -26,11 +26,11 @@ kotlin {
 }
 
 tasks.withType<KotlinNativeSimulatorTest>().configureEach {
-    // Standalone simctl has no service access: Metal returns nil and Dawn can crash.
+    // Standalone simctl has no service access: Metal returns nil and wgpu can crash.
     // scripts/boot-apple-simulators.py boots devices and exports their dynamic selection.
     standalone.set(false)
     val simulatorVariable = when {
-        name.startsWith("ios") -> "DAWN_IOS_SIMULATOR"
+        name.startsWith("ios") -> "WGPU_IOS_SIMULATOR"
         else -> null
     }
     simulatorVariable?.let { variable ->

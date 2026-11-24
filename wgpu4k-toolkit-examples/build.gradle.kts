@@ -10,7 +10,7 @@ plugins {
 }
 
 extensions.configure<KotlinMultiplatformAndroidComponentsExtension> {
-    finalizeDsl(Action<KotlinMultiplatformAndroidLibraryExtension> { namespace = "org.graphiks.dawn4k.toolkit.examples" })
+    finalizeDsl(Action<KotlinMultiplatformAndroidLibraryExtension> { namespace = "org.graphiks.wgpu.toolkit.examples" })
 }
 
 kotlin {
@@ -40,8 +40,8 @@ kotlin {
     listOf("iosMain").forEach { sourceSets.getByName(it).dependsOn(appleMobileMain) }
     targets.withType<KotlinNativeTarget>().configureEach {
         if (name in setOf("macosArm64", "linuxX64")) {
-            binaries.executable("compute") { entryPoint = "org.graphiks.dawn4k.toolkit.examples.computeMain" }
-            binaries.executable("triangle") { entryPoint = "org.graphiks.dawn4k.toolkit.examples.triangleMain" }
+            binaries.executable("compute") { entryPoint = "org.graphiks.wgpu.toolkit.examples.computeMain" }
+            binaries.executable("triangle") { entryPoint = "org.graphiks.wgpu.toolkit.examples.triangleMain" }
         } else binaries.framework { baseName = "ToolkitExamples"; isStatic = true }
     }
     sourceSets.commonTest.dependencies { implementation(libs.kotlinx.coroutines.test) }
@@ -63,7 +63,7 @@ val jvm = kotlin.targets.getByName("jvm") as KotlinJvmTarget
 for ((name, launcher) in listOf("runCompute" to "compute", "runTriangle" to "triangle")) {
     tasks.register<JavaExec>(name) {
         group = "application"
-        mainClass.set("org.graphiks.dawn4k.webgpu.toolkit.examples.$launcher.MainKt")
+        mainClass.set("org.graphiks.wgpu.toolkit.examples.$launcher.MainKt")
         classpath = files(tasks.named("jvmJar"), jvm.compilations.getByName("main").runtimeDependencyFiles)
         javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(25)) })
         jvmArgs("--enable-native-access=ALL-UNNAMED")

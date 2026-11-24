@@ -8,21 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		059BDE65652929DB08C8B24A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 343E8DFCEB1E5357247F6728 /* AppDelegate.swift */; };
-		2F0CBE1BFD35A8DCA120ACCF /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 343E8DFCEB1E5357247F6728 /* AppDelegate.swift */; };
 		D3991443D816BFD22CB52153 /* ToolkitExamples.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A301F8C4FAE344FB23E2B3C /* ToolkitExamples.framework */; };
 		D5B78ED9D088E35FF96BE091 /* ToolkitUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F6087626B8CFD61AA52C85 /* ToolkitUITests.swift */; };
-		EEF8AA7D537AB92120479AD2 /* ToolkitUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F6087626B8CFD61AA52C85 /* ToolkitUITests.swift */; };
-		F6E6CDCE97D109F4C84F34D2 /* ToolkitExamples.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A301F8C4FAE344FB23E2B3C /* ToolkitExamples.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		833A931ABDBF06690B9A3F0D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 1E5125A341F6857017F86696 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = E8050ACA87706F1FCC39D7E3;
-			remoteInfo = ToolkitTVOS;
-		};
 		98AFB0DD94B966B4B02581EC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 1E5125A341F6857017F86696 /* Project object */;
@@ -35,22 +25,12 @@
 /* Begin PBXFileReference section */
 		0A301F8C4FAE344FB23E2B3C /* ToolkitExamples.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ToolkitExamples.framework; path = "$(BUILT_PRODUCTS_DIR)/ToolkitExamples.framework"; sourceTree = "<group>"; };
 		343E8DFCEB1E5357247F6728 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		9487E256B9965B557BE307E7 /* ToolkitTVOSUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ToolkitTVOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		9E6BF526AF04A1B114DF27E4 /* ToolkitTVOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ToolkitTVOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B7F6087626B8CFD61AA52C85 /* ToolkitUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolkitUITests.swift; sourceTree = "<group>"; };
 		C4A5DA076CA4E16121117C7D /* ToolkitIOSUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ToolkitIOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DA770674E6D3343CAB48998E /* ToolkitIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ToolkitIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		6032F6466710E216EBD41B28 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				F6E6CDCE97D109F4C84F34D2 /* ToolkitExamples.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		E1B01A7B3A4D0D92F11ED0B6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -93,8 +73,6 @@
 			children = (
 				DA770674E6D3343CAB48998E /* ToolkitIOS.app */,
 				C4A5DA076CA4E16121117C7D /* ToolkitIOSUITests.xctest */,
-				9E6BF526AF04A1B114DF27E4 /* ToolkitTVOS.app */,
-				9487E256B9965B557BE307E7 /* ToolkitTVOSUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -147,43 +125,6 @@
 			productReference = C4A5DA076CA4E16121117C7D /* ToolkitIOSUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
-		E8050ACA87706F1FCC39D7E3 /* ToolkitTVOS */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = E59581B3AC7114AE31F9359A /* Build configuration list for PBXNativeTarget "ToolkitTVOS" */;
-			buildPhases = (
-				6746912618E0B76C6C87FFDF /* Build Kotlin toolkit framework */,
-				97C699305E8E8B86232C7A1F /* Sources */,
-				6032F6466710E216EBD41B28 /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = ToolkitTVOS;
-			packageProductDependencies = (
-			);
-			productName = ToolkitTVOS;
-			productReference = 9E6BF526AF04A1B114DF27E4 /* ToolkitTVOS.app */;
-			productType = "com.apple.product-type.application";
-		};
-		ECBAD2535D215166AD1CBC31 /* ToolkitTVOSUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = D481BCCDDC41550218B0F5B1 /* Build configuration list for PBXNativeTarget "ToolkitTVOSUITests" */;
-			buildPhases = (
-				E7F1687E78C7EE865E89B1F2 /* Sources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				244017041C69DEB59B7DBD3B /* PBXTargetDependency */,
-			);
-			name = ToolkitTVOSUITests;
-			packageProductDependencies = (
-			);
-			productName = ToolkitTVOSUITests;
-			productReference = 9487E256B9965B557BE307E7 /* ToolkitTVOSUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -191,13 +132,10 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					2994274D24D1F7B15EB66FFE = {
 						TestTargetID = 1A777F4D2BE794228546ED36;
-					};
-					ECBAD2535D215166AD1CBC31 = {
-						TestTargetID = E8050ACA87706F1FCC39D7E3;
 					};
 				};
 			};
@@ -217,8 +155,6 @@
 			targets = (
 				1A777F4D2BE794228546ED36 /* ToolkitIOS */,
 				2994274D24D1F7B15EB66FFE /* ToolkitIOSUITests */,
-				E8050ACA87706F1FCC39D7E3 /* ToolkitTVOS */,
-				ECBAD2535D215166AD1CBC31 /* ToolkitTVOSUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -241,26 +177,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "cd \"$SRCROOT/../..\"\n./gradlew :dawn4k-toolkit-examples:embedAndSignAppleFrameworkForXcode --console=plain\n";
-		};
-		6746912618E0B76C6C87FFDF /* Build Kotlin toolkit framework */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Build Kotlin toolkit framework";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "cd \"$SRCROOT/../..\"\n./gradlew :dawn4k-toolkit-examples:embedAndSignAppleFrameworkForXcode --console=plain\n";
+			shellScript = "cd \"$SRCROOT/../..\"\n./gradlew :wgpu4k-toolkit-examples:embedAndSignAppleFrameworkForXcode --console=plain\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -281,22 +198,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		97C699305E8E8B86232C7A1F /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				2F0CBE1BFD35A8DCA120ACCF /* AppDelegate.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		E7F1687E78C7EE865E89B1F2 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				EEF8AA7D537AB92120479AD2 /* ToolkitUITests.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -304,11 +205,6 @@
 			isa = PBXTargetDependency;
 			target = 1A777F4D2BE794228546ED36 /* ToolkitIOS */;
 			targetProxy = 98AFB0DD94B966B4B02581EC /* PBXContainerItemProxy */;
-		};
-		244017041C69DEB59B7DBD3B /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = E8050ACA87706F1FCC39D7E3 /* ToolkitTVOS */;
-			targetProxy = 833A931ABDBF06690B9A3F0D /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -364,6 +260,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -380,91 +277,12 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.dawn4k.toolkit.examples.ToolkitIOSUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.wgpu.toolkit.examples.ToolkitIOSUITests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = ToolkitIOS;
 			};
 			name = Release;
-		};
-		431FD87F982AF554FCD66C97 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.dawn4k.toolkit.examples.ToolkitTVOSUITests;
-				SDKROOT = appletvos;
-				TARGETED_DEVICE_FAMILY = 3;
-				TEST_TARGET_NAME = ToolkitTVOS;
-				TVOS_DEPLOYMENT_TARGET = 15.0;
-			};
-			name = Debug;
-		};
-		45755BAF18E9774712412F01 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.dawn4k.toolkit.examples.ToolkitTVOSUITests;
-				SDKROOT = appletvos;
-				TARGETED_DEVICE_FAMILY = 3;
-				TEST_TARGET_NAME = ToolkitTVOS;
-				TVOS_DEPLOYMENT_TARGET = 15.0;
-			};
-			name = Release;
-		};
-		A8FE849DEACFEF2DA7A27299 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
-				"DAWN_NATIVE_TARGET[sdk=appletvos*]" = tvosArm64;
-				"DAWN_NATIVE_TARGET[sdk=appletvsimulator*]" = tvosSimulatorArm64;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
-					"\"$(BUILT_PRODUCTS_DIR)\"",
-				);
-				INFOPLIST_FILE = "ToolkitTVOS-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Dawn4k toolkit";
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/../../dawn4k-native/build/native/$(DAWN_NATIVE_TARGET)/static/lib",
-				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-lwebgpu_dawn",
-					"-lc++",
-					"-framework",
-					Metal,
-					"-framework",
-					QuartzCore,
-					"-framework",
-					CoreGraphics,
-					"-framework",
-					IOKit,
-					"-framework",
-					IOSurface,
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.dawn4k.toolkit.examples.tvos;
-				SDKROOT = appletvos;
-				TARGETED_DEVICE_FAMILY = 3;
-				TVOS_DEPLOYMENT_TARGET = 15.0;
-			};
-			name = Debug;
 		};
 		A9E5F0EA8C3516F847A4A3E7 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -524,72 +342,25 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
-		B1EF9795096EB1775B9508CE /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
-				"DAWN_NATIVE_TARGET[sdk=appletvos*]" = tvosArm64;
-				"DAWN_NATIVE_TARGET[sdk=appletvsimulator*]" = tvosSimulatorArm64;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
-					"\"$(BUILT_PRODUCTS_DIR)\"",
-				);
-				INFOPLIST_FILE = "ToolkitTVOS-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Dawn4k toolkit";
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/../../dawn4k-native/build/native/$(DAWN_NATIVE_TARGET)/static/lib",
-				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-lwebgpu_dawn",
-					"-lc++",
-					"-framework",
-					Metal,
-					"-framework",
-					QuartzCore,
-					"-framework",
-					CoreGraphics,
-					"-framework",
-					IOKit,
-					"-framework",
-					IOSurface,
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.dawn4k.toolkit.examples.tvos;
-				SDKROOT = appletvos;
-				TARGETED_DEVICE_FAMILY = 3;
-				TVOS_DEPLOYMENT_TARGET = 15.0;
-			};
-			name = Release;
-		};
 		BF82F28E376535DB443F2153 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"DAWN_NATIVE_TARGET[sdk=iphoneos*]" = iosArm64;
-				"DAWN_NATIVE_TARGET[sdk=iphonesimulator*][arch=arm64]" = iosSimulatorArm64;
-				"DAWN_NATIVE_TARGET[sdk=iphonesimulator*][arch=x86_64]" = iosX64;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
 					"\"$(BUILT_PRODUCTS_DIR)\"",
 				);
 				INFOPLIST_FILE = "ToolkitIOS-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Dawn4k toolkit";
+				INFOPLIST_KEY_CFBundleDisplayName = "Wgpu4k toolkit";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -598,11 +369,10 @@
 				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/../../dawn4k-native/build/native/$(DAWN_NATIVE_TARGET)/static/lib",
+					"$(SRCROOT)/../../wgpu4k-native/build/native/$(WGPU_NATIVE_TARGET)/static/lib",
 				);
 				OTHER_LDFLAGS = (
 					"$(inherited)",
-					"-lwebgpu_dawn",
 					"-lc++",
 					"-framework",
 					Metal,
@@ -615,9 +385,12 @@
 					"-framework",
 					IOSurface,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.dawn4k.toolkit.examples.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.wgpu.toolkit.examples.ios;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				"WGPU_NATIVE_TARGET[sdk=iphoneos*]" = iosArm64;
+				"WGPU_NATIVE_TARGET[sdk=iphonesimulator*][arch=arm64]" = iosSimulatorArm64;
+				"WGPU_NATIVE_TARGET[sdk=iphonesimulator*][arch=x86_64]" = iosX64;
 			};
 			name = Debug;
 		};
@@ -631,7 +404,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.dawn4k.toolkit.examples.ToolkitIOSUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.wgpu.toolkit.examples.ToolkitIOSUITests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = ToolkitIOS;
@@ -643,16 +416,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"DAWN_NATIVE_TARGET[sdk=iphoneos*]" = iosArm64;
-				"DAWN_NATIVE_TARGET[sdk=iphonesimulator*][arch=arm64]" = iosSimulatorArm64;
-				"DAWN_NATIVE_TARGET[sdk=iphonesimulator*][arch=x86_64]" = iosX64;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
 					"\"$(BUILT_PRODUCTS_DIR)\"",
 				);
 				INFOPLIST_FILE = "ToolkitIOS-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Dawn4k toolkit";
+				INFOPLIST_KEY_CFBundleDisplayName = "Wgpu4k toolkit";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -661,11 +431,10 @@
 				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/../../dawn4k-native/build/native/$(DAWN_NATIVE_TARGET)/static/lib",
+					"$(SRCROOT)/../../wgpu4k-native/build/native/$(WGPU_NATIVE_TARGET)/static/lib",
 				);
 				OTHER_LDFLAGS = (
 					"$(inherited)",
-					"-lwebgpu_dawn",
 					"-lc++",
 					"-framework",
 					Metal,
@@ -678,9 +447,12 @@
 					"-framework",
 					IOSurface,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.dawn4k.toolkit.examples.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.wgpu.toolkit.examples.ios;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				"WGPU_NATIVE_TARGET[sdk=iphoneos*]" = iosArm64;
+				"WGPU_NATIVE_TARGET[sdk=iphonesimulator*][arch=arm64]" = iosSimulatorArm64;
+				"WGPU_NATIVE_TARGET[sdk=iphonesimulator*][arch=x86_64]" = iosX64;
 			};
 			name = Release;
 		};
@@ -710,24 +482,6 @@
 			buildConfigurations = (
 				A9E5F0EA8C3516F847A4A3E7 /* Debug */,
 				0F8D48D9A81D6E4EDAF87757 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		D481BCCDDC41550218B0F5B1 /* Build configuration list for PBXNativeTarget "ToolkitTVOSUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				431FD87F982AF554FCD66C97 /* Debug */,
-				45755BAF18E9774712412F01 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		E59581B3AC7114AE31F9359A /* Build configuration list for PBXNativeTarget "ToolkitTVOS" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A8FE849DEACFEF2DA7A27299 /* Debug */,
-				B1EF9795096EB1775B9508CE /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

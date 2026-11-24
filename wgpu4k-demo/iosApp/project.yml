@@ -1,6 +1,6 @@
-name: Dawn4kDemo
+name: Wgpu4kDemo
 options:
-  bundleIdPrefix: org.graphiks.dawn4k.demo
+  bundleIdPrefix: org.graphiks.wgpu.demo
   deploymentTarget:
     iOS: "15.0"
 settings:
@@ -11,15 +11,15 @@ settings:
     CODE_SIGNING_ALLOWED: NO
     GENERATE_INFOPLIST_FILE: YES
 targets:
-  Dawn4kDemo:
+  Wgpu4kDemo:
     type: application
     platform: iOS
-    sources: [Dawn4kDemo]
+    sources: [Wgpu4kDemo]
     dependencies:
-      - framework: $(BUILT_PRODUCTS_DIR)/Dawn4kDemo.framework
+      - framework: $(BUILT_PRODUCTS_DIR)/Wgpu4kDemo.framework
         embed: false
     info:
-      path: Dawn4kDemo/Info.plist
+      path: Wgpu4kDemo/Info.plist
       properties:
         CADisableMinimumFrameDurationOnPhone: true
         UIApplicationSceneManifest:
@@ -30,49 +30,49 @@ targets:
                 UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: org.graphiks.dawn4k.demo.ios
-        PRODUCT_MODULE_NAME: Dawn4kDemoApp
-        INFOPLIST_KEY_CFBundleDisplayName: Dawn4k
+        PRODUCT_BUNDLE_IDENTIFIER: org.graphiks.wgpu.demo.ios
+        PRODUCT_MODULE_NAME: Wgpu4kDemoApp
+        INFOPLIST_KEY_CFBundleDisplayName: Wgpu4k
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIRequiresFullScreen: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         FRAMEWORK_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"]
-        LIBRARY_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/../../dawn4k-native/build/native/$(DAWN_NATIVE_TARGET)/static/lib"]
-        OTHER_LDFLAGS: ["$(inherited)", "-lwebgpu_dawn", "-lc++", "-framework", Metal, "-framework", QuartzCore, "-framework", CoreGraphics, "-framework", IOKit, "-framework", IOSurface]
-        "DAWN_NATIVE_TARGET[sdk=iphonesimulator*]": iosSimulatorArm64
-        "DAWN_NATIVE_TARGET[sdk=iphoneos*]": iosArm64
+        LIBRARY_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/../../wgpu4k-native/build/native/$(WGPU_NATIVE_TARGET)/static/lib"]
+        OTHER_LDFLAGS: ["$(inherited)", "-lc++", "-framework", Metal, "-framework", QuartzCore, "-framework", CoreGraphics, "-framework", IOKit, "-framework", IOSurface]
+        "WGPU_NATIVE_TARGET[sdk=iphonesimulator*]": iosSimulatorArm64
+        "WGPU_NATIVE_TARGET[sdk=iphoneos*]": iosArm64
     preBuildScripts:
       - name: Build Kotlin demo framework
         basedOnDependencyAnalysis: false
         outputFiles:
-          - $(BUILT_PRODUCTS_DIR)/Dawn4kDemo.framework/Dawn4kDemo
+          - $(BUILT_PRODUCTS_DIR)/Wgpu4kDemo.framework/Wgpu4kDemo
         script: |
           cd "$SRCROOT/../.."
-          ./gradlew :dawn4k-demo:embedAndSignAppleFrameworkForXcode --console=plain
-  Dawn4kDemoTests:
+          ./gradlew :wgpu4k-demo:embedAndSignAppleFrameworkForXcode --console=plain
+  Wgpu4kDemoTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [Dawn4kDemoTests]
+    sources: [Wgpu4kDemoTests]
     dependencies:
-      - target: Dawn4kDemo
+      - target: Wgpu4kDemo
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: org.graphiks.dawn4k.demo.ios.tests
-  Dawn4kDemoUITests:
+        PRODUCT_BUNDLE_IDENTIFIER: org.graphiks.wgpu.demo.ios.tests
+  Wgpu4kDemoUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [Dawn4kDemoUITests]
+    sources: [Wgpu4kDemoUITests]
     dependencies:
-      - target: Dawn4kDemo
+      - target: Wgpu4kDemo
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: org.graphiks.dawn4k.demo.ios.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: org.graphiks.wgpu.demo.ios.uitests
 schemes:
-  Dawn4kDemo:
+  Wgpu4kDemo:
     build:
       targets:
-        Dawn4kDemo: all
-        Dawn4kDemoTests: [test]
-        Dawn4kDemoUITests: [test]
+        Wgpu4kDemo: all
+        Wgpu4kDemoTests: [test]
+        Wgpu4kDemoUITests: [test]
     test:
-      targets: [Dawn4kDemoTests, Dawn4kDemoUITests]
+      targets: [Wgpu4kDemoTests, Wgpu4kDemoUITests]

@@ -4,10 +4,10 @@ plugins {
 }
 
 android {
-    namespace = "org.graphiks.dawn4k.demo.app"
+    namespace = "org.graphiks.wgpu.demo.app"
     compileSdk = 37
     defaultConfig {
-        applicationId = "org.graphiks.dawn4k.demo.app"
+        applicationId = "org.graphiks.wgpu.demo.app"
         minSdk = 28
         targetSdk = 37
         versionCode = 1

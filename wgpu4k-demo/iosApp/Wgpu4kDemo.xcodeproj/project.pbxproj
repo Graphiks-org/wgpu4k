@@ -1,0 +1,592 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		88203227769BEC8589617223 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3001EEFC1DDEE479D1813AE0 /* AppDelegate.swift */; };
+		8E22F56B6C9BAEA775E2C65F /* Wgpu4kDemo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 31E3B19A1F55EA0FCBB754AC /* Wgpu4kDemo.framework */; };
+		B92B96D32FED4CA83C82CE21 /* Wgpu4kDemoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAB4B4D34775DB7AAD621362 /* Wgpu4kDemoTests.swift */; };
+		E21B23AC80F43803FBCDD3AF /* Wgpu4kDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAECF0E1348AB4FD9623357A /* Wgpu4kDemoUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		64F0134760D5E4A4C3A7A4C2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A3D4852B874E0FEF3668E4C0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 547148E6472ADB0277599DAF;
+			remoteInfo = Wgpu4kDemo;
+		};
+		9F6F4417FDA0259B104D0847 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A3D4852B874E0FEF3668E4C0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 547148E6472ADB0277599DAF;
+			remoteInfo = Wgpu4kDemo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		02332F19DFF068C8C3696757 /* Wgpu4kDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Wgpu4kDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3001EEFC1DDEE479D1813AE0 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		31E3B19A1F55EA0FCBB754AC /* Wgpu4kDemo.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Wgpu4kDemo.framework; path = "$(BUILT_PRODUCTS_DIR)/Wgpu4kDemo.framework"; sourceTree = "<group>"; };
+		89B2FAD6B0A986C7B804CA57 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C8D1CE338B487F166E2A7E31 /* Wgpu4kDemoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = Wgpu4kDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAB4B4D34775DB7AAD621362 /* Wgpu4kDemoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wgpu4kDemoTests.swift; sourceTree = "<group>"; };
+		CC0D3E1C6796D1922B940F31 /* Wgpu4kDemoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = Wgpu4kDemoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EAECF0E1348AB4FD9623357A /* Wgpu4kDemoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wgpu4kDemoUITests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5FD4403AAC1D90060329F061 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E22F56B6C9BAEA775E2C65F /* Wgpu4kDemo.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		01D9706489E89FC371D6CC44 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				31E3B19A1F55EA0FCBB754AC /* Wgpu4kDemo.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		14F48B0A6D5FCBBCAC096A11 = {
+			isa = PBXGroup;
+			children = (
+				971A33ADA68FA14FF75B1A21 /* Wgpu4kDemo */,
+				CA1CEAC04265284A5F8F4909 /* Wgpu4kDemoTests */,
+				BBC75789EB48FF93E96A9050 /* Wgpu4kDemoUITests */,
+				01D9706489E89FC371D6CC44 /* Frameworks */,
+				CF9A859DC6481EE025E79B07 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		971A33ADA68FA14FF75B1A21 /* Wgpu4kDemo */ = {
+			isa = PBXGroup;
+			children = (
+				3001EEFC1DDEE479D1813AE0 /* AppDelegate.swift */,
+				89B2FAD6B0A986C7B804CA57 /* Info.plist */,
+			);
+			path = Wgpu4kDemo;
+			sourceTree = "<group>";
+		};
+		BBC75789EB48FF93E96A9050 /* Wgpu4kDemoUITests */ = {
+			isa = PBXGroup;
+			children = (
+				EAECF0E1348AB4FD9623357A /* Wgpu4kDemoUITests.swift */,
+			);
+			path = Wgpu4kDemoUITests;
+			sourceTree = "<group>";
+		};
+		CA1CEAC04265284A5F8F4909 /* Wgpu4kDemoTests */ = {
+			isa = PBXGroup;
+			children = (
+				CAB4B4D34775DB7AAD621362 /* Wgpu4kDemoTests.swift */,
+			);
+			path = Wgpu4kDemoTests;
+			sourceTree = "<group>";
+		};
+		CF9A859DC6481EE025E79B07 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				02332F19DFF068C8C3696757 /* Wgpu4kDemo.app */,
+				CC0D3E1C6796D1922B940F31 /* Wgpu4kDemoTests.xctest */,
+				C8D1CE338B487F166E2A7E31 /* Wgpu4kDemoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		342A4805EB5DABF07374B3DF /* Wgpu4kDemoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 05EA55DA14128478FAF1FA41 /* Build configuration list for PBXNativeTarget "Wgpu4kDemoTests" */;
+			buildPhases = (
+				498C2A55C022110C4D67C278 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				ADCB1562710B813B76ABF7B9 /* PBXTargetDependency */,
+			);
+			name = Wgpu4kDemoTests;
+			packageProductDependencies = (
+			);
+			productName = Wgpu4kDemoTests;
+			productReference = CC0D3E1C6796D1922B940F31 /* Wgpu4kDemoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		547148E6472ADB0277599DAF /* Wgpu4kDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B87C77D51680D0F930A0FE31 /* Build configuration list for PBXNativeTarget "Wgpu4kDemo" */;
+			buildPhases = (
+				F93D74F77D395ADB40513972 /* Build Kotlin demo framework */,
+				1A4F234BF57A9CF840A14270 /* Sources */,
+				5FD4403AAC1D90060329F061 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Wgpu4kDemo;
+			packageProductDependencies = (
+			);
+			productName = Wgpu4kDemo;
+			productReference = 02332F19DFF068C8C3696757 /* Wgpu4kDemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5ABF80DC465887E16B24D066 /* Wgpu4kDemoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4C834A09719931238A937C75 /* Build configuration list for PBXNativeTarget "Wgpu4kDemoUITests" */;
+			buildPhases = (
+				257BDC7E21DB7BC8FFF56E13 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				70BC0BCC759723527F7F6F9F /* PBXTargetDependency */,
+			);
+			name = Wgpu4kDemoUITests;
+			packageProductDependencies = (
+			);
+			productName = Wgpu4kDemoUITests;
+			productReference = C8D1CE338B487F166E2A7E31 /* Wgpu4kDemoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A3D4852B874E0FEF3668E4C0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5ABF80DC465887E16B24D066 = {
+						TestTargetID = 547148E6472ADB0277599DAF;
+					};
+				};
+			};
+			buildConfigurationList = 567905C816B5012EE3C34C25 /* Build configuration list for PBXProject "Wgpu4kDemo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 14F48B0A6D5FCBBCAC096A11;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CF9A859DC6481EE025E79B07 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				547148E6472ADB0277599DAF /* Wgpu4kDemo */,
+				342A4805EB5DABF07374B3DF /* Wgpu4kDemoTests */,
+				5ABF80DC465887E16B24D066 /* Wgpu4kDemoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F93D74F77D395ADB40513972 /* Build Kotlin demo framework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Kotlin demo framework";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/Wgpu4kDemo.framework/Wgpu4kDemo",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cd \"$SRCROOT/../..\"\n./gradlew :wgpu4k-demo:embedAndSignAppleFrameworkForXcode --console=plain\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1A4F234BF57A9CF840A14270 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88203227769BEC8589617223 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		257BDC7E21DB7BC8FFF56E13 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E21B23AC80F43803FBCDD3AF /* Wgpu4kDemoUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		498C2A55C022110C4D67C278 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B92B96D32FED4CA83C82CE21 /* Wgpu4kDemoTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		70BC0BCC759723527F7F6F9F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 547148E6472ADB0277599DAF /* Wgpu4kDemo */;
+			targetProxy = 64F0134760D5E4A4C3A7A4C2 /* PBXContainerItemProxy */;
+		};
+		ADCB1562710B813B76ABF7B9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 547148E6472ADB0277599DAF /* Wgpu4kDemo */;
+			targetProxy = 9F6F4417FDA0259B104D0847 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4D9744C2D0BE8B4F461A6404 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+					"\"$(BUILT_PRODUCTS_DIR)\"",
+				);
+				INFOPLIST_FILE = Wgpu4kDemo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Wgpu4k;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../../wgpu4k-native/build/native/$(WGPU_NATIVE_TARGET)/static/lib",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+					"-framework",
+					Metal,
+					"-framework",
+					QuartzCore,
+					"-framework",
+					CoreGraphics,
+					"-framework",
+					IOKit,
+					"-framework",
+					IOSurface,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.wgpu.demo.ios;
+				PRODUCT_MODULE_NAME = Wgpu4kDemoApp;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				"WGPU_NATIVE_TARGET[sdk=iphoneos*]" = iosArm64;
+				"WGPU_NATIVE_TARGET[sdk=iphonesimulator*]" = iosSimulatorArm64;
+			};
+			name = Release;
+		};
+		505A32265D6D624EDD171D30 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.wgpu.demo.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Wgpu4kDemo.app/Wgpu4kDemo";
+			};
+			name = Release;
+		};
+		5F032746D5D1744AA9682747 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.wgpu.demo.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Wgpu4kDemo.app/Wgpu4kDemo";
+			};
+			name = Debug;
+		};
+		63065B0D28136B127111AC0D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A704A91B87922CB8B0C6C6D5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+					"\"$(BUILT_PRODUCTS_DIR)\"",
+				);
+				INFOPLIST_FILE = Wgpu4kDemo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Wgpu4k;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../../wgpu4k-native/build/native/$(WGPU_NATIVE_TARGET)/static/lib",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+					"-framework",
+					Metal,
+					"-framework",
+					QuartzCore,
+					"-framework",
+					CoreGraphics,
+					"-framework",
+					IOKit,
+					"-framework",
+					IOSurface,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.wgpu.demo.ios;
+				PRODUCT_MODULE_NAME = Wgpu4kDemoApp;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				"WGPU_NATIVE_TARGET[sdk=iphoneos*]" = iosArm64;
+				"WGPU_NATIVE_TARGET[sdk=iphonesimulator*]" = iosSimulatorArm64;
+			};
+			name = Debug;
+		};
+		AB1B923C6DC88BD22AB025CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.wgpu.demo.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Wgpu4kDemo;
+			};
+			name = Release;
+		};
+		D3EE9006BC18734AC082F8BA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.graphiks.wgpu.demo.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Wgpu4kDemo;
+			};
+			name = Debug;
+		};
+		E32F99A4AAB5BDC9A19DE56C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		05EA55DA14128478FAF1FA41 /* Build configuration list for PBXNativeTarget "Wgpu4kDemoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5F032746D5D1744AA9682747 /* Debug */,
+				505A32265D6D624EDD171D30 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4C834A09719931238A937C75 /* Build configuration list for PBXNativeTarget "Wgpu4kDemoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D3EE9006BC18734AC082F8BA /* Debug */,
+				AB1B923C6DC88BD22AB025CE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		567905C816B5012EE3C34C25 /* Build configuration list for PBXProject "Wgpu4kDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E32F99A4AAB5BDC9A19DE56C /* Debug */,
+				63065B0D28136B127111AC0D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B87C77D51680D0F930A0FE31 /* Build configuration list for PBXNativeTarget "Wgpu4kDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A704A91B87922CB8B0C6C6D5 /* Debug */,
+				4D9744C2D0BE8B4F461A6404 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A3D4852B874E0FEF3668E4C0 /* Project object */;
+}

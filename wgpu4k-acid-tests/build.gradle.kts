@@ -44,7 +44,7 @@ tasks.withType<AbstractTestTask>().configureEach {
     // Advisory in CI only; local execution remains strict by default.
     ignoreFailures = advisoryResults.get()
     testLogging.showStandardStreams = true
-    listOf("DAWN_TEST_BACKEND", "DAWN_REQUIRE_ADAPTER", "VK_DRIVER_FILES", "VK_ICD_FILENAMES").forEach {
+    listOf("WGPU_TEST_BACKEND", "WGPU_REQUIRE_ADAPTER", "VK_DRIVER_FILES", "VK_ICD_FILENAMES").forEach {
         inputs.property(it, providers.environmentVariable(it).orElse(""))
     }
     outputs.upToDateWhen { false }
@@ -52,9 +52,9 @@ tasks.withType<AbstractTestTask>().configureEach {
     val report = layout.buildDirectory.file("reports/acid/$name.json")
     when (this) {
         is Test -> {
-            environment("DAWN_ACID_REPORT_PATH", report.get().asFile.absolutePath)
+            environment("WGPU_ACID_REPORT_PATH", report.get().asFile.absolutePath)
         }
-        is KotlinNativeTest -> environment("DAWN_ACID_REPORT_PATH", report.get().asFile.absolutePath)
+        is KotlinNativeTest -> environment("WGPU_ACID_REPORT_PATH", report.get().asFile.absolutePath)
     }
     if (ignoreFailures && (this is Test || this is KotlinNativeTest)) {
         doLast {

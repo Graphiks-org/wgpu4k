@@ -16,7 +16,7 @@ plugins {
 extensions.configure<KotlinMultiplatformAndroidComponentsExtension> {
     finalizeDsl(
         org.gradle.api.Action<KotlinMultiplatformAndroidLibraryExtension> {
-            namespace = "org.graphiks.dawn4k"
+            namespace = "org.graphiks.wgpu"
         },
     )
 }
@@ -49,7 +49,7 @@ tasks.withType<Test>().configureEach {
 
 tasks.withType<AbstractTestTask>().configureEach {
     testLogging.showStandardStreams = true
-    listOf("DAWN_TEST_BACKEND", "DAWN_REQUIRE_ADAPTER", "VK_DRIVER_FILES", "VK_ICD_FILENAMES").forEach { variable ->
+    listOf("WGPU_TEST_BACKEND", "WGPU_REQUIRE_ADAPTER", "VK_DRIVER_FILES", "VK_ICD_FILENAMES").forEach { variable ->
         inputs.property(variable, providers.environmentVariable(variable).orElse(""))
     }
     // Adapter/driver availability is external state, not a reproducible Gradle input.
@@ -60,7 +60,7 @@ tasks.withType<AbstractTestTask>().configureEach {
 
 tasks.withType<KotlinNativeSimulatorTest>().configureEach {
     // simctl only forwards explicitly prefixed variables to its child process.
-    listOf("DAWN_TEST_BACKEND", "DAWN_REQUIRE_ADAPTER").forEach { variable ->
+    listOf("WGPU_TEST_BACKEND", "WGPU_REQUIRE_ADAPTER").forEach { variable ->
         providers.environmentVariable(variable).orNull?.let { value ->
             environment("SIMCTL_CHILD_$variable", value)
         }

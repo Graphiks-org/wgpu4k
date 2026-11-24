@@ -24,7 +24,7 @@ kotlin {
     jvmToolchain(25)
     jvm()
     android {
-        namespace = "org.graphiks.dawn4k.demo"
+        namespace = "org.graphiks.wgpu.demo"
         compileSdk = 37
         minSdk = 28
         androidResources { enable = true }
@@ -87,7 +87,7 @@ kotlin {
     }
     targets.withType<KotlinNativeTarget>().configureEach {
         binaries.framework {
-            baseName = "Dawn4kDemo"
+            baseName = "Wgpu4kDemo"
             isStatic = true
         }
     }
@@ -97,7 +97,7 @@ val jvmTarget = kotlin.targets.getByName("jvm") as KotlinJvmTarget
 val jvmMainCompilation = jvmTarget.compilations.getByName("main")
 val jvmTestCompilation = jvmTarget.compilations.getByName("test")
 val desktopClasspath = files(tasks.named("jvmJar"), jvmMainCompilation.runtimeDependencyFiles)
-val desktopMainClass = "org.graphiks.dawn4k.demo.MainKt"
+val desktopMainClass = "org.graphiks.wgpu.demo.MainKt"
 tasks.register<JavaExec>("run") {
     group = "application"
     mainClass.set(desktopMainClass)
@@ -144,7 +144,7 @@ tasks.register<CreateStartScripts>("startScripts") {
     outputDir = layout.buildDirectory.dir("scripts").get().asFile
 }
 
-// Native Wayland windowing belongs to the demo, not the public Dawn bindings.
+// Native Wayland windowing belongs to the demo, not the public wgpu bindings.
 val linuxHost = System.getProperty("os.name").lowercase().contains("linux")
 val waylandHostTarget = if (System.getProperty("os.arch") in setOf("aarch64", "arm64")) "linuxArm64" else "linuxX64"
 val waylandTargets = providers.gradleProperty("wayland.targets")
@@ -173,7 +173,7 @@ fun registerWaylandBuild(name: String, target: String, cross: Boolean, test: Boo
     inputs.property("target", target)
     val compiler = if (cross) "x86_64-linux-gnu-gcc" else System.getenv("CC") ?: "gcc"
     inputs.property("compiler", compiler)
-    val sysroot = System.getenv("DAWN_WAYLAND_X64_SYSROOT")?.takeIf { it.isNotEmpty() }
+    val sysroot = System.getenv("WGPU_WAYLAND_X64_SYSROOT")?.takeIf { it.isNotEmpty() }
     val protocol = System.getenv("WAYLAND_PROTOCOL_XML")?.takeIf { it.isNotEmpty() } ?: "/usr/share/wayland-protocols/stable/xdg-shell/xdg-shell.xml"
     val compilerFlags = if (cross) "--sysroot=$sysroot" else System.getenv("CFLAGS") ?: ""
     inputs.property("flags", compilerFlags)
@@ -191,7 +191,7 @@ fun registerWaylandBuild(name: String, target: String, cross: Boolean, test: Boo
     outputs.dir(output.map { it.dir("generated") })
     if (test) outputs.upToDateWhen { false }
     doLast {
-        check(!cross || sysroot != null) { "Cross-compilation requires DAWN_WAYLAND_X64_SYSROOT" }
+        check(!cross || sysroot != null) { "Cross-compilation requires WGPU_WAYLAND_X64_SYSROOT" }
         val directory = output.get().asFile
         val generated = directory.resolve("generated").apply { mkdirs() }
         val environment = if (cross) mapOf(
@@ -288,7 +288,7 @@ tasks.register<Exec>("runComposeWaylandProbe") {
             "--add-opens=java.desktop/sun.awt=ALL-UNNAMED",
             "--add-opens=java.desktop/sun.awt.wl=ALL-UNNAMED",
             "-cp", files(jvmTestCompilation.output.allOutputs, jvmTestCompilation.runtimeDependencyFiles).asPath,
-            "org.graphiks.dawn4k.demo.ComposeWaylandProbeKt")
+            "org.graphiks.wgpu.demo.ComposeWaylandProbeKt")
     }
 }
 
@@ -297,7 +297,7 @@ tasks.register<Exec>("runComposeSceneWaylandProbe") {
     // Normal toolchain JVM; no JBR/WLToolkit, display or JAWT surface.
     environment.remove("DISPLAY")
     val report = layout.buildDirectory.file("ui-qualification/compose-scene/result.json")
-    environment("DAWN_SCENE_PROBE_REPORT", report.get().asFile.absolutePath)
+    environment("WGPU_SCENE_PROBE_REPORT", report.get().asFile.absolutePath)
     doFirst {
         report.get().asFile.parentFile.mkdirs()
         report.get().asFile.writeText("{\"status\":\"running\",\"sceneRaster\":false,\"awtToolkitFree\":false}\n")
@@ -306,7 +306,7 @@ tasks.register<Exec>("runComposeSceneWaylandProbe") {
             "-Djava.awt.headless=true",
             "-Xlog:class+init=info:file=${report.get().asFile.parent}/class-init.log",
             "-cp", files(jvmTestCompilation.output.allOutputs, jvmTestCompilation.runtimeDependencyFiles).asPath,
-            "org.graphiks.dawn4k.demo.ComposeSceneWaylandProbeKt")
+            "org.graphiks.wgpu.demo.ComposeSceneWaylandProbeKt")
     }
     doLast {
         val file = report.get().asFile
@@ -328,10 +328,10 @@ tasks.withType<Test>().configureEach {
     jvmArgs("--enable-native-access=ALL-UNNAMED")
     // Inherited environment is not otherwise a Gradle test input. An explicit
     // desktop opt-in must not reuse a successful run that gated native tests out.
-    val desktopTests = providers.environmentVariable("DAWN_DESKTOP_TESTS").orElse("0").get()
-    val missingDisplayTest = providers.environmentVariable("DAWN_MISSING_DISPLAY_TEST").orElse("0").get()
-    val waylandTests = providers.environmentVariable("DAWN_WAYLAND_TESTS").orElse("0").get()
-    val waylandPendingTests = providers.environmentVariable("DAWN_WAYLAND_PENDING_TESTS").orElse("0").get()
+    val desktopTests = providers.environmentVariable("WGPU_DESKTOP_TESTS").orElse("0").get()
+    val missingDisplayTest = providers.environmentVariable("WGPU_MISSING_DISPLAY_TEST").orElse("0").get()
+    val waylandTests = providers.environmentVariable("WGPU_WAYLAND_TESTS").orElse("0").get()
+    val waylandPendingTests = providers.environmentVariable("WGPU_WAYLAND_PENDING_TESTS").orElse("0").get()
     inputs.property("wgpu.desktopTests", desktopTests)
     inputs.property("wgpu.missingDisplayTest", missingDisplayTest)
     inputs.property("wgpu.waylandTests", waylandTests)

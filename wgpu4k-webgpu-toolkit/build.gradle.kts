@@ -32,7 +32,7 @@ val prepareGlfwBridge by tasks.registering(Sync::class) {
 extensions.configure<KotlinMultiplatformAndroidComponentsExtension> {
     finalizeDsl(
         org.gradle.api.Action<KotlinMultiplatformAndroidLibraryExtension> {
-            namespace = "org.graphiks.dawn4k.webgpu.toolkit"
+            namespace = "org.graphiks.wgpu.toolkit"
             minSdk = 28
         },
     )
@@ -84,7 +84,7 @@ kotlin {
     }
 
     // The mobile views live in appleMobileMain, the parent of iosMain; appleMain
-    // also covers macOS, where DawnMetalView does not exist.
+    // also covers macOS, where WgpuMetalView does not exist.
     val appleMobileMain = sourceSets.create("appleMobileMain") {
         dependsOn(sourceSets.getByName("appleMain"))
     }
@@ -95,7 +95,7 @@ kotlin {
         // The toolkit artifacts carry the published webgpu-api klib; the repository's own
         // :wgpu4k already brings it, so keep the toolkit graph out of the native link.
         // The toolkit contract types are part of this module's public API surface now that the
-        // dawn4k-shaped views are gone: expose them transitively.
+        // legacy view types are gone: expose them transitively.
         api(libs.webgpu.toolkit.core)
         api(libs.webgpu.toolkit.surface)
         // Offscreen render textures are built from the descriptor types.
@@ -120,7 +120,7 @@ kotlin {
             runtimeOnly("org.lwjgl:lwjgl-glfw:${libs.versions.lwjgl.get()}:$classifier")
         }
     }
-    // The contract kit opens real Dawn contexts, so it stays on the JVM target: linking it
+    // The contract kit opens real wgpu contexts, so it stays on the JVM target: linking it
     // into the native targets would embed the published webgpu-api klib a second time.
     sourceSets.getByName("commonTest").dependencies {
         implementation(libs.kotlinx.coroutines.test)
@@ -164,8 +164,8 @@ kotlin {
             realWindowCompilation.runtimeDependencyFiles +
             testCompilation.output.classesDirs +
             testCompilation.runtimeDependencyFiles
-        environment("DAWN_DESKTOP_TESTS", "1")
-        environment("DAWN_REAL_WINDOW_TESTS", "1")
+        environment("WGPU_DESKTOP_TESTS", "1")
+        environment("WGPU_REAL_WINDOW_TESTS", "1")
     }
 
     // Each native target links GLFW built from the pinned source; the cinterop needs the
@@ -206,15 +206,15 @@ tasks.withType<Test>().configureEach {
     jvmArgs("--enable-native-access=ALL-UNNAMED")
     // GLFW owns the process main thread on macOS, so the desktop tests must start there.
     if (System.getProperty("os.name").lowercase().contains("mac")) jvmArgs("-XstartOnFirstThread")
-    inputs.property("wgpu.desktopTests", providers.environmentVariable("DAWN_DESKTOP_TESTS").orElse("0"))
+    inputs.property("wgpu.desktopTests", providers.environmentVariable("WGPU_DESKTOP_TESTS").orElse("0"))
     outputs.upToDateWhen { false }
     outputs.doNotCacheIf("GLFW window availability is checked at execution time") { true }
 }
 tasks.withType<KotlinNativeHostTest>().configureEach {
-    for (name in listOf("DAWN_DESKTOP_TESTS", "DAWN_WAYLAND_TESTS")) {
+    for (name in listOf("WGPU_DESKTOP_TESTS", "WGPU_WAYLAND_TESTS")) {
         environment(name, providers.environmentVariable(name).getOrElse("0"))
     }
-    doFirst { logger.lifecycle("Native GLFW acceptance flag: ${environment["DAWN_DESKTOP_TESTS"]}") }
+    doFirst { logger.lifecycle("Native GLFW acceptance flag: ${environment["WGPU_DESKTOP_TESTS"]}") }
 }
 tasks.withType<AbstractTestTask>().configureEach {
     outputs.upToDateWhen { false }
@@ -228,7 +228,7 @@ val androidSdk = providers.environmentVariable("ANDROID_HOME")
     .orElse("${System.getProperty("user.home")}/Library/Android/sdk")
 val buildAndroidWindow = listOf("arm64-v8a" to "aarch64-linux-android", "x86_64" to "x86_64-linux-android").map { (abi, triple) ->
     tasks.register<Exec>("buildToolkitAndroidWindow${if (abi == "arm64-v8a") "Arm64" else "X64"}") {
-        val output = layout.projectDirectory.file("src/androidMain/jniLibs/$abi/libdawn4k_toolkit_window.so")
+        val output = layout.projectDirectory.file("src/androidMain/jniLibs/$abi/libwgpu4k_toolkit_window.so")
         inputs.file("src/androidMain/c/android_window.c")
         inputs.property("ndk", "28.2.13676358")
         outputs.file(output)
