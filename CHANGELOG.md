@@ -27,24 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - wgpu-packer: fix the `CompatibilityModeLimits` chain panic in `map_required_limits`.
   - wgpu-packer: gate `timeout > 0` waits behind the `TimedWaitAny` feature.
   - Coordinated GLFW/wayland bridge re-cut (`dawn4k_glfw`, `libdawn_glfw_handles.a`, `libdawn4k_wayland.so`, wayland app_id) if the remaining dawn-branded bridge names should change too.
-
-### Removed
-- The dawn4k-shaped compatibility surface of `dawn4k-webgpu-toolkit` is gone: `DawnToolkitInterop`, `DawnToolkitInteropJvm`, `ToolkitSessionView`, `ToolkitWindowView`, `ToolkitPresentationView` and `DawnSessionState` are deleted. The facade had no production callers and its window path was broken upstream. The canonical toolkit contract (`org.graphiks.webgpu:toolkit-*`) is the public API.
-
-### Changed
 - `withDawnWindow`/`withDawnSurface` blocks now receive the canonical toolkit `Session`, admitted on the session's GPU owner; the dawn-typed handles come from per-session accessors on `Dawn4kWebGpuToolkitExtension` (`dawnContext`, `dawnAdapter`, `dawnDevice`, `dawnQueue`, `createRenderTexture`), bound at startup and detached at shutdown. Keep one startup style per extension: interleaving raw `openSession` startups with `openDawnSession` is not supported.
 - The toolkit contract artifacts (`toolkit-core`, `toolkit-surface`) are now `api` dependencies of the toolkit module: public signatures name `Session` and `SurfaceTarget`.
-
-### Added
-- `openDawnSession(extension, ...)` opens a session with the dawn binding that the accessors resolve, and `GlfwWindowHost.serve()` implements the toolkit-agnostic `WindowHost` contract on the process main thread: `open` returns a live window and the canonical `withWindow(extension, host, ...)` works on desktop.
-
-### Fixed
-- `GlfwWindowHost.open` no longer destroys the window it just opened: the served loop keeps registered windows alive until an explicit stop, so opening through the host and presenting afterwards works (the upstream break behind `GLFW main loop is stopped`).
-
-### Fixed
-- `Dawn4kToolkitInstance.close()` now marshals its teardown onto the execution owner instead of assuming the caller already did: a close from any other thread could race the event-loop pump's `processEvents()` iteration and fail with `cannot close during processEvents()` (seen on loaded CI runners). A second `close()` is now a no-op rather than racing the first.
-
-### Changed
 - dawn4k itself joins the `org.graphiks.webgpu` Maven group: the published coordinates are now `org.graphiks.webgpu:dawn4k`, `:dawn4k-native` and `:dawn4k-webgpu-toolkit`. Artifact ids keep their `dawn4k-` prefix (unlike WebGPU's own stripped names) so the Dawn-backed modules stay identifiable inside the WebGPU family; consumer dependency strings must add the `webgpu` segment.
 - CI: the Apple toolkit GPU suites share one macOS runner with the device-compile and publication checks staggered behind it, staying within the runner pool's variable capacity; Android qualification no longer waits for them, native-heavy macOS jobs cache `~/.konan`, and superseded pull-request runs are cancelled.
 - WebGPU dependencies moved to the current `org.graphiks.webgpu` Maven group (`api`, `descriptors`, `toolkit-*`, `suite-*`), matching WebGPU #152; the legacy `org.graphiks` group coordinates are gone, which also removes the duplicate webgpu-api klib/AAR on native and Android classpaths.
@@ -57,8 +41,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added blocking pull request policy checks aligned with `CONTRIBUTING.md`.
 - The template `shared` module is replaced by `:dawn4k-native`.
 - Renamed the generated bindings package from `org.graphiks.dawn4k.raw` to `org.graphiks.dawn4k.native`.
+- Replaced the Dokka GFM and Python post-processing pipeline with Dokka for Material for MkDocs.
+
+### Removed
+- The dawn4k-shaped compatibility surface of `dawn4k-webgpu-toolkit` is gone: `DawnToolkitInterop`, `DawnToolkitInteropJvm`, `ToolkitSessionView`, `ToolkitWindowView`, `ToolkitPresentationView` and `DawnSessionState` are deleted. The facade had no production callers and its window path was broken upstream. The canonical toolkit contract (`org.graphiks.webgpu:toolkit-*`) is the public API.
+- Legacy `dawn4k-toolkit-core`, `dawn4k-toolkit-surface` and `dawn4k-toolkit-glfw` modules, folded into `dawn4k-webgpu-toolkit`.
+- Template `shared` module (sample Android/iOS/desktop layers).
+- `:native-smoke` module; functional validation is delegated to the shared acid test suite.
+- Standalone Maven coordinate consumer verification: `scripts/verify-toolkit-consumers.py`, `scripts/run-toolkit-consumer-artifacts.py`, the `toolkit-published-consumers` CI artifact and the `published-linux` job. Publication keeps `verifyToolkitPublication` and the platform GPU coverage.
 
 ### Added
+- `openDawnSession(extension, ...)` opens a session with the dawn binding that the accessors resolve, and `GlfwWindowHost.serve()` implements the toolkit-agnostic `WindowHost` contract on the process main thread: `open` returns a live window and the canonical `withWindow(extension, host, ...)` works on desktop.
 - Optional `dawn4k-webgpu-toolkit` module (`org.graphiks.webgpu:dawn4k-webgpu-toolkit`): Dawn (WebGPU) extension providing managed GPU sessions, native surface presentation and desktop GLFW window hosting for the Graphiks toolkit, with contract coverage from the toolkit TCK.
 - Strict toolkit publication/coverage checks and platform CI for JVM macOS/Windows/Linux x64/ARM64, Native macOS/Linux X11 and Wayland, Android Vulkan, and ARM64/Intel Apple simulators. Physical iOS/tvOS device compilation is reported separately from GPU execution.
 - Unpublished `:dawn4k-acid-tests` module running the complete Graphiks foundation registry on JVM, macOS ARM64 and Linux x64, with isolated GPU cases, per-case JSON reports and CI integration. Usage and result interpretation are documented in `docs/docs/acid-tests-verification.md` and its French translation.
@@ -74,16 +67,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub templates (issues, PR)
 - Code of Conduct, CONTRIBUTING, SECURITY, SUPPORT, CHANGELOG
 
-### Removed
-- Legacy `dawn4k-toolkit-core`, `dawn4k-toolkit-surface` and `dawn4k-toolkit-glfw` modules, folded into `dawn4k-webgpu-toolkit`.
-- Template `shared` module (sample Android/iOS/desktop layers).
-- `:native-smoke` module; functional validation is delegated to the shared acid test suite.
-- Standalone Maven coordinate consumer verification: `scripts/verify-toolkit-consumers.py`, `scripts/run-toolkit-consumer-artifacts.py`, the `toolkit-published-consumers` CI artifact and the `published-linux` job. Publication keeps `verifyToolkitPublication` and the platform GPU coverage.
-
-### Changed
-- Replaced the Dokka GFM and Python post-processing pipeline with Dokka for Material for MkDocs.
-
 ### Fixed
+- `GlfwWindowHost.open` no longer destroys the window it just opened: the served loop keeps registered windows alive until an explicit stop, so opening through the host and presenting afterwards works (the upstream break behind `GLFW main loop is stopped`).
+- `Dawn4kToolkitInstance.close()` now marshals its teardown onto the execution owner instead of assuming the caller already did: a close from any other thread could race the event-loop pump's `processEvents()` iteration and fail with `cannot close during processEvents()` (seen on loaded CI runners). A second `close()` is now a no-op rather than racing the first.
 - Windows CI no longer rejects the Linux Dawn carrier bundle: the generator identity is now computed over line-ending-normalized script bytes (a Windows `autocrlf` checkout hashed differently than the Linux-built bundle), and `.gitattributes` pins `*.py`/`*.sh`/`gradlew` to LF so every host checks out identical bytes.
 - Gradle and IDE imports no longer fail on hosts that cannot produce the Linux Dawn carrier and GLFW archives: the `linuxX64` target is now declared only on Linux x86_64 hosts or when both verified `dawn.nativeBundle.linuxX64` and `glfw.nativeBundle.linuxX64` bundles are supplied, mirroring the CI flow and `wayland.targets`. Unchanged elsewhere: Linux hosts and bundle-provided builds keep the full target.
 - Native publication embeds Dawn and GLFW archives with relocatable linker metadata; Linux packages the verified Dawn shared runtime through a typed, thread-safe carrier instead of checkout-specific runtime paths. JVM resources include the Windows Dawn runtime, and Android surface JNI ships consumer keep rules for minified apps.

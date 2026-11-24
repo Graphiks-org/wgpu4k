@@ -51,7 +51,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
-import org.graphiks.wgpu.WgpuConfig
 import org.graphiks.wgpu.WgpuContext
 import org.graphiks.webgpu.GPUAdapter
 import org.graphiks.webgpu.GPUDevice

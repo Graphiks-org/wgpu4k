@@ -36,7 +36,7 @@ This project is **wgpu4k**: a Kotlin Multiplatform binding to the **wgpu-native*
 <!-- STATUT : DEPRÉCIÉ (DEPRECATED) -->
 <!-- [![Projet: Deprecated](https://img.shields.io/badge/Statut-Deprecated-red)](https://github.com) -->
 
-<!-- STATUT : ARCHIVÉ (ARCHIVÉ) -->
+<!-- STATUT : ARCHIVÉ (ARCHIVED) -->
 <!-- [![Projet: Archived](https://img.shields.io/badge/Statut-Archived-lightgrey)](https://github.com) -->
 
 ## 🤝 Contribuer / Contributing

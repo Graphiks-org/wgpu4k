@@ -101,7 +101,9 @@ internal class WgpuRuntime internal constructor(internal val config: WgpuConfig)
             mailbox.drain()
             wgpuInstanceProcessEvents(checkNotNull(instance))
             // WaitAny with timeout 0 is wgpu's poll-mode progression driver:
-            // it polls alongside ProcessEvents and sweeps ready callbacks.
+            // it polls alongside ProcessEvents and sweeps ready callbacks. The
+            // returned WGPUWaitStatus is deliberately discarded: a timeout-0
+            // poll never yields the blocking-mode Error status.
             wgpuInstanceWaitAny(checkNotNull(instance), 0uL, null, 0uL)
             mailbox.drain()
         } finally { lock.withLock { processing = false } }

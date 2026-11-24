@@ -23,8 +23,8 @@ data class WgpuLock(
 ) {
     /**
      * Select every archive for the requested targets. A target may ship a single linkage
-     * (for example Android, which is only consumed as a shared library); desktop targets
-     * ship both. An unknown target is rejected by name.
+     * (for example iOS, which is only consumed as a static library); macOS and Linux
+     * ship both static and shared. An unknown target is rejected by name.
      */
     fun selectArchives(targets: Set<String>): List<WgpuArchive> {
         require(targets.isNotEmpty()) { "No wgpu.targets requested" }
