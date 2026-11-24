@@ -11,9 +11,12 @@ import org.graphiks.webgpu.GPUDeviceDescriptor
  *
  * - [GPUDeviceDescriptor.requiredFeatures] becomes the native feature array
  *   (empty stays the C default: count 0, `NULL`);
- * - [GPUDeviceDescriptor.requiredLimits] becomes the chained `WGPULimits` +
- *   `WGPUCompatibilityModeLimits` pair: explicit values are copied verbatim,
- *   absent values use the pinned header's width-specific undefined sentinels;
+ * - [GPUDeviceDescriptor.requiredLimits] becomes a standalone `WGPULimits`
+ *   with no chain: explicit values are copied verbatim, absent values keep
+ *   their width-specific undefined sentinels. The storage-per-stage
+ *   compatibility limits are refused before allocation — the engine aborts
+ *   any device request that carries the `WGPUCompatibilityModeLimits` chain,
+ *   leaving no callback to settle — so the chain is never linked here;
  * - the labels stay Kotlin-side metadata: the C label views keep their
  *   defaults, matching the wrappers of this backend.
  *

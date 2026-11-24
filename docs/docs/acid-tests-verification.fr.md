@@ -1,6 +1,6 @@
 # Validation par les tests acid
 
-Le module non publié `:dawn4k-acid-tests` vérifie le binding public Dawn avec la
+Le module non publié `:wgpu4k-acid-tests` vérifie le binding public wgpu avec la
 [suite acid WebGPU publiée par Graphiks](https://github.com/Graphiks-org/WebGPU).
 Il exécute l'intégralité du registre `foundationCases()`, sans copier les cas,
 exclure les échecs ni affaiblir les assertions. Le binding ne dépend pas de la suite.
@@ -10,10 +10,10 @@ exclure les échecs ni affaiblir les assertions. Le binding ne dépend pas de la
 Le module ne contient que le test du registre publié, sans tests d'infrastructure
 ni scénarios GPU synthétiques. Il s'exécute sur JVM et en Kotlin/Native pour
 macOS ARM64 et Linux x64. Windows exécute le test JVM avec D3D12. La suite acid
-ne cible pas Android, iOS, tvOS ni les navigateurs.
+ne cible pas Android, iOS ni les navigateurs.
 
 Chaque cas reçoit un contexte, un adaptateur et un appareil neufs. Un thread
-dédié maintient les portées d'erreur Dawn sur le même thread malgré les
+dédié maintient les portées d'erreur du moteur sur le même thread malgré les
 suspensions des coroutines. Les fonctionnalités optionnelles déclarées sont
 demandées explicitement. L'exécution d'un cas est limitée à 30 secondes ; le
 traitement des événements pendant le nettoyage est limité à 10 secondes.
@@ -22,17 +22,17 @@ Exécuter les commandes depuis la racine du dépôt :
 
 ```bash
 # macOS ARM64
-DAWN_REQUIRE_ADAPTER=1 ./gradlew :dawn4k-acid-tests:jvmTest :dawn4k-acid-tests:macosArm64Test --continue
+WGPU_REQUIRE_ADAPTER=1 ./gradlew :wgpu4k-acid-tests:jvmTest :wgpu4k-acid-tests:macosArm64Test --continue
 
 # Linux x64, avec Vulkan configuré
-DAWN_TEST_BACKEND=Vulkan DAWN_REQUIRE_ADAPTER=1 ./gradlew :dawn4k-acid-tests:jvmTest :dawn4k-acid-tests:linuxX64Test --continue
+WGPU_TEST_BACKEND=Vulkan WGPU_REQUIRE_ADAPTER=1 ./gradlew :wgpu4k-acid-tests:jvmTest :wgpu4k-acid-tests:linuxX64Test --continue
 ```
 
 ```powershell
 # JVM sous Windows
-$env:DAWN_TEST_BACKEND = "D3D12"
-$env:DAWN_REQUIRE_ADAPTER = "1"
-.\gradlew.bat :dawn4k-acid-tests:jvmTest --continue
+$env:WGPU_TEST_BACKEND = "D3D12"
+$env:WGPU_REQUIRE_ADAPTER = "1"
+.\gradlew.bat :wgpu4k-acid-tests:jvmTest --continue
 ```
 
 Les tâches racines `jvmTest`, `allTests` et `check` incluent aussi le module.
@@ -41,8 +41,8 @@ GPU ; les tests natifs doivent s'exécuter sur un hôte compatible.
 
 ## Configuration de l'adaptateur
 
-`DAWN_TEST_BACKEND` sélectionne `Metal`, `Vulkan` ou `D3D12`. Sans cette variable,
-Dawn choisit le backend. `DAWN_REQUIRE_ADAPTER=1` impose la disponibilité d'un
+`WGPU_TEST_BACKEND` sélectionne `Metal`, `Vulkan` ou `D3D12`. Sans cette variable,
+le moteur choisit le backend. `WGPU_REQUIRE_ADAPTER=1` impose la disponibilité d'un
 adaptateur.
 
 Sous Linux, installer `libvulkan1`, `mesa-vulkan-drivers` et `vulkan-tools`.
@@ -54,7 +54,7 @@ Les tests racines compilent aussi le pont Wayland de la démo, qui nécessite
 `build-essential`, `pkg-config`, `wayland-protocols`, `libwayland-dev` et
 `libxkbcommon-dev`.
 
-Sous Windows, la convention Gradle télécharge l'archive Dawn vérifiée et configure
+Sous Windows, la convention Gradle télécharge l'archive wgpu vérifiée et configure
 le chemin de recherche des DLL externes pour les tâches JVM.
 
 Le runner acid utilise uniquement les API publiques, qui ne distinguent pas de
@@ -64,7 +64,7 @@ acid**, même sans mode strict. Le texte d'une erreur ne sert jamais à déduire
 une indisponibilité.
 
 Les tests GPU propres au binding ont une politique différente : seul le statut
-typé `Unavailable` de Dawn autorise une non-exécution hors mode strict, avec
+typé `Unavailable` autorise une non-exécution hors mode strict, avec
 `WARNING: GPU_TEST_NOT_EXECUTED`. La JVM utilise une hypothèse JUnit.
 Kotlin/Native retourne avant le corps du test et son rapport standard peut
 compter l'appel comme réussi. Cet avertissement signifie **aucune couverture
@@ -74,8 +74,8 @@ d'appareil, les assertions échouées et les plantages natifs restent des échec
 ## Lecture des résultats
 
 Les rapports JSON par cas sont écrits dans
-`dawn4k-acid-tests/build/reports/acid/<task-name>.json`. Les rapports Gradle
-standards se trouvent dans `dawn4k-acid-tests/build/reports/tests/`. Les rapports
+`wgpu4k-acid-tests/build/reports/acid/<task-name>.json`. Les rapports Gradle
+standards se trouvent dans `wgpu4k-acid-tests/build/reports/tests/`. Les rapports
 JSON contiennent l'identité de la source de la suite, la cible, le backend
 sélectionné, les descriptions des adaptateurs disponibles, les diagnostics par
 cas et les compteurs de statuts.
@@ -122,7 +122,7 @@ macOS. Tous les runners imposent un adaptateur et publient les rapports même en
 cas d'échec. Le check obligatoire `build-and-test` ne réussit que si tous les
 runners réussissent.
 
-La CI fournit `-Pdawn.acid.ignoreFailures=true` : les échecs des cas publiés sont
+La CI fournit `-Pwgpu.acid.ignoreFailures=true` : les échecs des cas publiés sont
 informatifs tant que les corrections du binding sont reportées. Les cas restent
 exécutés sans modification et leurs échecs sont visibles dans les rapports JSON
 et Gradle. Les rapports acid absents ou incomplets restent bloquants, comme les

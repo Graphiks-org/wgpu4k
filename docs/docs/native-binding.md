@@ -1,8 +1,9 @@
-# Native Dawn binding
+# Native wgpu binding
 
-`dawn4k-native` is the low-level binding to Google's [Dawn](https://dawn.googlesource.com/dawn)
-WebGPU implementation. It exposes the raw C API in the package
-`org.graphiks.dawn4k.native` and depends only on
+`wgpu4k-native` is the low-level binding to [wgpu-native](https://github.com/Graphiks-org/wgpu-packer),
+the WebGPU implementation served by the Graphiks wgpu-packer prebuilds. It exposes the raw C API
+(`webgpu.h`) in the package
+`org.graphiks.wgpu.native` and depends only on
 [kffi](https://central.sonatype.com/artifact/org.graphiks.kffi/kffi); it does **not**
 depend on the higher-level `webgpu-api` module.
 
@@ -10,9 +11,9 @@ depend on the higher-level `webgpu-api` module.
 
 | Layer | Location | Role |
 | --- | --- | --- |
-| Raw C API | `dawn4k-native/generated/src` | kextract output; never edited by hand |
+| Raw C API | `wgpu4k-native/generated/src` | kextract output; never edited by hand |
 | JVM bootstrap | generated `KextractNativeBootstrap` | extracts and loads the bundled shared library |
-| Kotlin/Native cinterop | `dawn4k-native/src/nativeInterop/cinterop/dawn.def` | internal `webgpu.native` package linked against the static library |
+| Kotlin/Native cinterop | `wgpu4k-native/src/nativeInterop/cinterop/wgpu.def` | internal `webgpu.native` package linked against the static library |
 
 The generated sources are versioned. Ordinary compilation consumes them and never
 runs kextract.
@@ -21,61 +22,61 @@ runs kextract.
 
 Inputs are pinned:
 
-- `bindings/dawn.lock.json` — Dawn release `v8077.0.0`, tag `chromium/8077`,
-  revision `531028367c60ce07251ec0231c1b95bedb4495bc` and the SHA-256 of each archive.
+- `bindings/wgpu.lock.json` — the wgpu-packer release `v30.0.2.0` (wgpu crates
+  `30.0.2`, `webgpu.h` headers revision `2023-11-01`) and the SHA-256 of each archive.
 - `bindings/kextract.version` — the kextract commit used to generate.
 - `bindings/callback-bindings.yml` — the validated callback contracts.
 
 Reproduce the generated sources with:
 
 ```bash
-bash scripts/generate-dawn-bindings.sh
+bash scripts/generate-wgpu-bindings.sh
 ```
 
 The script builds the pinned kextract in a dedicated, git-ignored checkout, then
-regenerates into `dawn4k-native/build/regenerated/src`. Review that diff and promote
-it into `dawn4k-native/generated/src`. `:dawn4k-native:generateBindingsFromHeader`
+regenerates into `wgpu4k-native/build/regenerated/src`. Review that diff and promote
+it into `wgpu4k-native/generated/src`. `:wgpu4k-native:generateBindingsFromHeader`
 is never part of the ordinary compile graph.
 
 ## Native libraries
 
-`./gradlew :dawn4k-native:prepareDawn` downloads, verifies and extracts the archives
-under `dawn4k-native/build/native/<target>/<linkage>/`. Extraction refuses absolute
+`./gradlew :wgpu4k-native:prepareWgpu` downloads, verifies and extracts the packer
+archives under `wgpu4k-native/build/native/<target>/<linkage>/`. Verification is
+two-layered: the release `SHA256SUMS` must match the lock's per-archive hashes,
+and each extracted archive must carry a `manifest.json` whose wgpu crates version,
+headers revision, Kotlin target, linkage and per-artifact hashes agree with the
+lock. Extraction refuses absolute
 paths, traversal, non file/directory entries, checksum drift and manifest
 inconsistency.
 
-- **JVM** links the shared library at runtime. Both bundles ship in the JAR:
-  `darwin-aarch64/libwebgpu_dawn.dylib` and `linux-x86-64/libwebgpu_dawn.so`. The
+- **JVM** links the shared library at runtime. The verified bundles ship in the JAR:
+  `darwin-aarch64/libwgpu_packer.dylib`, `linux-x86-64/libwgpu_packer.so`,
+  `linux-aarch64/libwgpu_packer.so` and `win32-x86-64/wgpu_packer.dll`. The
   generated bootstrap verifies their SHA-256 and extracts them to a cache directory.
   Run with `--enable-native-access=ALL-UNNAMED`.
-- **Windows/JVM** uses the pinned `mingwX64/shared/bin/webgpu_dawn.dll` and
-  its bundled MSVC runtime DLLs as external libraries. Gradle JVM tests and
-  demo execution set `java.library.path` and `PATH` to the verified directory.
-  The demo distribution ships them under `lib/native/windows`; its Windows
-  launcher configures both paths. The generated raw sources remain unchanged.
-  Dawn contexts preload the system shader compiler from Windows `System32`.
-- **Kotlin/Native** links the static library (`libwebgpu_dawn.a`) plus the platform
+- **Kotlin/Native** links the static library (`libwgpu_packer.a`) plus the platform
   system libraries: the Apple frameworks (`Metal`, `Foundation`, `CoreGraphics`,
-  `QuartzCore`, `IOKit`, `IOSurface`) for macOS, iOS and tvOS (device + simulator),
-  or Linux `-lpthread -ldl -lm`.
-- **Android/JVM** uses kffi's Android engine; `:dawn4k-native:extractAndroidNativeLibs`
-  extracts the verified shared libraries into the git-ignored
-  `dawn4k-native/src/androidMain/jniLibs/<abi>/` (`arm64-v8a`, `x86_64`) before
-  Android packaging. Signatures outside kffi-android's fixed-shape baseline ride
-  the generic `callGeneric` path.
+  `QuartzCore`, `IOKit`, `IOSurface`) for macOS and iOS (device + ARM64 simulator),
+  or Linux `-lpthread -ldl -lm`. On Linux x64 the shared ELF is packaged into a
+  relocatable cinterop carrier instead of a checkout path.
+- **Linux carrier** — `prepareLinuxWgpuCarrier` builds (or verifies, with
+  `-Pwgpu.nativeBundle.linuxX64`) the relocatable Linux wgpu cinterop carrier; the
+  embedded runtime requires glibc 2.38 and libstdc++ with `GLIBCXX_3.4.32`.
 
-Not yet available, pending upstream work:
+Not yet available, pending packer work (see the consigned chantiers in
+[CHANGELOG](../../CHANGELOG.md)):
 
-- **Kotlin/Native `androidNative*`** — the dawn-packer Android archives are built
-  with a newer libc++ than Kotlin/Native links, so the K/N Android targets do not
-  link (see dawn-packer's `docs/spikes/android.md`).
+- **Android GPU runtime** — wgpu-packer publishes no `androidNativeArm64`/`androidNativeX64`
+  shared archives yet, so the Android target compiles but ships no GPU `.so`.
+- **tvOS and `iosX64`** — the packer serves no archives for these targets; the
+  binding declares no such Kotlin targets anymore.
 
 ## Generated layout report
 
 ```bash
-./gradlew :dawn4k-native:dumpGeneratedAbi
+./gradlew :wgpu4k-native:dumpGeneratedAbi
 ```
 
 writes sizes, alignments and field offsets from the generated JVM sources to
-`dawn4k-native/build/reports/abi/generated.json`. This report does not independently
+`wgpu4k-native/build/reports/abi/generated.json`. This report does not independently
 verify the layouts against the native C header.

@@ -1,8 +1,8 @@
-site_name: dawn4k
-site_description: API & Technical Documentation for dawn4k (Dawn/WebGPU Kotlin Multiplatform)
-site_url: https://graphiks-org.github.io/dawn4k/
-repo_url: https://github.com/Graphiks-org/dawn4k
-repo_name: Graphiks-org/dawn4k
+site_name: wgpu4k
+site_description: API & Technical Documentation for wgpu4k (wgpu-native/WebGPU Kotlin Multiplatform)
+site_url: https://graphiks-org.github.io/wgpu4k/
+repo_url: https://github.com/Graphiks-org/wgpu4k
+repo_name: Graphiks-org/wgpu4k
 
 docs_dir: docs
 site_dir: ../_site
@@ -80,5 +80,5 @@ plugins:
           nav_translations:
             Acid-suite validation: Validation par les tests acid
             Toolkit: Toolkit
-          site_name: dawn4k
-          site_description: Documentation technique de dawn4k (Dawn/WebGPU Kotlin Multiplatform)
+          site_name: wgpu4k
+          site_description: Documentation technique de wgpu4k (wgpu-native/WebGPU Kotlin Multiplatform)

@@ -1,23 +1,23 @@
-# Bienvenue sur la Documentation de dawn4k
+# Bienvenue sur la Documentation de wgpu4k
 
-Ce site regroupe la documentation technique et les références d'API de **dawn4k**, un binding Kotlin Multiplatform vers l'API C de Google Dawn (WebGPU).
+Ce site regroupe la documentation technique et les références d'API de **wgpu4k**, un binding Kotlin Multiplatform vers l'API C **wgpu-native** (WebGPU).
 
 ---
 
 ## 🚀 Fonctionnalités Clés
 
-*   **Dawn desktop, Android, iOS et tvOS** : API C WebGPU brute générée par kextract pour **JVM**, **Android**, **iOS/tvOS (device + simulateur)**, **macOS ARM64** et **Linux x64**.
-*   **Natif vérifié** : prébuilds Dawn vérifiés (checksums/manifeste) et oracle ABI C.
+*   **wgpu-native sur desktop, iOS et JVM Windows** : l'API C WebGPU brute (`webgpu.h`) générée par kextract pour **JVM**, **macOS ARM64**, **Linux x64/ARM64**, **iOS (device + simulateur)** et **JVM Windows** (DLL `mingwX64`). Android compile ; son runtime GPU attend les archives `androidNative-*-shared` du packer.
+*   **Natif vérifié** : prébuilds wgpu-packer vérifiés (`SHA256SUMS` de la release plus le `manifest.json` de chaque archive) et oracle ABI C.
 *   **Runtime** : kffi côté JVM (bibliothèque partagée chargée par un bootstrap généré) et Kotlin/Native (liaison statique).
 
 ---
 
 ## 🧱 Organisation du Projet
 
-*   **`:dawn4k-native`** — bindings Dawn bas niveau générés (`org.graphiks.dawn4k.native`), oracle ABI et configuration de liaison.
-*   **`:dawn4k-acid-tests`** — validation indépendante avec le registre acid WebGPU publié. Voir [Validation par les tests acid](acid-tests-verification.fr.md) pour l'exécution, la configuration des adaptateurs et l'interprétation des résultats.
+*   **`:wgpu4k-native`** — bindings wgpu bas niveau générés (`org.graphiks.wgpu.native`), oracle ABI et configuration de liaison.
+*   **`:wgpu4k-acid-tests`** — validation indépendante avec le registre acid WebGPU publié. Voir [Validation par les tests acid](acid-tests-verification.fr.md) pour l'exécution, la configuration des adaptateurs et l'interprétation des résultats.
 
-Voir [Native Dawn binding](native-binding.md) pour la génération et la liaison.
+Voir [Binding natif wgpu](native-binding.md) pour la génération et la liaison.
 
 ---
 
@@ -25,7 +25,7 @@ Voir [Native Dawn binding](native-binding.md) pour la génération et la liaison
 
 ### Exécuter la suite de tests (Fast-Track JVM)
 ```bash
-./gradlew :dawn4k-native:jvmTest
+./gradlew :wgpu4k-native:jvmTest
 ```
 
 ### Lancer tous les tests (cibles de l'hôte)

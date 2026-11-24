@@ -1,9 +1,9 @@
 # Démo : ParticleScene dans une fenêtre desktop
 
-Le module `:dawn4k-demo` est une application desktop macOS et Windows x64 qui ouvre une vraie
+Le module `:wgpu4k-demo` est une application desktop macOS et Windows x64 qui ouvre une vraie
 fenêtre et affiche la scène `ParticleScene` de
 [`suite-demos`](https://github.com/Graphiks-org/WebGPU/tree/master/suite-demos)
-via le backend `:dawn4k` (Dawn/Metal sur macOS, Dawn/D3D12 sur Windows).
+via le backend `:wgpu4k` (wgpu/Metal sur macOS, wgpu/D3D12 sur Windows).
 
 ## Prérequis natifs Linux X11
 
@@ -21,23 +21,24 @@ Elle démarre avant les requêtes adapter/device et reste vivante pendant
 pause/inactivité, remplacement de surface, readback et cleanup GPU sous
 `NonCancellable`. Elle est jointe avant close des enfants device/adapter : les
 résultats en vol sont drainés avant leur fermeture, puis le teardown est progressé
-explicitement avant close du contexte. La synchronisation native est demandée via
-`DawnConfig(implicitDeviceSynchronization = true)` ; dawn4k ne crée ni worker
-ni job de scheduling. Voir [le guide d'utilisation](getting-started.fr.md).
+explicitement avant close du contexte. Le moteur wgpu n'offre pas de
+synchronisation implicite du device, et wgpu4k ne crée ni worker ni job de
+scheduling : les appelants d'un device partagé se synchronisent eux-mêmes.
+Voir [le guide d'utilisation](getting-started.fr.md).
 
 ```bash
-./gradlew :dawn4k-demo:run
+./gradlew :wgpu4k-demo:run
 ```
 
 Sous Windows, utiliser PowerShell avec un JDK 25 configuré dans `JAVA_HOME` :
 
 ```powershell
-.\gradlew.bat :dawn4k-demo:run
+.\gradlew.bat :wgpu4k-demo:run
 ```
 
-Gradle télécharge et vérifie l'archive Windows `mingwX64` de la release Dawn
-épinglée, puis configure le chargement de `webgpu_dawn.dll` et de ses dépendances.
-Une session graphique et un GPU compatible D3D12 sont nécessaires.
+Gradle télécharge et vérifie l'archive Windows `mingwX64` de la release wgpu
+épinglée, puis configure le chargement de `wgpu_packer.dll`. Une session
+graphique et un GPU compatible D3D12 sont nécessaires.
 `d3dcompiler_47.dll`, fourni par Windows, est préchargé depuis `System32`.
 
 Une fenêtre s'ouvre avec des particules animées.
@@ -65,7 +66,7 @@ pendant l'initialisation ou après une erreur fatale, affichée dans le panneau.
    source de boucle d'événements en modes communs pour éviter les gels pendant un
    glisser ou un redimensionnement. Le pont Objective-C utilise FFM sur JVM, sans
    JNA ni compilation native.
-3. **Surface** : une `WGPUSurface` Dawn est créée sur le `CAMetalLayer`
+3. **Surface** : une `WGPUSurface` wgpu est créée sur le `CAMetalLayer`
    (`WGPUSurfaceSourceMetalLayer`), configurée en `BGRA8Unorm` / `Fifo` et
    redimensionnée selon la taille physique en pixels, y compris sur écran Retina.
 4. **Boucle de rendu** : chaque frame acquiert la texture de surface, encode
@@ -77,28 +78,28 @@ l'EDT un enfant Win32 dédié à la zone de rendu, puis une surface
 La disposition Compose et `GetClientRect` fournissent les dimensions physiques
 en pixels. Un timer Swing traite la file de messages Win32 de l'enfant sur l'EDT,
 y compris pendant l'initialisation GPU et les attentes. Les appels Win32 utilisent
-FFM ; la boucle Dawn et la libération
+FFM ; la boucle de rendu wgpu et la libération
 des textures de surface sont partagées avec macOS.
 
 Pour créer une distribution autonome avec les DLL Windows et un lanceur :
 
 ```powershell
-.\gradlew.bat :dawn4k-demo:installDist
-.\dawn4k-demo\build\install\dawn4k-demo\bin\dawn4k-demo.bat
+.\gradlew.bat :wgpu4k-demo:installDist
+.\wgpu4k-demo\build\install\wgpu4k-demo\bin\wgpu4k-demo.bat
 ```
 
-La surface vit entièrement dans le module démo : `:dawn4k` n'expose que trois
-accesseurs minimaux « platform integrator » (`DawnContext.nativeBridge()`,
-`DawnDevice.nativeHandle()`, `DawnAdapter.nativeHandle()`) — pas d'API
+La surface vit entièrement dans le module démo : `:wgpu4k` n'expose que trois
+accesseurs minimaux « platform integrator » (`WgpuContext.nativeBridge()`,
+`WgpuDevice.nativeHandle()`, `WgpuAdapter.nativeHandle()`) — pas d'API
 `GPUSurface` publique.
 
 ## Tests
 
 ```bash
-./gradlew :dawn4k-demo:test
+./gradlew :wgpu4k-demo:test
 ```
 
-Sous Windows : `.\gradlew.bat :dawn4k-demo:test`. Le test d'intégration ouvre
+Sous Windows : `.\gradlew.bat :wgpu4k-demo:test`. Le test d'intégration ouvre
 une vraie fenêtre et vérifie la présentation, pause/reprise, réinitialisation,
 changement du nombre de particules et redimensionnement.
 Un test séparé vérifie le traitement des messages natifs sans boucle de rendu GPU.

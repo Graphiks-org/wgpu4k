@@ -35,7 +35,7 @@ tasks.named("generateMkDocsNavigation") {
 
 tasks.register("verifyToolkitApiDocumentation") {
     group = "verification"
-    description = "Require generated API pages for every published Dawn and toolkit module."
+    description = "Require generated API pages for every published wgpu and toolkit module."
     dependsOn("embedDokkaIntoMkDocs")
     dependsOn(apiModules.map { ":$it:dokkaGeneratePublicationHtml" })
     doLast {
@@ -47,9 +47,9 @@ tasks.register("verifyToolkitApiDocumentation") {
             // Dokka's HTML publication renders source links; the MkDocs renderer omits them.
             val html = rootProject.project(":$module").layout.buildDirectory.dir("dokka/html").get().asFile
             check(html.walkTopDown().filter { it.isFile && it.extension == "html" }.any {
-                "https://github.com/Graphiks-org/dawn4k/blob/master/$module/" in it.readText()
+                "https://github.com/Graphiks-org/wgpu4k/blob/master/$module/" in it.readText()
             }) { "Missing repository source links for $module" }
         }
-        logger.lifecycle("Verified generated API pages for all five published modules")
+        logger.lifecycle("Verified generated API pages for all published modules")
     }
 }

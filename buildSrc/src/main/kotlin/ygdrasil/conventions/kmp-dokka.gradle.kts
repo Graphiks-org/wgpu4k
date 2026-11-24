@@ -11,7 +11,7 @@ dokka {
     dokkaSourceSets.configureEach {
         sourceLink {
             localDirectory.set(project.projectDir)
-            remoteUrl.set(URI("https://github.com/Graphiks-org/dawn4k/blob/master/${project.name}"))
+            remoteUrl.set(URI("https://github.com/Graphiks-org/wgpu4k/blob/master/${project.name}"))
             remoteLineSuffix.set("#L")
         }
     }

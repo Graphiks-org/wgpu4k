@@ -1,36 +1,38 @@
-# Dawn4k toolkit
+# wgpu4k toolkit
 
-Le toolkit ajoute des sessions GPU et la présentation au backend Dawn existant.
+Le toolkit ajoute des sessions GPU et la présentation au backend wgpu existant.
 Il reste dans ce dépôt. Les buffers, textures et pipelines de l’application
 utilisent toujours les APIs WebGPU ordinaires.
 
 | Dépendance | Responsabilité | Cibles Kotlin |
 | --- | --- | --- |
-| `org.graphiks.webgpu:dawn4k-webgpu-toolkit` | Sessions GPU gérées, thread propriétaire, progression, cibles natives retenues, frames, fenêtres desktop et boucle principale | JVM, Android, macOS ARM64, Linux x64, iOS ARM64, simulateur iOS ARM64, simulateur iOS x64, tvOS ARM64, simulateur tvOS ARM64 |
+| `org.graphiks.webgpu:wgpu4k-webgpu-toolkit` | Sessions GPU gérées, thread propriétaire, progression, cibles natives retenues, frames, fenêtres desktop et boucle principale | JVM, Android, macOS ARM64, Linux x64, iOS ARM64, simulateur iOS ARM64 |
 
 Les runtimes natifs JVM couvrent macOS ARM64, Linux x64/ARM64 et Windows x64.
+La cible Android compile, mais aucun `.so` GPU n’est livré pour elle (en attente
+des archives `androidNative-*-shared` du packer).
 
-Ajouter `org.graphiks.webgpu:dawn4k-webgpu-toolkit` à la même version publiée que
-`dawn4k`. Le module `dawn4k-toolkit-examples`, non publié, contient les exemples
+Ajouter `org.graphiks.webgpu:wgpu4k-webgpu-toolkit` à la même version publiée que
+`wgpu4k`. Le module `wgpu4k-toolkit-examples`, non publié, contient les exemples
 complets. Le toolkit ne dépend ni d’AWT ni de Compose ; l’hébergement de fenêtres
 desktop utilise GLFW sur JVM, macOS ARM64 et Linux x64 uniquement.
 
 ## Compute sans fenêtre
 
 ```kotlin
-val extension = Dawn4kWebGpuToolkitExtension()
+val extension = Wgpu4kWebGpuToolkitExtension()
 withSession(extension) { session ->
     session.run { runComputeExample(session) } // module examples : [2, 4, 6, 8]
 }
 ```
 
 `session.run` admet le bloc sur le thread GPU de la session. Pour une durée de
-vie explicite, appeler `openDawnSession(extension)`, conserver les ressources et
+vie explicite, appeler `openWgpuSession(extension)`, conserver les ressources et
 leurs utilisateurs dans `session.run { ... }`, puis appeler
 `session.shutdown()` après la fin de ce bloc. `device` et `queue` sont des
-références empruntées : ne pas les fermer indépendamment. Les handles typés dawn
+références empruntées : ne pas les fermer indépendamment. Les handles typés wgpu
 (`context`, `adapter`, `device`, `queue`) viennent de l’extension :
-`extension.dawnContext(session)` et suivants.
+`extension.wgpuContext(session)` et suivants.
 
 ## Rendu offscreen et readback
 
@@ -50,16 +52,16 @@ ne recense pas les ressources créées arbitrairement avec `device`.
 
 ## Fenêtre desktop
 
-`withDawnWindow { session, window, presentation -> ... }` démarre la boucle GLFW sur
+`withWgpuWindow { session, window, presentation -> ... }` démarre la boucle GLFW sur
 le thread principal du processus, crée un GPU compatible et possède sa fenêtre.
 L’appeler depuis `fun main() = runBlocking { ... }`, avec `-XstartOnFirstThread` sur JVM macOS.
 Ne pas déplacer cette boucle vers un worker. La JVM demande Java 25 HotSpot et
 `--enable-native-access=ALL-UNNAMED`.
 
 `session` est la `Session` canonique du toolkit : elle publie `device`, `queue`,
-`state`, `manualProgress` et `executionOwner`. Les handles typés dawn viennent de
-l’extension qui a ouvert la session : passez-en une à `withDawnWindow` et lisez
-`extension.dawnContext(session)`, `dawnAdapter`, `dawnDevice`, `dawnQueue` et
+`state`, `manualProgress` et `executionOwner`. Les handles typés wgpu viennent de
+l’extension qui a ouvert la session : passez-en une à `withWgpuWindow` et lisez
+`extension.wgpuContext(session)`, `wgpuAdapter`, `wgpuDevice`, `wgpuQueue` et
 `createRenderTexture`. `window` publie `extent`, `events`, `nativeHandle`,
 `resize` et `requestClose`.
 
@@ -67,7 +69,7 @@ L’extension pilote son propre pump : les frames avancent sans driver côté
 appelant ; le travail GPU passe sous `session.run`.
 
 ```kotlin
-withDawnWindow { session, window, presentation ->
+withWgpuWindow { session, window, presentation ->
     TriangleRenderer(session, presentation.configuration.value!!.format).use { triangle ->
         presentation.withFrame { frame ->
             triangle.render(frame.view, frame.extent)
@@ -87,7 +89,7 @@ canonique compose session, fenêtre et surface :
 
 ```kotlin
 fun main() = runBlocking {
-    val extension = Dawn4kWebGpuToolkitExtension()
+    val extension = Wgpu4kWebGpuToolkitExtension()
     val host = GlfwWindowHost()
     launch(Dispatchers.Default) {
         withWindow(extension, host, WindowConfig(logicalWidth = 64, logicalHeight = 64)) { session, window, surface ->
@@ -103,7 +105,7 @@ fun main() = runBlocking {
 restante avant de rendre la main. L’extent d’une fenêtre vaut zéro tant que la
 plateforme ne l’a pas posée — attendez le premier layout avant de mesurer.
 
-Le lanceur complet répète les frames et observe `DawnWindowEvent.CloseRequested`.
+Le lanceur complet répète les frames et observe `WgpuWindowEvent.CloseRequested`.
 La frame possède sa vue et la référence de texture acquise. Présenter au plus une
 fois ; ne pas conserver ni fermer cette vue soi-même. Une erreur ou annulation
 abandonne et libère la frame. Une cible indisponible ou de taille nulle suspend
@@ -131,29 +133,29 @@ try {
 n’est pas affichée. Une frame jamais libérée retient la surface : le chemin
 d’échec doit donc la libérer aussi.
 
-La forme persistante utilise `DawnMainThreadLoop.run { main ->
-openDawnWindow(mainThread = main) }`. Garder la boucle active jusqu’à la fin de
+La forme persistante utilise `WgpuMainThreadLoop.run { main ->
+openWgpuWindow(mainThread = main) }`. Garder la boucle active jusqu’à la fin de
 l’arrêt. Toutes les fenêtres simultanées choisissent le même mode de possession
 du runtime GLFW, `Owned` ou `Borrowed`. Le mode emprunté ne termine jamais le
 runtime de l’appelant.
 
 ## Fenêtre ou vue native existante
 
-Utiliser `DawnSurfaceTargets.metalLayer`, `.win32`, `.x11` ou `.wayland`, avec
-le propriétaire UI/platform, un `StateFlow<DawnTargetState>` et les hooks de
+Utiliser `WgpuSurfaceTargets.metalLayer`, `.win32`, `.x11` ou `.wayland`, avec
+le propriétaire UI/platform, un `StateFlow<WgpuTargetState>` et les hooks de
 rétention natifs. Des surcharges typées existent sur les plateformes concernées.
 Les hooks doivent retenir réellement les handles ; le retour de `retire`
-confirme que Dawn ne référence plus la cible. Les hooks personnalisés doivent
+confirme que le moteur ne référence plus la cible. Les hooks personnalisés doivent
 supporter une nouvelle tentative après interruption de leur libération.
 
-`withDawnSurface(target) { gpu, presentation -> ... }` choisit un adapter
-compatible avec cette surface précise. Le toolkit possède sa surface Dawn et la
+`withWgpuSurface(target) { gpu, presentation -> ... }` choisit un adapter
+compatible avec cette surface précise. Le toolkit possède sa surface wgpu et la
 référence retenue ; l’application possède la fenêtre externe. `replaceTarget`
 préserve le GPU compatible. Sa politique optionnelle peut imposer le format du
 pipeline existant. Un remplacement échoué conserve la politique précédente.
 `detachTarget(generation)` ignore les demandes d’une ancienne génération.
 
-`presentationOptions` est la politique de négociation de `withDawnWindow` et de
+`presentationOptions` est la politique de négociation de `withWgpuWindow` et de
 `replaceTarget(target, options)` : les formats, modes alpha et modes de
 présentation exigés doivent être annoncés par la cible sinon la configuration
 échoue, sinon la première entrée préférée supportée l’emporte. Le toolkit la
@@ -169,9 +171,9 @@ restent sur leur propriétaire UI ; l’encodage GPU reste dans `session.run`.
 `session.executionOwner` est emprunté et réservé aux intégrations avancées qui
 disposent de leur propre protocole d’admission.
 
-## Android, iOS et tvOS
+## Android et iOS
 
-Android fournit `DawnSurfaceView` ; iOS et tvOS fournissent `DawnMetalView`.
+Android fournit `WgpuSurfaceView` ; iOS fournit `WgpuMetalView`.
 Leur `target` publie générations, disponibilité et dimensions physiques.
 `view.asToolkitTarget()` l’expose comme `SurfaceTarget` du toolkit, si bien que
 `withSurface(view.asToolkitTarget()) { _, surface -> ... }` présente dans la vue
@@ -185,6 +187,8 @@ la destruction de l’hôte. Ne jamais bloquer le thread UI en attendant un thre
 GPU qui a besoin de l’UI pour libérer les références natives. Apple conserve de
 vraies références Core Foundation ; Android conserve une référence native-window
 indépendante du wrapper Java. Les hôtes d’exemple montrent ce nettoyage asynchrone.
+Le rendu Android demande un runtime GPU pas encore livré — la cible compile, mais
+l’instrumentation device attend les archives partagées Android du packer.
 
 ## Cycle de vie
 
@@ -212,7 +216,7 @@ session `Ready`, annulent son travail admis et n’y retournent jamais.
 Une cible surface externe suit son propre protocole, et le toolkit ne touche ses
 handles natifs qu’à l’intérieur :
 
-1. la cible publie `DawnTargetState(generation, extent, available)` en pixels
+1. la cible publie `WgpuTargetState(generation, extent, available)` en pixels
    physiques, avec une génération neuve chaque fois que le handle natif change
    d’identité ;
 2. `retain()` retient le handle dans un bail ; le toolkit revérifie la
@@ -224,17 +228,17 @@ handles natifs qu’à l’intérieur :
    libère ;
 5. `replaceTarget` échange les cibles entre les frames en préservant le GPU
    compatible ; `detachTarget(generation)` ignore les générations obsolètes ;
-6. `retire()` accuse la libération : Dawn ne référence plus le handle ; détruire
+6. `retire()` accuse la libération : le moteur ne référence plus le handle ; détruire
    l’hôte possédé par l’application seulement après cet acquittement.
 
 ## Progression, perte du device et arrêt
 
 Le mode géré possède un dispatcher fixé à un thread du système et sa progression
 d’événements. Un dispatcher externe fixé à un thread peut être emprunté avec
-`DawnExecutionOwner.borrow`. `limitedParallelism(1)` ne fixe pas un thread du
+`WgpuExecutionOwner.borrow`. `limitedParallelism(1)` ne fixe pas un thread du
 système. Le propriétaire emprunté doit rester actif jusqu’à la fin du nettoyage.
 
-Pour une progression manuelle, fournir `DawnExecutionMode.Manual(owner)`.
+Pour une progression manuelle, fournir `WgpuExecutionMode.Manual(owner)`.
 Le bootstrap progresse jusqu’au transfert vers `session.manualProgress`. Appeler
 `processEvents()` sur le même propriétaire, depuis un seul driver (pilote de
 progression), en cédant régulièrement l’exécution. Le driver s’exécute pendant
@@ -271,18 +275,18 @@ appel englobant peut donc dépasser le délai d’une tentative individuelle.
 Les lanceurs desktop accordent 60 secondes au démarrage GPU, y compris pour les adaptateurs logiciels.
 
 ```bash
-./gradlew :dawn4k-toolkit-examples:runCompute
-./gradlew :dawn4k-toolkit-examples:runTriangle
+./gradlew :wgpu4k-toolkit-examples:runCompute
+./gradlew :wgpu4k-toolkit-examples:runTriangle
 # Exécution graphique bornée pour validation :
-./gradlew :dawn4k-toolkit-examples:runTriangle -Ptoolkit.example.frames=60
-./gradlew :dawn4k-toolkit-examples:runComputeDebugExecutableMacosArm64
-./gradlew :dawn4k-toolkit-examples:runTriangleDebugExecutableMacosArm64
-./gradlew :dawn4k-toolkit-examples-androidApp:installDebug
+./gradlew :wgpu4k-toolkit-examples:runTriangle -Ptoolkit.example.frames=60
+./gradlew :wgpu4k-toolkit-examples:runComputeDebugExecutableMacosArm64
+./gradlew :wgpu4k-toolkit-examples:runTriangleDebugExecutableMacosArm64
+./gradlew :wgpu4k-toolkit-examples-androidApp:installDebug
 ```
 
 Sur Linux Native, utiliser les tâches correspondantes `LinuxX64`. L’application
 Android exécute le compute et affiche le triangle. Dans le projet Xcode des
-exemples, choisir `ToolkitIOS` ou `ToolkitTVOS` ; sa phase de compilation construit
+exemples, choisir le schéma `ToolkitIOS` ; sa phase de compilation construit
 le framework Kotlin commun. Les exemples utilisent les APIs publiques.
 
 Les bibliothèques core/surface et l’exemple Android demandent API 28 ou plus,
@@ -290,20 +294,21 @@ conformément à la dépendance de descripteurs.
 
 ## Vérification de publication
 
-`./gradlew verifyToolkitPublication` publie les cinq bibliothèques localement et
-vérifie exactement neuf cibles Kotlin pour core/surface et trois pour GLFW.
+`./gradlew verifyToolkitPublication` publie les trois modules de bibliothèque
+localement (`wgpu4k`, `wgpu4k-native`, `wgpu4k-webgpu-toolkit`) et vérifie les
+métadonnées Maven de chaque variante déclarée.
 
-Les variantes Apple Native embarquent Dawn statiquement. Linux Native embarque
-l’ELF Dawn vérifié dans son archive cinterop, vérifie son chargement avant le
+Les variantes Apple Native embarquent wgpu statiquement. Linux Native embarque
+l’ELF wgpu vérifié dans son archive cinterop, vérifie son chargement avant le
 bootstrap (initialisation), puis le charge depuis un fichier mémoire anonyme ou
 un fichier temporaire si nécessaire. Le runtime Linux épinglé demande glibc 2.38
 et libstdc++ avec `GLIBCXX_3.4.32` ; son inclusion ne réduit pas ces exigences.
 Aucun chemin du dépôt n’est requis à l’exécution. La publication macOS reçoit
-des bundles Dawn/GLFW Linux identifiés par leur source et leurs checksums
+des bundles wgpu/GLFW Linux identifiés par leur source et leurs checksums
 (sommes de contrôle), construits préalablement sur Ubuntu par le workflow.
 Ces archives Linux ne pouvant être produites que sur un hôte Linux x86_64 (ou
 fournies depuis celui-ci), la cible `linuxX64` n’y est déclarée que là-bas ou
-lorsque `dawn.nativeBundle.linuxX64` et `glfw.nativeBundle.linuxX64` désignent
+lorsque `wgpu.nativeBundle.linuxX64` et `glfw.nativeBundle.linuxX64` désignent
 des bundles vérifiés. Les imports Gradle et IDE sur tout autre hôte restent
 verts sans eux ; renseignez ces deux propriétés (comme la CI) pour compiler
 les variantes Linux localement.
@@ -320,13 +325,16 @@ protégé `build-and-test` exige aussi la réussite de ce workflow.
 ## Couverture validée
 
 Les variantes supportées et l’exécution GPU sont deux informations distinctes.
-La validation locale de cette modification (2026-10-15) couvre macOS ARM64/JVM
+La matrice de couverture exigée est l’exécution GPU JVM sur macOS ARM64, Linux
+x64, Linux ARM64 et Windows x64, l’exécution GPU Native sur macOS ARM64 et Linux
+x64 (Linux ajoute les présentations X11 et Wayland), l’exécution GPU du
+simulateur iOS ARM64 et la compilation de la cible device iOS ARM64 ; la branche
+d’instrumentation Android est désactivée tant que le packer ne livre pas
+d’archives partagées Android. La preuve locale datée ci-dessous (2026-10-15) a
+été produite sur le moteur précédent et reste un enregistrement historique, pas
+une preuve sur le moteur wgpu : macOS ARM64/JVM
 avec Metal, Linux x64 émulé avec Vulkan llvmpipe et de vraies présentations
 X11/Wayland, Android API 35 ARM64 et les simulateurs iOS/tvOS ARM64 démarrés avec
-Metal. La démo de particules a également passé ses scénarios d’application
-Android/iOS, contrôles et redémarrage compris. Les variantes Apple ARM64 pour
-appareils et le simulateur iOS Intel ont été compilés ; cela ne constitue pas une
-exécution GPU sur appareil physique ou simulateur Intel. Windows JVM, Linux
-ARM64 JVM et les appareils physiques nécessitent leurs rapports sur hôte adapté.
-Un job GPU obligatoire doit échouer en l’absence d’adapter ou si une suite
-requise est sautée. Une compilation ne remplace jamais une exécution.
+Metal. Les attestations fraîches sur le moteur wgpu doivent venir des suites
+exigées ci-dessus — une compilation ne remplace jamais une exécution, et un job
+GPU obligatoire échoue en l’absence d’adapter ou si une suite requise est sautée.

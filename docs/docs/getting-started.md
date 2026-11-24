@@ -1,7 +1,7 @@
-# Getting Started — dawn4k
+# Getting Started — wgpu4k
 
-How to work on **dawn4k**, the Kotlin Multiplatform binding to Google's Dawn
-(WebGPU) C API for desktop (JVM, macOS ARM64, Linux x64).
+How to work on **wgpu4k**, the Kotlin Multiplatform binding to the **wgpu-native**
+(WebGPU) C API for desktop (JVM, macOS ARM64, Linux x64/ARM64).
 
 ## Prerequisites
 
@@ -13,33 +13,33 @@ How to work on **dawn4k**, the Kotlin Multiplatform binding to Google's Dawn
 
 ## Modules
 
-- **`:dawn4k-native`** — generated low-level Dawn bindings (`org.graphiks.dawn4k.native`),
+- **`:wgpu4k-native`** — generated low-level wgpu bindings (`org.graphiks.wgpu.native`),
   the C ABI oracle and the cinterop/linkage configuration. Depends only on kffi.
-See [Native Dawn binding](native-binding.md) for generation and linkage.
+See [Native wgpu binding](native-binding.md) for generation and linkage.
 
 ## Common commands
 
 ```bash
-./gradlew :dawn4k-native:jvmTest        # fast JVM tests
+./gradlew :wgpu4k-native:jvmTest        # fast JVM tests
 ./gradlew allTests                      # host targets
-./gradlew :dawn4k-native:compileAndroidMain  # Android/JVM target compiles
-./gradlew :dawn4k-native:compileKotlinIosArm64  # iOS target compiles
+./gradlew :wgpu4k-native:compileAndroidMain  # the Android/JVM target compiles (no GPU .so yet)
+./gradlew :wgpu4k-native:compileKotlinIosArm64  # the iOS target compiles
 ```
 
 ## Managed sessions and presentation
 
 For application code that wants the toolkit to own bootstrap, one GPU thread,
-progression and shutdown, add `org.graphiks.webgpu:dawn4k-webgpu-toolkit` at the same
+progression and shutdown, add `org.graphiks.webgpu:wgpu4k-webgpu-toolkit` at the same
 release version as the backend: it covers headless sessions, existing native
 views and toolkit-owned desktop windows. Use
-`withDawnSession { ... }` inside a coroutine instead of writing a backend pump.
-See [Dawn4k toolkit](toolkit.md) for complete runnable compute/triangle examples,
+`openWgpuSession(extension)` inside a coroutine instead of writing a backend pump.
+See [wgpu4k toolkit](toolkit.md) for complete runnable compute/triangle examples,
 Android/Apple hosts, manual progression and timeout/retirement rules. The lower
 level backend example below remains useful for caller-owned integration.
 
 ## Using the WebGPU backend
 
-`:dawn4k` implements `org.graphiks.webgpu`. It does not schedule native work or
+`:wgpu4k` implements `org.graphiks.webgpu`. It does not schedule native work or
 pump callbacks for you. A complete minimal bootstrap (success path) is:
 
 ```kotlin
@@ -51,13 +51,13 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
-import org.graphiks.dawn4k.DawnConfig
-import org.graphiks.dawn4k.DawnContext
+import org.graphiks.wgpu.WgpuConfig
+import org.graphiks.wgpu.WgpuContext
 import org.graphiks.webgpu.GPUAdapter
 import org.graphiks.webgpu.GPUDevice
 
 suspend fun useGpu() = coroutineScope {
-    DawnContext.create(DawnConfig(implicitDeviceSynchronization = true)).use { context ->
+    WgpuContext.create().use { context ->
         val events = launch {
             while (isActive) { context.processEvents(); delay(1) }
         }
@@ -89,9 +89,11 @@ suspend fun useGpu() = coroutineScope {
 }
 ```
 
-The feature is opt-in (default `false`); enable it when a shared device is called
-concurrently. Otherwise externally synchronize non-encoding calls and device
-event progression. Use independent encoders, join encoding tasks before submitting
+The wgpu engine offers no native implicit device synchronization: unlike the
+previous engine, `WgpuConfig(implicitDeviceSynchronization = true)` is refused
+by the device request instead of enabling a native feature. Externally
+synchronize non-encoding calls and device event progression on a shared device.
+Use independent encoders, join encoding tasks before submitting
 their command buffers, and never race resource closure or mapping against users.
 
 After cancellation, stop/join producers and waiters, keep progression alive during
@@ -130,19 +132,19 @@ borrowed from its device and has no independent close.
 
 Stop/join users and settle pending callbacks before resource closure. Resource
 guards do not make racing use/close safe. For an external-interface render bundle,
-use `(bundle as org.graphiks.dawn4k.DawnRenderBundle).close()`. Pass `end()` ends
-and releases the pass; the concrete Dawn pass wrappers additionally implement
+use `(bundle as org.graphiks.wgpu.WgpuRenderBundle).close()`. Pass `end()` ends
+and releases the pass; the concrete wgpu pass wrappers additionally implement
 `AutoCloseable` for exception cleanup without implicitly issuing end.
 
 ## Regenerating the bindings
 
 ```bash
-bash scripts/generate-dawn-bindings.sh
+bash scripts/generate-wgpu-bindings.sh
 ```
 
 The script builds the pinned kextract in a dedicated, git-ignored checkout and
-regenerates into `dawn4k-native/build/regenerated/src`. Review that diff, then
-promote it into the versioned `dawn4k-native/generated/src`. Ordinary compilation
+regenerates into `wgpu4k-native/build/regenerated/src`. Review that diff, then
+promote it into the versioned `wgpu4k-native/generated/src`. Ordinary compilation
 never runs the generator.
 
 ## Customizing the build

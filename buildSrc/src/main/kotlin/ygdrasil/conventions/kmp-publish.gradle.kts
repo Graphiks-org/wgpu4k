@@ -10,10 +10,10 @@ version = (project.findProperty("releaseVersion") as? String)
     ?: "1.0.0-SNAPSHOT"
 
 val libraryDescription = when (project.name) {
-    "wgpu4k" -> "Dawn (WebGPU) Kotlin Multiplatform backend"
-    "wgpu4k-native" -> "Generated Dawn (WebGPU) native bindings for Kotlin Multiplatform"
-    "wgpu4k-webgpu-toolkit" -> "WebGPU toolkit extension module for Dawn4k"
-    else -> "Graphiks dawn4k for Kotlin Multiplatform"
+    "wgpu4k" -> "wgpu-native (WebGPU) Kotlin Multiplatform backend"
+    "wgpu4k-native" -> "Generated wgpu-native (WebGPU) native bindings for Kotlin Multiplatform"
+    "wgpu4k-webgpu-toolkit" -> "WebGPU toolkit extension module for wgpu4k"
+    else -> "Graphiks wgpu4k for Kotlin Multiplatform"
 }
 
 val isPublishing = project.findProperty("signingInMemoryKey")?.toString()?.isNotBlank() == true
@@ -29,7 +29,7 @@ mavenPublishing {
     pom {
         name.set(project.name)
         description.set(libraryDescription)
-        url.set("https://github.com/Graphiks-org/dawn4k")
+        url.set("https://github.com/Graphiks-org/wgpu4k")
         inceptionYear.set("2026")
 
         licenses {
@@ -47,9 +47,9 @@ mavenPublishing {
         }
 
         scm {
-            connection.set("scm:git:https://github.com/Graphiks-org/dawn4k.git")
-            developerConnection.set("scm:git:ssh://github.com/Graphiks-org/dawn4k.git")
-            url.set("https://github.com/Graphiks-org/dawn4k")
+            connection.set("scm:git:https://github.com/Graphiks-org/wgpu4k.git")
+            developerConnection.set("scm:git:ssh://github.com/Graphiks-org/wgpu4k.git")
+            url.set("https://github.com/Graphiks-org/wgpu4k")
         }
     }
 }
