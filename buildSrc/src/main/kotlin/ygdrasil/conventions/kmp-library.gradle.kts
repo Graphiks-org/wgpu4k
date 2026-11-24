@@ -18,9 +18,6 @@ kotlin {
     macosArm64()
     iosArm64()
     iosSimulatorArm64()
-    iosX64()
-    tvosArm64()
-    tvosSimulatorArm64()
     if (linuxX64TargetEnabled(providers)) linuxX64()
 
     applyDefaultHierarchyTemplate()
@@ -34,7 +31,6 @@ tasks.withType<KotlinNativeSimulatorTest>().configureEach {
     standalone.set(false)
     val simulatorVariable = when {
         name.startsWith("ios") -> "DAWN_IOS_SIMULATOR"
-        name.startsWith("tvos") -> "DAWN_TVOS_SIMULATOR"
         else -> null
     }
     simulatorVariable?.let { variable ->

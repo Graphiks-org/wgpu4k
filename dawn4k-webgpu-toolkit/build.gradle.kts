@@ -73,7 +73,7 @@ kotlin {
     val mobileNativeMain = sourceSets.create("mobileNativeMain") {
         dependsOn(sourceSets.getByName("nativeMain"))
     }
-    listOf("iosMain", "tvosMain").forEach { sourceSets.findByName(it)?.dependsOn(mobileNativeMain) }
+    listOf("iosMain").forEach { sourceSets.findByName(it)?.dependsOn(mobileNativeMain) }
     listOf("macosArm64Main", "linuxX64Main").forEach { sourceSets.findByName(it)?.dependsOn(desktopNativeMain) }
     listOf("macosArm64Test", "linuxX64Test").forEach { sourceSets.findByName(it)?.dependsOn(desktopNativeTest) }
 
@@ -83,13 +83,12 @@ kotlin {
         sourceSets.findByName(it)?.dependsOn(gpuTest)
     }
 
-    // The mobile views live in appleMobileMain, the parent of iosMain and tvosMain; appleMain
+    // The mobile views live in appleMobileMain, the parent of iosMain; appleMain
     // also covers macOS, where DawnMetalView does not exist.
     val appleMobileMain = sourceSets.create("appleMobileMain") {
         dependsOn(sourceSets.getByName("appleMain"))
     }
     sourceSets.getByName("iosMain").dependsOn(appleMobileMain)
-    sourceSets.getByName("tvosMain").dependsOn(appleMobileMain)
 
     sourceSets.getByName("commonMain").dependencies {
         api(project(":dawn4k"))

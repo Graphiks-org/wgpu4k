@@ -89,36 +89,33 @@ val prepareLinuxDawnCarrier = tasks.register<Exec>("prepareLinuxDawnCarrier") {
  * Stage the verified shared libraries under the platform directories the generated
  * JVM bootstrap expects (`darwin-aarch64`, `linux-x86-64`), using their original names.
  */
-val dawnWindowsLibrary = "webgpu_dawn.dll"
-
 val stageJvmNativeResources = tasks.register<Sync>("stageJvmNativeResources") {
     group = "dawn"
     description = "Stage the verified Dawn shared libraries for the generated JVM bootstrap."
     dependsOn(prepareDawn)
     into(layout.buildDirectory.dir("generated/nativeResources"))
     from(layout.buildDirectory.dir("native/macosArm64/shared/lib")) {
-        include("libwebgpu_dawn.dylib")
+        include("libwgpu_packer.dylib")
         into("darwin-aarch64")
     }
     from(layout.buildDirectory.dir("native/linuxX64/shared/lib")) {
-        include("libwebgpu_dawn.so")
+        include("libwgpu_packer.so")
         into("linux-x86-64")
     }
     from(layout.buildDirectory.dir("native/linuxArm64/shared/lib")) {
-        include("libwebgpu_dawn.so")
+        include("libwgpu_packer.so")
         into("linux-aarch64")
     }
-    from(layout.buildDirectory.dir("native/mingwX64/shared/bin")) {
+    from(layout.buildDirectory.dir("native/mingwX64/shared/lib")) {
         include("*.dll")
         into("win32-x86-64")
     }
     doLast {
         val windows = destinationDir.resolve("win32-x86-64")
         if (windows.isDirectory) {
-            // Canonical PE import order: runtime DLLs before their dependents. The loader and
-            // the tests enumerate the manifest keys in file order, so this list is the single
-            // source for the Windows runtime dependency set.
-            val runtimeDependencies = listOf("vcruntime140.dll", "vcruntime140_1.dll", "msvcp140.dll", "msvcp140_atomic_wait.dll")
+            // wgpu-packer ships no VC runtime DLLs, so this list is empty today; the loader
+            // and the tests enumerate the manifest keys in file order.
+            val runtimeDependencies = emptyList<String>()
             val manifest = destinationDir.resolve("dawn4k/windows-runtime.properties")
             manifest.parentFile.mkdirs()
             manifest.writeText(runtimeDependencies.joinToString("\n", postfix = "\n") { name ->
@@ -126,13 +123,13 @@ val stageJvmNativeResources = tasks.register<Sync>("stageJvmNativeResources") {
                     .joinToString("") { "%02x".format(it.toInt() and 255) }
                 "$name=$digest"
             })
-            // webgpu_dawn.dll shares the staged directory for the generated JVM bootstrap; it
-            // is the Dawn library itself, not a runtime dependency entry. Any other staged DLL
+            // wgpu_packer.dll shares the staged directory for the generated JVM bootstrap; it
+            // is the engine library itself, not a runtime dependency entry. Any other staged DLL
             // missing from the list above now fails the build instead of failing only at
             // runtime, only on Windows.
             val keys = manifest.readLines().filter { it.isNotEmpty() }.map { it.substringBefore('=') }
             val staged = windows.listFiles { file -> file.isFile && file.name.endsWith(".dll") }.orEmpty().map { it.name }
-            check(keys.size == keys.distinct().size && keys.toSet() == (staged - dawnWindowsLibrary).toSet()) {
+            check(keys.size == keys.distinct().size && keys.toSet() == (staged - "wgpu_packer.dll").toSet()) {
                 "Dawn Windows runtime dependency manifest does not match the staged DLLs: manifest=$keys staged=$staged"
             }
         }
@@ -211,7 +208,7 @@ kotlin {
                 extraOpts("-libraryPath", libDir(appleTarget).get().asFile.absolutePath)
             }.also { interop ->
                 tasks.named(interop.interopProcessingTaskName) {
-                    inputs.file(libDir(appleTarget).map { it.file("libwebgpu_dawn.a") })
+                    inputs.file(libDir(appleTarget).map { it.file("libwgpu_packer.a") })
                         .withPropertyName("embeddedDawnArchive").withPathSensitivity(PathSensitivity.RELATIVE)
                 }
             }

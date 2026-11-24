@@ -37,7 +37,7 @@ kotlin {
     val desktopNativeMain = sourceSets.create("desktopNativeMain") { dependsOn(desktopMain) }
     listOf("macosArm64Main", "linuxX64Main").forEach { sourceSets.findByName(it)?.dependsOn(desktopNativeMain) }
     val appleMobileMain = sourceSets.create("appleMobileMain") { dependsOn(sourceSets.commonMain.get()) }
-    listOf("iosMain", "tvosMain").forEach { sourceSets.getByName(it).dependsOn(appleMobileMain) }
+    listOf("iosMain").forEach { sourceSets.getByName(it).dependsOn(appleMobileMain) }
     targets.withType<KotlinNativeTarget>().configureEach {
         if (name in setOf("macosArm64", "linuxX64")) {
             binaries.executable("compute") { entryPoint = "org.graphiks.dawn4k.toolkit.examples.computeMain" }

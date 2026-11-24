@@ -30,12 +30,12 @@ def select_device(devices, platform):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--env-file", type=Path, default=Path("build/apple-simulators.env"))
-    parser.add_argument("--platform", choices=("iOS", "tvOS"), action="append", help="Default: both platforms")
+    parser.add_argument("--platform", choices=("iOS",), action="append", help="Default: iOS")
     args = parser.parse_args()
     devices = json.loads(subprocess.check_output(
         ["xcrun", "simctl", "list", "devices", "available", "--json"], text=True
     ))["devices"]
-    selected = [(platform, select_device(devices, platform)) for platform in (args.platform or ("iOS", "tvOS"))]
+    selected = [(platform, select_device(devices, platform)) for platform in (args.platform or ("iOS",))]
     variables = []
     for platform, device in selected:
         print(f"{platform}: {device['name']} ({device['udid']})", flush=True)
@@ -45,7 +45,7 @@ def main():
         subprocess.run(
             ["xcrun", "simctl", "bootstatus", device["udid"], "-b"], check=True, timeout=600
         )
-        variable = "DAWN_IOS_SIMULATOR" if platform == "iOS" else "DAWN_TVOS_SIMULATOR"
+        variable = "DAWN_IOS_SIMULATOR"
         variables.append(f"{variable}={device['udid']}")
     args.env_file.parent.mkdir(parents=True, exist_ok=True)
     with args.env_file.open("a") as destination:
