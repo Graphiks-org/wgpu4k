@@ -25,8 +25,8 @@ docs/planning/
 /wgpu4k-demo/qualification/
 /wgpu4k-demo/scripts/
 /.openchamber/
-/wgpu4k-demo/iosApp/Dawn4kDemo.xcodeproj/project.xcworkspace/xcuserdata/
-/wgpu4k-demo/iosApp/Dawn4kDemo.xcodeproj/xcuserdata/
+/wgpu4k-demo/iosApp/Wgpu4kDemo.xcodeproj/project.xcworkspace/xcuserdata/
+/wgpu4k-demo/iosApp/Wgpu4kDemo.xcodeproj/xcuserdata/
 # Generated demo JNI libraries, Python caches and local qualification runner.
 /wgpu4k-demo/src/androidMain/jniLibs/
 /wgpu4k-webgpu-toolkit/src/androidMain/jniLibs/
