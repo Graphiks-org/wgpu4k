@@ -14,9 +14,15 @@ import zipfile
 import toolkit_ci
 
 MODULES = toolkit_ci.MODULES
-COMMON_TARGETS = {"jvm", "android", "macosArm64", "linuxX64", "iosArm64", "iosSimulatorArm64", "iosX64", "tvosArm64", "tvosSimulatorArm64"}
+# The declared toolkit variant set, exactly as the kmp-library convention declares it
+# (jvm, android, macosArm64, iosArm64, iosSimulatorArm64, and linuxX64 when the verified
+# Linux bundles are supplied — the CI publication host always supplies them). tvOS and
+# iosX64 are deliberately absent: wgpu-packer ships no archives for them. The test
+# test_publishedMetadataContainsOnlyDeclaredVariants pins this set against a hard-coded
+# literal so a regression cannot pass by construction.
+COMMON_TARGETS = {"jvm", "android", "macosArm64", "linuxX64", "iosArm64", "iosSimulatorArm64"}
 DECLARED = {MODULES[0]: COMMON_TARGETS}
-NATIVE_NAMES = {"macos_arm64": "macosArm64", "linux_x64": "linuxX64", "ios_arm64": "iosArm64", "ios_simulator_arm64": "iosSimulatorArm64", "ios_x64": "iosX64", "tvos_arm64": "tvosArm64", "tvos_simulator_arm64": "tvosSimulatorArm64"}
+NATIVE_NAMES = {"macos_arm64": "macosArm64", "linux_x64": "linuxX64", "ios_arm64": "iosArm64", "ios_simulator_arm64": "iosSimulatorArm64"}
 # Only the headless presentation runs the headless GPU cases; presentation surfaces
 # (metal/x11/wayland/win32/android) are covered by the live window tests, the old default.
 GPU_TESTS = {
@@ -45,7 +51,10 @@ def verify_runtime_archives(root, version):
         return zipfile.ZipFile(path)
 
     def require_elf(container, name, machine):
-        data = container.read(name)
+        try:
+            data = container.read(name)
+        except KeyError:
+            raise VerificationError(f"Missing archive member: {name}") from None
         if data[:6] != b"\x7fELF\x02\x01" or int.from_bytes(data[18:20], "little") != machine:
             raise VerificationError(f"Wrong native ABI: {name}")
 
@@ -77,8 +86,25 @@ def verify_runtime_archives(root, version):
     for module, library in (("wgpu4k-native-android", "wgpu_packer"), ("wgpu4k-webgpu-toolkit-android", "wgpu4k_toolkit_window")):
         with archive(module, "aar") as aar:
             verify_android_manifest_package(aar.read("AndroidManifest.xml"))
-            for abi, machine in (("arm64-v8a", 183), ("x86_64", 62)):
-                require_elf(aar, f"jni/{abi}/lib{library}.so", machine)
+            if module == "wgpu4k-webgpu-toolkit-android":
+                # The toolkit builds its window shim with the NDK on every host, so its
+                # AAR always carries both ABIs.
+                for abi, machine in (("arm64-v8a", 183), ("x86_64", 62)):
+                    require_elf(aar, f"jni/{abi}/lib{library}.so", machine)
+            else:
+                # Pending the packer chantier: wgpu-packer v30.0.2.0 ships no
+                # androidNative-*-shared archives, so the binding AAR cannot carry the GPU
+                # .so yet (see the required_suites comment and the gated android job). The
+                # pending state must be explicit and honest: no fabricated runtime passes
+                # this gate, and a stale one smuggled in from the ignored jniLibs directory
+                # fails here.
+                smuggled = [name for name in aar.namelist() if name.startswith("jni/") and name.endswith(".so")]
+                if smuggled:
+                    raise VerificationError(
+                        "wgpu4k-native-android unexpectedly ships native libraries while "
+                        f"wgpu-packer ships no androidNative-*-shared: {sorted(smuggled)}")
+                print("wgpu4k-native-android: GPU runtime pending the packer chantier "
+                      "(no androidNative-*-shared archives shipped yet)")
             rules = "\n".join(aar.read(name).decode() for name in aar.namelist() if "proguard" in name.lower())
             if module == "wgpu4k-native-android":
                 if "org.graphiks.wgpu.native.*Trampoline" not in rules or "public static void dispatch(...);" not in rules:
@@ -169,10 +195,10 @@ def resolve_report_paths(record, base):
 def required_suites():
     requirements = []
     desktop = ["jvm-macosArm64", "jvm-linuxX64", "jvm-linuxArm64", "jvm-mingwX64", "macosArm64", "linuxX64"]
-    # iosX64 runs best-effort on macOS Intel (see apple-intel-best-effort), not required here.
-    # tvos qualification and the android instrumentation leg are pending the packer: wgpu-packer
-    # ships no androidNative-*-shared yet, so the AAR cannot carry a GPU .so; re-add them when
-    # it does (toolkit-platforms.yml gates the android job until then).
+    # tvOS is a deliberate matrix removal, not a pending qualification: the packer ships
+    # no tvOS archives at all. Only the android instrumentation leg is pending the packer,
+    # which publishes no androidNative-*-shared yet, so the AAR cannot carry a GPU .so;
+    # re-add it when it does (toolkit-platforms.yml gates the android job until then).
     mobile = ["iosSimulatorArm64"]
     for module in MODULES:
         for target in desktop + mobile:
@@ -220,7 +246,7 @@ def main():
         verify_runtime_archives(args.metadata_root, args.version)
         counts = " ".join(f"{module.rsplit('-', 1)[-1]}={len(targets)}" for module, targets in DECLARED.items())
         print(f"Published Kotlin variants: {counts}")
-        print("Verified four JVM runtimes, both Android ABIs and JNI consumer keep rules")
+        print("Verified four JVM runtimes, the toolkit window Android ABIs and JNI consumer keep rules")
     reports = list(args.report)
     if args.report_dir:
         reports += sorted(args.report_dir.rglob("summary.json"))

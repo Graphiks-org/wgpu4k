@@ -102,20 +102,40 @@ class CoverageFixtures(unittest.TestCase):
         verify.verify_coverage([record], [(verify.MODULES[0], "jvm-linuxX64", "wayland", "gpu")])
 
     def test_publishedMetadataContainsOnlyDeclaredVariants(self):
+        # Hard-coded literal, deliberately NOT read from verify.COMMON_TARGETS: it pins the
+        # kmp-library declared matrix (jvm, android, macosArm64, linuxX64 with the verified
+        # Linux bundles, iosArm64, iosSimulatorArm64). tvOS and iosX64 are deliberately
+        # absent — wgpu-packer ships no archives for them. The first assertion fails if
+        # verify's declared set ever regresses; the fixtures prove the verifier still
+        # rejects metadata carrying exactly such regressions.
+        expected = {"jvm", "android", "macosArm64", "linuxX64", "iosArm64", "iosSimulatorArm64"}
+        self.assertEqual(expected, verify.COMMON_TARGETS)
+
         def metadata(targets):
-            reverse = {v: k for k, v in verify.NATIVE_NAMES.items()}
+            # Kotlin's own published names, restated here so the fixtures stay decoupled
+            # from verify.NATIVE_NAMES (which may only ever shrink).
+            native = {"macosArm64": "macos_arm64", "linuxX64": "linux_x64", "iosArm64": "ios_arm64",
+                      "iosSimulatorArm64": "ios_simulator_arm64", "iosX64": "ios_x64",
+                      "tvosArm64": "tvos_arm64", "tvosSimulatorArm64": "tvos_simulator_arm64"}
             variants = [{"attributes": {"org.jetbrains.kotlin.platform.type": "common"}}]
-            for target in targets:
+            for target in sorted(targets):
                 attributes = {"org.jetbrains.kotlin.platform.type": "androidJvm" if target == "android" else "jvm" if target == "jvm" else "native"}
-                if target in reverse: attributes["org.jetbrains.kotlin.native.target"] = reverse[target]
+                if target in native: attributes["org.jetbrains.kotlin.native.target"] = native[target]
                 variants.append({"attributes": attributes})
             return {"variants": variants}
-        documents = {name: metadata(targets) for name, targets in verify.DECLARED.items()}
-        verify.verify_metadata(documents)
-        documents["wgpu4k-toolkit-glfw"] = metadata(verify.COMMON_TARGETS)
-        with self.assertRaises(verify.VerificationError): verify.verify_metadata(documents)
-        del documents["wgpu4k-toolkit-glfw"]
-        documents[verify.MODULES[0]] = metadata(verify.COMMON_TARGETS - {"tvosSimulatorArm64"})
+
+        verify.verify_metadata({verify.MODULES[0]: metadata(expected)})
+        # A stale extra target (the regression that started this test) must be rejected.
+        with self.assertRaises(verify.VerificationError):
+            verify.verify_metadata({verify.MODULES[0]: metadata(expected | {"tvosSimulatorArm64"})})
+        with self.assertRaises(verify.VerificationError):
+            verify.verify_metadata({verify.MODULES[0]: metadata(expected | {"iosX64"})})
+        # A missing declared target must be rejected too.
+        with self.assertRaises(verify.VerificationError):
+            verify.verify_metadata({verify.MODULES[0]: metadata(expected - {"linuxX64"})})
+        # A foreign module must be rejected: the publication is exactly the merged toolkit.
+        documents = {verify.MODULES[0]: metadata(expected)}
+        documents["wgpu4k-toolkit-glfw"] = metadata(expected)
         with self.assertRaises(verify.VerificationError): verify.verify_metadata(documents)
 
 
@@ -152,21 +172,45 @@ class WindowsRuntimeArchives(unittest.TestCase):
             for name, data in contents.items():
                 jar.writestr(name, data)
 
-    def stage_aar(self, module, library, rules):
+    def stage_aar(self, module, library, rules, gpu_library=True):
         path = self.root / "org/graphiks/webgpu" / module / self.version / f"{module}-{self.version}.aar"
         path.parent.mkdir(parents=True)
         with zipfile.ZipFile(path, "w") as aar:
             aar.writestr("AndroidManifest.xml", '<manifest package="org.graphiks.wgpu.toolkit"/>')
-            for abi, machine in (("arm64-v8a", 183), ("x86_64", 62)):
-                aar.writestr(f"jni/{abi}/lib{library}.so", elf(machine))
+            if gpu_library:
+                for abi, machine in (("arm64-v8a", 183), ("x86_64", 62)):
+                    aar.writestr(f"jni/{abi}/lib{library}.so", elf(machine))
             aar.writestr("proguard-rules.pro", rules)
 
     def stage_all(self, dependencies, digests=None, unmatched_manifest_names=(), unmanifested_dlls=(), packer_dll=True):
         self.stage_jvm_jar(dependencies, digests, unmatched_manifest_names, unmanifested_dlls, packer_dll)
+        # The binding AAR carries no GPU .so (the packer ships no androidNative-*-shared);
+        # the toolkit AAR carries its NDK-built window shim for both ABIs.
         self.stage_aar("wgpu4k-native-android", "wgpu_packer",
-                       "org.graphiks.wgpu.native.*Trampoline\npublic static void dispatch(...);\n")
+                       "org.graphiks.wgpu.native.*Trampoline\npublic static void dispatch(...);\n", gpu_library=False)
         self.stage_aar("wgpu4k-webgpu-toolkit-android", "wgpu4k_toolkit_window",
                        "org.graphiks.wgpu.toolkit.surface.AndroidNativeWindow\nnative <methods>\n")
+
+    def test_smuggled_android_gpu_runtime_is_rejected(self):
+        self.stage_all(("vcruntime140.dll", "msvcp140_atomic_wait.dll"))
+        path = self.root / "org/graphiks/webgpu/wgpu4k-native-android" / self.version / f"wgpu4k-native-android-{self.version}.aar"
+        with zipfile.ZipFile(path, "a") as aar:
+            aar.writestr("jni/arm64-v8a/libwgpu_packer.so", elf(183))
+        with self.assertRaisesRegex(verify.VerificationError, "unexpectedly ships native libraries"):
+            verify.verify_runtime_archives(self.root, self.version)
+
+    def test_toolkit_android_window_shim_is_still_required(self):
+        # The pending state covers only the binding AAR: the toolkit's NDK-built window
+        # shim stays a hard requirement for both ABIs.
+        self.stage_all(("vcruntime140.dll", "msvcp140_atomic_wait.dll"))
+        path = self.root / "org/graphiks/webgpu/wgpu4k-webgpu-toolkit-android" / self.version / f"wgpu4k-webgpu-toolkit-android-{self.version}.aar"
+        with zipfile.ZipFile(path) as aar:
+            kept = [(n, aar.read(n)) for n in aar.namelist() if not n.endswith(".so")]
+        with zipfile.ZipFile(path, "w") as aar:
+            for name, data in kept:
+                aar.writestr(name, data)
+        with self.assertRaisesRegex(verify.VerificationError, "Missing archive member: jni/arm64-v8a/libwgpu4k_toolkit_window.so"):
+            verify.verify_runtime_archives(self.root, self.version)
 
     def test_consistent_archives_verify(self):
         self.stage_all(("vcruntime140.dll", "msvcp140_atomic_wait.dll"))
