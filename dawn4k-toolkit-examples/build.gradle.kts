@@ -63,7 +63,7 @@ val jvm = kotlin.targets.getByName("jvm") as KotlinJvmTarget
 for ((name, launcher) in listOf("runCompute" to "compute", "runTriangle" to "triangle")) {
     tasks.register<JavaExec>(name) {
         group = "application"
-        mainClass.set("org.graphiks.dawn4k.toolkit.examples.$launcher.MainKt")
+        mainClass.set("org.graphiks.dawn4k.webgpu.toolkit.examples.$launcher.MainKt")
         classpath = files(tasks.named("jvmJar"), jvm.compilations.getByName("main").runtimeDependencyFiles)
         javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(25)) })
         jvmArgs("--enable-native-access=ALL-UNNAMED")
