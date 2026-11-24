@@ -45,17 +45,12 @@ val dawnTargets: List<String> =
             "macosArm64",
             "linuxX64",
             "linuxArm64",
-            "androidNativeArm64",
-            "androidNativeX64",
             "iosArm64",
             "iosSimulatorArm64",
-            "iosX64",
-            "tvosArm64",
-            "tvosSimulatorArm64",
         )
 
 val nativeDir = layout.buildDirectory.dir("native")
-val dawnLockFile = rootProject.layout.projectDirectory.file("bindings/dawn.lock.json")
+val dawnLockFile = rootProject.layout.projectDirectory.file("bindings/wgpu.lock.json")
 
 fun includeDir(target: String) = layout.buildDirectory.dir("native/$target/static/include")
 fun libDir(target: String) = layout.buildDirectory.dir("native/$target/static/lib")
@@ -149,32 +144,6 @@ val stageJvmNativeResources = tasks.register<Sync>("stageJvmNativeResources") {
  * independent from ordinary compilation: review the diff, then promote the output into
  * the versioned `generated/src`.
  */
-/**
- * Extract the Android shared libraries from the verified archives into the Android
- * `jniLibs` source directory. The directory is git-ignored: the libraries are always
- * produced from the downloaded/verified archives, never versioned.
- */
-val extractAndroidNativeLibs = tasks.register<Sync>("extractAndroidNativeLibs") {
-    group = "dawn"
-    description = "Extract the verified Dawn Android shared libraries into the Android jniLibs."
-    dependsOn(prepareDawn)
-    into(layout.projectDirectory.dir("src/androidMain/jniLibs"))
-    from(layout.buildDirectory.dir("native/androidNativeArm64/shared/lib")) {
-        include("libwebgpu_dawn.so")
-        into("arm64-v8a")
-    }
-    from(layout.buildDirectory.dir("native/androidNativeX64/shared/lib")) {
-        include("libwebgpu_dawn.so")
-        into("x86_64")
-    }
-}
-
-tasks.matching {
-    it.name in setOf("mergeAndroidMainJniLibFolders", "bundleAndroidMainAar", "assembleAndroidMain")
-}.configureEach {
-    dependsOn(extractAndroidNativeLibs)
-}
-
 val generateBindingsFromHeader = tasks.register<GenerateDawnBindingsTask>("generateBindingsFromHeader") {
     group = "dawn"
     description = "Regenerate raw Dawn bindings with the pinned kextract tool into build/regenerated/src."
@@ -233,7 +202,7 @@ kotlin {
     sourceSets.getByName("jvmMain").resources.srcDir(layout.buildDirectory.dir("generated/nativeResources"))
 
     listOf(
-        "macosArm64", "iosArm64", "iosSimulatorArm64", "iosX64", "tvosArm64", "tvosSimulatorArm64",
+        "macosArm64", "iosArm64", "iosSimulatorArm64",
     ).forEach { appleTarget ->
         (targets.getByName(appleTarget) as KotlinNativeTarget).apply {
             compilations.getByName("main").cinterops.create("dawn") {

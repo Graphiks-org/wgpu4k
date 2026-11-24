@@ -17,8 +17,8 @@ data class DawnArchive(
 /** Immutable identity of the Dawn release consumed by this build. */
 data class DawnLock(
     val release: String,
-    val tag: String,
-    val revision: String,
+    val crates: String,
+    val headersRevision: String,
     val archives: List<DawnArchive>,
 ) {
     /**
@@ -40,7 +40,7 @@ data class DawnLock(
 }
 
 object DawnArtifacts {
-    const val RELEASE_BASE_URL = "https://github.com/Graphiks-org/dawn-packer/releases/download"
+    const val RELEASE_BASE_URL = "https://github.com/Graphiks-org/wgpu-packer/releases/download"
 
     fun parseLock(json: String): DawnLock {
         val root = Json.parseToJsonElement(json).jsonObject
@@ -55,8 +55,8 @@ object DawnArtifacts {
         }
         return DawnLock(
             release = root.getValue("release").jsonPrimitive.content,
-            tag = root.getValue("tag").jsonPrimitive.content,
-            revision = root.getValue("revision").jsonPrimitive.content,
+            crates = root.getValue("crates").jsonPrimitive.content,
+            headersRevision = root.getValue("headersRevision").jsonPrimitive.content,
             archives = archives,
         )
     }

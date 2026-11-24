@@ -32,7 +32,7 @@ import java.security.MessageDigest
  * The task refuses to extract anything before the archive checksum matches both the
  * lock file and the release `SHA256SUMS`, rejects absolute/traversing entry names and
  * non file/directory entries, caps extraction at [MAX_ARCHIVE_BYTES], then verifies the
- * shipped `manifest.json` (Dawn tag/revision, target, linkage and every artifact hash)
+ * shipped `manifest.json` (wgpu crates/headers revision, target, linkage and every artifact hash)
  * before promoting the temporary extraction into `build/native/<target>/<linkage>/`.
  */
 @DisableCachingByDefault(because = "Downloads and extracts large pinned native archives; outputs are cheap to reproduce")
@@ -151,15 +151,15 @@ abstract class DownloadDawnTask : DefaultTask() {
             throw GradleException("Archive ${archive.name} is missing manifest.json")
         }
         val manifest = Json.parseToJsonElement(manifestFile.toFile().readText()).jsonObject
-        val dawn = manifest.getValue("dawn").jsonObject
-        val tag = dawn.getValue("tag").jsonPrimitive.content
-        val revision = dawn.getValue("revision").jsonPrimitive.content
+        val wgpu = manifest.getValue("wgpu").jsonObject
+        val crates = wgpu.getValue("crates").jsonPrimitive.content
+        val headersRevision = wgpu.getValue("headersRevision").jsonPrimitive.content
         val target = manifest.getValue("target").jsonObject.getValue("kotlinTarget").jsonPrimitive.content
         val linkage = manifest.getValue("linkage").jsonPrimitive.content
 
-        if (tag != lock.tag) throw GradleException("${archive.name}: manifest tag=$tag, expected ${lock.tag}")
-        if (revision != lock.revision) {
-            throw GradleException("${archive.name}: manifest revision=$revision, expected ${lock.revision}")
+        if (crates != lock.crates) throw GradleException("${archive.name}: manifest crates=$crates, expected ${lock.crates}")
+        if (headersRevision != lock.headersRevision) {
+            throw GradleException("${archive.name}: manifest headersRevision=$headersRevision, expected ${lock.headersRevision}")
         }
         if (target != archive.target) {
             throw GradleException("${archive.name}: manifest target=$target, expected ${archive.target}")
