@@ -88,6 +88,15 @@ internal class DawnDeviceLost(
 internal fun deviceLostReason(reason: WGPUDeviceLostReason): GPUDeviceLostReason =
     GPUDeviceLostReason.of(reason) ?: GPUDeviceLostReason.Unknown
 
+/**
+ * The loss the wrapper reports itself when a device leaves and the engine
+ * delivers none: the wgpu engine routes the destroy loss through a
+ * wgpu-core closure its C API never registers, so destroying or releasing a
+ * device produces no native loss callback.
+ */
+internal fun destroyedDeviceLoss(): DawnDeviceLost =
+    DawnDeviceLost(GPUDeviceLostReason.Destroyed, "the device was destroyed")
+
 /** Abandonment diagnostic: a device loss interrupted a wait. */
 internal class DawnDeviceLostException(val info: DawnDeviceLost) :
     IllegalStateException("the device was lost (${info.reason}): ${info.message}")

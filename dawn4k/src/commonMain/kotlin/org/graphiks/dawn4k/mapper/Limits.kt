@@ -92,12 +92,26 @@ internal fun MemoryAllocator.allocateLimitsSnapshot(): WGPULimits {
 /**
  * Allocates the `requiredLimits` of a device request from a
  * [GPURequiredLimits]: absent properties keep their width-specific undefined
- * sentinels, while explicit values (including zero) are copied verbatim.
- * The compatibility-mode chain is initialized likewise. The structs live in [this]
- * allocator's arena, consumed by the native request call.
+ * sentinels, while explicit values (including zero) are copied verbatim. The
+ * structs live in [this] allocator's arena, consumed by the native request
+ * call.
+ *
+ * The storage-per-stage limits ride the `WGPUCompatibilityModeLimits` chain,
+ * which the wgpu engine refuses: its C API aborts the whole request when the
+ * chain is present, leaving no callback to settle. A request that sets one is
+ * therefore refused here, and the chain is never linked.
  */
 internal fun MemoryAllocator.allocateRequiredLimits(limits: GPURequiredLimits): WGPULimits {
-    val (native, compatibility) = linkedLimits()
+    check(
+        limits.maxStorageBuffersInVertexStage == null &&
+            limits.maxStorageTexturesInVertexStage == null &&
+            limits.maxStorageBuffersInFragmentStage == null &&
+            limits.maxStorageTexturesInFragmentStage == null,
+    ) {
+        "the wgpu engine does not support the compatibility-mode storage-per-stage limits"
+    }
+    val native = WGPULimits.allocate(this)
+    native.nextInChain = null
     native.maxTextureDimension1D = limits.maxTextureDimension1D ?: WGPU_LIMIT_U32_UNDEFINED
     native.maxTextureDimension2D = limits.maxTextureDimension2D ?: WGPU_LIMIT_U32_UNDEFINED
     native.maxTextureDimension3D = limits.maxTextureDimension3D ?: WGPU_LIMIT_U32_UNDEFINED
@@ -130,10 +144,6 @@ internal fun MemoryAllocator.allocateRequiredLimits(limits: GPURequiredLimits): 
     native.maxComputeWorkgroupSizeZ = limits.maxComputeWorkgroupSizeZ ?: WGPU_LIMIT_U32_UNDEFINED
     native.maxComputeWorkgroupsPerDimension = limits.maxComputeWorkgroupsPerDimension ?: WGPU_LIMIT_U32_UNDEFINED
     native.maxImmediateSize = limits.maxImmediateSize ?: WGPU_LIMIT_U32_UNDEFINED
-    compatibility.maxStorageBuffersInVertexStage = limits.maxStorageBuffersInVertexStage ?: WGPU_LIMIT_U32_UNDEFINED
-    compatibility.maxStorageTexturesInVertexStage = limits.maxStorageTexturesInVertexStage ?: WGPU_LIMIT_U32_UNDEFINED
-    compatibility.maxStorageBuffersInFragmentStage = limits.maxStorageBuffersInFragmentStage ?: WGPU_LIMIT_U32_UNDEFINED
-    compatibility.maxStorageTexturesInFragmentStage = limits.maxStorageTexturesInFragmentStage ?: WGPU_LIMIT_U32_UNDEFINED
     return native
 }
 

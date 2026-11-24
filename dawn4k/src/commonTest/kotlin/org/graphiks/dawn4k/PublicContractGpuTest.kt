@@ -140,6 +140,30 @@ class PublicContractGpuTest {
     }
 
     @Test
+    fun implicitDeviceSynchronizationIsRefusedByTheDeviceRequest() = runTest {
+        if (!gpuTestEnvironment("PublicContractGpuTest.implicitDeviceSynchronizationIsRefusedByTheDeviceRequest")) return@runTest
+        val config = gpuTestConfig()
+        val context = DawnContext.create(DawnConfig(config.backend, implicitDeviceSynchronization = true))
+        val events = context.startTestProgress(kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.currentCoroutineContext()))
+        try {
+            context.requestAdapter().getOrThrow().use { adapter ->
+                // The wgpu engine does not advertise Dawn's
+                // ImplicitDeviceSynchronization, so the opt-in fails the device
+                // request instead of being ignored.
+                val result = adapter.requestDevice(null)
+                result.getOrNull()?.close()
+                val failure = result.exceptionOrNull()
+                assertIs<IllegalStateException>(failure, "observed: $failure")
+                assertEquals("Dawn adapter does not support ImplicitDeviceSynchronization", failure.message)
+            }
+        } finally {
+            events.cancel()
+            context.settleTestEvents()
+            context.close()
+        }
+    }
+
+    @Test
     fun requiredLimitsAtAdapterValuesAreAccepted() = runTest {
         if (!gpuTestEnvironment("PublicContractGpuTest.requiredLimitsAtAdapterValuesAreAccepted")) return@runTest
         val context = DawnContext.create(gpuTestConfig())

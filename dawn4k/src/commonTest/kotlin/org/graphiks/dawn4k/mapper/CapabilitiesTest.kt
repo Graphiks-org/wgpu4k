@@ -14,7 +14,6 @@ import org.graphiks.dawn4k.native.WGPUFeatureName_SubgroupSizeControl
 import org.graphiks.dawn4k.native.WGPUFeatureName_Subgroups
 import org.graphiks.dawn4k.native.WGPUFeatureName_TimestampQuery
 import org.graphiks.dawn4k.native.WGPUSupportedFeatures
-import org.graphiks.dawn4k.native.WGPUSType_CompatibilityModeLimits
 import org.graphiks.kffi.MemoryBuffer
 import org.graphiks.kffi.NativeAddress
 import org.graphiks.kffi.memoryScope
@@ -36,9 +35,11 @@ import kotlin.test.assertTrue
 /**
  * Pure capability-mapping tests: feature values match Dawn constants,
  * native names outside the contract project to no capability, the
- * limits chain links `WGPUCompatibilityModeLimits` for both the required-limits
- * write and the snapshot read, and a field C leaves `WGPU_LIMIT_*_UNDEFINED`
- * is refused with a diagnostic instead of being invented into a capability.
+ * required-limits write copies every main field and never chains
+ * `WGPUCompatibilityModeLimits` (the wgpu engine refuses the chain), the
+ * snapshot read round-trips what the engine fills, and a field C leaves
+ * `WGPU_LIMIT_*_UNDEFINED` is refused with a diagnostic instead of being
+ * invented into a capability.
  */
 class CapabilitiesTest {
 
@@ -97,11 +98,10 @@ class CapabilitiesTest {
     // --- Limits -------------------------------------------------------------
 
     @Test
-    fun requiredLimitsChainTheCompatibilityModeStructAndCopyEveryField() = memoryScope { allocator ->
-        val limits = TestLimits()
+    fun requiredLimitsCopyEveryMainFieldAndNeverChainTheCompatibilityModeStruct() = memoryScope { allocator ->
+        val limits = MainLimits()
         val native = allocator.allocateRequiredLimits(limits)
-        val chain = native.nextInChain ?: error("the compatibility-mode limits were not chained")
-        assertEquals(WGPUSType_CompatibilityModeLimits, chain.sType)
+        assertNull(native.nextInChain)
         assertEquals(limits.maxTextureDimension1D, native.maxTextureDimension1D)
         assertEquals(limits.maxTextureDimension2D, native.maxTextureDimension2D)
         assertEquals(limits.maxTextureDimension3D, native.maxTextureDimension3D)
@@ -134,18 +134,51 @@ class CapabilitiesTest {
         assertEquals(limits.maxComputeWorkgroupSizeY, native.maxComputeWorkgroupSizeY)
         assertEquals(limits.maxComputeWorkgroupSizeZ, native.maxComputeWorkgroupSizeZ)
         assertEquals(limits.maxComputeWorkgroupsPerDimension, native.maxComputeWorkgroupsPerDimension)
-        val compatibility = compatibilityLimitsOf(native)
-        assertEquals(limits.maxStorageBuffersInVertexStage, compatibility.maxStorageBuffersInVertexStage)
-        assertEquals(limits.maxStorageTexturesInVertexStage, compatibility.maxStorageTexturesInVertexStage)
-        assertEquals(limits.maxStorageBuffersInFragmentStage, compatibility.maxStorageBuffersInFragmentStage)
-        assertEquals(limits.maxStorageTexturesInFragmentStage, compatibility.maxStorageTexturesInFragmentStage)
     }
 
     @Test
-    fun limitsSnapshotRoundTripsEveryField() = memoryScope { allocator ->
-        val native = allocator.allocateRequiredLimits(TestLimits())
+    fun limitsSnapshotRoundTripsEveryFieldTheEngineFills() = memoryScope { allocator ->
+        val native = allocator.allocateLimitsSnapshot()
+        val expected = TestLimits()
+        native.maxTextureDimension1D = expected.maxTextureDimension1D
+        native.maxTextureDimension2D = expected.maxTextureDimension2D
+        native.maxTextureDimension3D = expected.maxTextureDimension3D
+        native.maxTextureArrayLayers = expected.maxTextureArrayLayers
+        native.maxBindGroups = expected.maxBindGroups
+        native.maxBindGroupsPlusVertexBuffers = expected.maxBindGroupsPlusVertexBuffers
+        native.maxImmediateSize = expected.maxImmediateSize
+        native.maxBindingsPerBindGroup = expected.maxBindingsPerBindGroup
+        native.maxDynamicUniformBuffersPerPipelineLayout = expected.maxDynamicUniformBuffersPerPipelineLayout
+        native.maxDynamicStorageBuffersPerPipelineLayout = expected.maxDynamicStorageBuffersPerPipelineLayout
+        native.maxSampledTexturesPerShaderStage = expected.maxSampledTexturesPerShaderStage
+        native.maxSamplersPerShaderStage = expected.maxSamplersPerShaderStage
+        native.maxStorageBuffersPerShaderStage = expected.maxStorageBuffersPerShaderStage
+        native.maxStorageTexturesPerShaderStage = expected.maxStorageTexturesPerShaderStage
+        native.maxUniformBuffersPerShaderStage = expected.maxUniformBuffersPerShaderStage
+        native.maxUniformBufferBindingSize = expected.maxUniformBufferBindingSize
+        native.maxStorageBufferBindingSize = expected.maxStorageBufferBindingSize
+        native.minUniformBufferOffsetAlignment = expected.minUniformBufferOffsetAlignment
+        native.minStorageBufferOffsetAlignment = expected.minStorageBufferOffsetAlignment
+        native.maxVertexBuffers = expected.maxVertexBuffers
+        native.maxBufferSize = expected.maxBufferSize
+        native.maxVertexAttributes = expected.maxVertexAttributes
+        native.maxVertexBufferArrayStride = expected.maxVertexBufferArrayStride
+        native.maxInterStageShaderVariables = expected.maxInterStageShaderVariables
+        native.maxColorAttachments = expected.maxColorAttachments
+        native.maxColorAttachmentBytesPerSample = expected.maxColorAttachmentBytesPerSample
+        native.maxComputeWorkgroupStorageSize = expected.maxComputeWorkgroupStorageSize
+        native.maxComputeInvocationsPerWorkgroup = expected.maxComputeInvocationsPerWorkgroup
+        native.maxComputeWorkgroupSizeX = expected.maxComputeWorkgroupSizeX
+        native.maxComputeWorkgroupSizeY = expected.maxComputeWorkgroupSizeY
+        native.maxComputeWorkgroupSizeZ = expected.maxComputeWorkgroupSizeZ
+        native.maxComputeWorkgroupsPerDimension = expected.maxComputeWorkgroupsPerDimension
+        val compatibility = compatibilityLimitsOf(native)
+        compatibility.maxStorageBuffersInVertexStage = expected.maxStorageBuffersInVertexStage
+        compatibility.maxStorageTexturesInVertexStage = expected.maxStorageTexturesInVertexStage
+        compatibility.maxStorageBuffersInFragmentStage = expected.maxStorageBuffersInFragmentStage
+        compatibility.maxStorageTexturesInFragmentStage = expected.maxStorageTexturesInFragmentStage
         val copied = readLimits(native)
-        assertLimitsEqual(TestLimits(), copied)
+        assertLimitsEqual(expected, copied)
     }
 
     @Test
@@ -235,7 +268,7 @@ class CapabilitiesTest {
             DeviceDescriptor(
                 label = "device-label-λ",
                 requiredFeatures = listOf(GPUFeatureName.TimestampQuery),
-                requiredLimits = TestLimits(),
+                requiredLimits = MainLimits(),
             ),
             allocator,
         )
@@ -245,7 +278,8 @@ class CapabilitiesTest {
         val names = UIntArray(1)
         MemoryBuffer(features, 4uL).readUInts(names)
         assertContentEquals(uintArrayOf(WGPUFeatureName_TimestampQuery), names)
-        assertTrue(native.requiredLimits != null, "the required limits were not chained")
+        assertTrue(native.requiredLimits != null, "the required limits were not carried")
+        assertNull(native.requiredLimits?.nextInChain, "the wgpu engine refuses the compatibility-mode chain")
         assertNull(native.label.data, "labels stay Kotlin-side metadata; the C label keeps its default")
         assertNull(native.defaultQueue.label.data)
     }
@@ -346,6 +380,49 @@ private class TestLimits : GPUSupportedLimits, GPURequiredLimits {
     override val maxComputeWorkgroupSizeY = 44u
     override val maxComputeWorkgroupSizeZ = 45u
     override val maxComputeWorkgroupsPerDimension = 46u
+}
+
+/**
+ * Distinct, ordered values for every main limit: the request-mapping test
+ * inputs, without the storage-per-stage capabilities the wgpu engine refuses.
+ */
+private class MainLimits : GPURequiredLimits {
+    override val maxTextureDimension1D = 51u
+    override val maxTextureDimension2D = 52u
+    override val maxTextureDimension3D = 53u
+    override val maxTextureArrayLayers = 54u
+    override val maxBindGroups = 55u
+    override val maxBindGroupsPlusVertexBuffers = 56u
+    override val maxImmediateSize = 57u
+    override val maxBindingsPerBindGroup = 58u
+    override val maxDynamicUniformBuffersPerPipelineLayout = 59u
+    override val maxDynamicStorageBuffersPerPipelineLayout = 60u
+    override val maxSampledTexturesPerShaderStage = 61u
+    override val maxSamplersPerShaderStage = 62u
+    override val maxStorageBuffersPerShaderStage = 63u
+    override val maxStorageBuffersInVertexStage: UInt? = null
+    override val maxStorageBuffersInFragmentStage: UInt? = null
+    override val maxStorageTexturesPerShaderStage = 66u
+    override val maxStorageTexturesInVertexStage: UInt? = null
+    override val maxStorageTexturesInFragmentStage: UInt? = null
+    override val maxUniformBuffersPerShaderStage = 69u
+    override val maxUniformBufferBindingSize = 70uL
+    override val maxStorageBufferBindingSize = 71uL
+    override val minUniformBufferOffsetAlignment = 72u
+    override val minStorageBufferOffsetAlignment = 73u
+    override val maxVertexBuffers = 74u
+    override val maxBufferSize = 75uL
+    override val maxVertexAttributes = 76u
+    override val maxVertexBufferArrayStride = 77u
+    override val maxInterStageShaderVariables = 78u
+    override val maxColorAttachments = 79u
+    override val maxColorAttachmentBytesPerSample = 80u
+    override val maxComputeWorkgroupStorageSize = 81u
+    override val maxComputeInvocationsPerWorkgroup = 82u
+    override val maxComputeWorkgroupSizeX = 83u
+    override val maxComputeWorkgroupSizeY = 84u
+    override val maxComputeWorkgroupSizeZ = 85u
+    override val maxComputeWorkgroupsPerDimension = 86u
 }
 
 /**

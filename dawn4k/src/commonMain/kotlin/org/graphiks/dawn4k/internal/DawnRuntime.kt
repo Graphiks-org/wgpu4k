@@ -100,6 +100,9 @@ internal class DawnRuntime internal constructor(internal val config: DawnConfig)
         try {
             mailbox.drain()
             wgpuInstanceProcessEvents(checkNotNull(instance))
+            // WaitAny with timeout 0 is wgpu's poll-mode progression driver:
+            // it polls alongside ProcessEvents and sweeps ready callbacks.
+            wgpuInstanceWaitAny(checkNotNull(instance), 0uL, null, 0uL)
             mailbox.drain()
         } finally { lock.withLock { processing = false } }
     }
@@ -271,13 +274,16 @@ internal class DawnRuntime internal constructor(internal val config: DawnConfig)
     }
 
     private fun releaseDeviceOutcome(outcome: DeviceOutcome) {
-        // Dawn release may enqueue the loss callback; keep routes until loss is delivered.
+        // The wrapper owns the device until its loss settles; keep the route
+        // until then even though the wgpu engine never delivers a loss for a
+        // released device.
         outcome.device?.let {
             lock.withLock { rejectedDevices += outcome.callbacks }
             outcome.callbacks.lost.invokeOnCompletion {
                 postCallback { lock.withLock { rejectedDevices.remove(outcome.callbacks) } }
             }
             wgpuDeviceRelease(it)
+            postCallback { outcome.callbacks.handleLoss(destroyedDeviceLoss()) }
         }
         if (outcome.device == null) outcome.callbacks.close()
     }

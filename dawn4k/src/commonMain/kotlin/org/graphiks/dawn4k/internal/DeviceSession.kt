@@ -71,7 +71,13 @@ internal class DeviceSession internal constructor(
                 }
             }
         }
-        try { wgpuQueueRelease(queueHandle) } finally { wgpuDeviceDestroy(deviceHandle) }
+        try { wgpuQueueRelease(queueHandle) } finally {
+            wgpuDeviceDestroy(deviceHandle)
+            // The wgpu engine delivers no loss callback for a destroyed device,
+            // so the wrapper reports the Destroyed loss itself; the mailbox
+            // keeps delivery and teardown settlement on explicit progression.
+            runtime.postCallback { callbacks.handleLoss(destroyedDeviceLoss()) }
+        }
     }
 }
 
