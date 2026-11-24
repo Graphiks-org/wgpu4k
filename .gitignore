@@ -12,7 +12,7 @@ docs/docs/api/
 # Dawn prebuild scratch
 /.dawn/
 # Extracted Android native libraries (produced from the verified Dawn archives)
-/dawn4k-native/src/androidMain/jniLibs/
+/wgpu4k-native/src/androidMain/jniLibs/
 # buildSrc sources live in package org/graphiks/dawn4k/build/, which the `build/` rule would otherwise ignore
 !buildSrc/src/main/kotlin/org/graphiks/dawn4k/build/
 !buildSrc/src/test/kotlin/org/graphiks/dawn4k/build/
@@ -21,14 +21,14 @@ docs/superpowers/
 docs/planning/
 # Local qualification tools and agent working documents are not PR content.
 /.superpowers/
-/dawn4k-demo/docker/
-/dawn4k-demo/qualification/
-/dawn4k-demo/scripts/
+/wgpu4k-demo/docker/
+/wgpu4k-demo/qualification/
+/wgpu4k-demo/scripts/
 /.openchamber/
-/dawn4k-demo/iosApp/Dawn4kDemo.xcodeproj/project.xcworkspace/xcuserdata/
-/dawn4k-demo/iosApp/Dawn4kDemo.xcodeproj/xcuserdata/
+/wgpu4k-demo/iosApp/Dawn4kDemo.xcodeproj/project.xcworkspace/xcuserdata/
+/wgpu4k-demo/iosApp/Dawn4kDemo.xcodeproj/xcuserdata/
 # Generated demo JNI libraries, Python caches and local qualification runner.
-/dawn4k-demo/src/androidMain/jniLibs/
-/dawn4k-webgpu-toolkit/src/androidMain/jniLibs/
+/wgpu4k-demo/src/androidMain/jniLibs/
+/wgpu4k-webgpu-toolkit/src/androidMain/jniLibs/
 __pycache__/
 /scripts/test-demo-mobile.py

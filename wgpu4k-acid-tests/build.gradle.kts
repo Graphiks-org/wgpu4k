@@ -19,7 +19,7 @@ kotlin {
     applyDefaultHierarchyTemplate()
     sourceSets {
         commonMain.dependencies {
-            implementation(project(":dawn4k"))
+            implementation(project(":wgpu4k"))
             implementation(libs.suite.acid.tests)
             implementation(libs.webgpu.descriptors)
             implementation(libs.kotlinx.coroutines.core)

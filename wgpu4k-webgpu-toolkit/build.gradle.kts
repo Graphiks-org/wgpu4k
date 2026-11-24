@@ -91,9 +91,9 @@ kotlin {
     sourceSets.getByName("iosMain").dependsOn(appleMobileMain)
 
     sourceSets.getByName("commonMain").dependencies {
-        api(project(":dawn4k"))
+        api(project(":wgpu4k"))
         // The toolkit artifacts carry the published webgpu-api klib; the repository's own
-        // :dawn4k already brings it, so keep the toolkit graph out of the native link.
+        // :wgpu4k already brings it, so keep the toolkit graph out of the native link.
         // The toolkit contract types are part of this module's public API surface now that the
         // dawn4k-shaped views are gone: expose them transitively.
         api(libs.webgpu.toolkit.core)
@@ -133,7 +133,7 @@ kotlin {
     // Real-window GPU suites open live GLFW windows: two of them in one JVM hang (serve spins
     // with an undrained window; see the canonical dissolution review). They live outside jvmTest
     // so CI's qualification run never combines them — run ONE class per invocation, locally:
-    //   ./gradlew :dawn4k-webgpu-toolkit:realWindowTest --tests '<class FQN>'
+    //   ./gradlew :wgpu4k-webgpu-toolkit:realWindowTest --tests '<class FQN>'
     //
     // The convention plugin creates the JVM target during plugin application, so it is
     // resolvable here; a direct object access keeps the `compilations` var calls out of the

@@ -36,17 +36,17 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "dawn4k"
-include(":dawn4k-demo-androidApp")
-project(":dawn4k-demo-androidApp").projectDir = file("dawn4k-demo/androidApp")
-include(":dawn4k")
-include(":dawn4k-acid-tests")
-include(":dawn4k-demo")
-include(":dawn4k-native")
+rootProject.name = "wgpu4k"
+include(":wgpu4k-demo-androidApp")
+project(":wgpu4k-demo-androidApp").projectDir = file("wgpu4k-demo/androidApp")
+include(":wgpu4k")
+include(":wgpu4k-acid-tests")
+include(":wgpu4k-demo")
+include(":wgpu4k-native")
 include(":docs")
 
-include(":dawn4k-toolkit-examples")
-include(":dawn4k-webgpu-toolkit")
+include(":wgpu4k-toolkit-examples")
+include(":wgpu4k-webgpu-toolkit")
 
-include(":dawn4k-toolkit-examples-androidApp")
-project(":dawn4k-toolkit-examples-androidApp").projectDir = file("dawn4k-toolkit-examples/androidApp")
+include(":wgpu4k-toolkit-examples-androidApp")
+project(":wgpu4k-toolkit-examples-androidApp").projectDir = file("wgpu4k-toolkit-examples/androidApp")

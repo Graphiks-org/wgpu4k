@@ -4,7 +4,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 plugins { id("org.jetbrains.kotlin.multiplatform") }
 
-val dawnNativeProject = project(":dawn4k-native")
+val dawnNativeProject = project(":wgpu4k-native")
 kotlin {
     // Resolve the C types referenced by raw bindings. Dawn is embedded once in
     // that dependency's cinterop, including portable linker metadata.
@@ -18,5 +18,5 @@ kotlin {
     }
 }
 tasks.matching { it.name.startsWith("cinteropDawn") }.configureEach {
-    dependsOn(":dawn4k-native:prepareDawn")
+    dependsOn(":wgpu4k-native:prepareDawn")
 }

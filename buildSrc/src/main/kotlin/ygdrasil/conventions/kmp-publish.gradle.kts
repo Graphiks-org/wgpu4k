@@ -10,9 +10,9 @@ version = (project.findProperty("releaseVersion") as? String)
     ?: "1.0.0-SNAPSHOT"
 
 val libraryDescription = when (project.name) {
-    "dawn4k" -> "Dawn (WebGPU) Kotlin Multiplatform backend"
-    "dawn4k-native" -> "Generated Dawn (WebGPU) native bindings for Kotlin Multiplatform"
-    "dawn4k-webgpu-toolkit" -> "WebGPU toolkit extension module for Dawn4k"
+    "wgpu4k" -> "Dawn (WebGPU) Kotlin Multiplatform backend"
+    "wgpu4k-native" -> "Generated Dawn (WebGPU) native bindings for Kotlin Multiplatform"
+    "wgpu4k-webgpu-toolkit" -> "WebGPU toolkit extension module for Dawn4k"
     else -> "Graphiks dawn4k for Kotlin Multiplatform"
 }
 

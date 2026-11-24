@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.dokka.mkdocs)
 }
 
-val apiModules = listOf("dawn4k-native", "dawn4k", "dawn4k-webgpu-toolkit")
+val apiModules = listOf("wgpu4k-native", "wgpu4k", "wgpu4k-webgpu-toolkit")
 
 dependencies {
     apiModules.forEach { dokka(project(":$it")) }

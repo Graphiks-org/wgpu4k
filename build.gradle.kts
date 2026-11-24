@@ -3,13 +3,13 @@ version = (project.findProperty("releaseVersion") as? String)
     ?.takeIf { it.isNotBlank() }
     ?: "0.1.0-SNAPSHOT"
 
-val toolkitModules = listOf("dawn4k-webgpu-toolkit")
+val toolkitModules = listOf("wgpu4k-webgpu-toolkit")
 val toolkitPublicationVersion = providers.gradleProperty("releaseVersion").filter(String::isNotBlank).orElse("1.0.0-SNAPSHOT")
 
 tasks.register<Exec>("verifyToolkitPublication") {
     group = "verification"
     description = "Publish locally and require every declared toolkit variant in Maven metadata."
-    dependsOn((listOf("dawn4k-native", "dawn4k") + toolkitModules).map { ":$it:publishToMavenLocal" })
+    dependsOn((listOf("wgpu4k-native", "wgpu4k") + toolkitModules).map { ":$it:publishToMavenLocal" })
     doFirst {
         commandLine("python3", "scripts/verify-toolkit-coverage.py", "--metadata-root",
             System.getProperty("maven.repo.local", "${System.getProperty("user.home")}/.m2/repository"),

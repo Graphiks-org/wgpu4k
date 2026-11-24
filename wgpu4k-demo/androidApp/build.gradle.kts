@@ -25,12 +25,12 @@ kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarg
 base { archivesName.set("androidApp") }
 
 dependencies {
-    implementation(project(":dawn4k-demo"))
+    implementation(project(":wgpu4k-demo"))
     implementation(libs.androidx.activity.compose)
 }
 
 // The published toolkit artifacts pull org.graphiks.webgpu:api, whose AAR namespace duplicates
-// org.graphiks:webgpu-api (already on the classpath via :dawn4k); drop the duplicate.
+// org.graphiks:webgpu-api (already on the classpath via :wgpu4k); drop the duplicate.
 configurations.all {
     exclude(group = "org.graphiks.webgpu", module = "api")
 }

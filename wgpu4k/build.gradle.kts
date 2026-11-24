@@ -30,7 +30,7 @@ kotlin {
     sourceSets.getByName("androidMain").dependsOn(jvmSharedMain)
 
     sourceSets.getByName("commonMain").dependencies {
-        api(project(":dawn4k-native"))
+        api(project(":wgpu4k-native"))
         api(libs.webgpu.api)
         implementation(libs.kotlinx.coroutines.core)
         implementation(libs.kotlinx.atomicfu)
