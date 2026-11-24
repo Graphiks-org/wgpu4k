@@ -203,13 +203,13 @@ class PublicContractGpuTest {
             context.requestAdapter().getOrThrow().use { adapter ->
                 // The adapter's limits snapshot is unreadable on this engine (the
                 // readLimits refusal of eachAdapterRequestYieldsAFreshAdapter), so
-                // the requirement pins a defined value at the engine's announced
-                // default instead of the adapter maximum. Acceptance plus the
-                // enforcement witness still prove the required-limits plumbing:
-                // the device honors exactly what was requested.
-                val required = RequiredLimits(maxBindGroups = 4u)
+                // the requirement pins a defined BELOW-DEFAULT value (this engine's
+                // default device carries maxBindGroups=4): if the plumbing dropped
+                // or mis-mapped the request, the default would stand and the
+                // 3-layout witness below would validate, failing the test.
+                val required = RequiredLimits(maxBindGroups = 2u)
                 adapter.requestDevice(DeviceDescriptor(requiredLimits = required)).getOrThrow().use { device ->
-                    val layouts = (0u..4u).map { index ->
+                    val layouts = (0u..2u).map { index ->
                         device.createBindGroupLayout(
                             BindGroupLayoutDescriptor(
                                 listOf(
@@ -225,7 +225,7 @@ class PublicContractGpuTest {
                     try {
                         // At the required value: accepted without a validation error.
                         device.pushErrorScope(GPUErrorFilter.Validation)
-                        device.createPipelineLayout(PipelineLayoutDescriptor(layouts.take(4))).close()
+                        device.createPipelineLayout(PipelineLayoutDescriptor(layouts.take(2))).close()
                         assertNull(
                             device.popErrorScope().getOrThrow(),
                             "a pipeline layout at the required maxBindGroups must be valid",

@@ -15,8 +15,8 @@ import org.graphiks.webgpu.GPUValidationError
 import org.graphiks.webgpu.descriptors.BufferDescriptor
 import org.graphiks.webgpu.descriptors.DeviceDescriptor
 import kotlin.test.assertContentEquals
-import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** Same-device oracle shared by JVM and Native, with exclusively owned encoders. */
@@ -70,33 +70,48 @@ internal suspend fun checkErrorScopesAreDeviceGlobalAcrossIssuingThreads(workers
     DawnContext.create(gpuTestConfig()).useWithProgress { context ->
         context.requestAdapter().getOrThrow().use { adapter ->
             // The wgpu engine keeps error scopes on a per-device stack, not per
-            // issuing OS thread: the invalid buffer's validation error lands in
-            // whichever scope pops next — exactly one of the two threads'
-            // pops observes it, the other observes none, and nothing reaches
-            // the uncaptured sink (Dawn attributed each scope to its issuing
-            // thread; that attribution returns with the engine's fix).
+            // issuing OS thread: with thread 1's scope pushed on top of thread
+            // 0's, thread 0's invalid creation is captured by thread 1's scope,
+            // and the serialized pops (thread 1 first, BEFORE thread 0 pops)
+            // deterministically yield [null, error]. Dawn's per-thread
+            // attribution returns with the engine's fix — then the error follows
+            // its issuing thread into popped[0] and the assertNull below fails.
             val collector = UncapturedErrorCollector()
             adapter.requestDevice(DeviceDescriptor(onUncapturedError = collector)).getOrThrow().use { device ->
-                val ready = List(2) { CompletableDeferred<Unit>() }
+                val pushed = List(2) { CompletableDeferred<Unit>() }
+                val created = CompletableDeferred<Unit>()
+                val poppedByOne = CompletableDeferred<Unit>()
                 val popped = withTimeout(10_000) {
                     coroutineScope {
                         workers.mapIndexed { index, worker -> async(worker) {
-                            device.pushErrorScope(GPUErrorFilter.Validation)
-                            ready[index].complete(Unit)
-                            ready[1 - index].await()
-                            if (index == 0) device.createBuffer(BufferDescriptor(4uL, GPUBufferUsage.None)).close()
-                            else device.createCommandEncoder().use { it.finish().close() }
-                            device.popErrorScope().getOrThrow()
+                            if (index == 0) {
+                                device.pushErrorScope(GPUErrorFilter.Validation)
+                                pushed[0].complete(Unit)
+                                pushed[1].await()
+                                device.createBuffer(BufferDescriptor(4uL, GPUBufferUsage.None)).close()
+                                created.complete(Unit)
+                                poppedByOne.await()
+                                device.popErrorScope().getOrThrow()
+                            } else {
+                                pushed[0].await()
+                                device.pushErrorScope(GPUErrorFilter.Validation)
+                                pushed[1].complete(Unit)
+                                created.await()
+                                val error = device.popErrorScope().getOrThrow()
+                                poppedByOne.complete(Unit)
+                                error
+                            }
                         } }.awaitAll()
                     }
                 }
-                val observed = popped.filterNotNull()
-                assertEquals(
-                    1,
-                    observed.size,
-                    "exactly one of the issuing threads' pops must observe the error (observed $popped)",
+                // Not lost, not duplicated: exactly one error, in the scope that
+                // sat on top of the device-global stack when it fired — never in
+                // its issuing thread's scope, not in both, not uncaptured.
+                assertNull(
+                    popped[0],
+                    "the error must follow the device-global stack top, not the issuing thread (observed $popped)",
                 )
-                assertIs<GPUValidationError>(observed[0])
+                assertIs<GPUValidationError>(popped[1], "observed: $popped")
                 assertTrue(
                     collector.errors.isEmpty(),
                     "the error must be captured by a scope, not delivered uncaptured",
