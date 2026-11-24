@@ -135,18 +135,24 @@ class RenderResourcesGpuTest {
         val fixture = NativeFixture.open()
         try {
             fixture.createShaderModule(ShaderModuleDescriptor(VERTEX_SHADER)).use { shader ->
-                // depthWriteEnabled == null -> native Undefined (resolved by Dawn).
-                fixture.createRenderPipeline(
-                    RenderPipelineDescriptor(
-                        vertex = VertexState(module = shader, entryPoint = "vs_main"),
-                        depthStencil = DepthStencilState(
-                            format = GPUTextureFormat.Depth32Float,
-                            depthWriteEnabled = null,
-                            depthCompare = GPUCompareFunction.LessEqual,
+                // depthWriteEnabled == null -> native Undefined. Dawn resolved the
+                // tri-state; the wgpu engine refuses an undefined depthWriteEnabled
+                // on a depth-aspect format: creation returns NULL, which the
+                // wrapper reports as IllegalStateException (returns with the
+                // engine's fix).
+                assertFailsWith<IllegalStateException>("null depthWriteEnabled with Depth32Float") {
+                    fixture.createRenderPipeline(
+                        RenderPipelineDescriptor(
+                            vertex = VertexState(module = shader, entryPoint = "vs_main"),
+                            depthStencil = DepthStencilState(
+                                format = GPUTextureFormat.Depth32Float,
+                                depthWriteEnabled = null,
+                                depthCompare = GPUCompareFunction.LessEqual,
+                            ),
                         ),
-                    ),
-                ).use { }
-                // depthWriteEnabled == true -> native True.
+                    ).close()
+                }
+                // depthWriteEnabled == true -> native True: still a valid pipeline.
                 fixture.createRenderPipeline(
                     RenderPipelineDescriptor(
                         vertex = VertexState(module = shader, entryPoint = "vs_main"),

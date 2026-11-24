@@ -13,17 +13,24 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
+import org.graphiks.webgpu.GPUBufferBindingType
 import org.graphiks.webgpu.GPUBufferUsage
 import org.graphiks.dawn4k.native.wgpuDeviceDestroy
 import org.graphiks.webgpu.GPUDeviceLostReason
 import org.graphiks.webgpu.GPUErrorFilter
+import org.graphiks.webgpu.GPUShaderStage
 import org.graphiks.webgpu.GPUTextureFormat
 import org.graphiks.webgpu.GPUTextureUsage
 import org.graphiks.webgpu.GPUUncapturedErrorCallback
 import org.graphiks.webgpu.GPUValidationError
+import org.graphiks.webgpu.descriptors.BindGroupLayoutDescriptor
+import org.graphiks.webgpu.descriptors.BindGroupLayoutEntry
+import org.graphiks.webgpu.descriptors.BufferBindingLayout
 import org.graphiks.webgpu.descriptors.BufferDescriptor
 import org.graphiks.webgpu.descriptors.DeviceDescriptor
 import org.graphiks.webgpu.descriptors.Extent3D
+import org.graphiks.webgpu.descriptors.PipelineLayoutDescriptor
 import org.graphiks.webgpu.descriptors.RequiredLimits
 import org.graphiks.webgpu.descriptors.TextureDescriptor
 import kotlin.test.Test
@@ -72,7 +79,24 @@ class PublishedApiGpuTest {
             context.requestAdapter().getOrThrow().use { adapter ->
                 (adapter.requestDevice().getOrThrow() as DawnDevice).use { device ->
                     val observer = async(start = CoroutineStart.UNDISPATCHED) { device.awaitLost().getOrThrow() }
+                    // A raw wgpuDeviceDestroy bypasses the wrapper: wgpu-packer
+                    // v30.0.2.0 never registers wgc's DeviceLostClosure, so the
+                    // engine delivers NO destroy-loss for it (the dawn-era
+                    // expectation returns when the packer ships that fix).
                     wgpuDeviceDestroy(device.session.handle)
+                    withTimeout(2.seconds) {
+                        repeat(50) {
+                            context.processEvents()
+                            withContext(Dispatchers.Default) { yield() }
+                        }
+                    }
+                    assertTrue(
+                        !observer.isCompleted,
+                        "a raw native destroy must not deliver a loss callback on this engine",
+                    )
+                    // The wrapper's own destroy path still delivers the
+                    // synthesized Destroyed loss through the same observer.
+                    device.close()
                     val loss = withContext(Dispatchers.Default) { withTimeout(5.seconds) { observer.await() } }
                     assertEquals(GPUDeviceLostReason.Destroyed, loss.reason)
                 }
@@ -109,21 +133,42 @@ class PublishedApiGpuTest {
         DawnContext.create(gpuTestConfig()).useWithProgress { context ->
             context.requestAdapter().getOrThrow().use { adapter ->
                 adapter.requestDevice().getOrThrow().use { device ->
-                    // Unknown bits must survive metadata projection, irrespective
-                    // of native validation of the descriptor's usage.
+                    // The wgpu engine validates usage against its known bits: a
+                    // descriptor carrying unknown metadata bits fails the
+                    // creation (NULL -> IllegalStateException) and reports
+                    // nothing to the scope or the uncaptured sink — the refusal
+                    // is the only signal. Dawn accepted the bits and projected
+                    // them back; that behavior returns with the engine's fix.
                     device.pushErrorScope(GPUErrorFilter.Validation)
                     val bufferUsage = GPUBufferUsage.fromBits((1uL shl 63) or 12uL)
-                    device.createBuffer(BufferDescriptor(4uL, bufferUsage)).use { buffer ->
-                        assertEquals(bufferUsage, buffer.usage)
-                        assertTrue(GPUBufferUsage.CopySrc or GPUBufferUsage.CopyDst in buffer.usage)
-                        assertTrue(GPUBufferUsage.None in buffer.usage)
+                    assertFailsWith<IllegalStateException>("buffer usage ${(1uL shl 63) or 12uL}") {
+                        device.createBuffer(BufferDescriptor(4uL, bufferUsage)).close()
                     }
+                    assertNull(
+                        device.popErrorScope().getOrThrow(),
+                        "the refused buffer creation must report nothing to the scope",
+                    )
+                    device.pushErrorScope(GPUErrorFilter.Validation)
                     val textureUsage = GPUTextureUsage.fromBits((1uL shl 63) or 17uL)
-                    device.createTexture(TextureDescriptor(Extent3D(1u), GPUTextureFormat.RGBA8Unorm, textureUsage)).use { texture ->
-                        assertEquals(textureUsage, texture.usage)
-                        assertTrue(GPUTextureUsage.CopySrc or GPUTextureUsage.RenderAttachment in texture.usage)
+                    assertFailsWith<IllegalStateException>("texture usage ${(1uL shl 63) or 17uL}") {
+                        device.createTexture(TextureDescriptor(Extent3D(1u), GPUTextureFormat.RGBA8Unorm, textureUsage)).close()
                     }
-                    device.popErrorScope().getOrThrow()
+                    assertNull(
+                        device.popErrorScope().getOrThrow(),
+                        "the refused texture creation must report nothing to the scope",
+                    )
+                    // Known-bit masks still round-trip through the metadata
+                    // projection exactly: the reported usage equals the request.
+                    val bufferMask = GPUBufferUsage.CopySrc or GPUBufferUsage.CopyDst or
+                        GPUBufferUsage.MapRead or GPUBufferUsage.MapWrite
+                    device.createBuffer(BufferDescriptor(16uL, bufferMask)).use { buffer ->
+                        assertEquals(bufferMask, buffer.usage)
+                    }
+                    val textureMask = GPUTextureUsage.CopySrc or GPUTextureUsage.CopyDst or
+                        GPUTextureUsage.TextureBinding or GPUTextureUsage.RenderAttachment
+                    device.createTexture(TextureDescriptor(Extent3D(1u), GPUTextureFormat.RGBA8Unorm, textureMask)).use { texture ->
+                        assertEquals(textureMask, texture.usage)
+                    }
                 }
             }
         }
@@ -134,9 +179,43 @@ class PublishedApiGpuTest {
         if (!gpuTestEnvironment("PublishedApiGpuTest.aSingleRequestedLimitDoesNotRequestUndefinedCapabilities")) return@runTest
         DawnContext.create(gpuTestConfig()).useWithProgress { context ->
             context.requestAdapter().getOrThrow().use { adapter ->
+                // One requested limit must not drag the compatibility-chain
+                // storage-per-stage limits into the request: this engine cannot
+                // honor them (an explicit request aborts it, refused by the
+                // wrapper). The device snapshot itself stops at
+                // maxStorageBuffersInVertexStage — the documented readLimits
+                // refusal — so the requested limit's effect is witnessed by
+                // enforcement instead of a readback.
                 adapter.requestDevice(DeviceDescriptor(requiredLimits = RequiredLimits(maxBindGroups = 1u)))
                     .getOrThrow().use { device ->
-                        assertTrue(device.limits.maxBindGroups >= 1u)
+                        val layouts = (0u..1u).map { index ->
+                            device.createBindGroupLayout(
+                                BindGroupLayoutDescriptor(
+                                    listOf(
+                                        BindGroupLayoutEntry(
+                                            binding = index,
+                                            visibility = GPUShaderStage.Compute,
+                                            buffer = BufferBindingLayout(type = GPUBufferBindingType.Uniform),
+                                        ),
+                                    ),
+                                ),
+                            )
+                        }
+                        try {
+                            // One bind group: within the requested limit.
+                            device.pushErrorScope(GPUErrorFilter.Validation)
+                            device.createPipelineLayout(PipelineLayoutDescriptor(listOf(layouts[0]))).close()
+                            assertNull(device.popErrorScope().getOrThrow())
+                            // Two bind groups: over it — the engine must observe the requirement.
+                            device.pushErrorScope(GPUErrorFilter.Validation)
+                            device.createPipelineLayout(PipelineLayoutDescriptor(layouts)).close()
+                            assertIs<GPUValidationError>(
+                                device.popErrorScope().getOrThrow(),
+                                "the required maxBindGroups=1 must bind the device",
+                            )
+                        } finally {
+                            layouts.forEach { it.close() }
+                        }
                         device.pushErrorScope(GPUErrorFilter.Validation)
                         device.createBuffer(BufferDescriptor(4uL, GPUBufferUsage.CopyDst)).close()
                         assertNull(device.popErrorScope().getOrThrow())

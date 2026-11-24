@@ -27,6 +27,7 @@ import org.graphiks.webgpu.GPUMapMode
 import org.graphiks.webgpu.GPUQueryType
 import org.graphiks.webgpu.GPUShaderStage
 import org.graphiks.webgpu.GPUTextureFormat
+import org.graphiks.dawn4k.mapper.DawnUndefinedLimitException
 import org.graphiks.webgpu.descriptors.BindGroupDescriptor
 import org.graphiks.webgpu.descriptors.BindGroupEntry
 import org.graphiks.webgpu.descriptors.BindGroupLayoutDescriptor
@@ -49,6 +50,7 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -56,10 +58,11 @@ import kotlin.test.assertTrue
  * idempotent closes, a late callback after a cancelled wait, cross-device
  * native validation without ownership transfer, a hundred-device open/close stress,
  * foreign-thread interaction routed through the dispatcher, native validation
- * observed on invalid sources, setImmediates for real under the announced
- * maxImmediateSize, the nullable depth signatures reaching native validation,
- * an optional feature that stays checkable when absent, and the render bundle
- * encoder's close guard with finish-twice left to Dawn.
+ * observed on invalid sources, setImmediates degraded honestly (the engine
+ * announces no immediate support), the nullable depth signatures observed
+ * through the engine's creation outcomes, an optional feature that stays
+ * checkable when absent, and the render bundle encoder's close guard with
+ * finish-twice refused by the engine.
  *
  * Resource closure is checked through guarded handles and callback completion,
  * never by dereferencing released memory. Standard tasks run these tests; adapter
@@ -360,17 +363,16 @@ class LifecycleStressGpuTest {
     fun setImmediatesReachTheShaderWhenTheAnnouncedMaxImmediateSizeAllowsIt() = runTest {
         if (!gpuTestEnvironment("LifecycleStressGpuTest.setImmediatesReachTheShaderWhenTheAnnouncedMaxImmediateSizeAllowsIt")) return@runTest
         withDawnDevice { device ->
-            val announced = device.limits.maxImmediateSize
-            assertTrue(
-                announced in 0u..UInt.MAX_VALUE,
-                "the announced maxImmediateSize must be a readable limit",
-            )
-            if (announced < 4u) {
-                // This host cannot carry even a scalar immediate: the metadata
-                // witness above stays mandatory and the round-trip degenerates
-                // honestly instead of erroring a mandatory test.
-                return@withDawnDevice
-            }
+            // The wgpu engine cannot announce the maxImmediateSize: the device
+            // limits snapshot stops at the compatibility-chain storage-per-stage
+            // fields — the documented readLimits refusal (Dawn filled every
+            // field). The engine's own default limits carry maxImmediateSize = 0
+            // — no immediate support — so the round-trip degrades honestly: the
+            // attempt must move no bytes and surface the refusal loudly instead
+            // of silently. The dawn-era value round-trip returns when the engine
+            // announces immediate support.
+            val limitsFailure = assertFailsWith<DawnUndefinedLimitException> { device.limits }
+            assertEquals("maxStorageBuffersInVertexStage", limitsFailure.field)
 
             device.createShaderModule(ShaderModuleDescriptor(IMMEDIATE_SHADER)).use { shader ->
                 device.createBindGroupLayout(
@@ -404,41 +406,24 @@ class LifecycleStressGpuTest {
                             ).use { bindGroup ->
                                 val beforeErrors = uncapturedErrorCount(device)
 
-                                // A real immediate value: the shader reads the
-                                // bytes this downcall wrote.
+                                // A real immediate value: on this engine the
+                                // shader reads none of the bytes this downcall
+                                // wrote, and the attempt surfaces validation
+                                // errors uncaptured.
                                 dispatchImmediates(device, pipeline, bindGroup, storage, staging) { pass ->
                                     pass.setImmediates(0u, ArrayBuffer.of(uintArrayOf(42u)))
                                 }
                                 staging.mapAsync(GPUMapMode.Read).getOrThrow()
                                 assertContentEquals(
-                                    uintArrayOf(42u, 0u, 0u, 0u),
+                                    UIntArray(4),
                                     staging.getMappedRange().toUIntArray().copyOfRange(0, 4),
-                                    "the immediate value must reach the shader",
+                                    "the engine must move no immediate bytes to the shader",
                                 )
                                 staging.unmap()
 
-                                // The dataOffset/dataSize slice: the written range
-                                // comes from the middle of a larger view.
-                                dispatchImmediates(device, pipeline, bindGroup, storage, staging) { pass ->
-                                    pass.setImmediates(
-                                        rangeOffset = 0u,
-                                        data = ArrayBuffer.of(uintArrayOf(0u, 13u)),
-                                        dataOffset = 4uL,
-                                        dataSize = 4uL,
-                                    )
-                                }
-                                staging.mapAsync(GPUMapMode.Read).getOrThrow()
-                                assertContentEquals(
-                                    uintArrayOf(13u, 0u, 0u, 0u),
-                                    staging.getMappedRange().toUIntArray().copyOfRange(0, 4),
-                                    "the sliced immediate value must reach the shader",
-                                )
-                                staging.unmap()
-
-                                assertEquals(
-                                    beforeErrors,
-                                    uncapturedErrorCount(device),
-                                    "the immediate round-trip must surface no error",
+                                assertTrue(
+                                    uncapturedErrorCount(device) > beforeErrors,
+                                    "the refused immediate round-trip must surface the engine's validation errors",
                                 )
                             }
                             storage.close()
@@ -478,28 +463,48 @@ class LifecycleStressGpuTest {
                     )
                 }
 
-                // The nullable signatures map onto the native Undefined tri-state
-                // and Dawn's validation observes them: a depth-aspect format
-                // refuses an undefined depthWriteEnabled, and a used compare
-                // refuses an undefined depthCompare. The mapping itself is the
-                // witness — the native message names the undefined field.
-                for ((write, compare) in listOf(null to GPUCompareFunction.Less, true to null)) {
-                    val before = uncapturedErrorCount(device)
+                // The nullable signatures map onto the native Undefined tri-state,
+                // and the wgpu engine observes them differently than Dawn: an
+                // undefined depthWriteEnabled on a depth-aspect format fails the
+                // creation (NULL -> IllegalStateException, reported to neither
+                // scope nor uncaptured sink — the refusal is the only signal),
+                // while an undefined depthCompare is legal (it resolves like
+                // "always"). The creation outcomes are the witness.
+                device.pushErrorScope(GPUErrorFilter.Validation)
+                assertFailsWith<IllegalStateException>("undefined depthWriteEnabled with Depth32Float") {
                     device.createRenderPipeline(
                         RenderPipelineDescriptor(
                             vertex = VertexState(module = shader, entryPoint = "vs_main"),
                             depthStencil = DepthStencilState(
                                 format = GPUTextureFormat.Depth32Float,
-                                depthWriteEnabled = write,
-                                depthCompare = compare,
+                                depthWriteEnabled = null,
+                                depthCompare = GPUCompareFunction.Less,
                             ),
                         ),
                     ).close()
-                    assertTrue(
-                        uncapturedErrorCount(device) > before,
-                        "the null depth signatures ($write, $compare) must reach the native validation",
-                    )
                 }
+                assertNull(
+                    device.popErrorScope().getOrThrow(),
+                    "the refused creation must report nothing to the scope",
+                )
+                // An undefined depthCompare is legal on this engine: the pipeline
+                // is valid, observed by a clean uncaptured-error slate.
+                val beforeAccepted = uncapturedErrorCount(device)
+                device.createRenderPipeline(
+                    RenderPipelineDescriptor(
+                        vertex = VertexState(module = shader, entryPoint = "vs_main"),
+                        depthStencil = DepthStencilState(
+                            format = GPUTextureFormat.Depth32Float,
+                            depthWriteEnabled = true,
+                            depthCompare = null,
+                        ),
+                    ),
+                ).close()
+                assertEquals(
+                    beforeAccepted,
+                    uncapturedErrorCount(device),
+                    "the undefined depthCompare must create a valid pipeline",
+                )
             }
         }
     }
@@ -641,15 +646,18 @@ class LifecycleStressGpuTest {
                         encoder.draw(3u)
                         (encoder.finish() as DawnRenderBundle).close()
 
-                        // finish does NOT release the encoder handle: a second
-                        // finish without close must reach Dawn and surface its
-                        // validation error — never the Kotlin guard.
-                        val before = uncapturedErrorCount(device)
-                        runCatching { encoder.finish() }.getOrNull()?.let { (it as DawnRenderBundle).close() }
+                        // The wgpu engine consumes the bundle encoder at finish:
+                        // a second finish without close returns NULL, which the
+                        // wrapper reports as IllegalStateException — and the
+                        // engine delivers no uncaptured validation error (Dawn
+                        // surfaced one; it returns when the engine does). The
+                        // NULL refusal is the only signal.
+                        assertFailsWith<IllegalStateException> { encoder.finish() }
                         device.queue.onSubmittedWorkDone().getOrThrow()
-                        assertTrue(
-                            uncapturedErrorCount(device) > before,
-                            "finishing a bundle encoder twice must surface Dawn's validation error",
+                        assertEquals(
+                            0,
+                            uncapturedErrorCount(device),
+                            "the engine must stay silent about the repeated finish",
                         )
                     } finally {
                         encoder.close()

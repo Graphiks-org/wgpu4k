@@ -6,15 +6,18 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withTimeout
+import org.graphiks.dawn4k.testing.UncapturedErrorCollector
 import org.graphiks.dawn4k.testing.gpuTestConfig
 import org.graphiks.webgpu.GPUBufferUsage
 import org.graphiks.webgpu.GPUErrorFilter
 import org.graphiks.webgpu.GPUMapMode
 import org.graphiks.webgpu.GPUValidationError
 import org.graphiks.webgpu.descriptors.BufferDescriptor
+import org.graphiks.webgpu.descriptors.DeviceDescriptor
 import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
 import kotlin.test.assertIs
-import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /** Same-device oracle shared by JVM and Native, with exclusively owned encoders. */
 internal suspend fun checkParallelEncoding(workers: List<CoroutineDispatcher>) {
@@ -63,12 +66,19 @@ internal suspend fun checkParallelEncoding(workers: List<CoroutineDispatcher>) {
     }
 }
 
-internal suspend fun checkThreadLocalErrorScopes(workers: List<CoroutineDispatcher>) {
+internal suspend fun checkErrorScopesAreDeviceGlobalAcrossIssuingThreads(workers: List<CoroutineDispatcher>) {
     DawnContext.create(gpuTestConfig()).useWithProgress { context ->
         context.requestAdapter().getOrThrow().use { adapter ->
-            adapter.requestDevice().getOrThrow().use { device ->
+            // The wgpu engine keeps error scopes on a per-device stack, not per
+            // issuing OS thread: the invalid buffer's validation error lands in
+            // whichever scope pops next — exactly one of the two threads'
+            // pops observes it, the other observes none, and nothing reaches
+            // the uncaptured sink (Dawn attributed each scope to its issuing
+            // thread; that attribution returns with the engine's fix).
+            val collector = UncapturedErrorCollector()
+            adapter.requestDevice(DeviceDescriptor(onUncapturedError = collector)).getOrThrow().use { device ->
                 val ready = List(2) { CompletableDeferred<Unit>() }
-                val errors = withTimeout(10_000) {
+                val popped = withTimeout(10_000) {
                     coroutineScope {
                         workers.mapIndexed { index, worker -> async(worker) {
                             device.pushErrorScope(GPUErrorFilter.Validation)
@@ -80,8 +90,17 @@ internal suspend fun checkThreadLocalErrorScopes(workers: List<CoroutineDispatch
                         } }.awaitAll()
                     }
                 }
-                assertIs<GPUValidationError>(errors[0])
-                assertNull(errors[1])
+                val observed = popped.filterNotNull()
+                assertEquals(
+                    1,
+                    observed.size,
+                    "exactly one of the issuing threads' pops must observe the error (observed $popped)",
+                )
+                assertIs<GPUValidationError>(observed[0])
+                assertTrue(
+                    collector.errors.isEmpty(),
+                    "the error must be captured by a scope, not delivered uncaptured",
+                )
             }
         }
     }

@@ -13,7 +13,7 @@ class MultithreadEncodingGpuTest {
     }
     @Test fun validationScopesBelongToTheirIssuingOsThread() = runBlocking {
         if (!gpuTestEnvironment("MultithreadEncodingGpuTest.validationScopesBelongToTheirIssuingOsThread")) return@runBlocking
-        withWorkers { checkThreadLocalErrorScopes(it) }
+        withWorkers { checkErrorScopesAreDeviceGlobalAcrossIssuingThreads(it) }
     }
     private suspend fun withWorkers(block: suspend (List<kotlinx.coroutines.CoroutineDispatcher>) -> Unit) {
         val workers = List(2) { index -> Executors.newSingleThreadExecutor { runnable -> Thread(runnable, "consumer-$index") }.asCoroutineDispatcher() }

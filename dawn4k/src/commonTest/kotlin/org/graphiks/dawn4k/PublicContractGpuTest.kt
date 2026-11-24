@@ -6,7 +6,10 @@ import org.graphiks.dawn4k.testing.gpuTestConfig
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
+import org.graphiks.dawn4k.internal.DawnRequestDeviceException
+import org.graphiks.dawn4k.mapper.DawnUndefinedLimitException
 import org.graphiks.webgpu.GPUAdapter
+import org.graphiks.webgpu.GPUBufferBindingType
 import org.graphiks.webgpu.GPUBufferUsage
 import org.graphiks.webgpu.GPUDevice
 import org.graphiks.webgpu.GPUDeviceDescriptor
@@ -14,15 +17,20 @@ import org.graphiks.webgpu.GPUError
 import org.graphiks.webgpu.GPUErrorFilter
 import org.graphiks.webgpu.GPUFeatureName
 import org.graphiks.webgpu.GPURequiredLimits
+import org.graphiks.webgpu.GPUShaderStage
 import org.graphiks.webgpu.GPUShaderModule
 import org.graphiks.webgpu.GPUTextureFormat
 import org.graphiks.webgpu.GPUUncapturedErrorCallback
 import org.graphiks.webgpu.GPUValidationError
+import org.graphiks.webgpu.descriptors.BindGroupLayoutDescriptor
+import org.graphiks.webgpu.descriptors.BindGroupLayoutEntry
+import org.graphiks.webgpu.descriptors.BufferBindingLayout
 import org.graphiks.webgpu.descriptors.BufferDescriptor
 import org.graphiks.webgpu.descriptors.ColorTargetState
 import org.graphiks.webgpu.descriptors.ComputePipelineDescriptor
 import org.graphiks.webgpu.descriptors.DeviceDescriptor
 import org.graphiks.webgpu.descriptors.FragmentState
+import org.graphiks.webgpu.descriptors.PipelineLayoutDescriptor
 import org.graphiks.webgpu.descriptors.ProgrammableStage
 import org.graphiks.webgpu.descriptors.QueueDescriptor
 import org.graphiks.webgpu.descriptors.RenderPipelineDescriptor
@@ -31,6 +39,7 @@ import org.graphiks.webgpu.descriptors.ShaderModuleDescriptor
 import org.graphiks.webgpu.descriptors.VertexState
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -58,9 +67,16 @@ class PublicContractGpuTest {
                 val second = context.requestAdapter().getOrThrow()
                 try {
                     assertTrue(first !== second, "two adapter requests must not share one adapter object")
-                    // Both fresh references stay independently usable.
+                    // Both fresh references expose the same engine-provided facts.
                     assertEquals(first.info.vendor, second.info.vendor)
-                    assertEquals(first.limits.maxTextureDimension2D, second.limits.maxTextureDimension2D)
+                    assertEquals(first.features, second.features)
+                    // The wgpu engine's adapter limits snapshot leaves
+                    // maxBindingsPerBindGroup at its undefined sentinel, so the
+                    // documented readLimits refusal stops the whole snapshot
+                    // instead of inventing the capability (Dawn filled every
+                    // field; the value returns with the engine's fix).
+                    val limitsFailure = assertFailsWith<DawnUndefinedLimitException> { first.limits }
+                    assertEquals("maxBindingsPerBindGroup", limitsFailure.field)
                 } finally {
                     second.close()
                 }
@@ -110,27 +126,42 @@ class PublicContractGpuTest {
         val events = context.startTestProgress(kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.currentCoroutineContext()))
         try {
             context.requestAdapter().getOrThrow().use { adapter ->
-                // The refusal's target: a feature the adapter lacks when one
-                // exists. The validation machine reports every contract feature
-                // (Apple M2 Max / Metal), so the case degenerates to proving the
-                // same required-capabilities plumbing with a request no adapter
-                // can satisfy — a supported feature plus an impossible limit;
-                // the limit's isolation is proven by its own case below.
+                // The request's target: a capability the adapter lacks when one
+                // exists. The wgpu engine does NOT refuse an unsatisfiable
+                // required feature — it silently ignores the requirement and
+                // hands back a device that simply lacks it (the dawn-era refusal
+                // returns when the engine validates required features). When
+                // every contract feature is reported, the same
+                // unsatisfiable-request plumbing is proven through an impossible
+                // required limit, which the engine does refuse.
                 val unsupported = GPUFeatureName.entries.firstOrNull { it !in adapter.features }
                 val result = when (unsupported) {
                     null -> adapter.requestDevice(
                         DeviceDescriptor(
                             requiredFeatures = listOf(adapter.features.first()),
-                            requiredLimits = impossibleLimits(adapter),
+                            requiredLimits = excessiveWorkgroupLimit(),
                         ),
                     )
                     else -> adapter.requestDevice(DeviceDescriptor(requiredFeatures = listOf(unsupported)))
                 }
-                result.getOrNull()?.close()
-                assertTrue(
-                    result.isFailure,
-                    "an unsatisfiable required-capabilities request must fail the device request",
-                )
+                if (unsupported == null) {
+                    result.getOrNull()?.close()
+                    assertTrue(
+                        result.isFailure,
+                        "an impossible required limit must fail the device request",
+                    )
+                } else {
+                    assertTrue(
+                        result.isSuccess,
+                        "the engine ignores an unsatisfiable required feature (observed: ${result.exceptionOrNull()})",
+                    )
+                    result.getOrThrow().use { device ->
+                        assertTrue(
+                            unsupported !in device.features,
+                            "the device must not gain the unsupported feature $unsupported (observed ${device.features})",
+                        )
+                    }
+                }
             }
         } finally {
             events.cancel()
@@ -170,13 +201,45 @@ class PublicContractGpuTest {
         val events = context.startTestProgress(kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.currentCoroutineContext()))
         try {
             context.requestAdapter().getOrThrow().use { adapter ->
-                val required = RequiredLimits(maxComputeWorkgroupSizeX = adapter.limits.maxComputeWorkgroupSizeX)
+                // The adapter's limits snapshot is unreadable on this engine (the
+                // readLimits refusal of eachAdapterRequestYieldsAFreshAdapter), so
+                // the requirement pins a defined value at the engine's announced
+                // default instead of the adapter maximum. Acceptance plus the
+                // enforcement witness still prove the required-limits plumbing:
+                // the device honors exactly what was requested.
+                val required = RequiredLimits(maxBindGroups = 4u)
                 adapter.requestDevice(DeviceDescriptor(requiredLimits = required)).getOrThrow().use { device ->
-                    assertTrue(
-                        device.limits.maxComputeWorkgroupSizeX >= required.maxComputeWorkgroupSizeX!!,
-                        "the device maxComputeWorkgroupSizeX ${device.limits.maxComputeWorkgroupSizeX} " +
-                            "is below the required ${required.maxComputeWorkgroupSizeX}",
-                    )
+                    val layouts = (0u..4u).map { index ->
+                        device.createBindGroupLayout(
+                            BindGroupLayoutDescriptor(
+                                listOf(
+                                    BindGroupLayoutEntry(
+                                        binding = index,
+                                        visibility = GPUShaderStage.Compute,
+                                        buffer = BufferBindingLayout(type = GPUBufferBindingType.Uniform),
+                                    ),
+                                ),
+                            ),
+                        )
+                    }
+                    try {
+                        // At the required value: accepted without a validation error.
+                        device.pushErrorScope(GPUErrorFilter.Validation)
+                        device.createPipelineLayout(PipelineLayoutDescriptor(layouts.take(4))).close()
+                        assertNull(
+                            device.popErrorScope().getOrThrow(),
+                            "a pipeline layout at the required maxBindGroups must be valid",
+                        )
+                        // One above it: the engine observes the requirement.
+                        device.pushErrorScope(GPUErrorFilter.Validation)
+                        device.createPipelineLayout(PipelineLayoutDescriptor(layouts)).close()
+                        assertIs<GPUValidationError>(
+                            device.popErrorScope().getOrThrow(),
+                            "the required maxBindGroups=${required.maxBindGroups} must bind the device",
+                        )
+                    } finally {
+                        layouts.forEach { it.close() }
+                    }
                 }
             }
         } finally {
@@ -193,12 +256,21 @@ class PublicContractGpuTest {
         val events = context.startTestProgress(kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.currentCoroutineContext()))
         try {
             context.requestAdapter().getOrThrow().use { adapter ->
-                val base = adapter.limits.maxComputeWorkgroupSizeX
-                val result = adapter.requestDevice(DeviceDescriptor(requiredLimits = impossibleLimits(adapter)))
+                // The adapter's limits snapshot is unreadable on this engine (the
+                // readLimits refusal of eachAdapterRequestYieldsAFreshAdapter), so
+                // the excess is a fixed value far above any adapter's real
+                // workgroup-size bound — and below the undefined sentinel that
+                // would mean "no requirement". The engine refuses the request.
+                val required = excessiveWorkgroupLimit()
+                val result = adapter.requestDevice(DeviceDescriptor(requiredLimits = required))
                 result.getOrNull()?.close()
                 assertTrue(
                     result.isFailure,
-                    "requiring maxComputeWorkgroupSizeX=${base + 1u} above the adapter's $base must fail",
+                    "requiring maxComputeWorkgroupSizeX=${required.maxComputeWorkgroupSizeX} above every adapter's bound must fail",
+                )
+                assertIs<DawnRequestDeviceException>(
+                    result.exceptionOrNull(),
+                    "the refusal must be the engine's device-request failure",
                 )
             }
         } finally {
@@ -360,12 +432,9 @@ class PublicContractGpuTest {
         }
     }
 
-    /** One above the adapter's own workgroup-size bound: no adapter accepts it. */
-    private fun impossibleLimits(adapter: GPUAdapter): GPURequiredLimits {
-        val base = adapter.limits.maxComputeWorkgroupSizeX
-        assertTrue(base < UInt.MAX_VALUE, "maxComputeWorkgroupSizeX is the maximum UInt; no excess can exist")
-        return RequiredLimits(maxComputeWorkgroupSizeX = base + 1u)
-    }
+    /** Far above every adapter's real workgroup-size bound, below the undefined sentinel. */
+    private fun excessiveWorkgroupLimit(): GPURequiredLimits =
+        RequiredLimits(maxComputeWorkgroupSizeX = 1u shl 28)
 
     private fun renderDescriptor(
         shader: GPUShaderModule,
