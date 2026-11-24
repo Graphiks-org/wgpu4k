@@ -159,17 +159,17 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--bundle", type=Path)
     args = parser.parse_args()
-    header = args.prepared / "include/dawn/webgpu.h"
-    library = args.prepared / "lib/libwebgpu_dawn.so"
+    header = args.prepared / "include/webgpu.h"
+    library = args.prepared / "lib/libwgpu_packer.so"
     manifest = json.loads((args.prepared / "manifest.json").read_text())
     lock = json.loads(args.lock.read_text())
-    if manifest["dawn"] != {"tag": lock["tag"], "revision": lock["revision"]} or manifest["target"]["kotlinTarget"] != "linuxX64" or manifest["linkage"] != "shared":
+    if manifest["wgpu"]["crates"] != lock["crates"] or manifest["wgpu"]["headersRevision"] != lock["headersRevision"] or manifest["target"]["kotlinTarget"] != "linuxX64" or manifest["linkage"] != "shared":
         raise ValueError("Prepared Dawn source identity mismatch")
     expected = {item["path"]: item["sha256"] for item in manifest["artifacts"]}
     for file in (header, library):
         if sha256(file) != expected[file.relative_to(args.prepared).as_posix()]:
             raise ValueError(f"Prepared Dawn checksum mismatch: {file}")
-    identity = {"target": "linuxX64", "revision": lock["revision"], "headerSha256": sha256(header), "librarySha256": sha256(library), "generatorSha256": generator_sha256(__file__)}
+    identity = {"target": "linuxX64", "crates": lock["crates"], "headersRevision": lock["headersRevision"], "headerSha256": sha256(header), "librarySha256": sha256(library), "generatorSha256": generator_sha256(__file__)}
     args.output.mkdir(parents=True, exist_ok=True)
     if args.bundle:
         verify_bundle(args.bundle, identity)

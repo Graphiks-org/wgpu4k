@@ -33,9 +33,9 @@ class DawnLinuxBundleHostTest(unittest.TestCase):
         self.output = self.root / "output"
         self.source.mkdir()
         self.lock = self.root / "lock.json"
-        dawn = {"tag": "fixture", "revision": "fixture-revision"}
-        self.lock.write_text(json.dumps(dawn))
-        contents = {"include/dawn/webgpu.h": b"verified header", "lib/libwebgpu_dawn.so": b"verified ELF"}
+        wgpu = {"crates": "fixture", "headersRevision": "fixture-headers"}
+        self.lock.write_text(json.dumps(wgpu))
+        contents = {"include/webgpu.h": b"verified header", "lib/libwgpu_packer.so": b"verified ELF"}
         artifacts = []
         for name, data in contents.items():
             file = self.prepared / name
@@ -43,13 +43,13 @@ class DawnLinuxBundleHostTest(unittest.TestCase):
             file.write_bytes(data)
             artifacts.append({"path": name, "sha256": hashlib.sha256(data).hexdigest()})
         (self.prepared / "manifest.json").write_text(json.dumps({
-            "dawn": dawn, "target": {"kotlinTarget": "linuxX64"},
+            "wgpu": wgpu, "target": {"kotlinTarget": "linuxX64"},
             "linkage": "shared", "artifacts": artifacts,
         }))
         self.archive = b"verified foreign archive"
         (self.source / "libdawn4k_dawn.a").write_bytes(self.archive)
         (self.source / "bundle.json").write_text(json.dumps({
-            "target": "linuxX64", "revision": dawn["revision"],
+            "target": "linuxX64", "crates": wgpu["crates"], "headersRevision": wgpu["headersRevision"],
             "headerSha256": artifacts[0]["sha256"],
             "librarySha256": artifacts[1]["sha256"],
             "generatorSha256": hashlib.sha256(script.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
@@ -75,7 +75,7 @@ class DawnLinuxBundleHostTest(unittest.TestCase):
         self.assert_copied_bundle()
 
     def test_windows_host_rejects_modified_prepared_library(self):
-        (self.prepared / "lib/libwebgpu_dawn.so").write_bytes(b"modified ELF")
+        (self.prepared / "lib/libwgpu_packer.so").write_bytes(b"modified ELF")
         with self.assertRaisesRegex(ValueError, "Prepared Dawn checksum mismatch"):
             self.verify(WindowsRelativePath)
         self.assertFalse(self.output.exists())
