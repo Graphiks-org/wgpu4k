@@ -1,0 +1,59 @@
+name: ToolkitExamples
+options:
+  bundleIdPrefix: org.graphiks.wgpu.toolkit.examples
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    CODE_SIGNING_ALLOWED: NO
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  ToolkitIOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources: [ToolkitApp]
+    dependencies:
+      - framework: $(BUILT_PRODUCTS_DIR)/ToolkitExamples.framework
+        embed: false
+    info:
+      path: ToolkitIOS-Info.plist
+      properties:
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default Configuration
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.graphiks.wgpu.toolkit.examples.ios
+        FRAMEWORK_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"]
+        LIBRARY_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/../../wgpu4k-native/build/native/$(WGPU_NATIVE_TARGET)/static/lib"]
+        OTHER_LDFLAGS: ["$(inherited)", "-lc++", "-framework", Metal, "-framework", QuartzCore, "-framework", CoreGraphics, "-framework", IOKit, "-framework", IOSurface]
+        INFOPLIST_KEY_CFBundleDisplayName: Wgpu4k toolkit
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        "WGPU_NATIVE_TARGET[sdk=iphonesimulator*][arch=arm64]": iosSimulatorArm64
+        "WGPU_NATIVE_TARGET[sdk=iphonesimulator*][arch=x86_64]": iosX64
+        "WGPU_NATIVE_TARGET[sdk=iphoneos*]": iosArm64
+    preBuildScripts:
+      - name: Build Kotlin toolkit framework
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/../.."
+          ./gradlew :wgpu4k-toolkit-examples:embedAndSignAppleFrameworkForXcode --console=plain
+  ToolkitIOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources: [ToolkitUITests]
+    dependencies:
+      - target: ToolkitIOS
+schemes:
+  ToolkitIOS:
+    build:
+      targets:
+        ToolkitIOS: all
+        ToolkitIOSUITests: [test]
+    test:
+      targets: [ToolkitIOSUITests]

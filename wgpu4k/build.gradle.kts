@@ -1,153 +1,68 @@
-@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
-
-import com.android.build.api.dsl.androidLibrary
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryExtension
+import com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtension
+import org.gradle.api.tasks.testing.Test
+import org.gradle.api.tasks.testing.AbstractTestTask
+import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTest
 
 plugins {
-    kmp
-    id("kmp.android")
-    id("io.kotest")
-    id("com.google.devtools.ksp")
-    publish
+    id("ygdrasil.conventions.kmp-library")
+    id("ygdrasil.conventions.wgpu-jvm-runtime")
+    id("ygdrasil.conventions.kmp-publish")
+    id("ygdrasil.conventions.kmp-dokka")
+    alias(libs.plugins.dokka.mkdocs)
+    id("ygdrasil.conventions.wgpu-native-linkage")
+}
+
+extensions.configure<KotlinMultiplatformAndroidComponentsExtension> {
+    finalizeDsl(
+        org.gradle.api.Action<KotlinMultiplatformAndroidLibraryExtension> {
+            namespace = "org.graphiks.wgpu"
+        },
+    )
 }
 
 kotlin {
+    // JVM and Android share their platform actuals.
+    val jvmSharedMain = sourceSets.create("jvmSharedMain") {
+        dependsOn(sourceSets.getByName("commonMain"))
+    }
+    sourceSets.getByName("jvmMain").dependsOn(jvmSharedMain)
+    sourceSets.getByName("androidMain").dependsOn(jvmSharedMain)
 
-    js {
-        browser()
-        nodejs()
+    sourceSets.getByName("commonMain").dependencies {
+        api(project(":wgpu4k-native"))
+        api(libs.webgpu.api)
+        implementation(libs.kotlinx.coroutines.core)
+        implementation(libs.kotlinx.atomicfu)
+    }
+    sourceSets.getByName("commonTest").dependencies {
+        implementation(libs.webgpu.descriptors)
+        implementation(libs.kotlinx.coroutines.test)
     }
 
-    jvm {
-        compilerOptions {
-            jvmTarget = JvmTarget.JVM_25
-        }
-    }
 
-    androidLibrary {
-        compilerOptions {
-            jvmTarget = JvmTarget.JVM_17
-        }
-
-        namespace = "io.ygdrasil.wgpu4k"
-        compileSdk = 36
-        minSdk = 28
-    }
-
-    if (Platform.os == Os.MacOs) {
-        iosX64()
-        iosArm64()
-        iosSimulatorArm64()
-        macosArm64()
-        macosX64()
-    }
-    linuxArm64()
-    linuxX64()
-    mingwX64()
-    androidNativeArm64()
-    androidNativeX64()
-
-    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
-    wasmJs {
-        browser()
-        nodejs()
-        compilerOptions {
-            optIn.add("kotlin.js.ExperimentalWasmJsInterop")
-        }
-    }
-
-    applyDefaultHierarchyTemplate()
-
-    sourceSets {
-
-        all {
-            languageSettings.optIn("kotlin.ExperimentalUnsignedTypes")
-        }
-
-        commonMain {
-            dependencies {
-                api(libs.webgpu.types)
-                implementation(libs.coroutines)
-                api(libs.kotlin.logging)
-            }
-        }
-
-        jvmMain {
-            dependencies {
-                implementation(libs.logback)
-            }
-        }
-
-        androidMain {
-            dependencies {
-                implementation(libs.slf4j.simple)
-            }
-        }
-
-
-        val commonNativeMain by creating {
-            dependsOn(commonMain.get())
-            dependencies { api(libs.wgpu4k.native) }
-        }
-
-        nativeMain.get().dependsOn(commonNativeMain)
-        jvmMain.get().dependsOn(commonNativeMain)
-        androidMain.get().dependsOn(commonNativeMain)
-
-
-        webMain {
-            dependencies {
-                api(libs.webgpu.web)
-                api(kotlinWrappers.browser)
-                api(kotlinWrappers.web)
-            }
-        }
-
-        commonTest {
-            dependencies {
-                implementation(libs.bundles.kotest)
-            }
-        }
-
-        jvmTest {
-            dependencies {
-                implementation(libs.coroutines.test)
-                implementation(libs.kotest.runner.junit5)
-                implementation(libs.kotlin.reflect)
-            }
-        }
-
-    }
-
-    compilerOptions {
-        // Generated kotest code uses experimental features that create warnings.
-        allWarningsAsErrors = true
-        freeCompilerArgs.add("-Xexpect-actual-classes")
-    }
-}
-
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(25))
-    }
 }
 
 tasks.withType<Test>().configureEach {
-    filter {
-        failOnNoDiscoveredTests = false
-    }
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
 }
 
-tasks.named<Test>("jvmTest") {
-    useJUnitPlatform()
-    testLogging {
-        showExceptions = true
-        showStandardStreams = true
-        events = setOf(
-            org.gradle.api.tasks.testing.logging.TestLogEvent.FAILED,
-            org.gradle.api.tasks.testing.logging.TestLogEvent.PASSED
-        )
-        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+tasks.withType<AbstractTestTask>().configureEach {
+    testLogging.showStandardStreams = true
+    listOf("WGPU_TEST_BACKEND", "WGPU_REQUIRE_ADAPTER", "VK_DRIVER_FILES", "VK_ICD_FILENAMES").forEach { variable ->
+        inputs.property(variable, providers.environmentVariable(variable).orElse(""))
+    }
+    // Adapter/driver availability is external state, not a reproducible Gradle input.
+    // In particular, a warning-only run must not become cached GPU coverage.
+    outputs.upToDateWhen { false }
+    outputs.doNotCacheIf("GPU adapter availability must be checked at execution time") { true }
+}
+
+tasks.withType<KotlinNativeSimulatorTest>().configureEach {
+    // simctl only forwards explicitly prefixed variables to its child process.
+    listOf("WGPU_TEST_BACKEND", "WGPU_REQUIRE_ADAPTER").forEach { variable ->
+        providers.environmentVariable(variable).orNull?.let { value ->
+            environment("SIMCTL_CHILD_$variable", value)
+        }
     }
 }
