@@ -1,42 +1,34 @@
-.gradle
-**/build/
-!src/**/build/
+.gradle/
+build/
+.idea/
+*.iml
+out/
+local.properties
 .DS_Store
-
-# Ignore Gradle GUI config
-gradle-app.setting
-
-# Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
-!gradle-wrapper.jar
-
-# Avoid ignore Gradle wrappper properties
-!gradle-wrapper.properties
-
-# Cache of project
-.gradletasknamecache
-
-# Eclipse Gradle plugin generated files
-# Eclipse Core
-.project
-# JDT-specific (Eclipse Java Development Tools)
-.classpath
-/.idea/
-*.log
-
-# Ignore native libraries
-*.dll
-*.dylib
-*.so
-*.jar
-**/node_modules/
 /.kotlin/
-/local.properties
-/examples/iosApp/iOSApp.xcodeproj/xcuserdata/
-
-*.deb
-*.xcuserstate
-
-# Ignore e2e tests result directories
-/wgpu4k-e2e/jvm/
-/wgpu4k-e2e/js-chromium/
-/wgpu4k-e2e/wasm-chromium/
+.worktrees/
+_site/
+docs/docs/api/
+# wgpu prebuild scratch
+/.wgpu/
+# Extracted Android native libraries (produced from the verified wgpu archives)
+/wgpu4k-native/src/androidMain/jniLibs/
+# buildSrc sources live in package org/graphiks/wgpu/build/, which the `build/` rule would otherwise ignore
+!buildSrc/src/main/kotlin/org/graphiks/wgpu/build/
+!buildSrc/src/test/kotlin/org/graphiks/wgpu/build/
+# Planning artifacts (superpowers plans/specs, cadrage) stay out of the repository
+docs/superpowers/
+docs/planning/
+# Local qualification tools and agent working documents are not PR content.
+/.superpowers/
+/wgpu4k-demo/docker/
+/wgpu4k-demo/qualification/
+/wgpu4k-demo/scripts/
+/.openchamber/
+/wgpu4k-demo/iosApp/Wgpu4kDemo.xcodeproj/project.xcworkspace/xcuserdata/
+/wgpu4k-demo/iosApp/Wgpu4kDemo.xcodeproj/xcuserdata/
+# Generated demo JNI libraries, Python caches and local qualification runner.
+/wgpu4k-demo/src/androidMain/jniLibs/
+/wgpu4k-webgpu-toolkit/src/androidMain/jniLibs/
+__pycache__/
+/scripts/test-demo-mobile.py

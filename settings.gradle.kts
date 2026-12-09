@@ -1,55 +1,52 @@
-rootProject.name = "wgpu4k-root"
-enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
-
 pluginManagement {
-	includeBuild("generator")
-	repositories {
-		gradlePluginPortal()
-		google()
-		mavenCentral()
-		maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
-		maven("https://s01.oss.sonatype.org/content/repositories/snapshots")
-	}
-}
-
-plugins {
-	id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
 }
 
 dependencyResolutionManagement {
-	repositories {
-		mavenLocal()
-		maven("https://central.sonatype.com/repository/maven-snapshots/")
-		//wgpu4k snapshot repository
-		maven("https://gitlab.com/api/v4/projects/25805863/packages/maven")
-		google()
-		mavenCentral()
-
-	}
-
-    versionCatalogs {
-        create("kotlinWrappers") {
-            val wrappersVersion = "2025.9.8"
-            from("org.jetbrains.kotlin-wrappers:kotlin-wrappers-catalog:$wrappersVersion")
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google {
+            // Only Android artifacts live here. Without this filter Gradle also asks Google for
+            // every other group, and a DNS failure on dl.google.com disables the repository for
+            // all of them, including the Graphiks snapshots.
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        maven {
+            name = "GraphiksSnapshots"
+            url = uri("https://central.sonatype.com/repository/maven-snapshots/")
+            content {
+                includeModuleByRegex("org\\.graphiks\\.webgpu", ".*")
+            }
         }
     }
 }
 
-val hostOs = System.getProperty("os.name")
+rootProject.name = "wgpu4k"
+include(":wgpu4k-demo-androidApp")
+project(":wgpu4k-demo-androidApp").projectDir = file("wgpu4k-demo/androidApp")
+include(":wgpu4k")
+include(":wgpu4k-acid-tests")
+include(":wgpu4k-demo")
+include(":wgpu4k-native")
+include(":docs")
 
-include("wgpu4k")
-include("wgpu4k-toolkit")
-include("wgpu4k-scenes")
-include("wgpu4k-e2e")
-if (isInCI().not()) {
-	include("examples:glfw")
-	include("examples:web-js")
-	include("examples:glfw")
-	if (hostOs == "Mac OS X") include("examples:iOS")
-	include("examples:android")
-	// right now only running on OSX and may be linux x64
-	include("examples:native")
-}
+include(":wgpu4k-toolkit-examples")
+include(":wgpu4k-webgpu-toolkit")
 
-
-fun isInCI(): Boolean = System.getenv("CI") != null
+include(":wgpu4k-toolkit-examples-androidApp")
+project(":wgpu4k-toolkit-examples-androidApp").projectDir = file("wgpu4k-toolkit-examples/androidApp")
