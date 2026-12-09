@@ -74,7 +74,7 @@ class PublishedApiGpuTest {
 
     @Test
     fun nativeLossWhileIdleIsProgressedWithoutAnotherGpuOperation() = runBlocking {
-        if (!gpuTestEnvironment("PublishedApiGpuTest.nativeLossWhileIdleIsProgressedWithoutAnotherGpuOperation")) return@runTest
+        if (!gpuTestEnvironment("PublishedApiGpuTest.nativeLossWhileIdleIsProgressedWithoutAnotherGpuOperation")) return@runBlocking
         WgpuContext.create(gpuTestConfig()).useWithProgress { context ->
             context.requestAdapter().getOrThrow().use { adapter ->
                 (adapter.requestDevice().getOrThrow() as WgpuDevice).use { device ->
