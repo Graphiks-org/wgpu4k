@@ -73,7 +73,7 @@ class PublishedApiGpuTest {
     }
 
     @Test
-    fun nativeLossWhileIdleIsProgressedWithoutAnotherGpuOperation() = runTest {
+    fun nativeLossWhileIdleIsProgressedWithoutAnotherGpuOperation() = runBlocking {
         if (!gpuTestEnvironment("PublishedApiGpuTest.nativeLossWhileIdleIsProgressedWithoutAnotherGpuOperation")) return@runTest
         WgpuContext.create(gpuTestConfig()).useWithProgress { context ->
             context.requestAdapter().getOrThrow().use { adapter ->
@@ -84,15 +84,14 @@ class PublishedApiGpuTest {
                     // engine delivers NO destroy-loss for it (the wgpu-era
                     // expectation returns when the packer ships that fix).
                     wgpuDeviceDestroy(device.session.handle)
-                    // Real time: the pump delivers from background threads, so a
-                    // virtual-time window races ahead of the real deliveries on
-                    // loaded runners (the established pattern in this file).
-                    withContext(Dispatchers.Default) {
-                        withTimeout(2.seconds) {
-                            repeat(50) {
-                                context.processEvents()
-                                yield()
-                            }
+                    // Real time on the test thread: runBlocking has no virtual
+                    // clock, so the 5-second window cannot race ahead of the
+                    // real deliveries, and the pump stays single-threaded
+                    // (cooperative with the background progression loop).
+                    withTimeout(5.seconds) {
+                        repeat(50) {
+                            context.processEvents()
+                            withContext(Dispatchers.Default) { yield() }
                         }
                     }
                     assertTrue(
