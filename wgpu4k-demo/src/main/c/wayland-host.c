@@ -17,12 +17,12 @@
 #define EVENT_CAPACITY 256
 struct output {
     struct output *next;
-    struct dawn_wl_host *host;
+    struct wgpu4k_wl_host *host;
     struct wl_output *proxy;
     uint32_t name;
     int scale, entered;
 };
-struct dawn_wl_host {
+struct wgpu4k_wl_host {
     struct wl_display *display;
     struct wl_event_queue *queue;
     struct wl_registry *registry;
@@ -38,27 +38,27 @@ struct dawn_wl_host {
     struct xkb_state *key_state;
     struct output *outputs;
     uint32_t compositor_name, wm_name, seat_name;
-    dawn_wl_state state;
+    wgpu4k_wl_state state;
     int pending_width, pending_height, focused, configured, registry_done;
     int wake_fd, failed;
-    dawn_wl_event events[EVENT_CAPACITY];
+    wgpu4k_wl_event events[EVENT_CAPACITY];
     unsigned head, count;
 };
 
-static void fail(dawn_wl_host *h, int code) { if (!h->failed) h->failed = code ? code : EIO; }
-static void enqueue(dawn_wl_host *h, dawn_wl_event event) {
+static void fail(wgpu4k_wl_host *h, int code) { if (!h->failed) h->failed = code ? code : EIO; }
+static void enqueue(wgpu4k_wl_host *h, wgpu4k_wl_event event) {
     if (h->count == EVENT_CAPACITY) { fail(h, ENOBUFS); return; }
     h->events[(h->head + h->count++) % EVENT_CAPACITY] = event;
 }
-static void publish_size(dawn_wl_host *h, uint32_t serial) {
-    enqueue(h, (dawn_wl_event){DAWN_WL_CONFIGURE, h->state.width, h->state.height, h->state.scale, serial, 0});
+static void publish_size(wgpu4k_wl_host *h, uint32_t serial) {
+    enqueue(h, (wgpu4k_wl_event){WGPU4K_WL_CONFIGURE, h->state.width, h->state.height, h->state.scale, serial, 0});
 }
-static void update_scale(dawn_wl_host *h) {
+static void update_scale(wgpu4k_wl_host *h) {
     int scale = 1;
     for (struct output *o = h->outputs; o; o = o->next)
         if (o->entered && o->scale > scale) scale = o->scale;
     if (scale == h->state.scale) return;
-    if (dawn_wl_apply_configure(&h->state, 0, 0, scale) < 0) { fail(h, EOVERFLOW); return; }
+    if (wgpu4k_wl_apply_configure(&h->state, 0, 0, scale) < 0) { fail(h, EOVERFLOW); return; }
     if (h->configured) publish_size(h, 0);
 }
 
@@ -83,12 +83,12 @@ static const struct wl_output_listener output_listener = {
     .geometry=output_geometry, .mode=output_mode, .done=output_done, .scale=output_scale
 };
 static void surface_enter(void *data, struct wl_surface *surface, struct wl_output *output) {
-    (void)surface; dawn_wl_host *h = data;
+    (void)surface; wgpu4k_wl_host *h = data;
     for (struct output *o = h->outputs; o; o = o->next) if (o->proxy == output) o->entered = 1;
     update_scale(h);
 }
 static void surface_leave(void *data, struct wl_surface *surface, struct wl_output *output) {
-    (void)surface; dawn_wl_host *h = data;
+    (void)surface; wgpu4k_wl_host *h = data;
     for (struct output *o = h->outputs; o; o = o->next) if (o->proxy == output) o->entered = 0;
     update_scale(h);
 }
@@ -99,19 +99,19 @@ static void wm_ping(void *data, struct xdg_wm_base *wm, uint32_t serial) {
 static const struct xdg_wm_base_listener wm_listener = {.ping=wm_ping};
 static void toplevel_configure(void *data, struct xdg_toplevel *top, int32_t width,
     int32_t height, struct wl_array *states) {
-    (void)top; (void)states; dawn_wl_host *h = data;
+    (void)top; (void)states; wgpu4k_wl_host *h = data;
     h->pending_width = width; h->pending_height = height;
 }
 static void toplevel_close(void *data, struct xdg_toplevel *top) {
-    (void)top; enqueue(data, (dawn_wl_event){.type=DAWN_WL_CLOSE});
+    (void)top; enqueue(data, (wgpu4k_wl_event){.type=WGPU4K_WL_CLOSE});
 }
 static const struct xdg_toplevel_listener toplevel_listener = {
     .configure=toplevel_configure, .close=toplevel_close
 };
 static void surface_configure(void *data, struct xdg_surface *surface, uint32_t serial) {
-    dawn_wl_host *h = data;
+    wgpu4k_wl_host *h = data;
     xdg_surface_ack_configure(surface, serial);
-    if (dawn_wl_apply_configure(&h->state, h->pending_width, h->pending_height, h->state.scale) < 0) {
+    if (wgpu4k_wl_apply_configure(&h->state, h->pending_width, h->pending_height, h->state.scale) < 0) {
         fail(h, EINVAL); return;
     }
     h->configured = 1;
@@ -119,14 +119,14 @@ static void surface_configure(void *data, struct xdg_surface *surface, uint32_t 
 }
 static const struct xdg_surface_listener xdg_listener = {.configure=surface_configure};
 
-static void clear_keymap(dawn_wl_host *h) {
+static void clear_keymap(wgpu4k_wl_host *h) {
     if (h->key_state) xkb_state_unref(h->key_state);
     if (h->keymap) xkb_keymap_unref(h->keymap);
     h->key_state = NULL; h->keymap = NULL;
 }
 static void keyboard_keymap(void *data, struct wl_keyboard *keyboard, uint32_t format,
     int32_t fd, uint32_t size) {
-    (void)keyboard; dawn_wl_host *h = data;
+    (void)keyboard; wgpu4k_wl_host *h = data;
     clear_keymap(h);
     if (format != WL_KEYBOARD_KEYMAP_FORMAT_XKB_V1 || !size) { close(fd); return; }
     char *map = mmap(NULL, size, PROT_READ, MAP_PRIVATE, fd, 0);
@@ -141,22 +141,22 @@ static void keyboard_keymap(void *data, struct wl_keyboard *keyboard, uint32_t f
 }
 static void keyboard_enter(void *data, struct wl_keyboard *keyboard, uint32_t serial,
     struct wl_surface *surface, struct wl_array *keys) {
-    (void)keyboard; (void)serial; (void)keys; dawn_wl_host *h = data;
+    (void)keyboard; (void)serial; (void)keys; wgpu4k_wl_host *h = data;
     h->focused = surface == h->surface;
 }
 static void keyboard_leave(void *data, struct wl_keyboard *keyboard, uint32_t serial, struct wl_surface *surface) {
-    (void)keyboard; (void)serial; (void)surface; dawn_wl_host *h = data; h->focused = 0;
+    (void)keyboard; (void)serial; (void)surface; wgpu4k_wl_host *h = data; h->focused = 0;
 }
 static void keyboard_key(void *data, struct wl_keyboard *keyboard, uint32_t serial,
     uint32_t time, uint32_t key, uint32_t state) {
-    (void)keyboard; (void)serial; (void)time; dawn_wl_host *h = data;
+    (void)keyboard; (void)serial; (void)time; wgpu4k_wl_host *h = data;
     if (state != WL_KEYBOARD_KEY_STATE_PRESSED || !h->key_state || key > UINT32_MAX-8) return;
-    int action = dawn_wl_key_action(h->focused, xkb_state_key_get_one_sym(h->key_state, key+8));
-    if (action) enqueue(h, (dawn_wl_event){.type=action});
+    int action = wgpu4k_wl_key_action(h->focused, xkb_state_key_get_one_sym(h->key_state, key+8));
+    if (action) enqueue(h, (wgpu4k_wl_event){.type=action});
 }
 static void keyboard_modifiers(void *data, struct wl_keyboard *keyboard, uint32_t serial,
     uint32_t depressed, uint32_t latched, uint32_t locked, uint32_t group) {
-    (void)keyboard; (void)serial; dawn_wl_host *h = data;
+    (void)keyboard; (void)serial; wgpu4k_wl_host *h = data;
     if (h->key_state) xkb_state_update_mask(h->key_state, depressed, latched, locked, 0, 0, group);
 }
 static void keyboard_repeat(void *data, struct wl_keyboard *keyboard, int32_t rate, int32_t delay) {
@@ -166,13 +166,13 @@ static const struct wl_keyboard_listener keyboard_listener = {
     .keymap=keyboard_keymap, .enter=keyboard_enter, .leave=keyboard_leave,
     .key=keyboard_key, .modifiers=keyboard_modifiers, .repeat_info=keyboard_repeat
 };
-static void remove_keyboard(dawn_wl_host *h) {
+static void remove_keyboard(wgpu4k_wl_host *h) {
     h->focused = 0;
     if (h->keyboard) wl_keyboard_release(h->keyboard);
     h->keyboard = NULL; clear_keymap(h);
 }
 static void seat_capabilities(void *data, struct wl_seat *seat, uint32_t capabilities) {
-    dawn_wl_host *h = data;
+    wgpu4k_wl_host *h = data;
     if ((capabilities & WL_SEAT_CAPABILITY_KEYBOARD) && !h->keyboard) {
         h->keyboard = wl_seat_get_keyboard(seat);
         if (!h->keyboard) { fail(h, ENOMEM); return; }
@@ -186,7 +186,7 @@ static void seat_name(void *data, struct wl_seat *seat, const char *name) {
 static const struct wl_seat_listener seat_listener = {.capabilities=seat_capabilities, .name=seat_name};
 static void registry_global(void *data, struct wl_registry *registry, uint32_t name,
     const char *interface, uint32_t version) {
-    dawn_wl_host *h = data;
+    wgpu4k_wl_host *h = data;
     if (!strcmp(interface, wl_compositor_interface.name) && !h->compositor) {
         if (version < 3) { fail(h, ENOTSUP); return; }
         h->compositor = wl_registry_bind(registry, name, &wl_compositor_interface, version < 4 ? version : 4);
@@ -213,7 +213,7 @@ static void registry_global(void *data, struct wl_registry *registry, uint32_t n
     }
 }
 static void registry_remove(void *data, struct wl_registry *registry, uint32_t name) {
-    (void)registry; dawn_wl_host *h = data;
+    (void)registry; wgpu4k_wl_host *h = data;
     if (name == h->compositor_name || name == h->wm_name) fail(h, ENODEV);
     if (name == h->seat_name) {
         remove_keyboard(h);
@@ -229,7 +229,7 @@ static void registry_remove(void *data, struct wl_registry *registry, uint32_t n
 }
 static const struct wl_registry_listener registry_listener = {.global=registry_global, .global_remove=registry_remove};
 static void sync_done(void *data, struct wl_callback *callback, uint32_t serial) {
-    (void)serial; dawn_wl_host *h = data; h->registry_done = 1; wl_callback_destroy(callback);
+    (void)serial; wgpu4k_wl_host *h = data; h->registry_done = 1; wl_callback_destroy(callback);
 }
 static const struct wl_callback_listener sync_listener = {.done=sync_done};
 static int64_t now_ms(void) {
@@ -237,8 +237,8 @@ static int64_t now_ms(void) {
     return (int64_t)t.tv_sec*1000 + t.tv_nsec/1000000;
 }
 
-/* Only dispatch the host's queue; Dawn/Vulkan WSI retains its own event queues. */
-static int pump(dawn_wl_host *h, int timeout) {
+/* Only dispatch the host's queue; wgpu4k/Vulkan WSI retains its own event queues. */
+static int pump(wgpu4k_wl_host *h, int timeout) {
     int64_t deadline = now_ms() + timeout;
     while (wl_display_prepare_read_queue(h->display, h->queue) != 0) {
         if (wl_display_dispatch_queue_pending(h->display, h->queue) < 0) { fail(h, errno); return -1; }
@@ -275,11 +275,11 @@ static int pump(dawn_wl_host *h, int timeout) {
     return h->failed ? -1 : 0;
 }
 
-dawn_wl_host *dawn_wl_open(const char *title, int32_t width, int32_t height, char *error, uint32_t capacity) {
-    dawn_wl_host *h = calloc(1, sizeof(*h));
+wgpu4k_wl_host *wgpu4k_wl_open(const char *title, int32_t width, int32_t height, char *error, uint32_t capacity) {
+    wgpu4k_wl_host *h = calloc(1, sizeof(*h));
     if (!h) { if (error && capacity) snprintf(error, capacity, "Wayland allocation failed"); return NULL; }
-    h->wake_fd = -1; h->state = (dawn_wl_state){width, height, 1};
-    if (!title || dawn_wl_apply_configure(&h->state, width, height, 1) < 0) { fail(h, EINVAL); goto failed; }
+    h->wake_fd = -1; h->state = (wgpu4k_wl_state){width, height, 1};
+    if (!title || wgpu4k_wl_apply_configure(&h->state, width, height, 1) < 0) { fail(h, EINVAL); goto failed; }
     h->display = wl_display_connect(NULL);
     if (!h->display) { fail(h, errno); goto failed; }
     h->queue = wl_display_create_queue(h->display);
@@ -312,38 +312,38 @@ dawn_wl_host *dawn_wl_open(const char *title, int32_t width, int32_t height, cha
     h->toplevel = xdg_surface_get_toplevel(h->xdg_surface);
     if (!h->toplevel) { fail(h, ENOMEM); goto failed; }
     xdg_toplevel_add_listener(h->toplevel, &toplevel_listener, h);
-    xdg_toplevel_set_app_id(h->toplevel, "org.graphiks.dawn4k.demo");
+    xdg_toplevel_set_app_id(h->toplevel, "org.graphiks.wgpu4k.demo");
     xdg_toplevel_set_title(h->toplevel, title);
     wl_surface_commit(h->surface);
     if (wl_display_flush(h->display) < 0 && errno != EAGAIN) { fail(h, errno); goto failed; }
     return h;
 failed:
     if (error && capacity) snprintf(error, capacity, "Wayland connection/setup failed: %s (code=%d)", strerror(h->failed), h->failed);
-    dawn_wl_close(h);
+    wgpu4k_wl_close(h);
     return NULL;
 }
-void *dawn_wl_display(dawn_wl_host *h) { return h ? h->display : NULL; }
-void *dawn_wl_surface(dawn_wl_host *h) { return h ? h->surface : NULL; }
-int32_t dawn_wl_next_event(dawn_wl_host *h, dawn_wl_event *event, int32_t timeout) {
+void *wgpu4k_wl_display(wgpu4k_wl_host *h) { return h ? h->display : NULL; }
+void *wgpu4k_wl_surface(wgpu4k_wl_host *h) { return h ? h->surface : NULL; }
+int32_t wgpu4k_wl_next_event(wgpu4k_wl_host *h, wgpu4k_wl_event *event, int32_t timeout) {
     if (!h || !event || timeout < 0) return -1;
     if (!h->failed && !h->count) pump(h, timeout);
-    if (h->failed) { *event = (dawn_wl_event){.type=DAWN_WL_ERROR, .code=h->failed}; return -1; }
+    if (h->failed) { *event = (wgpu4k_wl_event){.type=WGPU4K_WL_ERROR, .code=h->failed}; return -1; }
     if (!h->count) return 0;
     *event = h->events[h->head]; h->head = (h->head+1) % EVENT_CAPACITY; --h->count;
     return 1;
 }
-int32_t dawn_wl_set_scale(dawn_wl_host *h, int32_t scale) {
+int32_t wgpu4k_wl_set_scale(wgpu4k_wl_host *h, int32_t scale) {
     if (!h || h->failed || scale <= 0) return -1;
     wl_surface_set_buffer_scale(h->surface, scale); return 0;
 }
-int32_t dawn_wl_set_title(dawn_wl_host *h, const char *title) {
+int32_t wgpu4k_wl_set_title(wgpu4k_wl_host *h, const char *title) {
     if (!h || h->failed || !title) return -1;
     xdg_toplevel_set_title(h->toplevel, title); return 0;
 }
-void dawn_wl_wake(dawn_wl_host *h) {
+void wgpu4k_wl_wake(wgpu4k_wl_host *h) {
     if (h && h->wake_fd >= 0) { uint64_t value = 1; (void)write(h->wake_fd, &value, sizeof(value)); }
 }
-void dawn_wl_close(dawn_wl_host *h) {
+void wgpu4k_wl_close(wgpu4k_wl_host *h) {
     if (!h) return;
     remove_keyboard(h);
     if (h->seat) wl_seat_release(h->seat);

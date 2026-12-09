@@ -7,8 +7,8 @@
 #endif
 #include <GLFW/glfw3native.h>
 
-int dawn_glfw_platform(void) { return glfwGetPlatform(); }
-void* dawn_glfw_cocoa_window(GLFWwindow* window) {
+int wgpu4k_glfw_platform(void) { return glfwGetPlatform(); }
+void* wgpu4k_glfw_cocoa_window(GLFWwindow* window) {
 #if defined(__APPLE__)
     if (glfwGetPlatform() == GLFW_PLATFORM_COCOA) return (void*)glfwGetCocoaWindow(window);
 #else
@@ -16,13 +16,13 @@ void* dawn_glfw_cocoa_window(GLFWwindow* window) {
 #endif
     return 0;
 }
-void* dawn_glfw_x11_display(void) {
+void* wgpu4k_glfw_x11_display(void) {
 #if defined(__linux__)
     if (glfwGetPlatform() == GLFW_PLATFORM_X11) return glfwGetX11Display();
 #endif
     return 0;
 }
-uint64_t dawn_glfw_x11_window(GLFWwindow* window) {
+uint64_t wgpu4k_glfw_x11_window(GLFWwindow* window) {
 #if defined(__linux__)
     if (glfwGetPlatform() == GLFW_PLATFORM_X11) return (uint64_t)glfwGetX11Window(window);
 #else
@@ -30,13 +30,13 @@ uint64_t dawn_glfw_x11_window(GLFWwindow* window) {
 #endif
     return 0;
 }
-void* dawn_glfw_wayland_display(void) {
+void* wgpu4k_glfw_wayland_display(void) {
 #if defined(__linux__)
     if (glfwGetPlatform() == GLFW_PLATFORM_WAYLAND) return glfwGetWaylandDisplay();
 #endif
     return 0;
 }
-void* dawn_glfw_wayland_window(GLFWwindow* window) {
+void* wgpu4k_glfw_wayland_window(GLFWwindow* window) {
 #if defined(__linux__)
     if (glfwGetPlatform() == GLFW_PLATFORM_WAYLAND) return glfwGetWaylandWindow(window);
 #else

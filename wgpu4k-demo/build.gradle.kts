@@ -187,7 +187,7 @@ fun registerWaylandBuild(name: String, target: String, cross: Boolean, test: Boo
         if (cross && sysroot != null) inputs.dir(sysroot)
     }
     val output = layout.buildDirectory.dir("wayland/$target")
-    outputs.file(output.map { it.file("libdawn4k_wayland.so") })
+    outputs.file(output.map { it.file("libwgpu4k_wayland.so") })
     outputs.dir(output.map { it.dir("generated") })
     if (test) outputs.upToDateWhen { false }
     doLast {
@@ -207,7 +207,7 @@ fun registerWaylandBuild(name: String, target: String, cross: Boolean, test: Boo
         val sources = listOf("-I$generated", "-Isrc/main/c", "src/main/c/wayland-host.c", generated.resolve("xdg-shell-protocol.c").path)
         waylandCommands.run(projectDir, environment, listOf(compiler) + common +
             listOf("-fPIC", "-shared", "-Wl,-z,defs") + sources + libraries +
-            listOf("-o", directory.resolve("libdawn4k_wayland.so").path))
+            listOf("-o", directory.resolve("libwgpu4k_wayland.so").path))
         if (test) {
             run("wayland-scanner", "server-header", protocol, generated.resolve("xdg-shell-server-protocol.h").path)
             waylandCommands.run(projectDir, environment, listOf(compiler) + common +
@@ -231,7 +231,7 @@ val stageWaylandResources = tasks.register<Sync>("stageWaylandResources") {
             "cross-compiling the ARM64 bridge from x64 requires an ARM64 build host"
         }
         dependsOn(if (target == waylandHostTarget) buildWaylandBridge else buildWaylandBridgeX64)
-        from(layout.buildDirectory.file("wayland/$target/libdawn4k_wayland.so")) {
+        from(layout.buildDirectory.file("wayland/$target/libwgpu4k_wayland.so")) {
             into(if (target == "linuxArm64") "linux-aarch64" else "linux-x86-64")
         }
     }

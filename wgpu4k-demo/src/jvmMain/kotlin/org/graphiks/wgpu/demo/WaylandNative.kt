@@ -35,14 +35,14 @@ internal object WaylandNative {
             IllegalStateException("missing Wayland bridge symbol $name in $libraryPath")
         }, descriptor)
     }
-    private val openCall = bind("dawn_wl_open", ADDRESS, ADDRESS, JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT)
-    private val displayCall = bind("dawn_wl_display", ADDRESS, ADDRESS)
-    private val surfaceCall = bind("dawn_wl_surface", ADDRESS, ADDRESS)
-    private val eventCall = bind("dawn_wl_next_event", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT)
-    private val scaleCall = bind("dawn_wl_set_scale", JAVA_INT, ADDRESS, JAVA_INT)
-    private val titleCall = bind("dawn_wl_set_title", JAVA_INT, ADDRESS, ADDRESS)
-    private val wakeCall = bind("dawn_wl_wake", null, ADDRESS)
-    private val closeCall = bind("dawn_wl_close", null, ADDRESS)
+    private val openCall = bind("wgpu4k_wl_open", ADDRESS, ADDRESS, JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT)
+    private val displayCall = bind("wgpu4k_wl_display", ADDRESS, ADDRESS)
+    private val surfaceCall = bind("wgpu4k_wl_surface", ADDRESS, ADDRESS)
+    private val eventCall = bind("wgpu4k_wl_next_event", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT)
+    private val scaleCall = bind("wgpu4k_wl_set_scale", JAVA_INT, ADDRESS, JAVA_INT)
+    private val titleCall = bind("wgpu4k_wl_set_title", JAVA_INT, ADDRESS, ADDRESS)
+    private val wakeCall = bind("wgpu4k_wl_wake", null, ADDRESS)
+    private val closeCall = bind("wgpu4k_wl_close", null, ADDRESS)
 
     private fun extractLibrary(): Path {
         check(System.getProperty("os.name").contains("Linux")) { "native Wayland requires Linux" }
@@ -51,14 +51,14 @@ internal object WaylandNative {
             "amd64", "x86_64" -> "linux-x86-64"
             else -> error("unsupported Wayland bridge architecture: ${System.getProperty("os.arch")}")
         }
-        val resource = "/$arch/libdawn4k_wayland.so"
+        val resource = "/$arch/libwgpu4k_wayland.so"
         val stream = WaylandNative::class.java.getResourceAsStream(resource)
             ?: error("missing packaged Wayland bridge $resource; build wgpu4k-demo on Linux for this architecture")
         return stream.use {
             val directory = Files.createTempDirectory("wgpu4k-wayland-", PosixFilePermissions.asFileAttribute(
                 PosixFilePermissions.fromString("rwx------")))
             directory.toFile().deleteOnExit()
-            val path = directory.resolve("libdawn4k_wayland.so")
+            val path = directory.resolve("libwgpu4k_wayland.so")
             Files.copy(it, path)
             path.toFile().deleteOnExit()
             path
