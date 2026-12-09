@@ -21,7 +21,7 @@ internal actual fun nativeSurfaceTarget(
     states: MutableStateFlow<WgpuTargetState>, retention: WgpuTargetRetention,
 ): WgpuSurfaceTarget {
     check(platform == GlfwPlatform.Cocoa) { "macOS requires the active GLFW Cocoa platform" }
-    val address = checkNotNull(dawn_glfw_cocoa_window(window)) { "GLFW Cocoa window is null" }
+    val address = checkNotNull(wgpu4k_glfw_cocoa_window(window)) { "GLFW Cocoa window is null" }
     val nativeWindow = interpretObjCPointer<NSWindow>(address.rawValue)
     val view = checkNotNull(nativeWindow.contentView)
     val layer = CAMetalLayer()

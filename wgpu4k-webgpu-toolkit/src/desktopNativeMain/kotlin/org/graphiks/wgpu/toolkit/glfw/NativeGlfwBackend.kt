@@ -32,7 +32,7 @@ internal class NativeGlfwBackend(private val main: WgpuMainThreadLoop) : GlfwBac
     }
     override fun requireInitialized() {
         requireGlfwMainThread()
-        check(dawn_glfw_platform() != 0) { "Borrowed requires an initialized caller-owned GLFW runtime: ${errorMessage()}" }
+        check(wgpu4k_glfw_platform() != 0) { "Borrowed requires an initialized caller-owned GLFW runtime: ${errorMessage()}" }
     }
     override fun terminate() { requireGlfwMainThread(); glfwTerminate() }
     override fun createWindow(options: WgpuWindowOptions): Long {
@@ -152,7 +152,7 @@ private class NativeGlfwTarget(
     main: WgpuMainThreadLoop,
     extent: PixelExtent,
 ) : GlfwWindowTarget(extent) {
-    val platform = glfwPlatform(dawn_glfw_platform())
+    val platform = glfwPlatform(wgpu4k_glfw_platform())
     val target: WgpuSurfaceTarget by lazy { nativeSurfaceTarget(window, platform, main, states, retention) }
 }
 

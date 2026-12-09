@@ -20,12 +20,12 @@ internal actual fun nativeSurfaceTarget(
     states: MutableStateFlow<WgpuTargetState>, retention: WgpuTargetRetention,
 ): WgpuSurfaceTarget = when (platform) {
     GlfwPlatform.Wayland -> WgpuSurfaceTargets.wayland(
-        checkNotNull(dawn_glfw_wayland_display()).rawValue.toLong(),
-        checkNotNull(dawn_glfw_wayland_window(window)).rawValue.toLong(), main.owner, states, retention,
+        checkNotNull(wgpu4k_glfw_wayland_display()).rawValue.toLong(),
+        checkNotNull(wgpu4k_glfw_wayland_window(window)).rawValue.toLong(), main.owner, states, retention,
     )
     GlfwPlatform.X11 -> WgpuSurfaceTargets.x11(
-        checkNotNull(dawn_glfw_x11_display()).rawValue.toLong(),
-        dawn_glfw_x11_window(window), main.owner, states, retention,
+        checkNotNull(wgpu4k_glfw_x11_display()).rawValue.toLong(),
+        wgpu4k_glfw_x11_window(window), main.owner, states, retention,
     )
     else -> throw UnsupportedOperationException("Linux requires an active GLFW X11 or Wayland platform")
 }

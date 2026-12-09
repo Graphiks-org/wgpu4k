@@ -128,7 +128,7 @@ static void bind_seat(struct wl_client *client, void *data, uint32_t version, ui
 }
 static void live_seat_removal_preserves_the_surface_and_closes_keyboard(void) {
     int before = fd_count();
-    char runtime[] = "/var/tmp/dawn4k-wayland-seat-XXXXXX";
+    char runtime[] = "/var/tmp/wgpu4k-wayland-seat-XXXXXX";
     assert(mkdtemp(runtime));
     setenv("XDG_RUNTIME_DIR", runtime, 1);
     struct fixture fixture = {.display=wl_display_create()};
@@ -138,20 +138,20 @@ static void live_seat_removal_preserves_the_surface_and_closes_keyboard(void) {
     setenv("WAYLAND_DISPLAY", wl_display_add_socket_auto(fixture.display), 1);
     pthread_t thread; assert(pthread_create(&thread, NULL, serve, &fixture) == 0);
     char error[256] = {0};
-    dawn_wl_host *host = dawn_wl_open("seat removal", 640, 480, error, sizeof(error));
+    wgpu4k_wl_host *host = wgpu4k_wl_open("seat removal", 640, 480, error, sizeof(error));
     assert(host);
-    dawn_wl_event event = {0};
-    for (int i = 0; i < 100 && event.type != DAWN_WL_CONFIGURE; ++i)
-        assert(dawn_wl_next_event(host, &event, 16) >= 0);
-    assert(event.type == DAWN_WL_CONFIGURE && event.width == 640 && event.height == 480);
+    wgpu4k_wl_event event = {0};
+    for (int i = 0; i < 100 && event.type != WGPU4K_WL_CONFIGURE; ++i)
+        assert(wgpu4k_wl_next_event(host, &event, 16) >= 0);
+    assert(event.type == WGPU4K_WL_CONFIGURE && event.width == 640 && event.height == 480);
     atomic_store(&fixture.remove_seat, 1);
-    for (int i = 0; i < 10; ++i) assert(dawn_wl_next_event(host, &event, 16) >= 0);
+    for (int i = 0; i < 10; ++i) assert(wgpu4k_wl_next_event(host, &event, 16) >= 0);
     interrupt_next_poll = 1;
-    assert(dawn_wl_next_event(host, &event, 1) >= 0);
+    assert(wgpu4k_wl_next_event(host, &event, 1) >= 0);
     assert(interrupt_next_poll == 0);
-    assert(dawn_wl_next_event(host, &event, 1) >= 0);
-    assert(dawn_wl_surface(host) != NULL);
-    dawn_wl_close(host);
+    assert(wgpu4k_wl_next_event(host, &event, 1) >= 0);
+    assert(wgpu4k_wl_surface(host) != NULL);
+    wgpu4k_wl_close(host);
     atomic_store(&fixture.stopping, 1);
     assert(pthread_join(thread, NULL) == 0);
     wl_display_destroy_clients(fixture.display);
@@ -161,7 +161,7 @@ static void live_seat_removal_preserves_the_surface_and_closes_keyboard(void) {
 }
 static void missing_xdg_shell_cleans_partially_created_objects(void) {
     int before = fd_count();
-    char runtime[] = "/var/tmp/dawn4k-wayland-test-XXXXXX";
+    char runtime[] = "/var/tmp/wgpu4k-wayland-test-XXXXXX";
     assert(mkdtemp(runtime));
     assert(chmod(runtime, 0700) == 0);
     setenv("XDG_RUNTIME_DIR", runtime, 1);
@@ -175,7 +175,7 @@ static void missing_xdg_shell_cleans_partially_created_objects(void) {
     assert(pthread_create(&thread, NULL, serve, &fixture) == 0);
     for (int i = 0; i < 10; ++i) {
         char error[256] = {0};
-        assert(dawn_wl_open("partial setup", 640, 480, error, sizeof(error)) == NULL);
+        assert(wgpu4k_wl_open("partial setup", 640, 480, error, sizeof(error)) == NULL);
         assert(strstr(error, "Wayland") != NULL);
     }
     atomic_store(&fixture.stopping, 1);
@@ -187,24 +187,24 @@ static void missing_xdg_shell_cleans_partially_created_objects(void) {
 }
 
 int main(void) {
-    dawn_wl_state state = {640, 480, 1};
-    assert(dawn_wl_apply_configure(&state, 0, 0, 2) == 0);
+    wgpu4k_wl_state state = {640, 480, 1};
+    assert(wgpu4k_wl_apply_configure(&state, 0, 0, 2) == 0);
     assert(state.width == 640 && state.height == 480 && state.scale == 2);
-    assert(dawn_wl_apply_configure(&state, 900, 600, 1) == 0);
+    assert(wgpu4k_wl_apply_configure(&state, 900, 600, 1) == 0);
     assert(state.width == 900 && state.height == 600 && state.scale == 1);
-    assert(dawn_wl_apply_configure(&state, -1, 600, 1) == -1);
-    assert(dawn_wl_apply_configure(&state, 900, 600, 0) == -1);
-    assert(dawn_wl_apply_configure(&state, INT_MAX, 600, 2) == -1);
+    assert(wgpu4k_wl_apply_configure(&state, -1, 600, 1) == -1);
+    assert(wgpu4k_wl_apply_configure(&state, 900, 600, 0) == -1);
+    assert(wgpu4k_wl_apply_configure(&state, INT_MAX, 600, 2) == -1);
     assert(state.width == 900 && state.height == 600 && state.scale == 1);
-    assert(dawn_wl_key_action(0, XKB_KEY_space) == 0);
-    assert(dawn_wl_key_action(1, XKB_KEY_space) == DAWN_WL_PAUSE);
-    assert(dawn_wl_key_action(1, XKB_KEY_r) == DAWN_WL_RESET);
-    assert(dawn_wl_key_action(1, XKB_KEY_R) == DAWN_WL_RESET);
-    assert(dawn_wl_key_action(1, XKB_KEY_plus) == DAWN_WL_COUNT_UP);
-    assert(dawn_wl_key_action(1, XKB_KEY_KP_Add) == DAWN_WL_COUNT_UP);
-    assert(dawn_wl_key_action(1, XKB_KEY_minus) == DAWN_WL_COUNT_DOWN);
-    assert(dawn_wl_key_action(1, XKB_KEY_Escape) == DAWN_WL_CLOSE);
-    assert(dawn_wl_key_action(1, XKB_KEY_a) == 0);
+    assert(wgpu4k_wl_key_action(0, XKB_KEY_space) == 0);
+    assert(wgpu4k_wl_key_action(1, XKB_KEY_space) == WGPU4K_WL_PAUSE);
+    assert(wgpu4k_wl_key_action(1, XKB_KEY_r) == WGPU4K_WL_RESET);
+    assert(wgpu4k_wl_key_action(1, XKB_KEY_R) == WGPU4K_WL_RESET);
+    assert(wgpu4k_wl_key_action(1, XKB_KEY_plus) == WGPU4K_WL_COUNT_UP);
+    assert(wgpu4k_wl_key_action(1, XKB_KEY_KP_Add) == WGPU4K_WL_COUNT_UP);
+    assert(wgpu4k_wl_key_action(1, XKB_KEY_minus) == WGPU4K_WL_COUNT_DOWN);
+    assert(wgpu4k_wl_key_action(1, XKB_KEY_Escape) == WGPU4K_WL_CLOSE);
+    assert(wgpu4k_wl_key_action(1, XKB_KEY_a) == 0);
     struct xkb_context *context = xkb_context_new(XKB_CONTEXT_NO_FLAGS);
     assert(context);
     struct xkb_rule_names names = {.layout="us"};
@@ -213,24 +213,24 @@ int main(void) {
     struct xkb_state *keys = xkb_state_new(keymap);
     assert(keys);
     xkb_state_update_mask(keys, 1u << xkb_keymap_mod_get_index(keymap, XKB_MOD_NAME_SHIFT), 0, 0, 0, 0, 0);
-    assert(dawn_wl_key_action(1, xkb_state_key_get_one_sym(keys, xkb_keymap_key_by_name(keymap, "AE12"))) == DAWN_WL_COUNT_UP);
+    assert(wgpu4k_wl_key_action(1, xkb_state_key_get_one_sym(keys, xkb_keymap_key_by_name(keymap, "AE12"))) == WGPU4K_WL_COUNT_UP);
     xkb_state_unref(keys); xkb_keymap_unref(keymap);
     names.layout = "fr";
     keymap = xkb_keymap_new_from_names(context, &names, XKB_KEYMAP_COMPILE_NO_FLAGS);
     assert(keymap);
     keys = xkb_state_new(keymap);
     assert(keys);
-    assert(dawn_wl_key_action(1, xkb_state_key_get_one_sym(keys, xkb_keymap_key_by_name(keymap, "AE06"))) == DAWN_WL_COUNT_DOWN);
+    assert(wgpu4k_wl_key_action(1, xkb_state_key_get_one_sym(keys, xkb_keymap_key_by_name(keymap, "AE06"))) == WGPU4K_WL_COUNT_DOWN);
     xkb_state_unref(keys); xkb_keymap_unref(keymap); xkb_context_unref(context);
 
     unsetenv("WAYLAND_SOCKET");
-    setenv("WAYLAND_DISPLAY", "/nonexistent/dawn4k-test-wayland", 1);
+    setenv("WAYLAND_DISPLAY", "/nonexistent/wgpu4k-test-wayland", 1);
     int before = fd_count();
     for (int i = 0; i < 100; ++i) {
         char error[256] = {0};
-        assert(dawn_wl_open("test", 640, 480, error, sizeof(error)) == NULL);
+        assert(wgpu4k_wl_open("test", 640, 480, error, sizeof(error)) == NULL);
         assert(strstr(error, "Wayland") != NULL);
-        dawn_wl_close(NULL);
+        wgpu4k_wl_close(NULL);
     }
     assert(fd_count() == before);
     missing_xdg_shell_cleans_partially_created_objects();

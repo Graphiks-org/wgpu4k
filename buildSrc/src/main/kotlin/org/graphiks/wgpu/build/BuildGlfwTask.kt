@@ -47,7 +47,7 @@ abstract class BuildGlfwTask @Inject constructor(private val exec: ExecOperation
         fun path(file: File) = file.absolutePath.replace("\\", "/").replace("\"", "\\\"")
         projectDir.resolve("CMakeLists.txt").writeText("""
             cmake_minimum_required(VERSION 3.20)
-            project(dawn4k_glfw LANGUAGES C)
+            project(wgpu4k_glfw LANGUAGES C)
             set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
             set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
             set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
@@ -58,9 +58,9 @@ abstract class BuildGlfwTask @Inject constructor(private val exec: ExecOperation
             # Keep the archive linkable with Kotlin/Native's older glibc sysroot.
             set(HAVE_MEMFD_CREATE OFF CACHE BOOL "Use GLFW's portable SHM fallback" FORCE)
             add_subdirectory("${path(sourceRoot)}" glfw)
-            add_library(dawn_glfw_handles STATIC "${path(bridgeDirectory.get().asFile.resolve("glfw_native_handles.c"))}")
-            target_include_directories(dawn_glfw_handles PRIVATE "${path(sourceRoot.resolve("include"))}" "${path(bridgeDirectory.get().asFile)}")
-            set_target_properties(glfw dawn_glfw_handles PROPERTIES ARCHIVE_OUTPUT_DIRECTORY "${path(output)}")
+            add_library(wgpu4k_glfw_handles STATIC "${path(bridgeDirectory.get().asFile.resolve("glfw_native_handles.c"))}")
+            target_include_directories(wgpu4k_glfw_handles PRIVATE "${path(sourceRoot.resolve("include"))}" "${path(bridgeDirectory.get().asFile)}")
+            set_target_properties(glfw wgpu4k_glfw_handles PROPERTIES ARCHIVE_OUTPUT_DIRECTORY "${path(output)}")
         """.trimIndent())
         val configure = mutableListOf("cmake", "-S", projectDir.absolutePath, "-B", cmakeBuild.absolutePath,
             "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_POSITION_INDEPENDENT_CODE=ON")
@@ -75,7 +75,7 @@ abstract class BuildGlfwTask @Inject constructor(private val exec: ExecOperation
     }
 }
 
-internal val glfwLibraries = listOf("libglfw3.a", "libdawn_glfw_handles.a")
+internal val glfwLibraries = listOf("libglfw3.a", "libwgpu4k_glfw_handles.a")
 internal fun glfwSha256(file: File): String = MessageDigest.getInstance("SHA-256").digest(file.readBytes())
     .joinToString("") { "%02x".format(it.toInt() and 255) }
 internal fun verifyGlfwBundle(bundle: File, target: String, sourceChecksum: String) {
