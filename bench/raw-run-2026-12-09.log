@@ -1,0 +1,158 @@
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :buildSrc:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :buildSrc:compilePluginsBlocks UP-TO-DATE
+> Task :buildSrc:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :buildSrc:generateScriptPluginAdapters UP-TO-DATE
+> Task :buildSrc:compileKotlin UP-TO-DATE
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources UP-TO-DATE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :wgpu4k-webgpu-toolkit
+w: ⚠️ Invalid Dependency on Default Compilation Source Set
+Kotlin Source Set 'jvmRealWindowTest' can't depend on 'jvmTest' which is a default source set for compilation.
+None of source sets can depend on the compilation default source sets.
+Solution: Please remove this dependency edge.
+
+
+> Task :bench:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :wgpu4k:kmpPartiallyResolvedDependenciesChecker
+> Task :wgpu4k:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :wgpu4k-native:kmpPartiallyResolvedDependenciesChecker
+> Task :wgpu4k-native:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :wgpu4k-native:compileKotlinJvm UP-TO-DATE
+> Task :wgpu4k-native:compileJvmMainJava NO-SOURCE
+> Task :wgpu4k-native:prepareWgpu UP-TO-DATE
+> Task :wgpu4k-native:stageJvmNativeResources UP-TO-DATE
+> Task :wgpu4k-native:jvmProcessResources UP-TO-DATE
+> Task :wgpu4k-native:processJvmMainResources SKIPPED
+> Task :wgpu4k-native:jvmMainClasses UP-TO-DATE
+> Task :wgpu4k-native:jvmJar UP-TO-DATE
+> Task :wgpu4k:compileKotlinJvm UP-TO-DATE
+> Task :wgpu4k:compileJvmMainJava NO-SOURCE
+> Task :wgpu4k:jvmProcessResources NO-SOURCE
+> Task :wgpu4k:processJvmMainResources SKIPPED
+> Task :wgpu4k:jvmMainClasses UP-TO-DATE
+> Task :wgpu4k:jvmJar UP-TO-DATE
+> Task :bench:processResources NO-SOURCE
+> Task :bench:compileKotlin
+> Task :bench:compileJava NO-SOURCE
+> Task :bench:classes UP-TO-DATE
+
+> Task :bench:run
+# perf-layers bench
+# scene: 400 instanced textured quads, 800x600 RGBA8Unorm, animated (time uniform), alpha-blended
+# protocol: warmup=60 measured=300 repeats=3 (pooled 900 samples), N=[2, 4, 8]
+# backend: Metal
+# adapter: vendor= device=Apple M2 Max architecture= fallback=false
+# A layers N=2
+  sync   r0  median 0.701 ms  p95 1.289 ms
+  sync   r1  median 0.611 ms  p95 0.937 ms
+  sync   r2  median 0.594 ms  p95 1.009 ms
+  pipe   r0  median 0.067 ms  p95 0.192 ms
+  pipe   r1  median 0.068 ms  p95 0.094 ms
+  pipe   r2  median 0.070 ms  p95 0.106 ms
+# A layers N=4
+  sync   r0  median 0.755 ms  p95 1.019 ms
+  sync   r1  median 0.741 ms  p95 1.658 ms
+  sync   r2  median 0.713 ms  p95 0.924 ms
+  pipe   r0  median 0.095 ms  p95 0.245 ms
+  pipe   r1  median 0.091 ms  p95 0.140 ms
+  pipe   r2  median 0.089 ms  p95 0.130 ms
+# A layers N=8
+  sync   r0  median 0.900 ms  p95 1.745 ms
+  sync   r1  median 0.898 ms  p95 1.256 ms
+  sync   r2  median 0.899 ms  p95 1.169 ms
+  pipe   r0  median 0.154 ms  p95 0.311 ms
+  pipe   r1  median 0.151 ms  p95 0.212 ms
+  pipe   r2  median 0.148 ms  p95 0.194 ms
+# B1 shared+compose N=2
+  sync   r0  median 0.494 ms  p95 0.669 ms
+  sync   r1  median 0.492 ms  p95 0.580 ms
+  sync   r2  median 0.492 ms  p95 0.596 ms
+  pipe   r0  median 0.069 ms  p95 0.103 ms
+  pipe   r1  median 0.070 ms  p95 0.104 ms
+  pipe   r2  median 0.064 ms  p95 0.103 ms
+# B1 shared+compose N=4
+  sync   r0  median 0.591 ms  p95 0.682 ms
+  sync   r1  median 0.593 ms  p95 0.904 ms
+  sync   r2  median 0.592 ms  p95 0.752 ms
+  pipe   r0  median 0.096 ms  p95 0.141 ms
+  pipe   r1  median 0.100 ms  p95 0.145 ms
+  pipe   r2  median 0.097 ms  p95 0.135 ms
+# B1 shared+compose N=8
+  sync   r0  median 0.819 ms  p95 1.053 ms
+  sync   r1  median 0.816 ms  p95 0.904 ms
+  sync   r2  median 0.819 ms  p95 1.025 ms
+  pipe   r0  median 0.156 ms  p95 0.256 ms
+  pipe   r1  median 0.156 ms  p95 0.212 ms
+  pipe   r2  median 0.157 ms  p95 0.214 ms
+# B2 shared+copy N=2
+  sync   r0  median 0.410 ms  p95 0.657 ms
+  sync   r1  median 0.410 ms  p95 0.564 ms
+  sync   r2  median 0.408 ms  p95 0.569 ms
+  pipe   r0  median 0.053 ms  p95 0.085 ms
+  pipe   r1  median 0.052 ms  p95 0.084 ms
+  pipe   r2  median 0.051 ms  p95 0.075 ms
+# B2 shared+copy N=4
+  sync   r0  median 0.408 ms  p95 0.809 ms
+  sync   r1  median 0.409 ms  p95 0.564 ms
+  sync   r2  median 0.408 ms  p95 0.558 ms
+  pipe   r0  median 0.054 ms  p95 0.079 ms
+  pipe   r1  median 0.053 ms  p95 0.081 ms
+  pipe   r2  median 0.055 ms  p95 0.080 ms
+# B2 shared+copy N=8
+  sync   r0  median 0.407 ms  p95 0.572 ms
+  sync   r1  median 0.407 ms  p95 0.831 ms
+  sync   r2  median 0.407 ms  p95 0.575 ms
+  pipe   r0  median 0.065 ms  p95 0.090 ms
+  pipe   r1  median 0.062 ms  p95 0.090 ms
+  pipe   r2  median 0.066 ms  p95 0.096 ms
+# gpu timestamps: 60 frames per config, ns resolved once at the end
+  gpu    N=2  scenePass 43.299 us x2 = 76.619 us/frame
+  gpu    N=4  scenePass 27.751 us x4 = 101.599 us/frame
+  gpu    N=8  scenePass 20.419 us x8 = 192.352 us/frame
+  gpu    N=2  scene 37.604 us + compose x2 59.372 us = 96.976 us/frame
+  gpu    N=4  scene 30.481 us + compose x4 108.590 us = 139.071 us/frame
+  gpu    N=8  scene 35.183 us + compose x8 211.963 us = 247.146 us/frame
+  gpu    N=2  scene 27.374 us (+ copies carry no timestamps; see sync rows)
+  gpu    N=4  scene 26.235 us (+ copies carry no timestamps; see sync rows)
+  gpu    N=8  scene 29.697 us (+ copies carry no timestamps; see sync rows)
+
+# summary — wall clock per frame (pooled 900 frames per row)
+| approach | N | mode | median ms | p95 ms | mean ms | min ms |
+|---|---|---|---|---|---|---|
+| A layers | 2 | sync | 0.624 | 1.094 | 0.716 | 0.559 |
+| A layers | 2 | pipelined | 0.068 | 0.118 | 0.076 | 0.051 |
+| A layers | 4 | sync | 0.748 | 1.241 | 0.861 | 0.636 |
+| A layers | 4 | pipelined | 0.092 | 0.161 | 0.103 | 0.067 |
+| A layers | 8 | sync | 0.899 | 1.477 | 1.106 | 0.809 |
+| A layers | 8 | pipelined | 0.151 | 0.233 | 0.169 | 0.113 |
+| B1 shared+compose | 2 | sync | 0.492 | 0.596 | 0.537 | 0.478 |
+| B1 shared+compose | 2 | pipelined | 0.068 | 0.103 | 0.072 | 0.046 |
+| B1 shared+compose | 4 | sync | 0.592 | 0.839 | 0.644 | 0.549 |
+| B1 shared+compose | 4 | pipelined | 0.098 | 0.143 | 0.103 | 0.074 |
+| B1 shared+compose | 8 | sync | 0.818 | 1.025 | 0.834 | 0.726 |
+| B1 shared+compose | 8 | pipelined | 0.156 | 0.226 | 0.164 | 0.118 |
+| B2 shared+copy | 2 | sync | 0.410 | 0.594 | 0.463 | 0.395 |
+| B2 shared+copy | 2 | pipelined | 0.052 | 0.082 | 0.056 | 0.039 |
+| B2 shared+copy | 4 | sync | 0.408 | 0.572 | 0.464 | 0.397 |
+| B2 shared+copy | 4 | pipelined | 0.054 | 0.080 | 0.057 | 0.039 |
+| B2 shared+copy | 8 | sync | 0.407 | 0.806 | 0.466 | 0.387 |
+| B2 shared+copy | 8 | pipelined | 0.064 | 0.092 | 0.067 | 0.049 |
+
+[Incubating] Problems report is available at: file:///private/var/folders/81/9k3fbzrd42b_r_vm8fkfy16w0000gn/T/opencode/perf-layers-build/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 10s
+20 actionable tasks: 4 executed, 16 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.0/userguide/configuration_cache_enabling.html

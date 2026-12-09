@@ -50,3 +50,5 @@ include(":wgpu4k-webgpu-toolkit")
 
 include(":wgpu4k-toolkit-examples-androidApp")
 project(":wgpu4k-toolkit-examples-androidApp").projectDir = file("wgpu4k-toolkit-examples/androidApp")
+
+include(":bench")
