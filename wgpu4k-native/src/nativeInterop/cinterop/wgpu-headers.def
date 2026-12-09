@@ -1,0 +1,3 @@
+headers = webgpu.h
+headerFilter = webgpu.h
+package = webgpu.native

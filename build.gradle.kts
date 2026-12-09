@@ -1,14 +1,32 @@
-allprojects {
-	group = "io.ygdrasil"
-	version = (findProperty("releaseVersion") as? String)
-		?.takeIf { it.isNotBlank() }
-		?: "0.2.0-SNAPSHOT"
+group = "org.graphiks.webgpu"
+version = (project.findProperty("releaseVersion") as? String)
+    ?.takeIf { it.isNotBlank() }
+    ?: "0.1.0-SNAPSHOT"
+
+val toolkitModules = listOf("wgpu4k-webgpu-toolkit")
+val toolkitPublicationVersion = providers.gradleProperty("releaseVersion").filter(String::isNotBlank).orElse("1.0.0-SNAPSHOT")
+
+tasks.register<Exec>("verifyToolkitPublication") {
+    group = "verification"
+    description = "Publish locally and require every declared toolkit variant in Maven metadata."
+    dependsOn((listOf("wgpu4k-native", "wgpu4k") + toolkitModules).map { ":$it:publishToMavenLocal" })
+    doFirst {
+        commandLine("python3", "scripts/verify-toolkit-coverage.py", "--metadata-root",
+            System.getProperty("maven.repo.local", "${System.getProperty("user.home")}/.m2/repository"),
+            "--version", toolkitPublicationVersion.get())
+    }
 }
 
-configurations.all {
-    // Never cache changing modules (snapshots)
-    resolutionStrategy.cacheChangingModulesFor(0, TimeUnit.SECONDS)
-
-    // Also disable caching for dynamic versions
-    resolutionStrategy.cacheDynamicVersionsFor(0, TimeUnit.SECONDS)
+tasks.register<Exec>("verifyToolkitCoverage") {
+    group = "verification"
+    description = "Require actual GPU execution for the complete toolkit platform matrix."
+    val reportDirectory = providers.gradleProperty("toolkit.coverage.dir").orElse("build/toolkit-coverage")
+    val subset = providers.gradleProperty("toolkit.coverage.require")
+    inputs.dir(reportDirectory)
+    doFirst {
+        commandLine(buildList {
+            addAll(listOf("python3", "scripts/verify-toolkit-coverage.py", "--report-dir", reportDirectory.get()))
+            subset.orNull?.split(',')?.filter(String::isNotBlank)?.forEach { addAll(listOf("--require", it)) }
+        })
+    }
 }

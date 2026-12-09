@@ -1,0 +1,16 @@
+{
+  "release": "v30.0.2.0",
+  "crates": "30.0.2",
+  "headersRevision": "2023-11-01",
+  "archives": [
+    {"target":"mingwX64","linkage":"shared","name":"wgpu-30.0.2.0-mingwX64-shared.tar.gz","sha256":"8d220b024136748954eac093f6c1c51490217fa789d1cc5a8e7e8bdb5e4b5ed8"},
+    {"target":"macosArm64","linkage":"shared","name":"wgpu-30.0.2.0-macosArm64-shared.tar.gz","sha256":"742b494dd23032dbf5fd35860c84b52e4e28d68be407d4be431959c17880305c"},
+    {"target":"macosArm64","linkage":"static","name":"wgpu-30.0.2.0-macosArm64-static.tar.gz","sha256":"a5f525f57bf75af173f2b5da317326ea63f31a6e35ab744fe3971d91abb45a45"},
+    {"target":"linuxX64","linkage":"shared","name":"wgpu-30.0.2.0-linuxX64-shared.tar.gz","sha256":"9ae23c078c5ac6ee7e765584125730f845332f38dfb82c3cdf9b4a9d38c5c01b"},
+    {"target":"linuxX64","linkage":"static","name":"wgpu-30.0.2.0-linuxX64-static.tar.gz","sha256":"009219dcf6caa68b65e9dbf1ed3952bd023aef2ea89ff60f40b3892b2121932a"},
+    {"target":"linuxArm64","linkage":"shared","name":"wgpu-30.0.2.0-linuxArm64-shared.tar.gz","sha256":"0be97a6f70160a430581459b397bf8027802af98c6333503dea7cf61a1e25e58"},
+    {"target":"linuxArm64","linkage":"static","name":"wgpu-30.0.2.0-linuxArm64-static.tar.gz","sha256":"e25fad681ebdc22ae6e4ff6ccdbe497832f574b8116bd8ed1eaa6fe341ef014b"},
+    {"target":"iosArm64","linkage":"static","name":"wgpu-30.0.2.0-iosArm64-static.tar.gz","sha256":"65cd3bd7a465fb5d90a12a42cc090b57901fc56cd53da768cf7e758c4fbd7be6"},
+    {"target":"iosSimulatorArm64","linkage":"static","name":"wgpu-30.0.2.0-iosSimulatorArm64-static.tar.gz","sha256":"94536a962e75df87149e003286b450f646007419a4bc9f7dec2ddb07a49d03a0"}
+  ]
+}

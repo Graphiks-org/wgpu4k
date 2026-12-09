@@ -1,25 +1,25 @@
 plugins {
-	`kotlin-dsl`
-	alias(libs.plugins.kotlin.serialization)
+    `kotlin-dsl`
 }
 
-
 repositories {
-	gradlePluginPortal()
-	google()
-	mavenCentral()
+    google()
+    mavenCentral()
 }
 
 dependencies {
-	implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:${libs.versions.kotlin.asProvider().get()}")
-	implementation("com.android.tools.build:gradle:${libs.versions.agp.get()}")
-	implementation("io.kotest:kotest-framework-plugin-gradle:${libs.versions.kotest.get()}")
-	implementation("com.google.devtools.ksp:symbol-processing-gradle-plugin:${libs.versions.ksp.get()}")
+    implementation(libs.kotlin.gradle.plugin)
+    implementation(libs.android.gradle.plugin)
+    implementation(libs.dokka.gradle.plugin)
+    implementation(libs.maven.publish.gradle.plugin)
+    implementation(libs.commons.compress)
+    implementation(libs.serialization.json)
+    testImplementation(gradleTestKit())
+    testImplementation(kotlin("test-junit"))
+}
 
-    implementation(libs.bundles.korlibs)
-	implementation(libs.coroutines)
-
-	implementation("com.vanniktech:gradle-maven-publish-plugin:${libs.versions.maven.publish.get()}")
-	implementation(libs.dokka)
-
+tasks.test {
+    systemProperty("test.gradle.home", gradle.gradleHomeDir!!.absolutePath)
+    systemProperty("test.repo.root", rootProject.projectDir.parentFile.absolutePath)
+    systemProperty("test.testkit.dir", layout.buildDirectory.dir("test-kit").get().asFile.absolutePath)
 }

@@ -1,0 +1,84 @@
+site_name: wgpu4k
+site_description: API & Technical Documentation for wgpu4k (wgpu-native/WebGPU Kotlin Multiplatform)
+site_url: https://graphiks-org.github.io/wgpu4k/
+repo_url: https://github.com/Graphiks-org/wgpu4k
+repo_name: Graphiks-org/wgpu4k
+
+docs_dir: docs
+site_dir: ../_site
+use_directory_urls: false
+
+# API declarations are reached through their module and package indexes.
+validation:
+  nav:
+    omitted_files: ignore
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - tables
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Native binding: native-binding.md
+  - Architecture: architecture.md
+  - Toolkit: toolkit.md
+  - Acid-suite validation: acid-tests-verification.md
+  - Demo: demo.md
+  - Dependency updates: dependency-updates.md
+
+# !!! EMBEDDED DOKKA START, DO NOT COMMIT !!! #
+# !!! EMBEDDED DOKKA END, DO NOT COMMIT !!! #
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: fr
+          name: Français
+          build: true
+          nav_translations:
+            Acid-suite validation: Validation par les tests acid
+            Toolkit: Toolkit
+          site_name: wgpu4k
+          site_description: Documentation technique de wgpu4k (wgpu-native/WebGPU Kotlin Multiplatform)
