@@ -184,19 +184,23 @@ class WindowsRuntimeArchives(unittest.TestCase):
 
     def stage_all(self, dependencies, digests=None, unmatched_manifest_names=(), unmanifested_dlls=(), packer_dll=True):
         self.stage_jvm_jar(dependencies, digests, unmatched_manifest_names, unmanifested_dlls, packer_dll)
-        # The binding AAR carries no GPU .so (the packer ships no androidNative-*-shared);
-        # the toolkit AAR carries its NDK-built window shim for both ABIs.
+        # The binding AAR carries the GPU .so for both ABIs: wgpu-packer v30.0.2.1
+        # ships the androidNativeArm64/X64 shared archives. The toolkit AAR carries
+        # its NDK-built window shim for both ABIs.
         self.stage_aar("wgpu4k-native-android", "wgpu_packer",
-                       "org.graphiks.wgpu.native.*Trampoline\npublic static void dispatch(...);\n", gpu_library=False)
+                       "org.graphiks.wgpu.native.*Trampoline\npublic static void dispatch(...);\n")
         self.stage_aar("wgpu4k-webgpu-toolkit-android", "wgpu4k_toolkit_window",
                        "org.graphiks.wgpu.toolkit.surface.AndroidNativeWindow\nnative <methods>\n")
 
-    def test_smuggled_android_gpu_runtime_is_rejected(self):
+    def test_binding_aar_requires_the_android_gpu_runtime(self):
         self.stage_all(("vcruntime140.dll", "msvcp140_atomic_wait.dll"))
         path = self.root / "org/graphiks/webgpu/wgpu4k-native-android" / self.version / f"wgpu4k-native-android-{self.version}.aar"
-        with zipfile.ZipFile(path, "a") as aar:
-            aar.writestr("jni/arm64-v8a/libwgpu_packer.so", elf(183))
-        with self.assertRaisesRegex(verify.VerificationError, "unexpectedly ships native libraries"):
+        with zipfile.ZipFile(path) as aar:
+            kept = [(n, aar.read(n)) for n in aar.namelist() if not n.endswith(".so")]
+        with zipfile.ZipFile(path, "w") as aar:
+            for name, data in kept:
+                aar.writestr(name, data)
+        with self.assertRaisesRegex(verify.VerificationError, "Missing archive member: jni/arm64-v8a/libwgpu_packer.so"):
             verify.verify_runtime_archives(self.root, self.version)
 
     def test_toolkit_android_window_shim_is_still_required(self):

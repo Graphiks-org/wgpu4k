@@ -92,19 +92,11 @@ def verify_runtime_archives(root, version):
                 for abi, machine in (("arm64-v8a", 183), ("x86_64", 62)):
                     require_elf(aar, f"jni/{abi}/lib{library}.so", machine)
             else:
-                # Pending the packer chantier: wgpu-packer v30.0.2.0 ships no
-                # androidNative-*-shared archives, so the binding AAR cannot carry the GPU
-                # .so yet (see the required_suites comment and the gated android job). The
-                # pending state must be explicit and honest: no fabricated runtime passes
-                # this gate, and a stale one smuggled in from the ignored jniLibs directory
-                # fails here.
-                smuggled = [name for name in aar.namelist() if name.startswith("jni/") and name.endswith(".so")]
-                if smuggled:
-                    raise VerificationError(
-                        "wgpu4k-native-android unexpectedly ships native libraries while "
-                        f"wgpu-packer ships no androidNative-*-shared: {sorted(smuggled)}")
-                print("wgpu4k-native-android: GPU runtime pending the packer chantier "
-                      "(no androidNative-*-shared archives shipped yet)")
+                # wgpu-packer v30.0.2.1 ships androidNative-*-shared archives, so the
+                # binding AAR must carry the GPU .so for both ABIs: the instrumentation
+                # suites load it (see required_suites and the android job).
+                for abi, machine in (("arm64-v8a", 183), ("x86_64", 62)):
+                    require_elf(aar, f"jni/{abi}/lib{library}.so", machine)
             rules = "\n".join(aar.read(name).decode() for name in aar.namelist() if "proguard" in name.lower())
             if module == "wgpu4k-native-android":
                 if "org.graphiks.wgpu.native.*Trampoline" not in rules or "public static void dispatch(...);" not in rules:
@@ -195,11 +187,10 @@ def resolve_report_paths(record, base):
 def required_suites():
     requirements = []
     desktop = ["jvm-macosArm64", "jvm-linuxX64", "jvm-linuxArm64", "jvm-mingwX64", "macosArm64", "linuxX64"]
-    # tvOS is a deliberate matrix removal, not a pending qualification: the packer ships
-    # no tvOS archives at all. Only the android instrumentation leg is pending the packer,
-    # which publishes no androidNative-*-shared yet, so the AAR cannot carry a GPU .so;
-    # re-add it when it does (toolkit-platforms.yml gates the android job until then).
-    mobile = ["iosSimulatorArm64"]
+    # tvOS is a deliberate matrix removal, not a pending qualification: the packer
+    # ships no tvOS archives at all. wgpu-packer v30.0.2.1 ships androidNative-*-shared,
+    # so the android instrumentation leg is required again.
+    mobile = ["iosSimulatorArm64", "android"]
     for module in MODULES:
         for target in desktop + mobile:
             surfaces = ["headless"]

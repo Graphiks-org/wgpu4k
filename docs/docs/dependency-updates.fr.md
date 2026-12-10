@@ -9,7 +9,7 @@ les bindings wgpu générés (`:wgpu4k-native`).
 
 | Entrée | Fige |
 | --- | --- |
-| `bindings/wgpu.lock.json` | la release wgpu-packer (`v30.0.2.0`, crates wgpu `30.0.2`, révision des en-têtes `webgpu.h`, SHA-256 de chaque archive) servie à la fois à kextract et aux bibliothèques préconstruites |
+| `bindings/wgpu.lock.json` | la release wgpu-packer (`v30.0.2.2`, crates wgpu `30.0.2`, révision des en-têtes `webgpu.h`, SHA-256 de chaque archive) servie à la fois à kextract et aux bibliothèques préconstruites |
 | `bindings/kextract.version` | le commit kextract qui a généré `org.graphiks.wgpu.native` |
 | `bindings/callback-bindings.yml` | les contrats de callbacks validés que kextract émet |
 | Gradle | `org.graphiks:webgpu-api:0.1.0-SNAPSHOT`, `org.graphiks:webgpu-descriptors:0.1.0-SNAPSHOT` (le contrat), `org.graphiks:suite-acid-tests:0.1.0-SNAPSHOT` (portée test) |
