@@ -276,6 +276,56 @@ class LifecycleStressGpuTest {
         }
     }
 
+    // --- fresh-session churn ---------------------------------------------------
+
+    /**
+     * The suite churns through hundreds of fresh instances, adapters and
+     * devices (every GPU test probes the environment, then opens its own
+     * session). The churn must never exhaust the backend: after any number
+     * of fully closed fresh sessions, an adapter request must still find a
+     * device. On wgpu-packer v30.0.2.2 this regressed: the engine hands one
+     * strong device reference to the device-lost callback, and a binding
+     * that neither releases it nor lets the engine's delivery reach its
+     * callback (a synthetic loss closing the route first) retains the whole
+     * destroyed device — the hub entry never drops, and requestAdapter/
+     * requestDevice start failing ("dx12 found no adapters", "Not enough
+     * memory left") after a few dozen sessions. The lost handler releases
+     * the transferred reference and the destroy path leaves the delivery to
+     * the engine; this test holds that contract.
+     */
+    @Test
+    fun repeatedFreshSessionChurnKeepsTheAdapterAvailable() = runBlocking {
+        if (!gpuTestEnvironment("LifecycleStressGpuTest.repeatedFreshSessionChurnKeepsTheAdapterAvailable")) return@runBlocking
+        repeat(100) { iteration ->
+            // One suite-test-equivalent: the availability probe context
+            // (adapter only) plus the test context (adapter + device), each
+            // closed and settled exactly like a real test does.
+            WgpuContext.create(gpuTestConfig()).use { probeContext ->
+                val events = probeContext.startTestProgress(this)
+                try {
+                    probeContext.requestAdapter().getOrThrow().use { probeAdapter ->
+                        probeAdapter.info.vendor
+                    }
+                } finally {
+                    events.cancel()
+                    probeContext.settleTestEvents()
+                }
+            }
+            WgpuContext.create(gpuTestConfig()).use { context ->
+                val events = context.startTestProgress(this)
+                try {
+                    val adapter = context.requestAdapter().getOrThrow()
+                    val device = adapter.requestDevice().getOrThrow()
+                    device.close()
+                    adapter.close()
+                } finally {
+                    events.cancel()
+                    context.settleTestEvents()
+                }
+            }
+        }
+    }
+
     // --- foreign threads ------------------------------------------------------
 
     @Test

@@ -11,6 +11,7 @@ import org.graphiks.kffi.NativeAddress
 import org.graphiks.kffi.CallbackPolicy
 import org.graphiks.kffi.CallbackRegistration
 import org.graphiks.kffi.MemoryAllocator
+import org.graphiks.kffi.MemoryBuffer
 import org.graphiks.kffi.memoryScope
 import org.graphiks.webgpu.GPURequestAdapterOptions
 
@@ -229,7 +230,18 @@ internal class WgpuRuntime internal constructor(internal val config: WgpuConfig)
                 val outcome = DeviceOutcome(status, device, message.copyToString(), callbacks)
                 postCallback { finishSubdeviceOperation(operation, registration!!, Result.success(outcome)) }
             }
-            callbacks.deviceLostRegistration = WGPUDeviceLostCallback.register(policy = CallbackPolicy.ONCE) { _, reason, message, _ ->
+            callbacks.deviceLostRegistration = WGPUDeviceLostCallback.register(policy = CallbackPolicy.ONCE) { lostDevice, reason, message, _ ->
+                // webgpu.h ownership: the engine hands one strong device
+                // reference to this callback through a `*const WGPUDevice`
+                // slot (wgpu-packer v30.0.2.2+). Read the handle out of the
+                // slot and release it — an unreleased reference retains the
+                // destroyed device, and repeated sessions then exhaust the
+                // backend ("dx12 found no adapters", "Not enough memory
+                // left").
+                if (lostDevice != null) {
+                    val slot = MemoryBuffer(lostDevice, 8uL)
+                    wgpuDeviceRelease(WGPUDevice(NativeAddress(slot.readLong())))
+                }
                 val info = WgpuDeviceLost(deviceLostReason(reason), message.copyToString())
                 postCallback { callbacks.handleLoss(info) }
             }
