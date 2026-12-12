@@ -64,15 +64,14 @@ et les incohérences de manifeste.
 - **Carrier Linux** — `prepareLinuxWgpuCarrier` construit (ou vérifie, avec
   `-Pwgpu.nativeBundle.linuxX64`) le carrier cinterop Linux relogeable ; le runtime
   embarqué demande glibc 2.38 et libstdc++ avec `GLIBCXX_3.4.32`.
+- **Android** — depuis wgpu-packer v30.0.2.2, les archives partagées
+  `androidNativeArm64`/`androidNativeX64` sont livrées dans l'AAR
+  `wgpu4k-native-android` (un `.so` par ABI) ; le gate de couverture du toolkit les
+  exige toutes les deux.
 
-Pas encore disponible, en attente de travaux sur le packer (voir les chantiers
-consignés dans [CHANGELOG](../../CHANGELOG.md)) :
+Pas encore disponible (le packer ne sert aucune archive pour ces cibles) :
 
-- **Runtime GPU Android** — le wgpu-packer ne publie pas encore d'archives partagées
-  `androidNativeArm64`/`androidNativeX64`, donc la cible Android compile mais ne livre
-  aucun `.so` GPU.
-- **tvOS et `iosX64`** — le packer ne sert aucune archive pour ces cibles ; le binding
-  ne déclare plus de telles cibles Kotlin.
+- **tvOS et `iosX64`** — le binding ne déclare plus de telles cibles Kotlin.
 
 ## Rapport de disposition générée
 

@@ -62,14 +62,13 @@ inconsistency.
 - **Linux carrier** — `prepareLinuxWgpuCarrier` builds (or verifies, with
   `-Pwgpu.nativeBundle.linuxX64`) the relocatable Linux wgpu cinterop carrier; the
   embedded runtime requires glibc 2.38 and libstdc++ with `GLIBCXX_3.4.32`.
+- **Android** — since wgpu-packer v30.0.2.2 the `androidNativeArm64`/`androidNativeX64`
+  shared archives ship in the `wgpu4k-native-android` AAR (one `.so` per ABI); the
+  toolkit coverage gate requires both.
 
-Not yet available, pending packer work (see the consigned chantiers in
-[CHANGELOG](../../CHANGELOG.md)):
+Not yet available (the packer serves no archives for these targets):
 
-- **Android GPU runtime** — wgpu-packer publishes no `androidNativeArm64`/`androidNativeX64`
-  shared archives yet, so the Android target compiles but ships no GPU `.so`.
-- **tvOS and `iosX64`** — the packer serves no archives for these targets; the
-  binding declares no such Kotlin targets anymore.
+- **tvOS and `iosX64`** — the binding declares no such Kotlin targets anymore.
 
 ## Generated layout report
 
