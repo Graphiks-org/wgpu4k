@@ -6,6 +6,10 @@ import org.graphiks.wgpu.build.GenerateWgpuBindingsTask
 import org.gradle.api.tasks.Sync
 import org.gradle.api.tasks.testing.Test
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import java.security.MessageDigest
 
 plugins {
@@ -47,6 +51,8 @@ val wgpuTargets: List<String> =
             "linuxArm64",
             "iosArm64",
             "iosSimulatorArm64",
+            "androidNativeArm64",
+            "androidNativeX64",
         )
 
 val nativeDir = layout.buildDirectory.dir("native")
@@ -132,6 +138,49 @@ val stageJvmNativeResources = tasks.register<Sync>("stageJvmNativeResources") {
             check(keys.size == keys.distinct().size && keys.toSet() == (staged - "wgpu_packer.dll").toSet()) {
                 "wgpu Windows runtime dependency manifest does not match the staged DLLs: manifest=$keys staged=$staged"
             }
+        }
+    }
+}
+
+/**
+ * Stage the verified androidNative shared libraries under the Android ABI directory names
+ * the AAR merge expects (`arm64-v8a`, `x86_64`), so the published binding AAR carries the
+ * GPU runtime the toolkit instrumentation suites load. The destination is a generated
+ * source directory (gitignored); every staged copy is re-verified against the per-artifact
+ * hashes of the extracted manifest, exactly as `stageJvmNativeResources` treats the JVM
+ * runtimes.
+ */
+val stageAndroidJniLibs = tasks.register<Sync>("stageAndroidJniLibs") {
+    group = "wgpu"
+    description = "Stage the verified wgpu Android shared libraries into the AAR jniLibs."
+    dependsOn(prepareWgpu)
+    into(project.file("src/androidMain/jniLibs"))
+    from(layout.buildDirectory.dir("native/androidNativeArm64/shared/lib")) {
+        include("libwgpu_packer.so")
+        into("arm64-v8a")
+    }
+    from(layout.buildDirectory.dir("native/androidNativeX64/shared/lib")) {
+        include("libwgpu_packer.so")
+        into("x86_64")
+    }
+    doLast {
+        val abiByTarget = mapOf(
+            "androidNativeArm64" to "arm64-v8a",
+            "androidNativeX64" to "x86_64",
+        )
+        for ((target, abi) in abiByTarget) {
+            val staged = destinationDir.resolve("$abi/libwgpu_packer.so")
+            check(staged.isFile) { "Staged Android $abi GPU runtime is missing: $staged" }
+            val manifest = Json.parseToJsonElement(
+                layout.buildDirectory.file("native/$target/shared/manifest.json").get().asFile.readText(),
+            ).jsonObject
+            val expected = manifest.getValue("artifacts").jsonArray
+                .map { it.jsonObject }
+                .single { it.getValue("path").jsonPrimitive.content == "lib/libwgpu_packer.so" }
+                .getValue("sha256").jsonPrimitive.content
+            val actual = MessageDigest.getInstance("SHA-256").digest(staged.readBytes())
+                .joinToString("") { "%02x".format(it.toInt() and 255) }
+            check(actual == expected) { "Staged Android $abi GPU runtime sha256=$actual, manifest=$expected" }
         }
     }
 }
@@ -236,6 +285,11 @@ tasks.matching { it.name == "cinteropWgpuLinuxX64" }.configureEach {
 tasks.named("jvmProcessResources") {
     dependsOn(stageJvmNativeResources)
 }
+
+// The AAR merge and bundle tasks are the consumers of the staged Android GPU runtime;
+// the toolkit's device-test APKs pick the library up transitively through the AAR.
+tasks.matching { it.name in setOf("mergeAndroidMainJniLibFolders", "bundleAndroidMainAar") }
+    .configureEach { dependsOn(stageAndroidJniLibs) }
 
 tasks.withType<Test>().configureEach {
     jvmArgs("--enable-native-access=ALL-UNNAMED")

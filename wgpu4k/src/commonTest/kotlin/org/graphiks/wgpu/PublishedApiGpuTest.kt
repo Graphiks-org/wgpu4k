@@ -80,9 +80,11 @@ class PublishedApiGpuTest {
                 (adapter.requestDevice().getOrThrow() as WgpuDevice).use { device ->
                     val observer = async(start = CoroutineStart.UNDISPATCHED) { device.awaitLost().getOrThrow() }
                     // A raw wgpuDeviceDestroy bypasses the wrapper: wgpu-packer
-                    // v30.0.2.0 never registers wgc's DeviceLostClosure, so the
-                    // engine delivers NO destroy-loss for it (the wgpu-era
-                    // expectation returns when the packer ships that fix).
+                    // v30.0.2.1 registers wgc's DeviceLostClosure, and the
+                    // engine delivers the Destroyed loss at instance-level
+                    // progression (processEvents polls every hub device,
+                    // destroyed handles included) — once-only, reason
+                    // Destroyed.
                     wgpuDeviceDestroy(device.session.handle)
                     // Real time on the test thread: runBlocking has no virtual
                     // clock, so the 5-second window cannot race ahead of the
@@ -95,12 +97,9 @@ class PublishedApiGpuTest {
                         }
                     }
                     assertTrue(
-                        !observer.isCompleted,
-                        "a raw native destroy must not deliver a loss callback on this engine",
+                        observer.isCompleted,
+                        "a raw native destroy must deliver the loss callback at instance-level progression",
                     )
-                    // The wrapper's own destroy path still delivers the
-                    // synthesized Destroyed loss through the same observer.
-                    device.close()
                     val loss = withContext(Dispatchers.Default) { withTimeout(5.seconds) { observer.await() } }
                     assertEquals(GPUDeviceLostReason.Destroyed, loss.reason)
                 }

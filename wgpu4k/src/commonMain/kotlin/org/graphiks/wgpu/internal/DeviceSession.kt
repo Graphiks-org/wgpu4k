@@ -73,10 +73,16 @@ internal class DeviceSession internal constructor(
         }
         try { wgpuQueueRelease(queueHandle) } finally {
             wgpuDeviceDestroy(deviceHandle)
-            // The wgpu engine delivers no loss callback for a destroyed device,
-            // so the wrapper reports the Destroyed loss itself; the mailbox
-            // keeps delivery and teardown settlement on explicit progression.
-            runtime.postCallback { callbacks.handleLoss(destroyedDeviceLoss()) }
+            // The engine's DeviceLostClosure (wgpu-packer v30.0.2.2+) delivers
+            // the Destroyed loss at instance-level progression once the handle
+            // is destroyed, and hands one strong device reference to the
+            // callback — released by the lost handler itself. No loss is
+            // synthesized here: a synthetic delivery would close the once-only
+            // callback route ahead of the engine, whose delivery would then be
+            // swallowed together with the transferred reference, and the
+            // destroyed device would be retained (hub entry never dropped)
+            // until repeated sessions exhaust the backend. The mailbox keeps
+            // delivery and teardown settlement on explicit progression.
         }
     }
 }

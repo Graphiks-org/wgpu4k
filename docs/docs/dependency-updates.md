@@ -9,7 +9,7 @@ contract (`webgpu-api` / `webgpu-descriptors`) and the generated wgpu bindings
 
 | Input | Pins |
 | --- | --- |
-| `bindings/wgpu.lock.json` | the wgpu-packer release (`v30.0.2.0`, wgpu crates `30.0.2`, `webgpu.h` headers revision, per-archive SHA-256) served to both kextract and the prebuilt libraries |
+| `bindings/wgpu.lock.json` | the wgpu-packer release (`v30.0.2.2`, wgpu crates `30.0.2`, `webgpu.h` headers revision, per-archive SHA-256) served to both kextract and the prebuilt libraries |
 | `bindings/kextract.version` | the kextract commit that generated `org.graphiks.wgpu.native` |
 | `bindings/callback-bindings.yml` | the validated callback contracts kextract emits |
 | Gradle | `org.graphiks:webgpu-api:0.1.0-SNAPSHOT`, `org.graphiks:webgpu-descriptors:0.1.0-SNAPSHOT` (the contract), `org.graphiks:suite-acid-tests:0.1.0-SNAPSHOT` (test scope) |
