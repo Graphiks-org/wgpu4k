@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Surface acquisition no longer fails the session on the wgpu-native `Occluded` status.** The engine's `ffi/wgpu.h` extends the standard `webgpu.h` status enum with `WGPUSurfaceGetCurrentTextureStatus_Occluded = 0x00030001`; the generated bindings pin the 2023-11-01 header revision that predates the extension, so `WgpuNativeSurface.acquire` threw `IllegalStateException: unknown surface acquisition status: 196609` the moment the owning window was minimized or fully occluded (macOS) and killed the presenting application. The failed-status mapping now skips that frame exactly like a timeout — the surface stays configured and the next acquire renders again.
+
 ### Changed
 - **Published modules pack the non-JVM/non-Android platform artifacts into a single `.kar.xz` per module** (Kotlin 2.5.0 `KOTLIN_ARCHIVE` publication format, enabled by `kotlin.publicationFormat=KOTLIN_ARCHIVE` in `gradle.properties`). The JVM jar and Android AAR artifacts are unchanged; native variants resolve through Gradle Module Metadata to the one archive, so consumer builds need no change (resolving native variants requires Kotlin Gradle plugin 2.5.0+). Adding a native target no longer adds published files, keeping publications inside Maven Central's size limits: a local `publishToMavenLocal` comparison for `wgpu4k` + `wgpu4k-native` drops from 148 files / 17 artifact directories to 44 files / 6, with the iosArm64, iosSimulatorArm64 and macosArm64 klibs (commonized cinterops included) inside the archive. Rollback is the single property line.
 - Kotlin 2.4.20 → 2.5.0.
