@@ -205,8 +205,8 @@ its `WGPU_LIMIT_*_UNDEFINED` sentinel refuses the whole read with a
 `WgpuUndefinedLimitException` naming the field. The capability is never
 invented from a sentinel; widening the contract for such a field is a
 coordinated upstream evolution, not a local default. On wgpu-packer 31.0.1.0 the
-device snapshot is complete; the adapter snapshot still leaves one field
-undefined, depending on the backend.
+device snapshot is complete, and so is the adapter snapshot on Vulkan; on
+Metal the adapter snapshot still leaves one field undefined.
 
 `GPUDevice.awaitLost()` observes a shared native `GPUDeviceLostInfo` result.
 Cancelling one observer neither destroys the device nor cancels other observers.

@@ -219,8 +219,9 @@ moteur laisse à sa sentinelle `WGPU_LIMIT_*_UNDEFINED` fait refuser tout le
 snapshot par une `WgpuUndefinedLimitException` nommant le champ. La capacité
 n'est jamais inventée depuis une sentinelle ; élargir le contrat pour un tel
 champ est une évolution amont coordonnée, pas un défaut local. Sur wgpu-packer
-31.0.1.0, le snapshot du device est complet ; celui de l'adaptateur laisse
-encore un champ indéfini, selon le backend.
+31.0.1.0, le snapshot du device est complet, et celui de l'adaptateur aussi
+sur Vulkan ; sur Metal, le snapshot de l'adaptateur laisse encore un champ
+indéfini.
 
 `GPUDevice.awaitLost()` observe un résultat natif `GPUDeviceLostInfo` partagé.
 Annuler un observateur ne détruit ni le device ni les autres attentes. Le
