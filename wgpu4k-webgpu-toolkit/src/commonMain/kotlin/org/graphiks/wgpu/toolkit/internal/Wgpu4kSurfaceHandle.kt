@@ -16,6 +16,7 @@ import org.graphiks.wgpu.toolkit.surface.WgpuPresentedSession
 import org.graphiks.wgpu.toolkit.surface.WgpuPresentationOptions
 import org.graphiks.wgpu.toolkit.surface.WgpuSurfaceTarget
 import org.graphiks.wgpu.toolkit.surface.openWgpuSurface
+import org.graphiks.wgpu.toolkit.target.PlatformSurfaceType
 import org.graphiks.wgpu.toolkit.target.Wgpu4kSurfaceTarget
 import org.graphiks.webgpu.GPUDeviceDescriptor
 import org.graphiks.webgpu.GPUTextureFormat
@@ -69,11 +70,14 @@ class Wgpu4kSurfaceHandle(
             GPUTextureFormat.RGBA8Unorm,
             GPUTextureFormat.RGBA16Float,
         ),
-        alphaModes = listOf(
-            AlphaMode.Opaque,
-            AlphaMode.Premultiplied,
-            AlphaMode.PostMultiplied,
-        ),
+        // wgpu-hal offers a Metal layer `Opaque` and `PreMultiplied` (wgpu 31; 30 offered
+        // `PostMultiplied` instead). The toolkit negotiates against this list before any
+        // surface exists, and a configured mode the engine does not offer would only fail
+        // once the first frame is acquired: a Metal target never advertises it.
+        alphaModes = when (surfaceTarget.platformType) {
+            PlatformSurfaceType.MetalLayer -> listOf(AlphaMode.Opaque, AlphaMode.Premultiplied)
+            else -> listOf(AlphaMode.Opaque, AlphaMode.Premultiplied, AlphaMode.PostMultiplied)
+        },
         // Every present mode wgpu4k's swap chain can be configured with, led by the one that
         // never tears; the target's own capabilities narrow this at negotiation time.
         presentModes = listOf(

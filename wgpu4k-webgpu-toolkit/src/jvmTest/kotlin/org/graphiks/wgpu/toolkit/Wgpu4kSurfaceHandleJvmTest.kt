@@ -12,6 +12,7 @@ import org.graphiks.webgpu.toolkit.PresentationConfiguration
 import org.graphiks.webgpu.toolkit.PresentMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 /**
@@ -66,20 +67,24 @@ class Wgpu4kSurfaceHandleJvmTest {
     }
 
     @Test
-    fun `configure rejects a post-multiplied surface the handle does not offer`() = runTest {
+    fun `configure refuses a post-multiplied Metal surface the engine would refuse`() = runTest {
         val target = createSurfaceTarget()
         val handle = Wgpu4kSurfaceHandle(target)
 
-        // Post-multiplied is offered; a mode outside the advertised set is refused rather than
-        // silently replaced.
-        handle.configure(
-            PresentationConfiguration(
-                device = createMockDevice(),
-                format = GPUTextureFormat.BGRA8Unorm,
-                alphaMode = AlphaMode.PostMultiplied,
-                presentMode = PresentMode.Immediate,
-            ),
-        )
+        // wgpu-hal offers a Metal layer `Opaque` and `PreMultiplied` only (wgpu 31): the
+        // handle refuses post-multiplied up front, rather than letting the first frame
+        // acquisition fail once the engine's own negotiation rejects it.
+        val failure = assertFailsWith<IllegalArgumentException> {
+            handle.configure(
+                PresentationConfiguration(
+                    device = createMockDevice(),
+                    format = GPUTextureFormat.BGRA8Unorm,
+                    alphaMode = AlphaMode.PostMultiplied,
+                    presentMode = PresentMode.Immediate,
+                ),
+            )
+        }
+        assertTrue(failure.message!!.contains("PostMultiplied"), failure.message!!)
 
         handle.close()
         target.close()
