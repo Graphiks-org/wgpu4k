@@ -233,35 +233,42 @@ class PublishedApiGpuTest {
             // the wrapper refused it before the call. The engine derives both
             // stage limits from the per-shader-stage limit, the maximum of it
             // and of the two requested stage limits: a stage limit can raise
-            // it, never lower it.
+            // it, never lower it. The per-stage value is the adapter's (8
+            // storage buffers on a Mac, 4 on the iOS Simulator GPU), so the
+            // baseline is read, not assumed.
+            val baseline = context.requestAdapter().getOrThrow().use { adapter ->
+                adapter.requestDevice().getOrThrow().use { it.limits }
+            }
+            // A fresh adapter for each request: some backends consume the adapter.
             context.requestAdapter().getOrThrow().use { adapter ->
                 adapter.requestDevice(
-                    DeviceDescriptor(requiredLimits = RequiredLimits(maxStorageBuffersInFragmentStage = 4u)),
+                    DeviceDescriptor(
+                        requiredLimits = RequiredLimits(maxStorageBuffersInFragmentStage = baseline.maxStorageBuffersPerShaderStage / 2u),
+                    ),
                 ).getOrThrow().use { device ->
                     val limits = device.limits
-                    assertEquals(8u, limits.maxStorageBuffersPerShaderStage)
-                    assertEquals(8u, limits.maxStorageBuffersInFragmentStage)
-                    assertEquals(8u, limits.maxStorageBuffersInVertexStage)
+                    assertEquals(baseline.maxStorageBuffersPerShaderStage, limits.maxStorageBuffersPerShaderStage)
+                    assertEquals(limits.maxStorageBuffersPerShaderStage, limits.maxStorageBuffersInFragmentStage)
+                    assertEquals(limits.maxStorageBuffersPerShaderStage, limits.maxStorageBuffersInVertexStage)
                 }
             }
-            // Raising is the observable effect, within what the adapter allows. A
-            // fresh adapter: some backends consume the adapter on a device request.
+            // Raising is the observable effect, within what the adapter allows.
+            val raised = baseline.maxStorageBuffersPerShaderStage + 1u
             context.requestAdapter().getOrThrow().use { adapter ->
-                val raised = runCatching {
+                val device = runCatching {
                     adapter.requestDevice(
-                        DeviceDescriptor(requiredLimits = RequiredLimits(maxStorageBuffersInVertexStage = 9u)),
+                        DeviceDescriptor(requiredLimits = RequiredLimits(maxStorageBuffersInVertexStage = raised)),
                     ).getOrThrow()
                 }.getOrElse { return@use }
-                raised.use { device ->
-                    val limits = device.limits
-                    assertEquals(9u, limits.maxStorageBuffersPerShaderStage)
-                    assertEquals(9u, limits.maxStorageBuffersInVertexStage)
-                    assertEquals(9u, limits.maxStorageBuffersInFragmentStage)
+                device.use {
+                    val limits = it.limits
+                    assertEquals(raised, limits.maxStorageBuffersPerShaderStage)
+                    assertEquals(raised, limits.maxStorageBuffersInVertexStage)
+                    assertEquals(raised, limits.maxStorageBuffersInFragmentStage)
                 }
             }
         }
     }
-
     @Test
     fun publicCallbackFailureIsReportedAndLaterErrorsStillArrive() {
         if (!runGpuTest { gpuTestEnvironment("PublishedApiGpuTest.publicCallbackFailureIsReportedAndLaterErrorsStillArrive") }) return

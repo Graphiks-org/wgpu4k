@@ -14,19 +14,18 @@ import org.graphiks.webgpu.descriptors.Extent3D
 import org.graphiks.webgpu.descriptors.RequestAdapterOptions
 import org.graphiks.webgpu.descriptors.TextureDescriptor
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import kotlin.test.assertTrue
 
 class TextureBindingViewDimensionGpuTest {
     @Test
     fun compatibilityDeviceRejectsCubeBindingDimensionWithOnlyTwoLayers() = runTest {
         val options = RequestAdapterOptions(featureLevel = GPUFeatureLevel.Compatibility)
         if (!gpuTestEnvironment("TextureBindingViewDimensionGpuTest.compatibilityDeviceRejectsCubeBindingDimensionWithOnlyTwoLayers", options)) return@runTest
-        // The wgpu engine does not enforce compatibility-mode restrictions:
-        // featureLevel = Compatibility falls back to Core (the documented
-        // fallback of implementations unable to enforce them), so a cube
-        // binding dimension with only two array layers is accepted. The
-        // wgpu-era refusal returns when the engine applies the restriction.
+        // wgpu-core does not implement the compatibility-mode restrictions: a
+        // cube binding dimension with only two array layers is accepted, on an
+        // adapter with core capabilities (where Compatibility falls back to
+        // Core) as on one without (the iOS Simulator GPU).
         assertNull(textureCreationError(options, layers = 2u))
     }
 
@@ -50,13 +49,15 @@ class TextureBindingViewDimensionGpuTest {
         WgpuContext.create(gpuTestConfig()).useWithProgress { context ->
             context.requestAdapter(options).getOrThrow().use { adapter ->
                 adapter.requestDevice().getOrThrow().use { device ->
-                    // The wgpu engine hands back a Core device for both feature
-                    // levels (the Compatibility fallback above), so
-                    // CoreFeaturesAndLimits is present either way — Wgpu granted
-                    // it only to Core.
-                    assertTrue(
+                    // wgpu-core grants CoreFeaturesAndLimits to every device of an
+                    // adapter that supports it, whatever feature level was
+                    // requested, and to no device of an adapter that does not.
+                    // wgpu-packer 31.0.1.0 reports the feature where it is
+                    // supported; 30 granted it unconditionally.
+                    assertEquals(
+                        GPUFeatureName.CoreFeaturesAndLimits in adapter.features,
                         GPUFeatureName.CoreFeaturesAndLimits in device.features,
-                        "the engine defaults a ${options.featureLevel} adapter request to a core-capability device",
+                        "CoreFeaturesAndLimits follows the adapter, not the ${options.featureLevel} request",
                     )
                     device.pushErrorScope(GPUErrorFilter.Validation)
                     device.createTexture(
