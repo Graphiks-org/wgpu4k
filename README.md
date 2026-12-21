@@ -2,7 +2,7 @@
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.20-purple?logo=kotlin)](https://kotlinlang.org)
 [![Gradle](https://img.shields.io/badge/Gradle-9.8.0-blue?logo=gradle)](https://gradle.org)
-[![wgpu-native](https://img.shields.io/badge/wgpu--native-30.0.2-orange)](https://github.com/Graphiks-org/wgpu-packer)
+[![wgpu-native](https://img.shields.io/badge/wgpu--native-31.0.1-orange)](https://github.com/Graphiks-org/wgpu-packer)
 [![Java](https://img.shields.io/badge/Java-25-red?logo=openjdk)](https://openjdk.org)
 [![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?logo=github-actions)](https://github.com/features/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -15,7 +15,7 @@
 
 ---
 
-This project is **wgpu4k**: a Kotlin Multiplatform binding to the **wgpu-native** C API (WebGPU) for **JVM, macOS ARM64, Linux x64/ARM64, iOS (device + simulator), Windows JVM and Android**. The engine is served by the pinned [`Graphiks-org/wgpu-packer`](https://github.com/Graphiks-org/wgpu-packer) prebuilds (v30.0.2.2, `webgpu.h`), checksum- and manifest-verified at build time; Android carries the GPU `.so` from the packer's `androidNative-*-shared` archives (ARM64/X64) and is qualified by the toolkit instrumentation suite. The binding exposes the raw `webgpu.h` surface produced by kextract, built on kffi, a WebGPU backend, and optional toolkit modules for managed sessions and presentation.
+This project is **wgpu4k**: a Kotlin Multiplatform binding to the **wgpu-native** C API (WebGPU) for **JVM, macOS ARM64, Linux x64/ARM64, iOS (device + simulator), Windows JVM and Android**. The engine is served by the pinned [`Graphiks-org/wgpu-packer`](https://github.com/Graphiks-org/wgpu-packer) prebuilds (v31.0.1.0, `webgpu.h`), checksum- and manifest-verified at build time; Android carries the GPU `.so` from the packer's `androidNative-*-shared` archives (ARM64/X64) and is qualified by the toolkit instrumentation suite. The binding exposes the raw `webgpu.h` surface produced by kextract, built on kffi, a WebGPU backend, and optional toolkit modules for managed sessions and presentation.
 
 ---
 

@@ -22,8 +22,8 @@ n'exécute jamais kextract.
 
 Les entrées sont figées :
 
-- `bindings/wgpu.lock.json` — la release wgpu-packer `v30.0.2.2` (crates wgpu
-  `30.0.2`, révision des en-têtes `webgpu.h` `2023-11-01`) et le SHA-256 de chaque archive.
+- `bindings/wgpu.lock.json` — la release wgpu-packer `v31.0.1.0` (crates wgpu
+  `31.0.1`, révision des en-têtes `webgpu.h` `2023-11-01`) et le SHA-256 de chaque archive.
 - `bindings/kextract.version` — le commit kextract utilisé pour générer.
 - `bindings/callback-bindings.yml` — les contrats de callbacks validés.
 
