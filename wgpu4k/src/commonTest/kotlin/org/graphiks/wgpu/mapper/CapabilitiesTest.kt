@@ -35,8 +35,9 @@ import kotlin.test.assertTrue
 /**
  * Pure capability-mapping tests: feature values match Wgpu constants,
  * native names outside the contract project to no capability, the
- * required-limits write copies every main field and never chains
- * `WGPUCompatibilityModeLimits` (the wgpu engine refuses the chain), the
+ * required-limits write copies every main field and links no chain when no
+ * storage-per-stage limit is requested (those ride
+ * `WGPUCompatibilityModeLimits`, see `RequiredLimitsTest`), the
  * snapshot read round-trips what the engine fills, and a field C leaves
  * `WGPU_LIMIT_*_UNDEFINED` is refused with a diagnostic instead of being
  * invented into a capability.
@@ -98,7 +99,7 @@ class CapabilitiesTest {
     // --- Limits -------------------------------------------------------------
 
     @Test
-    fun requiredLimitsCopyEveryMainFieldAndNeverChainTheCompatibilityModeStruct() = memoryScope { allocator ->
+    fun requiredLimitsCopyEveryMainFieldWithoutStoragePerStageLimitsAndChainNothing() = memoryScope { allocator ->
         val limits = MainLimits()
         val native = allocator.allocateRequiredLimits(limits)
         assertNull(native.nextInChain)
@@ -279,7 +280,7 @@ class CapabilitiesTest {
         MemoryBuffer(features, 4uL).readUInts(names)
         assertContentEquals(uintArrayOf(WGPUFeatureName_TimestampQuery), names)
         assertTrue(native.requiredLimits != null, "the required limits were not carried")
-        assertNull(native.requiredLimits?.nextInChain, "the wgpu engine refuses the compatibility-mode chain")
+        assertNull(native.requiredLimits?.nextInChain, "no storage-per-stage limit is requested: the chain stays absent")
         assertNull(native.label.data, "labels stay Kotlin-side metadata; the C label keeps its default")
         assertNull(native.defaultQueue.label.data)
     }
@@ -384,7 +385,7 @@ private class TestLimits : GPUSupportedLimits, GPURequiredLimits {
 
 /**
  * Distinct, ordered values for every main limit: the request-mapping test
- * inputs, without the storage-per-stage capabilities the wgpu engine refuses.
+ * inputs. No storage-per-stage capability: those ride the chain.
  */
 private class MainLimits : GPURequiredLimits {
     override val maxTextureDimension1D = 51u

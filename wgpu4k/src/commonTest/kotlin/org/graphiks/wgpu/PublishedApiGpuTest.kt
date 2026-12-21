@@ -183,12 +183,9 @@ class PublishedApiGpuTest {
         WgpuContext.create(gpuTestConfig()).useWithProgress { context ->
             context.requestAdapter().getOrThrow().use { adapter ->
                 // One requested limit must not drag the compatibility-chain
-                // storage-per-stage limits into the request: this engine cannot
-                // honor them (an explicit request aborts it, refused by the
-                // wrapper). The device snapshot itself stops at
-                // maxStorageBuffersInVertexStage — the documented readLimits
-                // refusal — so the requested limit's effect is witnessed by
-                // enforcement instead of a readback.
+                // storage-per-stage limits into the request: the chain is linked
+                // only when one of them is requested. The requested limit's
+                // effect is witnessed by enforcement.
                 adapter.requestDevice(DeviceDescriptor(requiredLimits = RequiredLimits(maxBindGroups = 1u)))
                     .getOrThrow().use { device ->
                         val layouts = (0u..1u).map { index ->
@@ -227,6 +224,51 @@ class PublishedApiGpuTest {
         }
     }
 
+    @Test
+    fun requestedStoragePerStageLimitRidesTheChainAndCannotLowerThePerStageLimit() = runTest {
+        if (!gpuTestEnvironment("PublishedApiGpuTest.requestedStoragePerStageLimitRidesTheChainAndCannotLowerThePerStageLimit")) return@runTest
+        WgpuContext.create(gpuTestConfig()).useWithProgress { context ->
+            // wgpu-packer 31.0.1.0 maps the compatibility-mode chain in both
+            // directions: 30 aborted the whole request when it was present, so
+            // the wrapper refused it before the call. The engine derives both
+            // stage limits from the per-shader-stage limit, the maximum of it
+            // and of the two requested stage limits: a stage limit can raise
+            // it, never lower it. The per-stage value is the adapter's (8
+            // storage buffers on a Mac, 4 on the iOS Simulator GPU), so the
+            // baseline is read, not assumed.
+            val baseline = context.requestAdapter().getOrThrow().use { adapter ->
+                adapter.requestDevice().getOrThrow().use { it.limits }
+            }
+            // A fresh adapter for each request: some backends consume the adapter.
+            context.requestAdapter().getOrThrow().use { adapter ->
+                adapter.requestDevice(
+                    DeviceDescriptor(
+                        requiredLimits = RequiredLimits(maxStorageBuffersInFragmentStage = baseline.maxStorageBuffersPerShaderStage / 2u),
+                    ),
+                ).getOrThrow().use { device ->
+                    val limits = device.limits
+                    assertEquals(baseline.maxStorageBuffersPerShaderStage, limits.maxStorageBuffersPerShaderStage)
+                    assertEquals(limits.maxStorageBuffersPerShaderStage, limits.maxStorageBuffersInFragmentStage)
+                    assertEquals(limits.maxStorageBuffersPerShaderStage, limits.maxStorageBuffersInVertexStage)
+                }
+            }
+            // Raising is the observable effect, within what the adapter allows.
+            val raised = baseline.maxStorageBuffersPerShaderStage + 1u
+            context.requestAdapter().getOrThrow().use { adapter ->
+                val device = runCatching {
+                    adapter.requestDevice(
+                        DeviceDescriptor(requiredLimits = RequiredLimits(maxStorageBuffersInVertexStage = raised)),
+                    ).getOrThrow()
+                }.getOrElse { return@use }
+                device.use {
+                    val limits = it.limits
+                    assertEquals(raised, limits.maxStorageBuffersPerShaderStage)
+                    assertEquals(raised, limits.maxStorageBuffersInVertexStage)
+                    assertEquals(raised, limits.maxStorageBuffersInFragmentStage)
+                }
+            }
+        }
+    }
     @Test
     fun publicCallbackFailureIsReportedAndLaterErrorsStillArrive() {
         if (!runGpuTest { gpuTestEnvironment("PublishedApiGpuTest.publicCallbackFailureIsReportedAndLaterErrorsStillArrive") }) return

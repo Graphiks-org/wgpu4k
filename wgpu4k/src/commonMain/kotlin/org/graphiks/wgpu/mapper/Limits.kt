@@ -97,19 +97,10 @@ internal fun MemoryAllocator.allocateLimitsSnapshot(): WGPULimits {
  * call.
  *
  * The storage-per-stage limits ride the `WGPUCompatibilityModeLimits` chain,
- * which the wgpu engine refuses: its C API aborts the whole request when the
- * chain is present, leaving no callback to settle. A request that sets one is
- * therefore refused here, and the chain is never linked.
+ * linked only when one of them is requested: wgpu-packer 31.0.1.0 maps the
+ * chain in both directions (30 aborted the whole request when it was present).
  */
 internal fun MemoryAllocator.allocateRequiredLimits(limits: GPURequiredLimits): WGPULimits {
-    check(
-        limits.maxStorageBuffersInVertexStage == null &&
-            limits.maxStorageTexturesInVertexStage == null &&
-            limits.maxStorageBuffersInFragmentStage == null &&
-            limits.maxStorageTexturesInFragmentStage == null,
-    ) {
-        "the wgpu engine does not support the compatibility-mode storage-per-stage limits"
-    }
     val native = WGPULimits.allocate(this)
     native.nextInChain = null
     native.maxTextureDimension1D = limits.maxTextureDimension1D ?: WGPU_LIMIT_U32_UNDEFINED
@@ -144,6 +135,22 @@ internal fun MemoryAllocator.allocateRequiredLimits(limits: GPURequiredLimits): 
     native.maxComputeWorkgroupSizeZ = limits.maxComputeWorkgroupSizeZ ?: WGPU_LIMIT_U32_UNDEFINED
     native.maxComputeWorkgroupsPerDimension = limits.maxComputeWorkgroupsPerDimension ?: WGPU_LIMIT_U32_UNDEFINED
     native.maxImmediateSize = limits.maxImmediateSize ?: WGPU_LIMIT_U32_UNDEFINED
+    val storagePerStage = listOf(
+        limits.maxStorageBuffersInVertexStage,
+        limits.maxStorageTexturesInVertexStage,
+        limits.maxStorageBuffersInFragmentStage,
+        limits.maxStorageTexturesInFragmentStage,
+    )
+    if (storagePerStage.any { it != null }) {
+        val compatibility = WGPUCompatibilityModeLimits.allocate(this)
+        compatibility.chain.next = null
+        compatibility.chain.sType = WGPUSType_CompatibilityModeLimits
+        compatibility.maxStorageBuffersInVertexStage = limits.maxStorageBuffersInVertexStage ?: WGPU_LIMIT_U32_UNDEFINED
+        compatibility.maxStorageTexturesInVertexStage = limits.maxStorageTexturesInVertexStage ?: WGPU_LIMIT_U32_UNDEFINED
+        compatibility.maxStorageBuffersInFragmentStage = limits.maxStorageBuffersInFragmentStage ?: WGPU_LIMIT_U32_UNDEFINED
+        compatibility.maxStorageTexturesInFragmentStage = limits.maxStorageTexturesInFragmentStage ?: WGPU_LIMIT_U32_UNDEFINED
+        native.nextInChain = compatibility.chain
+    }
     return native
 }
 

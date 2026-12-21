@@ -204,10 +204,12 @@ exception Kotlin.
 les bits du descripteur, y compris les bits inconnus. Les `requiredLimits` du
 device acceptent des `GPURequiredLimits` partielles : une propriété nulle reste à
 la sentinelle indéfinie 32 ou 64 bits de `webgpu.h` ; un zéro explicite
-reste zéro. Les limites de stockage par étape de compatibilité passent par la
-chaîne `WGPUCompatibilityModeLimits`, que le moteur refuse — une requête device
-portant la chaîne s'interrompt sans callback à régler — donc les mappers
-refusent ces champs et ne lient jamais la chaîne. Les slots nuls des layouts de
+reste zéro. Les limites de stockage par étage de compatibilité passent par la
+chaîne `WGPUCompatibilityModeLimits`, que wgpu-packer 31.0.1.0 transmet : la
+chaîne est liée quand l'une d'elles est demandée. Le moteur dérive les deux
+limites par étage de la limite par étape de shader — le maximum d'elle-même et
+des deux limites par étage demandées — donc une limite par étage demandée peut
+la relever, jamais l'abaisser. Les slots nuls des layouts de
 pipeline, buffers de vertex, cibles
 couleur, attachments de passe et formats de bundle gardent leurs indices et
 utilisent leur représentation native vide respective.
@@ -216,7 +218,10 @@ Les snapshots de limites relisent ce que C expose réellement : un champ que le
 moteur laisse à sa sentinelle `WGPU_LIMIT_*_UNDEFINED` fait refuser tout le
 snapshot par une `WgpuUndefinedLimitException` nommant le champ. La capacité
 n'est jamais inventée depuis une sentinelle ; élargir le contrat pour un tel
-champ est une évolution amont coordonnée, pas un défaut local.
+champ est une évolution amont coordonnée, pas un défaut local. Sur wgpu-packer
+31.0.1.0, le snapshot du device est complet, et celui de l'adaptateur aussi
+sur Vulkan ; sur Metal, le snapshot de l'adaptateur laisse encore un champ
+indéfini.
 
 `GPUDevice.awaitLost()` observe un résultat natif `GPUDeviceLostInfo` partagé.
 Annuler un observateur ne détruit ni le device ni les autres attentes. Le

@@ -1,12 +1,14 @@
 package org.graphiks.wgpu.mapper
 
+import org.graphiks.wgpu.native.WGPUCompatibilityModeLimits
 import org.graphiks.wgpu.native.WGPUDeviceDescriptor
+import org.graphiks.wgpu.native.WGPUSType_CompatibilityModeLimits
 import org.graphiks.kffi.memoryScope
 import org.graphiks.webgpu.descriptors.DeviceDescriptor
 import org.graphiks.webgpu.descriptors.RequiredLimits
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
 class RequiredLimitsTest {
@@ -36,14 +38,23 @@ class RequiredLimitsTest {
     }
 
     @Test
-    fun storagePerStageRequirementsAreRefusedInsteadOfChainedOrDropped() = memoryScope { allocator ->
-        val buffers = assertFailsWith<IllegalStateException> {
-            allocator.allocateRequiredLimits(RequiredLimits(maxStorageBuffersInFragmentStage = 2u))
-        }
-        val textures = assertFailsWith<IllegalStateException> {
-            allocator.allocateRequiredLimits(RequiredLimits(maxStorageTexturesInVertexStage = 2u))
-        }
-        assertEquals(buffers.message, textures.message)
+    fun aRequestedStoragePerStageLimitLinksTheCompatibilityChain() = memoryScope { allocator ->
+        // wgpu-packer 31.0.1.0 maps the chain in both directions: 30 aborted the
+        // whole request when it was present, so these requirements were refused.
+        val buffers = allocator.allocateRequiredLimits(RequiredLimits(maxStorageBuffersInFragmentStage = 2u))
+        val buffersChain = WGPUCompatibilityModeLimits(assertNotNull(buffers.nextInChain).handler)
+        assertEquals(WGPUSType_CompatibilityModeLimits, buffersChain.chain.sType)
+        assertEquals(2u, buffersChain.maxStorageBuffersInFragmentStage)
+        assertEquals(WGPU_LIMIT_U32_UNDEFINED, buffersChain.maxStorageBuffersInVertexStage)
+        assertEquals(WGPU_LIMIT_U32_UNDEFINED, buffersChain.maxStorageTexturesInVertexStage)
+        assertEquals(WGPU_LIMIT_U32_UNDEFINED, buffersChain.maxStorageTexturesInFragmentStage)
+        assertNull(buffersChain.chain.next)
+
+        val textures = allocator.allocateRequiredLimits(RequiredLimits(maxStorageTexturesInVertexStage = 2u))
+        val texturesChain = WGPUCompatibilityModeLimits(assertNotNull(textures.nextInChain).handler)
+        assertEquals(WGPUSType_CompatibilityModeLimits, texturesChain.chain.sType)
+        assertEquals(2u, texturesChain.maxStorageTexturesInVertexStage)
+        assertEquals(WGPU_LIMIT_U32_UNDEFINED, texturesChain.maxStorageBuffersInVertexStage)
     }
 
     @Test

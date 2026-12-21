@@ -27,7 +27,6 @@ import org.graphiks.webgpu.GPUMapMode
 import org.graphiks.webgpu.GPUQueryType
 import org.graphiks.webgpu.GPUShaderStage
 import org.graphiks.webgpu.GPUTextureFormat
-import org.graphiks.wgpu.mapper.WgpuUndefinedLimitException
 import org.graphiks.webgpu.descriptors.BindGroupDescriptor
 import org.graphiks.webgpu.descriptors.BindGroupEntry
 import org.graphiks.webgpu.descriptors.BindGroupLayoutDescriptor
@@ -335,47 +334,53 @@ class LifecycleStressGpuTest {
         var events = context.startTestProgress(this)
         try {
             val adapter = context.requestAdapter().getOrThrow()
-            val device = requestObservedDevice(adapter)
             try {
-                val beforeErrors = uncapturedErrorCount(device)
-
-                // Created from a foreign thread, completed on the worker, and
-                // visible from this thread: the interaction is routed, not
-                // confined to the calling thread.
-                val foreignBuffer = async(Dispatchers.Default) {
-                    device.createBuffer(BufferDescriptor(16uL, GPUBufferUsage.MapRead or GPUBufferUsage.CopyDst))
-                }.await()
+                val device = requestObservedDevice(adapter)
                 try {
-                    // A queue write issued from another foreign thread.
-                    async(Dispatchers.Default) {
-                        device.queue.writeBuffer(foreignBuffer, 0uL, ArrayBuffer.of(uintArrayOf(7u, 7u)))
+                    val beforeErrors = uncapturedErrorCount(device)
+
+                    // Created from a foreign thread, completed on the worker, and
+                    // visible from this thread: the interaction is routed, not
+                    // confined to the calling thread.
+                    val foreignBuffer = async(Dispatchers.Default) {
+                        device.createBuffer(BufferDescriptor(16uL, GPUBufferUsage.MapRead or GPUBufferUsage.CopyDst))
                     }.await()
+                    try {
+                        // A queue write issued from another foreign thread.
+                        async(Dispatchers.Default) {
+                            device.queue.writeBuffer(foreignBuffer, 0uL, ArrayBuffer.of(uintArrayOf(7u, 7u)))
+                        }.await()
 
-                    // A capability snapshot from yet another foreign thread.
-                    val features = async(Dispatchers.Default) { device.features }.await()
-                    assertTrue(features.isNotEmpty(), "a foreign-thread snapshot must read the device features")
+                        // A capability snapshot from yet another foreign thread: the
+                        // set this thread reads. wgpu-packer 31.0.1.0 grants
+                        // CoreFeaturesAndLimits only on the adapters that support it, so
+                        // the set is empty on the iOS Simulator GPU and not on a Mac.
+                        val features = async(Dispatchers.Default) { device.features }.await()
+                        assertEquals(device.features, features, "a foreign-thread snapshot must read the device features")
 
-                    // Progress can be called on another thread, but two pumps
-                    // must not run simultaneously. Join the background pump first.
-                    events.cancelAndJoin()
-                    async(Dispatchers.Default) { context.processEvents() }.await()
-                    events = context.startTestProgress(this)
+                        // Progress can be called on another thread, but two pumps
+                        // must not run simultaneously. Join the background pump first.
+                        events.cancelAndJoin()
+                        async(Dispatchers.Default) { context.processEvents() }.await()
+                        events = context.startTestProgress(this)
 
-                    // Every thread's operation hit the same serialized state: the
-                    // write landed and no validation error was observed anywhere.
-                    device.queue.onSubmittedWorkDone().getOrThrow()
-                    foreignBuffer.mapAsync(GPUMapMode.Read).getOrThrow()
-                    assertContentEquals(uintArrayOf(7u, 7u), foreignBuffer.getMappedRange().toUIntArray().copyOfRange(0, 2))
-                    foreignBuffer.unmap()
-                    assertEquals(beforeErrors, uncapturedErrorCount(device))
+                        // Every thread's operation hit the same serialized state: the
+                        // write landed and no validation error was observed anywhere.
+                        device.queue.onSubmittedWorkDone().getOrThrow()
+                        foreignBuffer.mapAsync(GPUMapMode.Read).getOrThrow()
+                        assertContentEquals(uintArrayOf(7u, 7u), foreignBuffer.getMappedRange().toUIntArray().copyOfRange(0, 2))
+                        foreignBuffer.unmap()
+                        assertEquals(beforeErrors, uncapturedErrorCount(device))
+                    } finally {
+                        foreignBuffer.close()
+                    }
+                    assertFailsWith<IllegalStateException> { (foreignBuffer as WgpuBuffer).handle }
                 } finally {
-                    foreignBuffer.close()
+                    device.close()
                 }
-                assertFailsWith<IllegalStateException> { (foreignBuffer as WgpuBuffer).handle }
             } finally {
-                device.close()
+                adapter.close()
             }
-            adapter.close()
         } finally {
             events.cancel()
             context.settleTestEvents()
@@ -413,16 +418,12 @@ class LifecycleStressGpuTest {
     fun setImmediatesReachTheShaderWhenTheAnnouncedMaxImmediateSizeAllowsIt() = runTest {
         if (!gpuTestEnvironment("LifecycleStressGpuTest.setImmediatesReachTheShaderWhenTheAnnouncedMaxImmediateSizeAllowsIt")) return@runTest
         withWgpuDevice { device ->
-            // The wgpu engine cannot announce the maxImmediateSize: the device
-            // limits snapshot stops at the compatibility-chain storage-per-stage
-            // fields — the documented readLimits refusal (Wgpu filled every
-            // field). The engine's own default limits carry maxImmediateSize = 0
-            // — no immediate support — so the round-trip degrades honestly: the
+            // The engine's default limits carry maxImmediateSize = 0 — no
+            // immediate support — so the round-trip degrades honestly: the
             // attempt must move no bytes and surface the refusal loudly instead
-            // of silently. The wgpu-era value round-trip returns when the engine
+            // of silently. The value round-trip returns when the engine
             // announces immediate support.
-            val limitsFailure = assertFailsWith<WgpuUndefinedLimitException> { device.limits }
-            assertEquals("maxStorageBuffersInVertexStage", limitsFailure.field)
+            assertEquals(0u, device.limits.maxImmediateSize)
 
             device.createShaderModule(ShaderModuleDescriptor(IMMEDIATE_SHADER)).use { shader ->
                 device.createBindGroupLayout(
@@ -482,6 +483,27 @@ class LifecycleStressGpuTest {
                     }
                 }
             }
+        }
+    }
+
+    // --- limits ----------------------------------------------------------------
+
+    @Test
+    fun deviceLimitsAreCompleteAndDeriveTheStageLimitsFromThePerStageLimit() = runTest {
+        if (!gpuTestEnvironment("LifecycleStressGpuTest.deviceLimitsAreCompleteAndDeriveTheStageLimitsFromThePerStageLimit")) return@runTest
+        withWgpuDevice { device ->
+            // wgpu-packer 31.0.1.0 reports the whole snapshot: wgpu 30 left the
+            // compatibility-chain fields at the undefined sentinel and the read
+            // refused it. The engine derives both stage limits from the
+            // per-shader-stage limit, whose value is the adapter's (8 storage
+            // buffers per stage on a Mac, 4 on the iOS Simulator GPU).
+            // maxImmediateSize is 0 on a device requested without features.
+            val limits = device.limits
+            assertEquals(limits.maxStorageBuffersPerShaderStage, limits.maxStorageBuffersInVertexStage)
+            assertEquals(limits.maxStorageBuffersPerShaderStage, limits.maxStorageBuffersInFragmentStage)
+            assertEquals(limits.maxStorageTexturesPerShaderStage, limits.maxStorageTexturesInVertexStage)
+            assertEquals(limits.maxStorageTexturesPerShaderStage, limits.maxStorageTexturesInFragmentStage)
+            assertEquals(0u, limits.maxImmediateSize)
         }
     }
 

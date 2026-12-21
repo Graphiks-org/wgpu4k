@@ -57,36 +57,36 @@ private object KextractNativeBootstrap {
 
     private val bundles: kotlin.collections.Map<kotlin.String, Bundle> = kotlin.collections.mapOf(
         "darwin-aarch64" to Bundle(
-            key = "690590ba80857b1d46ed3e5c26cb7241f163455e1b87d95a7a145118e73d261f",
+            key = "67c365f273d6a29c2379c774c7bf289a4171cd93a426381eb636c6db28ef7f89",
             resources = kotlin.collections.listOf(
-                Resource("libwgpu_packer.dylib", "690590ba80857b1d46ed3e5c26cb7241f163455e1b87d95a7a145118e73d261f"),
+                Resource("libwgpu_packer.dylib", "d0a1c7c0f6b20394c74e325a3f4e9531f699d4658c052be17689d1f17d122620"),
             ),
             libraryPaths = kotlin.collections.mapOf(
                 "wgpu_packer" to "libwgpu_packer.dylib",
             ),
         ),
         "linux-aarch64" to Bundle(
-            key = "45671c0628937687d5d65fd4a04d7e0e3acdf475941c4eac03b6245ad02fe18f",
+            key = "e2d5d224ca73c717ea0a24dfb0df1a842294d1ccac254a723e923075e585908b",
             resources = kotlin.collections.listOf(
-                Resource("libwgpu_packer.so", "45671c0628937687d5d65fd4a04d7e0e3acdf475941c4eac03b6245ad02fe18f"),
+                Resource("libwgpu_packer.so", "4e7ba1788f3d0fffe8ca52178c0e456ee72364d7055eea8dd79ec3eaab06ba18"),
             ),
             libraryPaths = kotlin.collections.mapOf(
                 "wgpu_packer" to "libwgpu_packer.so",
             ),
         ),
         "linux-x86-64" to Bundle(
-            key = "6e32255e9ec27019e8cd1fbdb581f0928feae0c9301c85cadeda78cbb6f9ceeb",
+            key = "2d27b8289b2f88e390af96e2e91e0de0f0129b8967c1c550ce047cfd65d0eddf",
             resources = kotlin.collections.listOf(
-                Resource("libwgpu_packer.so", "6e32255e9ec27019e8cd1fbdb581f0928feae0c9301c85cadeda78cbb6f9ceeb"),
+                Resource("libwgpu_packer.so", "75c9a822a3abe16a0ea3007752db238ea74e8205f399a1cb55aad5675b9e3867"),
             ),
             libraryPaths = kotlin.collections.mapOf(
                 "wgpu_packer" to "libwgpu_packer.so",
             ),
         ),
         "win32-x86-64" to Bundle(
-            key = "b5830a2046a943ea149881071f7f49db50d5ed40dc3dd16bce0b7da75ecf3981",
+            key = "4147150f59cc66d1d7c927207185bc46f54f5a048d7a962b71ee0cdb32d94285",
             resources = kotlin.collections.listOf(
-                Resource("wgpu_packer.dll", "b5830a2046a943ea149881071f7f49db50d5ed40dc3dd16bce0b7da75ecf3981"),
+                Resource("wgpu_packer.dll", "62e948952992941954b3c60079dfca2dbad82d0d670358c94bd1079d19b962a4"),
             ),
             libraryPaths = kotlin.collections.mapOf(
                 "wgpu_packer" to "wgpu_packer.dll",

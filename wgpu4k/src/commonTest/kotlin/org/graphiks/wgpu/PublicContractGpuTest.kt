@@ -8,6 +8,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import org.graphiks.wgpu.internal.WgpuRequestDeviceException
 import org.graphiks.wgpu.mapper.WgpuUndefinedLimitException
+import org.graphiks.wgpu.testing.assertSameLimits
 import org.graphiks.webgpu.GPUAdapter
 import org.graphiks.webgpu.GPUBufferBindingType
 import org.graphiks.webgpu.GPUBufferUsage
@@ -39,7 +40,6 @@ import org.graphiks.webgpu.descriptors.ShaderModuleDescriptor
 import org.graphiks.webgpu.descriptors.VertexState
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -75,20 +75,28 @@ class PublicContractGpuTest {
                     // Both fresh references expose the same engine-provided facts.
                     assertEquals(first.info.vendor, second.info.vendor)
                     assertEquals(first.features, second.features)
-                    // The wgpu engine's adapter limits snapshot leaves
-                    // maxBindingsPerBindGroup at its undefined sentinel, so the
-                    // documented readLimits refusal stops the whole snapshot
-                    // instead of inventing the capability (Wgpu filled every
-                    // field; the value returns with the engine's fix).
-                    val limitsFailure = assertFailsWith<WgpuUndefinedLimitException> { first.limits }
-                    // Different backends leave different snapshot fields undefined
-                    // (Metal and D3D12: maxBindingsPerBindGroup; llvmpipe:
-                    // maxStorageBuffersInVertexStage) — the refusal must name
-                    // whichever one this engine leaves undefined, never invent it.
-                    assertTrue(
-                        limitsFailure.field.isNotBlank(),
-                        "the undefined-limits refusal must name the field (observed: ${limitsFailure.field})",
-                    )
+                    // The adapter limits snapshot depends on the backend: wgpu-packer
+                    // 31.0.1.0 fills every field on Vulkan (llvmpipe included; 30 left
+                    // maxStorageBuffersInVertexStage undefined there) and still leaves one
+                    // undefined on Metal, where the documented readLimits refusal stops the
+                    // whole snapshot instead of inventing the capability. Either way, two
+                    // fresh references read the same facts.
+                    val firstLimits = runCatching { first.limits }
+                    val secondLimits = runCatching { second.limits }
+                    when (val failure = firstLimits.exceptionOrNull()) {
+                        null -> assertSameLimits(firstLimits.getOrThrow(), secondLimits.getOrThrow())
+                        else -> {
+                            val field = assertIs<WgpuUndefinedLimitException>(failure).field
+                            assertTrue(
+                                field.isNotBlank(),
+                                "the undefined-limits refusal must name the field (observed: $field)",
+                            )
+                            assertEquals(
+                                field,
+                                assertIs<WgpuUndefinedLimitException>(secondLimits.exceptionOrNull()).field,
+                            )
+                        }
+                    }
                 } finally {
                     second.close()
                 }

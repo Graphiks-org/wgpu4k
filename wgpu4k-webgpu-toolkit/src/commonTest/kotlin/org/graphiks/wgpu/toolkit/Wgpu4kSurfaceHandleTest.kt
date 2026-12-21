@@ -118,10 +118,24 @@ class Wgpu4kSurfaceHandleTest {
             listOf(PresentMode.Fifo, PresentMode.FifoRelaxed, PresentMode.Mailbox, PresentMode.Immediate),
             handle.capabilities.presentModes,
         )
-        // A post-multiplied surface is offered, which the native compositor supports.
-        assertTrue(AlphaMode.PostMultiplied in handle.capabilities.alphaModes)
-
         handle.close()
         target.close()
+    }
+
+    @Test
+    fun aMetalTargetNeverAdvertisesTheAlphaModeTheEngineRefuses() = runTest {
+        // wgpu-hal offers a Metal layer `Opaque` and `PreMultiplied` (wgpu 31; 30 offered
+        // `PostMultiplied` instead). The toolkit negotiates against this list before any
+        // surface exists, so a mode the engine refuses must not be in it.
+        val metal = Wgpu4kSurfaceHandle(createSurfaceTarget())
+        assertEquals(listOf(AlphaMode.Opaque, AlphaMode.Premultiplied), metal.capabilities.alphaModes)
+        metal.close()
+
+        val other = Wgpu4kSurfaceTarget(null, PlatformSurfaceType.X11, Extent2D(800u, 600u))
+        assertEquals(
+            listOf(AlphaMode.Opaque, AlphaMode.Premultiplied, AlphaMode.PostMultiplied),
+            Wgpu4kSurfaceHandle(other).use { it.capabilities.alphaModes },
+        )
+        other.close()
     }
 }
