@@ -2,6 +2,7 @@ import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryExtension
 import com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtension
 import org.graphiks.wgpu.build.DownloadWgpuTask
 import org.graphiks.wgpu.build.DumpGeneratedAbiTask
+import org.graphiks.wgpu.build.GeneratedBootstrap
 import org.graphiks.wgpu.build.GenerateWgpuBindingsTask
 import org.gradle.api.tasks.Sync
 import org.gradle.api.tasks.testing.Test
@@ -208,6 +209,34 @@ val generateBindingsFromHeader = tasks.register<GenerateWgpuBindingsTask>("gener
 val generatedJvmFile =
     layout.projectDirectory.file("generated/src/jvmMain/kotlin/org/graphiks/wgpu/native/webgpu_hJvm.kt")
 
+fun sha256(file: File): String =
+    MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it.toInt() and 255) }
+
+/**
+ * The versioned bootstrap only extracts a library whose checksum it names: a staged library
+ * it does not name is never loaded, and a warm cache keeps serving the previous release's
+ * one, silently. Refuse the mismatch before the jar is assembled. Ordinary compilation only:
+ * `generateBindingsFromHeader` must stay runnable with a bootstrap the new lock no longer
+ * matches, since producing its replacement is exactly its job.
+ */
+val verifyGeneratedBootstrap = tasks.register("verifyGeneratedBootstrap") {
+    group = "verification"
+    description = "Refuse engine libraries the generated JVM bootstrap does not expect."
+    dependsOn(stageJvmNativeResources)
+    val resources = layout.buildDirectory.dir("generated/nativeResources")
+    val platforms = setOf("darwin-aarch64", "linux-x86-64", "linux-aarch64", "win32-x86-64")
+    inputs.dir(resources)
+    inputs.file(generatedJvmFile)
+    doLast {
+        val staged = resources.get().asFile.listFiles { file -> file.name in platforms }.orEmpty()
+            .associate { directory ->
+                directory.name to directory.listFiles { file -> file.isFile }.orEmpty()
+                    .associate { it.name to sha256(it) }
+            }
+        GeneratedBootstrap.verify(generatedJvmFile.asFile.readText(), staged)
+    }
+}
+
 val abiHost: String = run {
     val os = System.getProperty("os.name").lowercase()
     val arch = System.getProperty("os.arch").lowercase()
@@ -283,7 +312,7 @@ tasks.matching { it.name == "cinteropWgpuLinuxX64" }.configureEach {
 }
 
 tasks.named("jvmProcessResources") {
-    dependsOn(stageJvmNativeResources)
+    dependsOn(stageJvmNativeResources, verifyGeneratedBootstrap)
 }
 
 // The AAR merge and bundle tasks are the consumers of the staged Android GPU runtime;
