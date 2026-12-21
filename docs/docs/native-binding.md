@@ -22,7 +22,7 @@ runs kextract.
 
 Inputs are pinned:
 
-- `bindings/wgpu.lock.json` — the wgpu-packer release `v31.0.1.0` (wgpu crates
+- `bindings/wgpu.lock.json` — the wgpu-packer release `v31.0.1.1` (wgpu crates
   `31.0.1`, `webgpu.h` headers revision `2023-11-01`) and the SHA-256 of each archive.
 - `bindings/kextract.version` — the kextract commit used to generate.
 - `bindings/callback-bindings.yml` — the validated callback contracts.

@@ -15,7 +15,7 @@
 
 ---
 
-This project is **wgpu4k**: a Kotlin Multiplatform binding to the **wgpu-native** C API (WebGPU) for **JVM, macOS ARM64, Linux x64/ARM64, iOS (device + simulator), Windows JVM and Android**. The engine is served by the pinned [`Graphiks-org/wgpu-packer`](https://github.com/Graphiks-org/wgpu-packer) prebuilds (v31.0.1.0, `webgpu.h`), checksum- and manifest-verified at build time; Android carries the GPU `.so` from the packer's `androidNative-*-shared` archives (ARM64/X64) and is qualified by the toolkit instrumentation suite. The binding exposes the raw `webgpu.h` surface produced by kextract, built on kffi, a WebGPU backend, and optional toolkit modules for managed sessions and presentation.
+This project is **wgpu4k**: a Kotlin Multiplatform binding to the **wgpu-native** C API (WebGPU) for **JVM, macOS ARM64, Linux x64/ARM64, iOS (device + simulator), Windows JVM and Android**. The engine is served by the pinned [`Graphiks-org/wgpu-packer`](https://github.com/Graphiks-org/wgpu-packer) prebuilds (v31.0.1.1, `webgpu.h`), checksum- and manifest-verified at build time; Android carries the GPU `.so` from the packer's `androidNative-*-shared` archives (ARM64/X64) and is qualified by the toolkit instrumentation suite. The binding exposes the raw `webgpu.h` surface produced by kextract, built on kffi, a WebGPU backend, and optional toolkit modules for managed sessions and presentation.
 
 ---
 

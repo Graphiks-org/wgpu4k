@@ -1,73 +1,73 @@
 {
-  "release": "v31.0.1.0",
+  "release": "v31.0.1.1",
   "crates": "31.0.1",
   "headersRevision": "2023-11-01",
   "archives": [
     {
       "target": "mingwX64",
       "linkage": "shared",
-      "name": "wgpu-31.0.1.0-mingwX64-shared.tar.gz",
-      "sha256": "cdd51309c35a66ee097023685c5b72342012c2b9f1cec75c6db5f0be2780d6b6"
+      "name": "wgpu-31.0.1.1-mingwX64-shared.tar.gz",
+      "sha256": "cd1e2ec12fb16fc9015a0ca1fb3c8bc4cb9ee4ff022008996197905510a3055c"
     },
     {
       "target": "macosArm64",
       "linkage": "shared",
-      "name": "wgpu-31.0.1.0-macosArm64-shared.tar.gz",
-      "sha256": "310dcc54bfb5b34c60a9d1b47eaf6a6a35cb321bfb2b80cd102061094a5f4c78"
+      "name": "wgpu-31.0.1.1-macosArm64-shared.tar.gz",
+      "sha256": "661f571296b4a4a85f901599a403115d784c4b30934d9d9b200d2ebbb483902c"
     },
     {
       "target": "macosArm64",
       "linkage": "static",
-      "name": "wgpu-31.0.1.0-macosArm64-static.tar.gz",
-      "sha256": "6a55f10c09e232e148113edace94887a1c6498f9eefa523bd245db320f56a3c2"
+      "name": "wgpu-31.0.1.1-macosArm64-static.tar.gz",
+      "sha256": "96c4a81f6aefc20442c4f88afbd98c095b6d1c952441bb9649cfbb73eb1b1109"
     },
     {
       "target": "linuxX64",
       "linkage": "shared",
-      "name": "wgpu-31.0.1.0-linuxX64-shared.tar.gz",
-      "sha256": "49acafa94ca6d1f9782cc8270fbeb7e63d9629aec6ddd9ae9f19293e44008bf1"
+      "name": "wgpu-31.0.1.1-linuxX64-shared.tar.gz",
+      "sha256": "36d16b72afe78f4e61a078610878eb948058da3b0fef7d740b7937d90398fc31"
     },
     {
       "target": "linuxX64",
       "linkage": "static",
-      "name": "wgpu-31.0.1.0-linuxX64-static.tar.gz",
-      "sha256": "de6a47515274726835965e14f768e9bce5715cddb740ac3c57677b098f5a2987"
+      "name": "wgpu-31.0.1.1-linuxX64-static.tar.gz",
+      "sha256": "bdaf1600ba7e2eab6a70375f379bba637b31f2d6f5a39faf84510842b6491aaf"
     },
     {
       "target": "linuxArm64",
       "linkage": "shared",
-      "name": "wgpu-31.0.1.0-linuxArm64-shared.tar.gz",
-      "sha256": "31e01bfd3d04e27c5d2fd633d1d1b942b29a58ed89aa515002012ea826b4c19e"
+      "name": "wgpu-31.0.1.1-linuxArm64-shared.tar.gz",
+      "sha256": "88287910be699d8fe9bc3de2c701d62142b9eff25808eee220e44fae06273cc4"
     },
     {
       "target": "linuxArm64",
       "linkage": "static",
-      "name": "wgpu-31.0.1.0-linuxArm64-static.tar.gz",
-      "sha256": "da2287a17932fbe2c918575cbce97124c9f4760ad6f9fc7e80211b52e75df5f3"
+      "name": "wgpu-31.0.1.1-linuxArm64-static.tar.gz",
+      "sha256": "26b13f5895796f5de261a5968066bb34fa1bc9de2567364a32e39d8015777916"
     },
     {
       "target": "iosArm64",
       "linkage": "static",
-      "name": "wgpu-31.0.1.0-iosArm64-static.tar.gz",
-      "sha256": "eca5cb2de0ff547694a5dbb0b31796b11e40ba9c634270da93872315b73aaae9"
+      "name": "wgpu-31.0.1.1-iosArm64-static.tar.gz",
+      "sha256": "e45d54c20b2c36088fffc3acb7ec61807da8a37d6847e4d18ce74f255ee2a27b"
     },
     {
       "target": "iosSimulatorArm64",
       "linkage": "static",
-      "name": "wgpu-31.0.1.0-iosSimulatorArm64-static.tar.gz",
-      "sha256": "ae653a0afd3e34b0f4838b75187d712fc52f75903834a0d10a636c08c904d5ac"
+      "name": "wgpu-31.0.1.1-iosSimulatorArm64-static.tar.gz",
+      "sha256": "19a4bc92fffbc9b0c842190ae3b7fa264801182ed9f3b11a8e91f74fab5533ca"
     },
     {
       "target": "androidNativeArm64",
       "linkage": "shared",
-      "name": "wgpu-31.0.1.0-androidNativeArm64-shared.tar.gz",
-      "sha256": "4fb5c7ece1f36da5568ce835356c577f7793a5b1e9ed2f26a92dba811c853ef9"
+      "name": "wgpu-31.0.1.1-androidNativeArm64-shared.tar.gz",
+      "sha256": "5eae830f4ce81b8f0136e5198f6b8ae7568ce3361b9e6cffcf42838924cc638a"
     },
     {
       "target": "androidNativeX64",
       "linkage": "shared",
-      "name": "wgpu-31.0.1.0-androidNativeX64-shared.tar.gz",
-      "sha256": "b65d69a10ed71643ca74fa449c2f4eb0d7db6aef6c2f63e73a8020f18fde57a9"
+      "name": "wgpu-31.0.1.1-androidNativeX64-shared.tar.gz",
+      "sha256": "3f785e533e20c0bf501e94441fc4a54354456492cb6b5e2904509bb9abdb026d"
     }
   ]
 }
