@@ -183,12 +183,9 @@ class PublishedApiGpuTest {
         WgpuContext.create(gpuTestConfig()).useWithProgress { context ->
             context.requestAdapter().getOrThrow().use { adapter ->
                 // One requested limit must not drag the compatibility-chain
-                // storage-per-stage limits into the request: this engine cannot
-                // honor them (an explicit request aborts it, refused by the
-                // wrapper). The device snapshot itself stops at
-                // maxStorageBuffersInVertexStage — the documented readLimits
-                // refusal — so the requested limit's effect is witnessed by
-                // enforcement instead of a readback.
+                // storage-per-stage limits into the request: the chain is linked
+                // only when one of them is requested. The requested limit's
+                // effect is witnessed by enforcement.
                 adapter.requestDevice(DeviceDescriptor(requiredLimits = RequiredLimits(maxBindGroups = 1u)))
                     .getOrThrow().use { device ->
                         val layouts = (0u..1u).map { index ->
@@ -223,6 +220,44 @@ class PublishedApiGpuTest {
                         device.createBuffer(BufferDescriptor(4uL, GPUBufferUsage.CopyDst)).close()
                         assertNull(device.popErrorScope().getOrThrow())
                     }
+            }
+        }
+    }
+
+    @Test
+    fun requestedStoragePerStageLimitRidesTheChainAndCannotLowerThePerStageLimit() = runTest {
+        if (!gpuTestEnvironment("PublishedApiGpuTest.requestedStoragePerStageLimitRidesTheChainAndCannotLowerThePerStageLimit")) return@runTest
+        WgpuContext.create(gpuTestConfig()).useWithProgress { context ->
+            // wgpu-packer 31.0.1.0 maps the compatibility-mode chain in both
+            // directions: 30 aborted the whole request when it was present, so
+            // the wrapper refused it before the call. The engine derives both
+            // stage limits from the per-shader-stage limit, the maximum of it
+            // and of the two requested stage limits: a stage limit can raise
+            // it, never lower it.
+            context.requestAdapter().getOrThrow().use { adapter ->
+                adapter.requestDevice(
+                    DeviceDescriptor(requiredLimits = RequiredLimits(maxStorageBuffersInFragmentStage = 4u)),
+                ).getOrThrow().use { device ->
+                    val limits = device.limits
+                    assertEquals(8u, limits.maxStorageBuffersPerShaderStage)
+                    assertEquals(8u, limits.maxStorageBuffersInFragmentStage)
+                    assertEquals(8u, limits.maxStorageBuffersInVertexStage)
+                }
+            }
+            // Raising is the observable effect, within what the adapter allows. A
+            // fresh adapter: some backends consume the adapter on a device request.
+            context.requestAdapter().getOrThrow().use { adapter ->
+                val raised = runCatching {
+                    adapter.requestDevice(
+                        DeviceDescriptor(requiredLimits = RequiredLimits(maxStorageBuffersInVertexStage = 9u)),
+                    ).getOrThrow()
+                }.getOrElse { return@use }
+                raised.use { device ->
+                    val limits = device.limits
+                    assertEquals(9u, limits.maxStorageBuffersPerShaderStage)
+                    assertEquals(9u, limits.maxStorageBuffersInVertexStage)
+                    assertEquals(9u, limits.maxStorageBuffersInFragmentStage)
+                }
             }
         }
     }

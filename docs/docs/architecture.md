@@ -193,9 +193,10 @@ descriptor's bits, including unknown ones. `GPUDeviceDescriptor.requiredLimits`
 accepts partial `GPURequiredLimits`: null properties stay at the width-specific
 undefined sentinel of `webgpu.h`, and explicit zero remains zero. The
 storage-per-stage compatibility limits ride the `WGPUCompatibilityModeLimits`
-chain, which the engine refuses — a device request carrying the chain aborts
-with no callback to settle — so the mappers refuse those fields and never link
-the chain. Nullable slots
+chain, which wgpu-packer 31.0.1.0 maps: the chain is linked when one of them is
+requested. The engine derives both stage limits from the per-shader-stage limit
+— the maximum of it and of the two requested stage limits — so a requested stage
+limit can raise it, never lower it. Nullable slots
 in pipeline layouts, vertex buffers, color targets, pass attachments and bundle
 formats retain their indices and use the corresponding native empty-slot form.
 
@@ -203,7 +204,9 @@ Limit snapshots read back what C actually exposes: a field the engine leaves at
 its `WGPU_LIMIT_*_UNDEFINED` sentinel refuses the whole read with a
 `WgpuUndefinedLimitException` naming the field. The capability is never
 invented from a sentinel; widening the contract for such a field is a
-coordinated upstream evolution, not a local default.
+coordinated upstream evolution, not a local default. On wgpu-packer 31.0.1.0 the
+device snapshot is complete; the adapter snapshot still leaves one field
+undefined, depending on the backend.
 
 `GPUDevice.awaitLost()` observes a shared native `GPUDeviceLostInfo` result.
 Cancelling one observer neither destroys the device nor cancels other observers.

@@ -27,7 +27,6 @@ import org.graphiks.webgpu.GPUMapMode
 import org.graphiks.webgpu.GPUQueryType
 import org.graphiks.webgpu.GPUShaderStage
 import org.graphiks.webgpu.GPUTextureFormat
-import org.graphiks.wgpu.mapper.WgpuUndefinedLimitException
 import org.graphiks.webgpu.descriptors.BindGroupDescriptor
 import org.graphiks.webgpu.descriptors.BindGroupEntry
 import org.graphiks.webgpu.descriptors.BindGroupLayoutDescriptor
@@ -413,16 +412,12 @@ class LifecycleStressGpuTest {
     fun setImmediatesReachTheShaderWhenTheAnnouncedMaxImmediateSizeAllowsIt() = runTest {
         if (!gpuTestEnvironment("LifecycleStressGpuTest.setImmediatesReachTheShaderWhenTheAnnouncedMaxImmediateSizeAllowsIt")) return@runTest
         withWgpuDevice { device ->
-            // The wgpu engine cannot announce the maxImmediateSize: the device
-            // limits snapshot stops at the compatibility-chain storage-per-stage
-            // fields — the documented readLimits refusal (Wgpu filled every
-            // field). The engine's own default limits carry maxImmediateSize = 0
-            // — no immediate support — so the round-trip degrades honestly: the
+            // The engine's default limits carry maxImmediateSize = 0 — no
+            // immediate support — so the round-trip degrades honestly: the
             // attempt must move no bytes and surface the refusal loudly instead
-            // of silently. The wgpu-era value round-trip returns when the engine
+            // of silently. The value round-trip returns when the engine
             // announces immediate support.
-            val limitsFailure = assertFailsWith<WgpuUndefinedLimitException> { device.limits }
-            assertEquals("maxStorageBuffersInVertexStage", limitsFailure.field)
+            assertEquals(0u, device.limits.maxImmediateSize)
 
             device.createShaderModule(ShaderModuleDescriptor(IMMEDIATE_SHADER)).use { shader ->
                 device.createBindGroupLayout(
@@ -482,6 +477,25 @@ class LifecycleStressGpuTest {
                     }
                 }
             }
+        }
+    }
+
+    // --- limits ----------------------------------------------------------------
+
+    @Test
+    fun deviceLimitsReportTheEngineDefaultsWithTheCompatibilityChain() = runTest {
+        if (!gpuTestEnvironment("LifecycleStressGpuTest.deviceLimitsReportTheEngineDefaultsWithTheCompatibilityChain")) return@runTest
+        withWgpuDevice { device ->
+            // wgpu-packer 31.0.1.0 reports the whole snapshot: wgpu 30 left the
+            // compatibility-chain fields at the undefined sentinel and the read
+            // refused it. A device requested without limits gets the engine's
+            // default limits, the same constants on every adapter.
+            val limits = device.limits
+            assertEquals(8u, limits.maxStorageBuffersInVertexStage)
+            assertEquals(8u, limits.maxStorageBuffersInFragmentStage)
+            assertEquals(4u, limits.maxStorageTexturesInVertexStage)
+            assertEquals(4u, limits.maxStorageTexturesInFragmentStage)
+            assertEquals(0u, limits.maxImmediateSize)
         }
     }
 
