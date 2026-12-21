@@ -62,9 +62,3 @@ Set `WGPU_DESKTOP_TESTS=1` for live X11 tests or `WGPU_WAYLAND_TESTS=1`
 for live Wayland tests in the corresponding graphical session. Without
 these opt-ins, live desktop tests do not create native windows.
 
-Known issue: `:wgpu4k-demo:jvmTest` currently hangs at suite teardown — a
-pending `onSubmittedWorkDone` never settles on wgpu 30 (pending
-packer/wrapper chantier; the wedged stack is archived in the migration
-records). CI excludes this suite from root `check`/`jvmTest` runs until
-that chantier lands; run individual test classes instead of the whole
-suite.
