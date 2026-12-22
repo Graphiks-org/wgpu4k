@@ -2,7 +2,9 @@
 
 `wgpu4k-native` is the low-level binding to [wgpu-native](https://github.com/Graphiks-org/wgpu-packer),
 the WebGPU implementation served by the Graphiks wgpu-packer prebuilds. It exposes the raw C API
-(`webgpu.h`) in the package
+(`wgpu.h` — the packer's single consumer header: `webgpu.h` plus everything the packer adds
+natively — logging hooks, device poll, native Metal interop, ray tracing, mesh pipelines,
+immediates, external textures, internal counters and the native extras structs) in the package
 `org.graphiks.wgpu.native` and depends only on
 [kffi](https://central.sonatype.com/artifact/org.graphiks.kffi/kffi); it does **not**
 depend on the higher-level `webgpu-api` module.
@@ -13,7 +15,7 @@ depend on the higher-level `webgpu-api` module.
 | --- | --- | --- |
 | Raw C API | `wgpu4k-native/generated/src` | kextract output; never edited by hand |
 | JVM bootstrap | generated `KextractNativeBootstrap` | extracts and loads the bundled shared library |
-| Kotlin/Native cinterop | `wgpu4k-native/src/nativeInterop/cinterop/wgpu.def` | internal `webgpu.native` package linked against the static library |
+| Kotlin/Native cinterop | `wgpu4k-native/src/nativeInterop/cinterop/wgpu.def` | internal `webgpu.native` package bound from `wgpu.h`, linked against the static library |
 
 The generated sources are versioned. Ordinary compilation consumes them and never
 runs kextract.
