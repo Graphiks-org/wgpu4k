@@ -207,7 +207,7 @@ val generateBindingsFromHeader = tasks.register<GenerateWgpuBindingsTask>("gener
 }
 
 val generatedJvmFile =
-    layout.projectDirectory.file("generated/src/jvmMain/kotlin/org/graphiks/wgpu/native/webgpu_hJvm.kt")
+    layout.projectDirectory.file("generated/src/jvmMain/kotlin/org/graphiks/wgpu/native/wgpu_hJvm.kt")
 
 fun sha256(file: File): String =
     MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it.toInt() and 255) }

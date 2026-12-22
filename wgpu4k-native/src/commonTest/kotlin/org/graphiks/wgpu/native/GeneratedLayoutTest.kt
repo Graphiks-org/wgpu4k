@@ -40,4 +40,13 @@ class GeneratedLayoutTest {
         assertEquals(0x0000000000000011uL, descriptor.usage)
         assertEquals(1u, descriptor.mappedAtCreation)
     }
+
+    @Test
+    fun deviceExtrasRoundTripsItsTracePath() = memoryScope { allocator ->
+        val extras = WGPUDeviceExtras.allocate(allocator)
+
+        extras.tracePath.length = 42uL
+        assertEquals(42uL, extras.tracePath.length)
+        assertEquals(null, extras.tracePath.data)
+    }
 }

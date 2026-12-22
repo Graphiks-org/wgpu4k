@@ -8420,6 +8420,6658 @@ actual fun wgpuTextureViewRelease(textureView: WGPUTextureView?): Unit {
     return
 }
 
+actual interface WGPUXlibDisplayHandle {
+    actual var display: NativeAddress?
+    actual var screen: Int
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUXlibDisplayHandle = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUXlibDisplayHandle =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUXlibDisplayHandle>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUXlibDisplayHandle) -> Unit): ArrayHolder<WGPUXlibDisplayHandle> {
+            val byteSize = sizeOf<webgpu.native.WGPUXlibDisplayHandle>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUXlibDisplayHandle>) : WGPUXlibDisplayHandle {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var display: NativeAddress?
+            get() = handle.useContents { this.display?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var screen: Int
+            get() = handle.useContents { this.screen }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUXlibDisplayHandle {
+        private val struct: webgpu.native.WGPUXlibDisplayHandle
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUXlibDisplayHandle>().pointed
+        
+        override var display: NativeAddress?
+            get() = struct.display?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.display = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var screen: Int
+            get() = struct.screen
+            set(value) { struct.screen = value }
+    }
+}
+
+fun WGPUXlibDisplayHandle.toCValue(): CValue<webgpu.native.WGPUXlibDisplayHandle> = cValue {
+    this.display = this@toCValue.display?.pointer?.takeIf { this@toCValue.display?.rawValue != 0L }?.reinterpret()
+    this.screen = this@toCValue.screen
+}
+
+actual interface WGPUXcbDisplayHandle {
+    actual var connection: NativeAddress?
+    actual var screen: Int
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUXcbDisplayHandle = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUXcbDisplayHandle =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUXcbDisplayHandle>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUXcbDisplayHandle) -> Unit): ArrayHolder<WGPUXcbDisplayHandle> {
+            val byteSize = sizeOf<webgpu.native.WGPUXcbDisplayHandle>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUXcbDisplayHandle>) : WGPUXcbDisplayHandle {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var connection: NativeAddress?
+            get() = handle.useContents { this.connection?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var screen: Int
+            get() = handle.useContents { this.screen }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUXcbDisplayHandle {
+        private val struct: webgpu.native.WGPUXcbDisplayHandle
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUXcbDisplayHandle>().pointed
+        
+        override var connection: NativeAddress?
+            get() = struct.connection?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.connection = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var screen: Int
+            get() = struct.screen
+            set(value) { struct.screen = value }
+    }
+}
+
+fun WGPUXcbDisplayHandle.toCValue(): CValue<webgpu.native.WGPUXcbDisplayHandle> = cValue {
+    this.connection = this@toCValue.connection?.pointer?.takeIf { this@toCValue.connection?.rawValue != 0L }?.reinterpret()
+    this.screen = this@toCValue.screen
+}
+
+actual interface WGPUWaylandDisplayHandle {
+    actual var display: NativeAddress?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUWaylandDisplayHandle = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUWaylandDisplayHandle =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUWaylandDisplayHandle>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUWaylandDisplayHandle) -> Unit): ArrayHolder<WGPUWaylandDisplayHandle> {
+            val byteSize = sizeOf<webgpu.native.WGPUWaylandDisplayHandle>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUWaylandDisplayHandle>) : WGPUWaylandDisplayHandle {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var display: NativeAddress?
+            get() = handle.useContents { this.display?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUWaylandDisplayHandle {
+        private val struct: webgpu.native.WGPUWaylandDisplayHandle
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUWaylandDisplayHandle>().pointed
+        
+        override var display: NativeAddress?
+            get() = struct.display?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.display = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPUWaylandDisplayHandle.toCValue(): CValue<webgpu.native.WGPUWaylandDisplayHandle> = cValue {
+    this.display = this@toCValue.display?.pointer?.takeIf { this@toCValue.display?.rawValue != 0L }?.reinterpret()
+}
+
+actual interface WGPUNativeDisplayHandle {
+    actual var type: WGPUNativeDisplayHandleType
+    actual val xlib: WGPUXlibDisplayHandle?
+    actual fun setXlib(value: WGPUXlibDisplayHandle)
+    actual val xcb: WGPUXcbDisplayHandle?
+    actual fun setXcb(value: WGPUXcbDisplayHandle)
+    actual val wayland: WGPUWaylandDisplayHandle?
+    actual fun setWayland(value: WGPUWaylandDisplayHandle)
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUNativeDisplayHandle = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUNativeDisplayHandle =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUNativeDisplayHandle>().toLong()))
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeDisplayHandle) -> Unit): ArrayHolder<WGPUNativeDisplayHandle> {
+            val byteSize = sizeOf<webgpu.native.WGPUNativeDisplayHandle>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+    value class ByValue(val handle: CValue<webgpu.native.WGPUNativeDisplayHandle>) : WGPUNativeDisplayHandle {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        override var type: WGPUNativeDisplayHandleType
+            get() = handle.useContents { this }.type
+            set(value) { error("Setters not supported on ByValue") }
+        override val xlib: WGPUXlibDisplayHandle?
+            get() = if (type == WGPUNativeDisplayHandleType_Xlib) WGPUXlibDisplayHandle.ByReference(NativeAddress.fromPointer(handle.useContents { this }.data.xlib.ptr)) else null
+        override fun setXlib(value: WGPUXlibDisplayHandle) {
+            error("Setters not supported on ByValue")
+        }
+        override val xcb: WGPUXcbDisplayHandle?
+            get() = if (type == WGPUNativeDisplayHandleType_Xcb) WGPUXcbDisplayHandle.ByReference(NativeAddress.fromPointer(handle.useContents { this }.data.xcb.ptr)) else null
+        override fun setXcb(value: WGPUXcbDisplayHandle) {
+            error("Setters not supported on ByValue")
+        }
+        override val wayland: WGPUWaylandDisplayHandle?
+            get() = if (type == WGPUNativeDisplayHandleType_Wayland) WGPUWaylandDisplayHandle.ByReference(NativeAddress.fromPointer(handle.useContents { this }.data.wayland.ptr)) else null
+        override fun setWayland(value: WGPUWaylandDisplayHandle) {
+            error("Setters not supported on ByValue")
+        }
+    }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUNativeDisplayHandle {
+        private val struct: webgpu.native.WGPUNativeDisplayHandle
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUNativeDisplayHandle>().pointed
+        override var type: WGPUNativeDisplayHandleType
+            get() = struct.type
+            set(value) { struct.type = value }
+        override val xlib: WGPUXlibDisplayHandle?
+            get() = if (type == WGPUNativeDisplayHandleType_Xlib) WGPUXlibDisplayHandle.ByReference(NativeAddress.fromPointer(struct.data.xlib.ptr)) else null
+        override fun setXlib(value: WGPUXlibDisplayHandle) {
+            struct.type = WGPUNativeDisplayHandleType_Xlib
+            val destBytes = struct.data.xlib.ptr.reinterpret<ByteVar>()
+            val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+            for (i in 0 until sizeOf<webgpu.native.WGPUXlibDisplayHandle>()) destBytes[i] = srcBytes[i]
+        }
+        override val xcb: WGPUXcbDisplayHandle?
+            get() = if (type == WGPUNativeDisplayHandleType_Xcb) WGPUXcbDisplayHandle.ByReference(NativeAddress.fromPointer(struct.data.xcb.ptr)) else null
+        override fun setXcb(value: WGPUXcbDisplayHandle) {
+            struct.type = WGPUNativeDisplayHandleType_Xcb
+            val destBytes = struct.data.xcb.ptr.reinterpret<ByteVar>()
+            val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+            for (i in 0 until sizeOf<webgpu.native.WGPUXcbDisplayHandle>()) destBytes[i] = srcBytes[i]
+        }
+        override val wayland: WGPUWaylandDisplayHandle?
+            get() = if (type == WGPUNativeDisplayHandleType_Wayland) WGPUWaylandDisplayHandle.ByReference(NativeAddress.fromPointer(struct.data.wayland.ptr)) else null
+        override fun setWayland(value: WGPUWaylandDisplayHandle) {
+            struct.type = WGPUNativeDisplayHandleType_Wayland
+            val destBytes = struct.data.wayland.ptr.reinterpret<ByteVar>()
+            val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+            for (i in 0 until sizeOf<webgpu.native.WGPUWaylandDisplayHandle>()) destBytes[i] = srcBytes[i]
+        }
+    }
+}
+
+fun WGPUNativeDisplayHandle.toCValue(): CValue<webgpu.native.WGPUNativeDisplayHandle> = cValue {
+    this.type = this@toCValue.type
+    this@toCValue.xlib?.let {
+        val destBytes = this.data.xlib.ptr.reinterpret<ByteVar>()
+        val srcBytes = requireNotNull(it.handler.pointer).reinterpret<ByteVar>()
+        for (i in 0 until sizeOf<webgpu.native.WGPUXlibDisplayHandle>()) destBytes[i] = srcBytes[i]
+    }
+    this@toCValue.xcb?.let {
+        val destBytes = this.data.xcb.ptr.reinterpret<ByteVar>()
+        val srcBytes = requireNotNull(it.handler.pointer).reinterpret<ByteVar>()
+        for (i in 0 until sizeOf<webgpu.native.WGPUXcbDisplayHandle>()) destBytes[i] = srcBytes[i]
+    }
+    this@toCValue.wayland?.let {
+        val destBytes = this.data.wayland.ptr.reinterpret<ByteVar>()
+        val srcBytes = requireNotNull(it.handler.pointer).reinterpret<ByteVar>()
+        for (i in 0 until sizeOf<webgpu.native.WGPUWaylandDisplayHandle>()) destBytes[i] = srcBytes[i]
+    }
+}
+
+actual interface WGPUInstanceExtras {
+    actual var chain: WGPUChainedStruct
+    actual var backends: ULong
+    actual var flags: ULong
+    actual var dx12ShaderCompiler: WGPUDx12Compiler
+    actual var gles3MinorVersion: WGPUGles3MinorVersion
+    actual var glFenceBehaviour: WGPUGLFenceBehaviour
+    actual var dxcPath: WGPUStringView
+    actual var dxcMaxShaderModel: WGPUDxcMaxShaderModel
+    actual var dx12PresentationSystem: WGPUDx12SwapchainKind
+    actual var budgetForDeviceCreation: NativeAddress?
+    actual var budgetForDeviceLoss: NativeAddress?
+    actual var displayHandle: WGPUNativeDisplayHandle
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUInstanceExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUInstanceExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUInstanceExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUInstanceExtras) -> Unit): ArrayHolder<WGPUInstanceExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUInstanceExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUInstanceExtras>) : WGPUInstanceExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var backends: ULong
+            get() = handle.useContents { this.backends }
+            set(value) { error("Setters not supported on ByValue") }
+        override var flags: ULong
+            get() = handle.useContents { this.flags }
+            set(value) { error("Setters not supported on ByValue") }
+        override var dx12ShaderCompiler: WGPUDx12Compiler
+            get() = handle.useContents { this.dx12ShaderCompiler as WGPUDx12Compiler }
+            set(value) { error("Setters not supported on ByValue") }
+        override var gles3MinorVersion: WGPUGles3MinorVersion
+            get() = handle.useContents { this.gles3MinorVersion as WGPUGles3MinorVersion }
+            set(value) { error("Setters not supported on ByValue") }
+        override var glFenceBehaviour: WGPUGLFenceBehaviour
+            get() = handle.useContents { this.glFenceBehaviour as WGPUGLFenceBehaviour }
+            set(value) { error("Setters not supported on ByValue") }
+        override var dxcPath: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.dxcPath.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var dxcMaxShaderModel: WGPUDxcMaxShaderModel
+            get() = handle.useContents { this.dxcMaxShaderModel as WGPUDxcMaxShaderModel }
+            set(value) { error("Setters not supported on ByValue") }
+        override var dx12PresentationSystem: WGPUDx12SwapchainKind
+            get() = handle.useContents { this.dx12PresentationSystem as WGPUDx12SwapchainKind }
+            set(value) { error("Setters not supported on ByValue") }
+        override var budgetForDeviceCreation: NativeAddress?
+            get() = handle.useContents { this.budgetForDeviceCreation?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var budgetForDeviceLoss: NativeAddress?
+            get() = handle.useContents { this.budgetForDeviceLoss?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var displayHandle: WGPUNativeDisplayHandle
+            get() = handle.useContents { WGPUNativeDisplayHandle.ByReference(NativeAddress.fromPointer(this.displayHandle.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUInstanceExtras {
+        private val struct: webgpu.native.WGPUInstanceExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUInstanceExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var backends: ULong
+            get() = struct.backends
+            set(value) { struct.backends = value }
+        override var flags: ULong
+            get() = struct.flags
+            set(value) { struct.flags = value }
+        override var dx12ShaderCompiler: WGPUDx12Compiler
+            get() = struct.dx12ShaderCompiler as WGPUDx12Compiler
+            set(value) { struct.dx12ShaderCompiler = value }
+        override var gles3MinorVersion: WGPUGles3MinorVersion
+            get() = struct.gles3MinorVersion as WGPUGles3MinorVersion
+            set(value) { struct.gles3MinorVersion = value }
+        override var glFenceBehaviour: WGPUGLFenceBehaviour
+            get() = struct.glFenceBehaviour as WGPUGLFenceBehaviour
+            set(value) { struct.glFenceBehaviour = value }
+        override var dxcPath: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.dxcPath.ptr))
+            set(value) {
+                val destBytes = struct.dxcPath.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var dxcMaxShaderModel: WGPUDxcMaxShaderModel
+            get() = struct.dxcMaxShaderModel as WGPUDxcMaxShaderModel
+            set(value) { struct.dxcMaxShaderModel = value }
+        override var dx12PresentationSystem: WGPUDx12SwapchainKind
+            get() = struct.dx12PresentationSystem as WGPUDx12SwapchainKind
+            set(value) { struct.dx12PresentationSystem = value }
+        override var budgetForDeviceCreation: NativeAddress?
+            get() = struct.budgetForDeviceCreation?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.budgetForDeviceCreation = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var budgetForDeviceLoss: NativeAddress?
+            get() = struct.budgetForDeviceLoss?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.budgetForDeviceLoss = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var displayHandle: WGPUNativeDisplayHandle
+            get() = WGPUNativeDisplayHandle.ByReference(NativeAddress.fromPointer(struct.displayHandle.ptr))
+            set(value) {
+                val destBytes = struct.displayHandle.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUNativeDisplayHandle>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+    }
+}
+
+fun WGPUInstanceExtras.toCValue(): CValue<webgpu.native.WGPUInstanceExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.backends = this@toCValue.backends
+    this.flags = this@toCValue.flags
+    this.dx12ShaderCompiler = this@toCValue.dx12ShaderCompiler
+    this.gles3MinorVersion = this@toCValue.gles3MinorVersion
+    this.glFenceBehaviour = this@toCValue.glFenceBehaviour
+    val dest_dxcPath = this.dxcPath.ptr.reinterpret<ByteVar>()
+    val src_dxcPath = requireNotNull(this@toCValue.dxcPath.handler.pointer).reinterpret<ByteVar>()
+    val size_dxcPath = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_dxcPath) {
+        dest_dxcPath[i.toInt()] = src_dxcPath[i.toInt()]
+    }
+    this.dxcMaxShaderModel = this@toCValue.dxcMaxShaderModel
+    this.dx12PresentationSystem = this@toCValue.dx12PresentationSystem
+    this.budgetForDeviceCreation = this@toCValue.budgetForDeviceCreation?.pointer?.takeIf { this@toCValue.budgetForDeviceCreation?.rawValue != 0L }?.reinterpret()
+    this.budgetForDeviceLoss = this@toCValue.budgetForDeviceLoss?.pointer?.takeIf { this@toCValue.budgetForDeviceLoss?.rawValue != 0L }?.reinterpret()
+    val dest_displayHandle = this.displayHandle.ptr.reinterpret<ByteVar>()
+    val src_displayHandle = requireNotNull(this@toCValue.displayHandle.handler.pointer).reinterpret<ByteVar>()
+    val size_displayHandle = sizeOf<webgpu.native.WGPUNativeDisplayHandle>().toLong()
+    for (i in 0L until size_displayHandle) {
+        dest_displayHandle[i.toInt()] = src_displayHandle[i.toInt()]
+    }
+}
+
+actual interface WGPUDx12AgilitySdk {
+    actual var sdkVersion: UInt
+    actual var sdkPath: WGPUStringView
+    actual var onLoadFailure: WGPUDx12AgilitySdkLoadFailure
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDx12AgilitySdk = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDx12AgilitySdk =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUDx12AgilitySdk>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDx12AgilitySdk) -> Unit): ArrayHolder<WGPUDx12AgilitySdk> {
+            val byteSize = sizeOf<webgpu.native.WGPUDx12AgilitySdk>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUDx12AgilitySdk>) : WGPUDx12AgilitySdk {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var sdkVersion: UInt
+            get() = handle.useContents { this.sdkVersion }
+            set(value) { error("Setters not supported on ByValue") }
+        override var sdkPath: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.sdkPath.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var onLoadFailure: WGPUDx12AgilitySdkLoadFailure
+            get() = handle.useContents { this.onLoadFailure as WGPUDx12AgilitySdkLoadFailure }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUDx12AgilitySdk {
+        private val struct: webgpu.native.WGPUDx12AgilitySdk
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUDx12AgilitySdk>().pointed
+        
+        override var sdkVersion: UInt
+            get() = struct.sdkVersion
+            set(value) { struct.sdkVersion = value }
+        override var sdkPath: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.sdkPath.ptr))
+            set(value) {
+                val destBytes = struct.sdkPath.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var onLoadFailure: WGPUDx12AgilitySdkLoadFailure
+            get() = struct.onLoadFailure as WGPUDx12AgilitySdkLoadFailure
+            set(value) { struct.onLoadFailure = value }
+    }
+}
+
+fun WGPUDx12AgilitySdk.toCValue(): CValue<webgpu.native.WGPUDx12AgilitySdk> = cValue {
+    this.sdkVersion = this@toCValue.sdkVersion
+    val dest_sdkPath = this.sdkPath.ptr.reinterpret<ByteVar>()
+    val src_sdkPath = requireNotNull(this@toCValue.sdkPath.handler.pointer).reinterpret<ByteVar>()
+    val size_sdkPath = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_sdkPath) {
+        dest_sdkPath[i.toInt()] = src_sdkPath[i.toInt()]
+    }
+    this.onLoadFailure = this@toCValue.onLoadFailure
+}
+
+actual interface WGPUVulkanBackendOptionsExtras {
+    actual var chain: WGPUChainedStruct
+    actual var swapchainKind: WGPUVulkanSwapchainKind
+    actual var agilitySdk: WGPUDx12AgilitySdk?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUVulkanBackendOptionsExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUVulkanBackendOptionsExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUVulkanBackendOptionsExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUVulkanBackendOptionsExtras) -> Unit): ArrayHolder<WGPUVulkanBackendOptionsExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUVulkanBackendOptionsExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUVulkanBackendOptionsExtras>) : WGPUVulkanBackendOptionsExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var swapchainKind: WGPUVulkanSwapchainKind
+            get() = handle.useContents { this.swapchainKind as WGPUVulkanSwapchainKind }
+            set(value) { error("Setters not supported on ByValue") }
+        override var agilitySdk: WGPUDx12AgilitySdk?
+            get() = handle.useContents { this.agilitySdk?.let { NativeAddress.fromPointer(it) }?.let { WGPUDx12AgilitySdk(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUVulkanBackendOptionsExtras {
+        private val struct: webgpu.native.WGPUVulkanBackendOptionsExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUVulkanBackendOptionsExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var swapchainKind: WGPUVulkanSwapchainKind
+            get() = struct.swapchainKind as WGPUVulkanSwapchainKind
+            set(value) { struct.swapchainKind = value }
+        override var agilitySdk: WGPUDx12AgilitySdk?
+            get() = struct.agilitySdk?.let { NativeAddress.fromPointer(it) }?.let { WGPUDx12AgilitySdk(it) }
+            set(value) { struct.agilitySdk = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPUVulkanBackendOptionsExtras.toCValue(): CValue<webgpu.native.WGPUVulkanBackendOptionsExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.swapchainKind = this@toCValue.swapchainKind
+    this.agilitySdk = this@toCValue.agilitySdk?.handler?.pointer?.takeIf { this@toCValue.agilitySdk?.handler?.rawValue != 0L }?.reinterpret()
+}
+
+actual interface WGPUDx12BackendOptionsExtras {
+    actual var chain: WGPUChainedStruct
+    actual var agilitySdk: WGPUDx12AgilitySdk?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDx12BackendOptionsExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDx12BackendOptionsExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUDx12BackendOptionsExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDx12BackendOptionsExtras) -> Unit): ArrayHolder<WGPUDx12BackendOptionsExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUDx12BackendOptionsExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUDx12BackendOptionsExtras>) : WGPUDx12BackendOptionsExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var agilitySdk: WGPUDx12AgilitySdk?
+            get() = handle.useContents { this.agilitySdk?.let { NativeAddress.fromPointer(it) }?.let { WGPUDx12AgilitySdk(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUDx12BackendOptionsExtras {
+        private val struct: webgpu.native.WGPUDx12BackendOptionsExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUDx12BackendOptionsExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var agilitySdk: WGPUDx12AgilitySdk?
+            get() = struct.agilitySdk?.let { NativeAddress.fromPointer(it) }?.let { WGPUDx12AgilitySdk(it) }
+            set(value) { struct.agilitySdk = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPUDx12BackendOptionsExtras.toCValue(): CValue<webgpu.native.WGPUDx12BackendOptionsExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.agilitySdk = this@toCValue.agilitySdk?.handler?.pointer?.takeIf { this@toCValue.agilitySdk?.handler?.rawValue != 0L }?.reinterpret()
+}
+
+actual interface WGPUDeviceExtras {
+    actual var chain: WGPUChainedStruct
+    actual var tracePath: WGPUStringView
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDeviceExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDeviceExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUDeviceExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDeviceExtras) -> Unit): ArrayHolder<WGPUDeviceExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUDeviceExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUDeviceExtras>) : WGPUDeviceExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var tracePath: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.tracePath.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUDeviceExtras {
+        private val struct: webgpu.native.WGPUDeviceExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUDeviceExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var tracePath: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.tracePath.ptr))
+            set(value) {
+                val destBytes = struct.tracePath.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+    }
+}
+
+fun WGPUDeviceExtras.toCValue(): CValue<webgpu.native.WGPUDeviceExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    val dest_tracePath = this.tracePath.ptr.reinterpret<ByteVar>()
+    val src_tracePath = requireNotNull(this@toCValue.tracePath.handler.pointer).reinterpret<ByteVar>()
+    val size_tracePath = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_tracePath) {
+        dest_tracePath[i.toInt()] = src_tracePath[i.toInt()]
+    }
+}
+
+actual interface WGPUNativeLimits {
+    actual var chain: WGPUChainedStruct
+    actual var maxNonSamplerBindings: UInt
+    actual var maxBindingArrayElementsPerShaderStage: UInt
+    actual var maxBindingArraySamplerElementsPerShaderStage: UInt
+    actual var maxMultiviewViewCount: UInt
+    actual var maxTaskWorkgroupTotalCount: UInt
+    actual var maxTaskWorkgroupsPerDimension: UInt
+    actual var maxMeshWorkgroupTotalCount: UInt
+    actual var maxMeshWorkgroupsPerDimension: UInt
+    actual var maxTaskInvocationsPerWorkgroup: UInt
+    actual var maxTaskInvocationsPerDimension: UInt
+    actual var maxMeshInvocationsPerWorkgroup: UInt
+    actual var maxMeshInvocationsPerDimension: UInt
+    actual var maxTaskPayloadSize: UInt
+    actual var maxMeshOutputVertices: UInt
+    actual var maxMeshOutputPrimitives: UInt
+    actual var maxMeshOutputLayers: UInt
+    actual var maxMeshMultiviewViewCount: UInt
+    actual var maxBlasPrimitiveCount: UInt
+    actual var maxBlasGeometryCount: UInt
+    actual var maxTlasInstanceCount: UInt
+    actual var maxAccelerationStructuresPerShaderStage: UInt
+    actual var maxBuffersAndAccelerationStructuresPerShaderStage: UInt
+    actual var maxRayDispatchCount: UInt
+    actual var maxRayRecursionDepth: UInt
+    actual var maxBindingArrayAccelerationStructureElementsPerShaderStage: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUNativeLimits = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUNativeLimits =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUNativeLimits>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeLimits) -> Unit): ArrayHolder<WGPUNativeLimits> {
+            val byteSize = sizeOf<webgpu.native.WGPUNativeLimits>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUNativeLimits>) : WGPUNativeLimits {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxNonSamplerBindings: UInt
+            get() = handle.useContents { this.maxNonSamplerBindings }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxBindingArrayElementsPerShaderStage: UInt
+            get() = handle.useContents { this.maxBindingArrayElementsPerShaderStage }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxBindingArraySamplerElementsPerShaderStage: UInt
+            get() = handle.useContents { this.maxBindingArraySamplerElementsPerShaderStage }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxMultiviewViewCount: UInt
+            get() = handle.useContents { this.maxMultiviewViewCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxTaskWorkgroupTotalCount: UInt
+            get() = handle.useContents { this.maxTaskWorkgroupTotalCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxTaskWorkgroupsPerDimension: UInt
+            get() = handle.useContents { this.maxTaskWorkgroupsPerDimension }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxMeshWorkgroupTotalCount: UInt
+            get() = handle.useContents { this.maxMeshWorkgroupTotalCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxMeshWorkgroupsPerDimension: UInt
+            get() = handle.useContents { this.maxMeshWorkgroupsPerDimension }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxTaskInvocationsPerWorkgroup: UInt
+            get() = handle.useContents { this.maxTaskInvocationsPerWorkgroup }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxTaskInvocationsPerDimension: UInt
+            get() = handle.useContents { this.maxTaskInvocationsPerDimension }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxMeshInvocationsPerWorkgroup: UInt
+            get() = handle.useContents { this.maxMeshInvocationsPerWorkgroup }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxMeshInvocationsPerDimension: UInt
+            get() = handle.useContents { this.maxMeshInvocationsPerDimension }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxTaskPayloadSize: UInt
+            get() = handle.useContents { this.maxTaskPayloadSize }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxMeshOutputVertices: UInt
+            get() = handle.useContents { this.maxMeshOutputVertices }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxMeshOutputPrimitives: UInt
+            get() = handle.useContents { this.maxMeshOutputPrimitives }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxMeshOutputLayers: UInt
+            get() = handle.useContents { this.maxMeshOutputLayers }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxMeshMultiviewViewCount: UInt
+            get() = handle.useContents { this.maxMeshMultiviewViewCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxBlasPrimitiveCount: UInt
+            get() = handle.useContents { this.maxBlasPrimitiveCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxBlasGeometryCount: UInt
+            get() = handle.useContents { this.maxBlasGeometryCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxTlasInstanceCount: UInt
+            get() = handle.useContents { this.maxTlasInstanceCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxAccelerationStructuresPerShaderStage: UInt
+            get() = handle.useContents { this.maxAccelerationStructuresPerShaderStage }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxBuffersAndAccelerationStructuresPerShaderStage: UInt
+            get() = handle.useContents { this.maxBuffersAndAccelerationStructuresPerShaderStage }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxRayDispatchCount: UInt
+            get() = handle.useContents { this.maxRayDispatchCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxRayRecursionDepth: UInt
+            get() = handle.useContents { this.maxRayRecursionDepth }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxBindingArrayAccelerationStructureElementsPerShaderStage: UInt
+            get() = handle.useContents { this.maxBindingArrayAccelerationStructureElementsPerShaderStage }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUNativeLimits {
+        private val struct: webgpu.native.WGPUNativeLimits
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUNativeLimits>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var maxNonSamplerBindings: UInt
+            get() = struct.maxNonSamplerBindings
+            set(value) { struct.maxNonSamplerBindings = value }
+        override var maxBindingArrayElementsPerShaderStage: UInt
+            get() = struct.maxBindingArrayElementsPerShaderStage
+            set(value) { struct.maxBindingArrayElementsPerShaderStage = value }
+        override var maxBindingArraySamplerElementsPerShaderStage: UInt
+            get() = struct.maxBindingArraySamplerElementsPerShaderStage
+            set(value) { struct.maxBindingArraySamplerElementsPerShaderStage = value }
+        override var maxMultiviewViewCount: UInt
+            get() = struct.maxMultiviewViewCount
+            set(value) { struct.maxMultiviewViewCount = value }
+        override var maxTaskWorkgroupTotalCount: UInt
+            get() = struct.maxTaskWorkgroupTotalCount
+            set(value) { struct.maxTaskWorkgroupTotalCount = value }
+        override var maxTaskWorkgroupsPerDimension: UInt
+            get() = struct.maxTaskWorkgroupsPerDimension
+            set(value) { struct.maxTaskWorkgroupsPerDimension = value }
+        override var maxMeshWorkgroupTotalCount: UInt
+            get() = struct.maxMeshWorkgroupTotalCount
+            set(value) { struct.maxMeshWorkgroupTotalCount = value }
+        override var maxMeshWorkgroupsPerDimension: UInt
+            get() = struct.maxMeshWorkgroupsPerDimension
+            set(value) { struct.maxMeshWorkgroupsPerDimension = value }
+        override var maxTaskInvocationsPerWorkgroup: UInt
+            get() = struct.maxTaskInvocationsPerWorkgroup
+            set(value) { struct.maxTaskInvocationsPerWorkgroup = value }
+        override var maxTaskInvocationsPerDimension: UInt
+            get() = struct.maxTaskInvocationsPerDimension
+            set(value) { struct.maxTaskInvocationsPerDimension = value }
+        override var maxMeshInvocationsPerWorkgroup: UInt
+            get() = struct.maxMeshInvocationsPerWorkgroup
+            set(value) { struct.maxMeshInvocationsPerWorkgroup = value }
+        override var maxMeshInvocationsPerDimension: UInt
+            get() = struct.maxMeshInvocationsPerDimension
+            set(value) { struct.maxMeshInvocationsPerDimension = value }
+        override var maxTaskPayloadSize: UInt
+            get() = struct.maxTaskPayloadSize
+            set(value) { struct.maxTaskPayloadSize = value }
+        override var maxMeshOutputVertices: UInt
+            get() = struct.maxMeshOutputVertices
+            set(value) { struct.maxMeshOutputVertices = value }
+        override var maxMeshOutputPrimitives: UInt
+            get() = struct.maxMeshOutputPrimitives
+            set(value) { struct.maxMeshOutputPrimitives = value }
+        override var maxMeshOutputLayers: UInt
+            get() = struct.maxMeshOutputLayers
+            set(value) { struct.maxMeshOutputLayers = value }
+        override var maxMeshMultiviewViewCount: UInt
+            get() = struct.maxMeshMultiviewViewCount
+            set(value) { struct.maxMeshMultiviewViewCount = value }
+        override var maxBlasPrimitiveCount: UInt
+            get() = struct.maxBlasPrimitiveCount
+            set(value) { struct.maxBlasPrimitiveCount = value }
+        override var maxBlasGeometryCount: UInt
+            get() = struct.maxBlasGeometryCount
+            set(value) { struct.maxBlasGeometryCount = value }
+        override var maxTlasInstanceCount: UInt
+            get() = struct.maxTlasInstanceCount
+            set(value) { struct.maxTlasInstanceCount = value }
+        override var maxAccelerationStructuresPerShaderStage: UInt
+            get() = struct.maxAccelerationStructuresPerShaderStage
+            set(value) { struct.maxAccelerationStructuresPerShaderStage = value }
+        override var maxBuffersAndAccelerationStructuresPerShaderStage: UInt
+            get() = struct.maxBuffersAndAccelerationStructuresPerShaderStage
+            set(value) { struct.maxBuffersAndAccelerationStructuresPerShaderStage = value }
+        override var maxRayDispatchCount: UInt
+            get() = struct.maxRayDispatchCount
+            set(value) { struct.maxRayDispatchCount = value }
+        override var maxRayRecursionDepth: UInt
+            get() = struct.maxRayRecursionDepth
+            set(value) { struct.maxRayRecursionDepth = value }
+        override var maxBindingArrayAccelerationStructureElementsPerShaderStage: UInt
+            get() = struct.maxBindingArrayAccelerationStructureElementsPerShaderStage
+            set(value) { struct.maxBindingArrayAccelerationStructureElementsPerShaderStage = value }
+    }
+}
+
+fun WGPUNativeLimits.toCValue(): CValue<webgpu.native.WGPUNativeLimits> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.maxNonSamplerBindings = this@toCValue.maxNonSamplerBindings
+    this.maxBindingArrayElementsPerShaderStage = this@toCValue.maxBindingArrayElementsPerShaderStage
+    this.maxBindingArraySamplerElementsPerShaderStage = this@toCValue.maxBindingArraySamplerElementsPerShaderStage
+    this.maxMultiviewViewCount = this@toCValue.maxMultiviewViewCount
+    this.maxTaskWorkgroupTotalCount = this@toCValue.maxTaskWorkgroupTotalCount
+    this.maxTaskWorkgroupsPerDimension = this@toCValue.maxTaskWorkgroupsPerDimension
+    this.maxMeshWorkgroupTotalCount = this@toCValue.maxMeshWorkgroupTotalCount
+    this.maxMeshWorkgroupsPerDimension = this@toCValue.maxMeshWorkgroupsPerDimension
+    this.maxTaskInvocationsPerWorkgroup = this@toCValue.maxTaskInvocationsPerWorkgroup
+    this.maxTaskInvocationsPerDimension = this@toCValue.maxTaskInvocationsPerDimension
+    this.maxMeshInvocationsPerWorkgroup = this@toCValue.maxMeshInvocationsPerWorkgroup
+    this.maxMeshInvocationsPerDimension = this@toCValue.maxMeshInvocationsPerDimension
+    this.maxTaskPayloadSize = this@toCValue.maxTaskPayloadSize
+    this.maxMeshOutputVertices = this@toCValue.maxMeshOutputVertices
+    this.maxMeshOutputPrimitives = this@toCValue.maxMeshOutputPrimitives
+    this.maxMeshOutputLayers = this@toCValue.maxMeshOutputLayers
+    this.maxMeshMultiviewViewCount = this@toCValue.maxMeshMultiviewViewCount
+    this.maxBlasPrimitiveCount = this@toCValue.maxBlasPrimitiveCount
+    this.maxBlasGeometryCount = this@toCValue.maxBlasGeometryCount
+    this.maxTlasInstanceCount = this@toCValue.maxTlasInstanceCount
+    this.maxAccelerationStructuresPerShaderStage = this@toCValue.maxAccelerationStructuresPerShaderStage
+    this.maxBuffersAndAccelerationStructuresPerShaderStage = this@toCValue.maxBuffersAndAccelerationStructuresPerShaderStage
+    this.maxRayDispatchCount = this@toCValue.maxRayDispatchCount
+    this.maxRayRecursionDepth = this@toCValue.maxRayRecursionDepth
+    this.maxBindingArrayAccelerationStructureElementsPerShaderStage = this@toCValue.maxBindingArrayAccelerationStructureElementsPerShaderStage
+}
+
+actual interface WGPUShaderDefine {
+    actual var name: WGPUStringView
+    actual var value: WGPUStringView
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUShaderDefine = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUShaderDefine =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUShaderDefine>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderDefine) -> Unit): ArrayHolder<WGPUShaderDefine> {
+            val byteSize = sizeOf<webgpu.native.WGPUShaderDefine>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUShaderDefine>) : WGPUShaderDefine {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var name: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.name.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var value: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.value.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUShaderDefine {
+        private val struct: webgpu.native.WGPUShaderDefine
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUShaderDefine>().pointed
+        
+        override var name: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.name.ptr))
+            set(value) {
+                val destBytes = struct.name.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var value: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.value.ptr))
+            set(value) {
+                val destBytes = struct.value.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+    }
+}
+
+fun WGPUShaderDefine.toCValue(): CValue<webgpu.native.WGPUShaderDefine> = cValue {
+    val dest_name = this.name.ptr.reinterpret<ByteVar>()
+    val src_name = requireNotNull(this@toCValue.name.handler.pointer).reinterpret<ByteVar>()
+    val size_name = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_name) {
+        dest_name[i.toInt()] = src_name[i.toInt()]
+    }
+    val dest_value = this.value.ptr.reinterpret<ByteVar>()
+    val src_value = requireNotNull(this@toCValue.value.handler.pointer).reinterpret<ByteVar>()
+    val size_value = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_value) {
+        dest_value[i.toInt()] = src_value[i.toInt()]
+    }
+}
+
+actual interface WGPUShaderSourceGLSL {
+    actual var chain: WGPUChainedStruct
+    actual var stage: ULong
+    actual var code: WGPUStringView
+    actual var defineCount: UInt
+    actual var defines: WGPUShaderDefine?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUShaderSourceGLSL = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUShaderSourceGLSL =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUShaderSourceGLSL>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderSourceGLSL) -> Unit): ArrayHolder<WGPUShaderSourceGLSL> {
+            val byteSize = sizeOf<webgpu.native.WGPUShaderSourceGLSL>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUShaderSourceGLSL>) : WGPUShaderSourceGLSL {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var stage: ULong
+            get() = handle.useContents { this.stage }
+            set(value) { error("Setters not supported on ByValue") }
+        override var code: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.code.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var defineCount: UInt
+            get() = handle.useContents { this.defineCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var defines: WGPUShaderDefine?
+            get() = handle.useContents { this.defines?.let { NativeAddress.fromPointer(it) }?.let { WGPUShaderDefine(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUShaderSourceGLSL {
+        private val struct: webgpu.native.WGPUShaderSourceGLSL
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUShaderSourceGLSL>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var stage: ULong
+            get() = struct.stage
+            set(value) { struct.stage = value }
+        override var code: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.code.ptr))
+            set(value) {
+                val destBytes = struct.code.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var defineCount: UInt
+            get() = struct.defineCount
+            set(value) { struct.defineCount = value }
+        override var defines: WGPUShaderDefine?
+            get() = struct.defines?.let { NativeAddress.fromPointer(it) }?.let { WGPUShaderDefine(it) }
+            set(value) { struct.defines = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPUShaderSourceGLSL.toCValue(): CValue<webgpu.native.WGPUShaderSourceGLSL> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.stage = this@toCValue.stage
+    val dest_code = this.code.ptr.reinterpret<ByteVar>()
+    val src_code = requireNotNull(this@toCValue.code.handler.pointer).reinterpret<ByteVar>()
+    val size_code = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_code) {
+        dest_code[i.toInt()] = src_code[i.toInt()]
+    }
+    this.defineCount = this@toCValue.defineCount
+    this.defines = this@toCValue.defines?.handler?.pointer?.takeIf { this@toCValue.defines?.handler?.rawValue != 0L }?.reinterpret()
+}
+
+actual interface WGPUShaderModuleDescriptorSpirV {
+    actual var label: WGPUStringView
+    actual var sourceSize: UInt
+    actual var source: NativeAddress?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUShaderModuleDescriptorSpirV = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUShaderModuleDescriptorSpirV =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUShaderModuleDescriptorSpirV>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderModuleDescriptorSpirV) -> Unit): ArrayHolder<WGPUShaderModuleDescriptorSpirV> {
+            val byteSize = sizeOf<webgpu.native.WGPUShaderModuleDescriptorSpirV>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUShaderModuleDescriptorSpirV>) : WGPUShaderModuleDescriptorSpirV {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var label: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.label.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var sourceSize: UInt
+            get() = handle.useContents { this.sourceSize }
+            set(value) { error("Setters not supported on ByValue") }
+        override var source: NativeAddress?
+            get() = handle.useContents { this.source?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUShaderModuleDescriptorSpirV {
+        private val struct: webgpu.native.WGPUShaderModuleDescriptorSpirV
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUShaderModuleDescriptorSpirV>().pointed
+        
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.label.ptr))
+            set(value) {
+                val destBytes = struct.label.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var sourceSize: UInt
+            get() = struct.sourceSize
+            set(value) { struct.sourceSize = value }
+        override var source: NativeAddress?
+            get() = struct.source?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.source = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPUShaderModuleDescriptorSpirV.toCValue(): CValue<webgpu.native.WGPUShaderModuleDescriptorSpirV> = cValue {
+    val dest_label = this.label.ptr.reinterpret<ByteVar>()
+    val src_label = requireNotNull(this@toCValue.label.handler.pointer).reinterpret<ByteVar>()
+    val size_label = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_label) {
+        dest_label[i.toInt()] = src_label[i.toInt()]
+    }
+    this.sourceSize = this@toCValue.sourceSize
+    this.source = this@toCValue.source?.pointer?.takeIf { this@toCValue.source?.rawValue != 0L }?.reinterpret()
+}
+
+actual interface WGPURegistryReport {
+    actual var numAllocated: ULong
+    actual var numKeptFromUser: ULong
+    actual var numReleasedFromUser: ULong
+    actual var elementSize: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURegistryReport = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURegistryReport =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPURegistryReport>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURegistryReport) -> Unit): ArrayHolder<WGPURegistryReport> {
+            val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPURegistryReport>) : WGPURegistryReport {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var numAllocated: ULong
+            get() = handle.useContents { this.numAllocated }
+            set(value) { error("Setters not supported on ByValue") }
+        override var numKeptFromUser: ULong
+            get() = handle.useContents { this.numKeptFromUser }
+            set(value) { error("Setters not supported on ByValue") }
+        override var numReleasedFromUser: ULong
+            get() = handle.useContents { this.numReleasedFromUser }
+            set(value) { error("Setters not supported on ByValue") }
+        override var elementSize: ULong
+            get() = handle.useContents { this.elementSize }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPURegistryReport {
+        private val struct: webgpu.native.WGPURegistryReport
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPURegistryReport>().pointed
+        
+        override var numAllocated: ULong
+            get() = struct.numAllocated
+            set(value) { struct.numAllocated = value }
+        override var numKeptFromUser: ULong
+            get() = struct.numKeptFromUser
+            set(value) { struct.numKeptFromUser = value }
+        override var numReleasedFromUser: ULong
+            get() = struct.numReleasedFromUser
+            set(value) { struct.numReleasedFromUser = value }
+        override var elementSize: ULong
+            get() = struct.elementSize
+            set(value) { struct.elementSize = value }
+    }
+}
+
+fun WGPURegistryReport.toCValue(): CValue<webgpu.native.WGPURegistryReport> = cValue {
+    this.numAllocated = this@toCValue.numAllocated
+    this.numKeptFromUser = this@toCValue.numKeptFromUser
+    this.numReleasedFromUser = this@toCValue.numReleasedFromUser
+    this.elementSize = this@toCValue.elementSize
+}
+
+actual interface WGPUHubReport {
+    actual var adapters: WGPURegistryReport
+    actual var devices: WGPURegistryReport
+    actual var queues: WGPURegistryReport
+    actual var pipelineLayouts: WGPURegistryReport
+    actual var shaderModules: WGPURegistryReport
+    actual var bindGroupLayouts: WGPURegistryReport
+    actual var bindGroups: WGPURegistryReport
+    actual var commandBuffers: WGPURegistryReport
+    actual var renderBundles: WGPURegistryReport
+    actual var renderPipelines: WGPURegistryReport
+    actual var computePipelines: WGPURegistryReport
+    actual var pipelineCaches: WGPURegistryReport
+    actual var querySets: WGPURegistryReport
+    actual var buffers: WGPURegistryReport
+    actual var textures: WGPURegistryReport
+    actual var textureViews: WGPURegistryReport
+    actual var samplers: WGPURegistryReport
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUHubReport = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUHubReport =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUHubReport>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUHubReport) -> Unit): ArrayHolder<WGPUHubReport> {
+            val byteSize = sizeOf<webgpu.native.WGPUHubReport>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUHubReport>) : WGPUHubReport {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var adapters: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.adapters.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var devices: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.devices.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var queues: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.queues.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var pipelineLayouts: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.pipelineLayouts.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var shaderModules: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.shaderModules.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var bindGroupLayouts: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.bindGroupLayouts.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var bindGroups: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.bindGroups.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var commandBuffers: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.commandBuffers.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var renderBundles: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.renderBundles.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var renderPipelines: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.renderPipelines.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var computePipelines: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.computePipelines.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var pipelineCaches: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.pipelineCaches.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var querySets: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.querySets.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var buffers: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.buffers.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var textures: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.textures.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var textureViews: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.textureViews.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var samplers: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.samplers.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUHubReport {
+        private val struct: webgpu.native.WGPUHubReport
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUHubReport>().pointed
+        
+        override var adapters: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.adapters.ptr))
+            set(value) {
+                val destBytes = struct.adapters.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var devices: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.devices.ptr))
+            set(value) {
+                val destBytes = struct.devices.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var queues: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.queues.ptr))
+            set(value) {
+                val destBytes = struct.queues.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var pipelineLayouts: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.pipelineLayouts.ptr))
+            set(value) {
+                val destBytes = struct.pipelineLayouts.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var shaderModules: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.shaderModules.ptr))
+            set(value) {
+                val destBytes = struct.shaderModules.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var bindGroupLayouts: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.bindGroupLayouts.ptr))
+            set(value) {
+                val destBytes = struct.bindGroupLayouts.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var bindGroups: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.bindGroups.ptr))
+            set(value) {
+                val destBytes = struct.bindGroups.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var commandBuffers: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.commandBuffers.ptr))
+            set(value) {
+                val destBytes = struct.commandBuffers.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var renderBundles: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.renderBundles.ptr))
+            set(value) {
+                val destBytes = struct.renderBundles.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var renderPipelines: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.renderPipelines.ptr))
+            set(value) {
+                val destBytes = struct.renderPipelines.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var computePipelines: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.computePipelines.ptr))
+            set(value) {
+                val destBytes = struct.computePipelines.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var pipelineCaches: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.pipelineCaches.ptr))
+            set(value) {
+                val destBytes = struct.pipelineCaches.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var querySets: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.querySets.ptr))
+            set(value) {
+                val destBytes = struct.querySets.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var buffers: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.buffers.ptr))
+            set(value) {
+                val destBytes = struct.buffers.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var textures: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.textures.ptr))
+            set(value) {
+                val destBytes = struct.textures.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var textureViews: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.textureViews.ptr))
+            set(value) {
+                val destBytes = struct.textureViews.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var samplers: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.samplers.ptr))
+            set(value) {
+                val destBytes = struct.samplers.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+    }
+}
+
+fun WGPUHubReport.toCValue(): CValue<webgpu.native.WGPUHubReport> = cValue {
+    val dest_adapters = this.adapters.ptr.reinterpret<ByteVar>()
+    val src_adapters = requireNotNull(this@toCValue.adapters.handler.pointer).reinterpret<ByteVar>()
+    val size_adapters = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_adapters) {
+        dest_adapters[i.toInt()] = src_adapters[i.toInt()]
+    }
+    val dest_devices = this.devices.ptr.reinterpret<ByteVar>()
+    val src_devices = requireNotNull(this@toCValue.devices.handler.pointer).reinterpret<ByteVar>()
+    val size_devices = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_devices) {
+        dest_devices[i.toInt()] = src_devices[i.toInt()]
+    }
+    val dest_queues = this.queues.ptr.reinterpret<ByteVar>()
+    val src_queues = requireNotNull(this@toCValue.queues.handler.pointer).reinterpret<ByteVar>()
+    val size_queues = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_queues) {
+        dest_queues[i.toInt()] = src_queues[i.toInt()]
+    }
+    val dest_pipelineLayouts = this.pipelineLayouts.ptr.reinterpret<ByteVar>()
+    val src_pipelineLayouts = requireNotNull(this@toCValue.pipelineLayouts.handler.pointer).reinterpret<ByteVar>()
+    val size_pipelineLayouts = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_pipelineLayouts) {
+        dest_pipelineLayouts[i.toInt()] = src_pipelineLayouts[i.toInt()]
+    }
+    val dest_shaderModules = this.shaderModules.ptr.reinterpret<ByteVar>()
+    val src_shaderModules = requireNotNull(this@toCValue.shaderModules.handler.pointer).reinterpret<ByteVar>()
+    val size_shaderModules = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_shaderModules) {
+        dest_shaderModules[i.toInt()] = src_shaderModules[i.toInt()]
+    }
+    val dest_bindGroupLayouts = this.bindGroupLayouts.ptr.reinterpret<ByteVar>()
+    val src_bindGroupLayouts = requireNotNull(this@toCValue.bindGroupLayouts.handler.pointer).reinterpret<ByteVar>()
+    val size_bindGroupLayouts = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_bindGroupLayouts) {
+        dest_bindGroupLayouts[i.toInt()] = src_bindGroupLayouts[i.toInt()]
+    }
+    val dest_bindGroups = this.bindGroups.ptr.reinterpret<ByteVar>()
+    val src_bindGroups = requireNotNull(this@toCValue.bindGroups.handler.pointer).reinterpret<ByteVar>()
+    val size_bindGroups = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_bindGroups) {
+        dest_bindGroups[i.toInt()] = src_bindGroups[i.toInt()]
+    }
+    val dest_commandBuffers = this.commandBuffers.ptr.reinterpret<ByteVar>()
+    val src_commandBuffers = requireNotNull(this@toCValue.commandBuffers.handler.pointer).reinterpret<ByteVar>()
+    val size_commandBuffers = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_commandBuffers) {
+        dest_commandBuffers[i.toInt()] = src_commandBuffers[i.toInt()]
+    }
+    val dest_renderBundles = this.renderBundles.ptr.reinterpret<ByteVar>()
+    val src_renderBundles = requireNotNull(this@toCValue.renderBundles.handler.pointer).reinterpret<ByteVar>()
+    val size_renderBundles = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_renderBundles) {
+        dest_renderBundles[i.toInt()] = src_renderBundles[i.toInt()]
+    }
+    val dest_renderPipelines = this.renderPipelines.ptr.reinterpret<ByteVar>()
+    val src_renderPipelines = requireNotNull(this@toCValue.renderPipelines.handler.pointer).reinterpret<ByteVar>()
+    val size_renderPipelines = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_renderPipelines) {
+        dest_renderPipelines[i.toInt()] = src_renderPipelines[i.toInt()]
+    }
+    val dest_computePipelines = this.computePipelines.ptr.reinterpret<ByteVar>()
+    val src_computePipelines = requireNotNull(this@toCValue.computePipelines.handler.pointer).reinterpret<ByteVar>()
+    val size_computePipelines = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_computePipelines) {
+        dest_computePipelines[i.toInt()] = src_computePipelines[i.toInt()]
+    }
+    val dest_pipelineCaches = this.pipelineCaches.ptr.reinterpret<ByteVar>()
+    val src_pipelineCaches = requireNotNull(this@toCValue.pipelineCaches.handler.pointer).reinterpret<ByteVar>()
+    val size_pipelineCaches = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_pipelineCaches) {
+        dest_pipelineCaches[i.toInt()] = src_pipelineCaches[i.toInt()]
+    }
+    val dest_querySets = this.querySets.ptr.reinterpret<ByteVar>()
+    val src_querySets = requireNotNull(this@toCValue.querySets.handler.pointer).reinterpret<ByteVar>()
+    val size_querySets = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_querySets) {
+        dest_querySets[i.toInt()] = src_querySets[i.toInt()]
+    }
+    val dest_buffers = this.buffers.ptr.reinterpret<ByteVar>()
+    val src_buffers = requireNotNull(this@toCValue.buffers.handler.pointer).reinterpret<ByteVar>()
+    val size_buffers = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_buffers) {
+        dest_buffers[i.toInt()] = src_buffers[i.toInt()]
+    }
+    val dest_textures = this.textures.ptr.reinterpret<ByteVar>()
+    val src_textures = requireNotNull(this@toCValue.textures.handler.pointer).reinterpret<ByteVar>()
+    val size_textures = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_textures) {
+        dest_textures[i.toInt()] = src_textures[i.toInt()]
+    }
+    val dest_textureViews = this.textureViews.ptr.reinterpret<ByteVar>()
+    val src_textureViews = requireNotNull(this@toCValue.textureViews.handler.pointer).reinterpret<ByteVar>()
+    val size_textureViews = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_textureViews) {
+        dest_textureViews[i.toInt()] = src_textureViews[i.toInt()]
+    }
+    val dest_samplers = this.samplers.ptr.reinterpret<ByteVar>()
+    val src_samplers = requireNotNull(this@toCValue.samplers.handler.pointer).reinterpret<ByteVar>()
+    val size_samplers = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_samplers) {
+        dest_samplers[i.toInt()] = src_samplers[i.toInt()]
+    }
+}
+
+actual interface WGPUGlobalReport {
+    actual var surfaces: WGPURegistryReport
+    actual var hub: WGPUHubReport
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUGlobalReport = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUGlobalReport =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUGlobalReport>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUGlobalReport) -> Unit): ArrayHolder<WGPUGlobalReport> {
+            val byteSize = sizeOf<webgpu.native.WGPUGlobalReport>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUGlobalReport>) : WGPUGlobalReport {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var surfaces: WGPURegistryReport
+            get() = handle.useContents { WGPURegistryReport.ByReference(NativeAddress.fromPointer(this.surfaces.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var hub: WGPUHubReport
+            get() = handle.useContents { WGPUHubReport.ByReference(NativeAddress.fromPointer(this.hub.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUGlobalReport {
+        private val struct: webgpu.native.WGPUGlobalReport
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUGlobalReport>().pointed
+        
+        override var surfaces: WGPURegistryReport
+            get() = WGPURegistryReport.ByReference(NativeAddress.fromPointer(struct.surfaces.ptr))
+            set(value) {
+                val destBytes = struct.surfaces.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var hub: WGPUHubReport
+            get() = WGPUHubReport.ByReference(NativeAddress.fromPointer(struct.hub.ptr))
+            set(value) {
+                val destBytes = struct.hub.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUHubReport>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+    }
+}
+
+fun WGPUGlobalReport.toCValue(): CValue<webgpu.native.WGPUGlobalReport> = cValue {
+    val dest_surfaces = this.surfaces.ptr.reinterpret<ByteVar>()
+    val src_surfaces = requireNotNull(this@toCValue.surfaces.handler.pointer).reinterpret<ByteVar>()
+    val size_surfaces = sizeOf<webgpu.native.WGPURegistryReport>().toLong()
+    for (i in 0L until size_surfaces) {
+        dest_surfaces[i.toInt()] = src_surfaces[i.toInt()]
+    }
+    val dest_hub = this.hub.ptr.reinterpret<ByteVar>()
+    val src_hub = requireNotNull(this@toCValue.hub.handler.pointer).reinterpret<ByteVar>()
+    val size_hub = sizeOf<webgpu.native.WGPUHubReport>().toLong()
+    for (i in 0L until size_hub) {
+        dest_hub[i.toInt()] = src_hub[i.toInt()]
+    }
+}
+
+actual interface WGPUInstanceEnumerateAdapterOptions {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var backends: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUInstanceEnumerateAdapterOptions = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUInstanceEnumerateAdapterOptions =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUInstanceEnumerateAdapterOptions>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUInstanceEnumerateAdapterOptions) -> Unit): ArrayHolder<WGPUInstanceEnumerateAdapterOptions> {
+            val byteSize = sizeOf<webgpu.native.WGPUInstanceEnumerateAdapterOptions>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUInstanceEnumerateAdapterOptions>) : WGPUInstanceEnumerateAdapterOptions {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var backends: ULong
+            get() = handle.useContents { this.backends }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUInstanceEnumerateAdapterOptions {
+        private val struct: webgpu.native.WGPUInstanceEnumerateAdapterOptions
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUInstanceEnumerateAdapterOptions>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var backends: ULong
+            get() = struct.backends
+            set(value) { struct.backends = value }
+    }
+}
+
+fun WGPUInstanceEnumerateAdapterOptions.toCValue(): CValue<webgpu.native.WGPUInstanceEnumerateAdapterOptions> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    this.backends = this@toCValue.backends
+}
+
+actual interface WGPUBindGroupEntryExtras {
+    actual var chain: WGPUChainedStruct
+    actual var buffers: NativeAddress?
+    actual var bufferCount: ULong
+    actual var samplers: NativeAddress?
+    actual var samplerCount: ULong
+    actual var textureViews: NativeAddress?
+    actual var textureViewCount: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBindGroupEntryExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBindGroupEntryExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUBindGroupEntryExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBindGroupEntryExtras) -> Unit): ArrayHolder<WGPUBindGroupEntryExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUBindGroupEntryExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUBindGroupEntryExtras>) : WGPUBindGroupEntryExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var buffers: NativeAddress?
+            get() = handle.useContents { this.buffers?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var bufferCount: ULong
+            get() = handle.useContents { this.bufferCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var samplers: NativeAddress?
+            get() = handle.useContents { this.samplers?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var samplerCount: ULong
+            get() = handle.useContents { this.samplerCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var textureViews: NativeAddress?
+            get() = handle.useContents { this.textureViews?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var textureViewCount: ULong
+            get() = handle.useContents { this.textureViewCount }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUBindGroupEntryExtras {
+        private val struct: webgpu.native.WGPUBindGroupEntryExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUBindGroupEntryExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var buffers: NativeAddress?
+            get() = struct.buffers?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.buffers = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var bufferCount: ULong
+            get() = struct.bufferCount
+            set(value) { struct.bufferCount = value }
+        override var samplers: NativeAddress?
+            get() = struct.samplers?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.samplers = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var samplerCount: ULong
+            get() = struct.samplerCount
+            set(value) { struct.samplerCount = value }
+        override var textureViews: NativeAddress?
+            get() = struct.textureViews?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.textureViews = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var textureViewCount: ULong
+            get() = struct.textureViewCount
+            set(value) { struct.textureViewCount = value }
+    }
+}
+
+fun WGPUBindGroupEntryExtras.toCValue(): CValue<webgpu.native.WGPUBindGroupEntryExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.buffers = this@toCValue.buffers?.pointer?.takeIf { this@toCValue.buffers?.rawValue != 0L }?.reinterpret()
+    this.bufferCount = this@toCValue.bufferCount
+    this.samplers = this@toCValue.samplers?.pointer?.takeIf { this@toCValue.samplers?.rawValue != 0L }?.reinterpret()
+    this.samplerCount = this@toCValue.samplerCount
+    this.textureViews = this@toCValue.textureViews?.pointer?.takeIf { this@toCValue.textureViews?.rawValue != 0L }?.reinterpret()
+    this.textureViewCount = this@toCValue.textureViewCount
+}
+
+actual interface WGPUBindGroupLayoutEntryExtras {
+    actual var chain: WGPUChainedStruct
+    actual var count: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBindGroupLayoutEntryExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBindGroupLayoutEntryExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUBindGroupLayoutEntryExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBindGroupLayoutEntryExtras) -> Unit): ArrayHolder<WGPUBindGroupLayoutEntryExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUBindGroupLayoutEntryExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUBindGroupLayoutEntryExtras>) : WGPUBindGroupLayoutEntryExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var count: UInt
+            get() = handle.useContents { this.count }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUBindGroupLayoutEntryExtras {
+        private val struct: webgpu.native.WGPUBindGroupLayoutEntryExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUBindGroupLayoutEntryExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var count: UInt
+            get() = struct.count
+            set(value) { struct.count = value }
+    }
+}
+
+fun WGPUBindGroupLayoutEntryExtras.toCValue(): CValue<webgpu.native.WGPUBindGroupLayoutEntryExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.count = this@toCValue.count
+}
+
+actual interface WGPUQuerySetDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var pipelineStatistics: NativeAddress?
+    actual var pipelineStatisticCount: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUQuerySetDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUQuerySetDescriptorExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUQuerySetDescriptorExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUQuerySetDescriptorExtras) -> Unit): ArrayHolder<WGPUQuerySetDescriptorExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUQuerySetDescriptorExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUQuerySetDescriptorExtras>) : WGPUQuerySetDescriptorExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var pipelineStatistics: NativeAddress?
+            get() = handle.useContents { this.pipelineStatistics?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var pipelineStatisticCount: ULong
+            get() = handle.useContents { this.pipelineStatisticCount }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUQuerySetDescriptorExtras {
+        private val struct: webgpu.native.WGPUQuerySetDescriptorExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUQuerySetDescriptorExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var pipelineStatistics: NativeAddress?
+            get() = struct.pipelineStatistics?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.pipelineStatistics = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var pipelineStatisticCount: ULong
+            get() = struct.pipelineStatisticCount
+            set(value) { struct.pipelineStatisticCount = value }
+    }
+}
+
+fun WGPUQuerySetDescriptorExtras.toCValue(): CValue<webgpu.native.WGPUQuerySetDescriptorExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.pipelineStatistics = this@toCValue.pipelineStatistics?.pointer?.takeIf { this@toCValue.pipelineStatistics?.rawValue != 0L }?.reinterpret()
+    this.pipelineStatisticCount = this@toCValue.pipelineStatisticCount
+}
+
+actual interface WGPUSurfaceConfigurationExtras {
+    actual var chain: WGPUChainedStruct
+    actual var desiredMaximumFrameLatency: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUSurfaceConfigurationExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceConfigurationExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUSurfaceConfigurationExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceConfigurationExtras) -> Unit): ArrayHolder<WGPUSurfaceConfigurationExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUSurfaceConfigurationExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUSurfaceConfigurationExtras>) : WGPUSurfaceConfigurationExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var desiredMaximumFrameLatency: UInt
+            get() = handle.useContents { this.desiredMaximumFrameLatency }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUSurfaceConfigurationExtras {
+        private val struct: webgpu.native.WGPUSurfaceConfigurationExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUSurfaceConfigurationExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var desiredMaximumFrameLatency: UInt
+            get() = struct.desiredMaximumFrameLatency
+            set(value) { struct.desiredMaximumFrameLatency = value }
+    }
+}
+
+fun WGPUSurfaceConfigurationExtras.toCValue(): CValue<webgpu.native.WGPUSurfaceConfigurationExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.desiredMaximumFrameLatency = this@toCValue.desiredMaximumFrameLatency
+}
+
+actual interface WGPUSurfaceSourceSwapChainPanel {
+    actual var chain: WGPUChainedStruct
+    actual var panelNative: NativeAddress?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUSurfaceSourceSwapChainPanel = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceSourceSwapChainPanel =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUSurfaceSourceSwapChainPanel>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceSourceSwapChainPanel) -> Unit): ArrayHolder<WGPUSurfaceSourceSwapChainPanel> {
+            val byteSize = sizeOf<webgpu.native.WGPUSurfaceSourceSwapChainPanel>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUSurfaceSourceSwapChainPanel>) : WGPUSurfaceSourceSwapChainPanel {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var panelNative: NativeAddress?
+            get() = handle.useContents { this.panelNative?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUSurfaceSourceSwapChainPanel {
+        private val struct: webgpu.native.WGPUSurfaceSourceSwapChainPanel
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUSurfaceSourceSwapChainPanel>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var panelNative: NativeAddress?
+            get() = struct.panelNative?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.panelNative = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPUSurfaceSourceSwapChainPanel.toCValue(): CValue<webgpu.native.WGPUSurfaceSourceSwapChainPanel> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.panelNative = this@toCValue.panelNative?.pointer?.takeIf { this@toCValue.panelNative?.rawValue != 0L }?.reinterpret()
+}
+
+actual interface WGPUPrimitiveStateExtras {
+    actual var chain: WGPUChainedStruct
+    actual var polygonMode: WGPUPolygonMode
+    actual var conservative: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUPrimitiveStateExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUPrimitiveStateExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUPrimitiveStateExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPrimitiveStateExtras) -> Unit): ArrayHolder<WGPUPrimitiveStateExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUPrimitiveStateExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUPrimitiveStateExtras>) : WGPUPrimitiveStateExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var polygonMode: WGPUPolygonMode
+            get() = handle.useContents { this.polygonMode as WGPUPolygonMode }
+            set(value) { error("Setters not supported on ByValue") }
+        override var conservative: UInt
+            get() = handle.useContents { this.conservative }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUPrimitiveStateExtras {
+        private val struct: webgpu.native.WGPUPrimitiveStateExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUPrimitiveStateExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var polygonMode: WGPUPolygonMode
+            get() = struct.polygonMode as WGPUPolygonMode
+            set(value) { struct.polygonMode = value }
+        override var conservative: UInt
+            get() = struct.conservative
+            set(value) { struct.conservative = value }
+    }
+}
+
+fun WGPUPrimitiveStateExtras.toCValue(): CValue<webgpu.native.WGPUPrimitiveStateExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.polygonMode = this@toCValue.polygonMode
+    this.conservative = this@toCValue.conservative
+}
+
+actual interface WGPUImageSubresourceRange {
+    actual var aspect: WGPUTextureAspect
+    actual var baseMipLevel: UInt
+    actual var mipLevelCount: UInt
+    actual var baseArrayLayer: UInt
+    actual var arrayLayerCount: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUImageSubresourceRange = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUImageSubresourceRange =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUImageSubresourceRange>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUImageSubresourceRange) -> Unit): ArrayHolder<WGPUImageSubresourceRange> {
+            val byteSize = sizeOf<webgpu.native.WGPUImageSubresourceRange>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUImageSubresourceRange>) : WGPUImageSubresourceRange {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var aspect: WGPUTextureAspect
+            get() = handle.useContents { this.aspect as WGPUTextureAspect }
+            set(value) { error("Setters not supported on ByValue") }
+        override var baseMipLevel: UInt
+            get() = handle.useContents { this.baseMipLevel }
+            set(value) { error("Setters not supported on ByValue") }
+        override var mipLevelCount: UInt
+            get() = handle.useContents { this.mipLevelCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var baseArrayLayer: UInt
+            get() = handle.useContents { this.baseArrayLayer }
+            set(value) { error("Setters not supported on ByValue") }
+        override var arrayLayerCount: UInt
+            get() = handle.useContents { this.arrayLayerCount }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUImageSubresourceRange {
+        private val struct: webgpu.native.WGPUImageSubresourceRange
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUImageSubresourceRange>().pointed
+        
+        override var aspect: WGPUTextureAspect
+            get() = struct.aspect as WGPUTextureAspect
+            set(value) { struct.aspect = value }
+        override var baseMipLevel: UInt
+            get() = struct.baseMipLevel
+            set(value) { struct.baseMipLevel = value }
+        override var mipLevelCount: UInt
+            get() = struct.mipLevelCount
+            set(value) { struct.mipLevelCount = value }
+        override var baseArrayLayer: UInt
+            get() = struct.baseArrayLayer
+            set(value) { struct.baseArrayLayer = value }
+        override var arrayLayerCount: UInt
+            get() = struct.arrayLayerCount
+            set(value) { struct.arrayLayerCount = value }
+    }
+}
+
+fun WGPUImageSubresourceRange.toCValue(): CValue<webgpu.native.WGPUImageSubresourceRange> = cValue {
+    this.aspect = this@toCValue.aspect
+    this.baseMipLevel = this@toCValue.baseMipLevel
+    this.mipLevelCount = this@toCValue.mipLevelCount
+    this.baseArrayLayer = this@toCValue.baseArrayLayer
+    this.arrayLayerCount = this@toCValue.arrayLayerCount
+}
+
+actual interface WGPUSamplerDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var samplerBorderColor: WGPUSamplerBorderColor
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUSamplerDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUSamplerDescriptorExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUSamplerDescriptorExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSamplerDescriptorExtras) -> Unit): ArrayHolder<WGPUSamplerDescriptorExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUSamplerDescriptorExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUSamplerDescriptorExtras>) : WGPUSamplerDescriptorExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var samplerBorderColor: WGPUSamplerBorderColor
+            get() = handle.useContents { this.samplerBorderColor as WGPUSamplerBorderColor }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUSamplerDescriptorExtras {
+        private val struct: webgpu.native.WGPUSamplerDescriptorExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUSamplerDescriptorExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var samplerBorderColor: WGPUSamplerBorderColor
+            get() = struct.samplerBorderColor as WGPUSamplerBorderColor
+            set(value) { struct.samplerBorderColor = value }
+    }
+}
+
+fun WGPUSamplerDescriptorExtras.toCValue(): CValue<webgpu.native.WGPUSamplerDescriptorExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.samplerBorderColor = this@toCValue.samplerBorderColor
+}
+
+actual fun wgpuGenerateReport(instance: WGPUInstance?, report: WGPUGlobalReport?): Unit {
+    webgpu.native.wgpuGenerateReport(instance?.handler?.pointer?.takeIf { instance.handler.rawValue != 0L }?.reinterpret(), report?.handler?.pointer?.takeIf { report.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuDeviceGetAdapter(device: WGPUDevice?): WGPUAdapter? {
+    return webgpu.native.wgpuDeviceGetAdapter(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }?.let { WGPUAdapter(it) }
+}
+
+actual interface WGPUDawnFormatCapabilities {
+    actual var nextInChain: WGPUChainedStruct?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDawnFormatCapabilities = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDawnFormatCapabilities =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUDawnFormatCapabilities>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnFormatCapabilities) -> Unit): ArrayHolder<WGPUDawnFormatCapabilities> {
+            val byteSize = sizeOf<webgpu.native.WGPUDawnFormatCapabilities>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUDawnFormatCapabilities>) : WGPUDawnFormatCapabilities {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUDawnFormatCapabilities {
+        private val struct: webgpu.native.WGPUDawnFormatCapabilities
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUDawnFormatCapabilities>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPUDawnFormatCapabilities.toCValue(): CValue<webgpu.native.WGPUDawnFormatCapabilities> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+}
+
+actual fun wgpuAdapterGetFormatCapabilities(adapter: WGPUAdapter?, format: WGPUTextureFormat, capabilities: WGPUDawnFormatCapabilities?): WGPUStatus {
+    return webgpu.native.wgpuAdapterGetFormatCapabilities(adapter?.handler?.pointer?.takeIf { adapter.handler.rawValue != 0L }?.reinterpret(), format, capabilities?.handler?.pointer?.takeIf { capabilities.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual fun wgpuAdapterGetInstance(adapter: WGPUAdapter?): WGPUInstance? {
+    return webgpu.native.wgpuAdapterGetInstance(adapter?.handler?.pointer?.takeIf { adapter.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }?.let { WGPUInstance(it) }
+}
+
+actual fun wgpuInstanceEnumerateAdapters(instance: WGPUInstance?, options: WGPUInstanceEnumerateAdapterOptions?, adapters: NativeAddress?): ULong {
+    return webgpu.native.wgpuInstanceEnumerateAdapters(instance?.handler?.pointer?.takeIf { instance.handler.rawValue != 0L }?.reinterpret(), options?.handler?.pointer?.takeIf { options.handler.rawValue != 0L }?.reinterpret(), adapters?.pointer?.takeIf { adapters.rawValue != 0L }?.reinterpret())
+}
+
+actual fun wgpuQueueSubmitForIndex(queue: WGPUQueue?, commandCount: ULong, commands: NativeAddress?): ULong {
+    return webgpu.native.wgpuQueueSubmitForIndex(queue?.handler?.pointer?.takeIf { queue.handler.rawValue != 0L }?.reinterpret(), commandCount, commands?.pointer?.takeIf { commands.rawValue != 0L }?.reinterpret())
+}
+
+actual fun wgpuQueueGetTimestampPeriod(queue: WGPUQueue?): Float {
+    return webgpu.native.wgpuQueueGetTimestampPeriod(queue?.handler?.pointer?.takeIf { queue.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual fun wgpuDevicePoll(device: WGPUDevice?, wait: UInt, submissionIndex: NativeAddress?): UInt {
+    return webgpu.native.wgpuDevicePoll(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), wait, submissionIndex?.pointer?.takeIf { submissionIndex.rawValue != 0L }?.reinterpret<ULongVar>())
+}
+
+actual fun wgpuDeviceCreateShaderModuleSpirV(device: WGPUDevice?, descriptor: WGPUShaderModuleDescriptorSpirV?): WGPUShaderModule? {
+    return webgpu.native.wgpuDeviceCreateShaderModuleSpirV(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), descriptor?.handler?.pointer?.takeIf { descriptor.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }?.let { WGPUShaderModule(it) }
+}
+
+actual fun wgpuSetLogCallback(callback: NativeAddress?, userdata: NativeAddress?): Unit {
+    webgpu.native.wgpuSetLogCallback(callback?.pointer?.takeIf { callback.rawValue != 0L }?.reinterpret(), userdata?.pointer?.takeIf { userdata.rawValue != 0L })
+    return
+}
+
+actual fun wgpuSetLogLevel(level: WGPULogLevel): Unit {
+    webgpu.native.wgpuSetLogLevel(level)
+    return
+}
+
+actual fun wgpuGetVersion(): UInt {
+    return webgpu.native.wgpuGetVersion()
+}
+
+actual fun wgpuDeviceGetNativeMetalDevice(device: WGPUDevice?): NativeAddress? {
+    return webgpu.native.wgpuDeviceGetNativeMetalDevice(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }
+}
+
+actual fun wgpuQueueGetNativeMetalCommandQueue(queue: WGPUQueue?): NativeAddress? {
+    return webgpu.native.wgpuQueueGetNativeMetalCommandQueue(queue?.handler?.pointer?.takeIf { queue.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }
+}
+
+actual fun wgpuTextureGetNativeMetalTexture(texture: WGPUTexture?): NativeAddress? {
+    return webgpu.native.wgpuTextureGetNativeMetalTexture(texture?.handler?.pointer?.takeIf { texture.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }
+}
+
+actual fun wgpuRenderPassEncoderMultiDrawIndirect(encoder: WGPURenderPassEncoder?, buffer: WGPUBuffer?, offset: ULong, count: UInt): Unit {
+    webgpu.native.wgpuRenderPassEncoderMultiDrawIndirect(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), buffer?.handler?.pointer?.takeIf { buffer.handler.rawValue != 0L }?.reinterpret(), offset, count)
+    return
+}
+
+actual fun wgpuRenderPassEncoderMultiDrawIndexedIndirect(encoder: WGPURenderPassEncoder?, buffer: WGPUBuffer?, offset: ULong, count: UInt): Unit {
+    webgpu.native.wgpuRenderPassEncoderMultiDrawIndexedIndirect(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), buffer?.handler?.pointer?.takeIf { buffer.handler.rawValue != 0L }?.reinterpret(), offset, count)
+    return
+}
+
+actual fun wgpuRenderPassEncoderMultiDrawIndirectCount(encoder: WGPURenderPassEncoder?, buffer: WGPUBuffer?, offset: ULong, count_buffer: WGPUBuffer?, count_buffer_offset: ULong, max_count: UInt): Unit {
+    webgpu.native.wgpuRenderPassEncoderMultiDrawIndirectCount(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), buffer?.handler?.pointer?.takeIf { buffer.handler.rawValue != 0L }?.reinterpret(), offset, count_buffer?.handler?.pointer?.takeIf { count_buffer.handler.rawValue != 0L }?.reinterpret(), count_buffer_offset, max_count)
+    return
+}
+
+actual fun wgpuRenderPassEncoderMultiDrawIndexedIndirectCount(encoder: WGPURenderPassEncoder?, buffer: WGPUBuffer?, offset: ULong, count_buffer: WGPUBuffer?, count_buffer_offset: ULong, max_count: UInt): Unit {
+    webgpu.native.wgpuRenderPassEncoderMultiDrawIndexedIndirectCount(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), buffer?.handler?.pointer?.takeIf { buffer.handler.rawValue != 0L }?.reinterpret(), offset, count_buffer?.handler?.pointer?.takeIf { count_buffer.handler.rawValue != 0L }?.reinterpret(), count_buffer_offset, max_count)
+    return
+}
+
+actual fun wgpuComputePassEncoderBeginPipelineStatisticsQuery(computePassEncoder: WGPUComputePassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit {
+    webgpu.native.wgpuComputePassEncoderBeginPipelineStatisticsQuery(computePassEncoder?.handler?.pointer?.takeIf { computePassEncoder.handler.rawValue != 0L }?.reinterpret(), querySet?.handler?.pointer?.takeIf { querySet.handler.rawValue != 0L }?.reinterpret(), queryIndex)
+    return
+}
+
+actual fun wgpuComputePassEncoderEndPipelineStatisticsQuery(computePassEncoder: WGPUComputePassEncoder?): Unit {
+    webgpu.native.wgpuComputePassEncoderEndPipelineStatisticsQuery(computePassEncoder?.handler?.pointer?.takeIf { computePassEncoder.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuRenderPassEncoderBeginPipelineStatisticsQuery(renderPassEncoder: WGPURenderPassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit {
+    webgpu.native.wgpuRenderPassEncoderBeginPipelineStatisticsQuery(renderPassEncoder?.handler?.pointer?.takeIf { renderPassEncoder.handler.rawValue != 0L }?.reinterpret(), querySet?.handler?.pointer?.takeIf { querySet.handler.rawValue != 0L }?.reinterpret(), queryIndex)
+    return
+}
+
+actual fun wgpuRenderPassEncoderEndPipelineStatisticsQuery(renderPassEncoder: WGPURenderPassEncoder?): Unit {
+    webgpu.native.wgpuRenderPassEncoderEndPipelineStatisticsQuery(renderPassEncoder?.handler?.pointer?.takeIf { renderPassEncoder.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuComputePassEncoderWriteTimestamp(computePassEncoder: WGPUComputePassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit {
+    webgpu.native.wgpuComputePassEncoderWriteTimestamp(computePassEncoder?.handler?.pointer?.takeIf { computePassEncoder.handler.rawValue != 0L }?.reinterpret(), querySet?.handler?.pointer?.takeIf { querySet.handler.rawValue != 0L }?.reinterpret(), queryIndex)
+    return
+}
+
+actual fun wgpuRenderPassEncoderWriteTimestamp(renderPassEncoder: WGPURenderPassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit {
+    webgpu.native.wgpuRenderPassEncoderWriteTimestamp(renderPassEncoder?.handler?.pointer?.takeIf { renderPassEncoder.handler.rawValue != 0L }?.reinterpret(), querySet?.handler?.pointer?.takeIf { querySet.handler.rawValue != 0L }?.reinterpret(), queryIndex)
+    return
+}
+
+actual fun wgpuDeviceStartGraphicsDebuggerCapture(device: WGPUDevice?): UInt {
+    return webgpu.native.wgpuDeviceStartGraphicsDebuggerCapture(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual fun wgpuDeviceStopGraphicsDebuggerCapture(device: WGPUDevice?): Unit {
+    webgpu.native.wgpuDeviceStopGraphicsDebuggerCapture(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuCommandEncoderClearTexture(commandEncoder: WGPUCommandEncoder?, texture: WGPUTexture?, range: WGPUImageSubresourceRange?): Unit {
+    webgpu.native.wgpuCommandEncoderClearTexture(commandEncoder?.handler?.pointer?.takeIf { commandEncoder.handler.rawValue != 0L }?.reinterpret(), texture?.handler?.pointer?.takeIf { texture.handler.rawValue != 0L }?.reinterpret(), range?.handler?.pointer?.takeIf { range.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuDeviceCreateShaderModuleTrusted(device: WGPUDevice?, descriptor: WGPUShaderModuleDescriptor?, runtimeChecks: ULong): WGPUShaderModule? {
+    return webgpu.native.wgpuDeviceCreateShaderModuleTrusted(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), descriptor?.handler?.pointer?.takeIf { descriptor.handler.rawValue != 0L }?.reinterpret(), runtimeChecks)?.let { NativeAddress.fromPointer(it) }?.let { WGPUShaderModule(it) }
+}
+
+actual interface WGPUBufferTransition {
+    actual var buffer: WGPUBuffer?
+    actual var state: WGPUBufferUses
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBufferTransition = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBufferTransition =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUBufferTransition>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBufferTransition) -> Unit): ArrayHolder<WGPUBufferTransition> {
+            val byteSize = sizeOf<webgpu.native.WGPUBufferTransition>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUBufferTransition>) : WGPUBufferTransition {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var buffer: WGPUBuffer?
+            get() = handle.useContents { this.buffer?.let { NativeAddress.fromPointer(it) }?.let { WGPUBuffer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var state: WGPUBufferUses
+            get() = handle.useContents { this.state as WGPUBufferUses }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUBufferTransition {
+        private val struct: webgpu.native.WGPUBufferTransition
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUBufferTransition>().pointed
+        
+        override var buffer: WGPUBuffer?
+            get() = struct.buffer?.let { NativeAddress.fromPointer(it) }?.let { WGPUBuffer(it) }
+            set(value) { struct.buffer = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var state: WGPUBufferUses
+            get() = struct.state as WGPUBufferUses
+            set(value) { struct.state = value }
+    }
+}
+
+fun WGPUBufferTransition.toCValue(): CValue<webgpu.native.WGPUBufferTransition> = cValue {
+    this.buffer = this@toCValue.buffer?.handler?.pointer?.takeIf { this@toCValue.buffer?.handler?.rawValue != 0L }?.reinterpret()
+    this.state = this@toCValue.state
+}
+
+actual interface WGPUNativeTextureTransition {
+    actual var texture: WGPUTexture?
+    actual var selector: WGPUImageSubresourceRange?
+    actual var state: WGPUNativeTextureUses
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUNativeTextureTransition = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUNativeTextureTransition =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUNativeTextureTransition>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeTextureTransition) -> Unit): ArrayHolder<WGPUNativeTextureTransition> {
+            val byteSize = sizeOf<webgpu.native.WGPUNativeTextureTransition>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUNativeTextureTransition>) : WGPUNativeTextureTransition {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var texture: WGPUTexture?
+            get() = handle.useContents { this.texture?.let { NativeAddress.fromPointer(it) }?.let { WGPUTexture(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var selector: WGPUImageSubresourceRange?
+            get() = handle.useContents { this.selector?.let { NativeAddress.fromPointer(it) }?.let { WGPUImageSubresourceRange(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var state: WGPUNativeTextureUses
+            get() = handle.useContents { this.state as WGPUNativeTextureUses }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUNativeTextureTransition {
+        private val struct: webgpu.native.WGPUNativeTextureTransition
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUNativeTextureTransition>().pointed
+        
+        override var texture: WGPUTexture?
+            get() = struct.texture?.let { NativeAddress.fromPointer(it) }?.let { WGPUTexture(it) }
+            set(value) { struct.texture = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var selector: WGPUImageSubresourceRange?
+            get() = struct.selector?.let { NativeAddress.fromPointer(it) }?.let { WGPUImageSubresourceRange(it) }
+            set(value) { struct.selector = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var state: WGPUNativeTextureUses
+            get() = struct.state as WGPUNativeTextureUses
+            set(value) { struct.state = value }
+    }
+}
+
+fun WGPUNativeTextureTransition.toCValue(): CValue<webgpu.native.WGPUNativeTextureTransition> = cValue {
+    this.texture = this@toCValue.texture?.handler?.pointer?.takeIf { this@toCValue.texture?.handler?.rawValue != 0L }?.reinterpret()
+    this.selector = this@toCValue.selector?.handler?.pointer?.takeIf { this@toCValue.selector?.handler?.rawValue != 0L }?.reinterpret()
+    this.state = this@toCValue.state
+}
+
+actual interface WGPUNativeTextureViewTransition {
+    actual var textureView: WGPUTextureView?
+    actual var selector: WGPUImageSubresourceRange?
+    actual var state: WGPUNativeTextureUses
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUNativeTextureViewTransition = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUNativeTextureViewTransition =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUNativeTextureViewTransition>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeTextureViewTransition) -> Unit): ArrayHolder<WGPUNativeTextureViewTransition> {
+            val byteSize = sizeOf<webgpu.native.WGPUNativeTextureViewTransition>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUNativeTextureViewTransition>) : WGPUNativeTextureViewTransition {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var textureView: WGPUTextureView?
+            get() = handle.useContents { this.textureView?.let { NativeAddress.fromPointer(it) }?.let { WGPUTextureView(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var selector: WGPUImageSubresourceRange?
+            get() = handle.useContents { this.selector?.let { NativeAddress.fromPointer(it) }?.let { WGPUImageSubresourceRange(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var state: WGPUNativeTextureUses
+            get() = handle.useContents { this.state as WGPUNativeTextureUses }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUNativeTextureViewTransition {
+        private val struct: webgpu.native.WGPUNativeTextureViewTransition
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUNativeTextureViewTransition>().pointed
+        
+        override var textureView: WGPUTextureView?
+            get() = struct.textureView?.let { NativeAddress.fromPointer(it) }?.let { WGPUTextureView(it) }
+            set(value) { struct.textureView = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var selector: WGPUImageSubresourceRange?
+            get() = struct.selector?.let { NativeAddress.fromPointer(it) }?.let { WGPUImageSubresourceRange(it) }
+            set(value) { struct.selector = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var state: WGPUNativeTextureUses
+            get() = struct.state as WGPUNativeTextureUses
+            set(value) { struct.state = value }
+    }
+}
+
+fun WGPUNativeTextureViewTransition.toCValue(): CValue<webgpu.native.WGPUNativeTextureViewTransition> = cValue {
+    this.textureView = this@toCValue.textureView?.handler?.pointer?.takeIf { this@toCValue.textureView?.handler?.rawValue != 0L }?.reinterpret()
+    this.selector = this@toCValue.selector?.handler?.pointer?.takeIf { this@toCValue.selector?.handler?.rawValue != 0L }?.reinterpret()
+    this.state = this@toCValue.state
+}
+
+actual fun wgpuComputePassEncoderTransitionResources(computePassEncoder: WGPUComputePassEncoder?, bufferTransitions: WGPUBufferTransition?, bufferTransitionCount: ULong, textureTransitions: WGPUNativeTextureViewTransition?, textureTransitionCount: ULong): Unit {
+    webgpu.native.wgpuComputePassEncoderTransitionResources(computePassEncoder?.handler?.pointer?.takeIf { computePassEncoder.handler.rawValue != 0L }?.reinterpret(), bufferTransitions?.handler?.pointer?.takeIf { bufferTransitions.handler.rawValue != 0L }?.reinterpret(), bufferTransitionCount, textureTransitions?.handler?.pointer?.takeIf { textureTransitions.handler.rawValue != 0L }?.reinterpret(), textureTransitionCount)
+    return
+}
+
+actual fun wgpuComputePipelineGetSubgroupSize(pipeline: WGPUComputePipeline?): UInt {
+    return webgpu.native.wgpuComputePipelineGetSubgroupSize(pipeline?.handler?.pointer?.takeIf { pipeline.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual fun wgpuBufferGetNativeMetalBuffer(buffer: WGPUBuffer?): NativeAddress? {
+    return webgpu.native.wgpuBufferGetNativeMetalBuffer(buffer?.handler?.pointer?.takeIf { buffer.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }
+}
+
+actual interface WGPUProgrammableStageDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var zeroInitializeWorkgroupMemory: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUProgrammableStageDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUProgrammableStageDescriptorExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUProgrammableStageDescriptorExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUProgrammableStageDescriptorExtras) -> Unit): ArrayHolder<WGPUProgrammableStageDescriptorExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUProgrammableStageDescriptorExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUProgrammableStageDescriptorExtras>) : WGPUProgrammableStageDescriptorExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var zeroInitializeWorkgroupMemory: UInt
+            get() = handle.useContents { this.zeroInitializeWorkgroupMemory }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUProgrammableStageDescriptorExtras {
+        private val struct: webgpu.native.WGPUProgrammableStageDescriptorExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUProgrammableStageDescriptorExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var zeroInitializeWorkgroupMemory: UInt
+            get() = struct.zeroInitializeWorkgroupMemory
+            set(value) { struct.zeroInitializeWorkgroupMemory = value }
+    }
+}
+
+fun WGPUProgrammableStageDescriptorExtras.toCValue(): CValue<webgpu.native.WGPUProgrammableStageDescriptorExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.zeroInitializeWorkgroupMemory = this@toCValue.zeroInitializeWorkgroupMemory
+}
+
+actual interface WGPUSurfaceColorManagementExtras {
+    actual var chain: WGPUChainedStruct
+    actual var colorSpace: WGPUNativeSurfaceColorSpace
+    actual var toneMappingMode: WGPUToneMappingMode
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUSurfaceColorManagementExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceColorManagementExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUSurfaceColorManagementExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceColorManagementExtras) -> Unit): ArrayHolder<WGPUSurfaceColorManagementExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUSurfaceColorManagementExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUSurfaceColorManagementExtras>) : WGPUSurfaceColorManagementExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var colorSpace: WGPUNativeSurfaceColorSpace
+            get() = handle.useContents { this.colorSpace as WGPUNativeSurfaceColorSpace }
+            set(value) { error("Setters not supported on ByValue") }
+        override var toneMappingMode: WGPUToneMappingMode
+            get() = handle.useContents { this.toneMappingMode as WGPUToneMappingMode }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUSurfaceColorManagementExtras {
+        private val struct: webgpu.native.WGPUSurfaceColorManagementExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUSurfaceColorManagementExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var colorSpace: WGPUNativeSurfaceColorSpace
+            get() = struct.colorSpace as WGPUNativeSurfaceColorSpace
+            set(value) { struct.colorSpace = value }
+        override var toneMappingMode: WGPUToneMappingMode
+            get() = struct.toneMappingMode as WGPUToneMappingMode
+            set(value) { struct.toneMappingMode = value }
+    }
+}
+
+fun WGPUSurfaceColorManagementExtras.toCValue(): CValue<webgpu.native.WGPUSurfaceColorManagementExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.colorSpace = this@toCValue.colorSpace
+    this.toneMappingMode = this@toCValue.toneMappingMode
+}
+
+actual interface WGPUSurfaceFormatCapabilities {
+    actual var format: WGPUTextureFormat
+    actual var colorSpaces: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUSurfaceFormatCapabilities = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceFormatCapabilities =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUSurfaceFormatCapabilities>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceFormatCapabilities) -> Unit): ArrayHolder<WGPUSurfaceFormatCapabilities> {
+            val byteSize = sizeOf<webgpu.native.WGPUSurfaceFormatCapabilities>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUSurfaceFormatCapabilities>) : WGPUSurfaceFormatCapabilities {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var format: WGPUTextureFormat
+            get() = handle.useContents { this.format as WGPUTextureFormat }
+            set(value) { error("Setters not supported on ByValue") }
+        override var colorSpaces: UInt
+            get() = handle.useContents { this.colorSpaces }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUSurfaceFormatCapabilities {
+        private val struct: webgpu.native.WGPUSurfaceFormatCapabilities
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUSurfaceFormatCapabilities>().pointed
+        
+        override var format: WGPUTextureFormat
+            get() = struct.format as WGPUTextureFormat
+            set(value) { struct.format = value }
+        override var colorSpaces: UInt
+            get() = struct.colorSpaces
+            set(value) { struct.colorSpaces = value }
+    }
+}
+
+fun WGPUSurfaceFormatCapabilities.toCValue(): CValue<webgpu.native.WGPUSurfaceFormatCapabilities> = cValue {
+    this.format = this@toCValue.format
+    this.colorSpaces = this@toCValue.colorSpaces
+}
+
+actual interface WGPUSurfaceCapabilitiesColorSpaces {
+    actual var chain: WGPUChainedStruct
+    actual var formatCapabilityCount: ULong
+    actual var formatCapabilities: WGPUSurfaceFormatCapabilities?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUSurfaceCapabilitiesColorSpaces = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceCapabilitiesColorSpaces =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUSurfaceCapabilitiesColorSpaces>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceCapabilitiesColorSpaces) -> Unit): ArrayHolder<WGPUSurfaceCapabilitiesColorSpaces> {
+            val byteSize = sizeOf<webgpu.native.WGPUSurfaceCapabilitiesColorSpaces>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUSurfaceCapabilitiesColorSpaces>) : WGPUSurfaceCapabilitiesColorSpaces {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var formatCapabilityCount: ULong
+            get() = handle.useContents { this.formatCapabilityCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var formatCapabilities: WGPUSurfaceFormatCapabilities?
+            get() = handle.useContents { this.formatCapabilities?.let { NativeAddress.fromPointer(it) }?.let { WGPUSurfaceFormatCapabilities(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUSurfaceCapabilitiesColorSpaces {
+        private val struct: webgpu.native.WGPUSurfaceCapabilitiesColorSpaces
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUSurfaceCapabilitiesColorSpaces>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var formatCapabilityCount: ULong
+            get() = struct.formatCapabilityCount
+            set(value) { struct.formatCapabilityCount = value }
+        override var formatCapabilities: WGPUSurfaceFormatCapabilities?
+            get() = struct.formatCapabilities?.let { NativeAddress.fromPointer(it) }?.let { WGPUSurfaceFormatCapabilities(it) }
+            set(value) { struct.formatCapabilities = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPUSurfaceCapabilitiesColorSpaces.toCValue(): CValue<webgpu.native.WGPUSurfaceCapabilitiesColorSpaces> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.formatCapabilityCount = this@toCValue.formatCapabilityCount
+    this.formatCapabilities = this@toCValue.formatCapabilities?.handler?.pointer?.takeIf { this@toCValue.formatCapabilities?.handler?.rawValue != 0L }?.reinterpret()
+}
+
+actual fun wgpuSurfaceCapabilitiesColorSpacesFreeMembers(capabilities: WGPUSurfaceCapabilitiesColorSpaces): Unit {
+    webgpu.native.wgpuSurfaceCapabilitiesColorSpacesFreeMembers(capabilities.toCValue())
+    return
+}
+
+actual interface WGPUNativeRect {
+    actual var x: UInt
+    actual var y: UInt
+    actual var w: UInt
+    actual var h: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUNativeRect = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUNativeRect =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUNativeRect>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeRect) -> Unit): ArrayHolder<WGPUNativeRect> {
+            val byteSize = sizeOf<webgpu.native.WGPUNativeRect>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUNativeRect>) : WGPUNativeRect {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var x: UInt
+            get() = handle.useContents { this.x }
+            set(value) { error("Setters not supported on ByValue") }
+        override var y: UInt
+            get() = handle.useContents { this.y }
+            set(value) { error("Setters not supported on ByValue") }
+        override var w: UInt
+            get() = handle.useContents { this.w }
+            set(value) { error("Setters not supported on ByValue") }
+        override var h: UInt
+            get() = handle.useContents { this.h }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUNativeRect {
+        private val struct: webgpu.native.WGPUNativeRect
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUNativeRect>().pointed
+        
+        override var x: UInt
+            get() = struct.x
+            set(value) { struct.x = value }
+        override var y: UInt
+            get() = struct.y
+            set(value) { struct.y = value }
+        override var w: UInt
+            get() = struct.w
+            set(value) { struct.w = value }
+        override var h: UInt
+            get() = struct.h
+            set(value) { struct.h = value }
+    }
+}
+
+fun WGPUNativeRect.toCValue(): CValue<webgpu.native.WGPUNativeRect> = cValue {
+    this.x = this@toCValue.x
+    this.y = this@toCValue.y
+    this.w = this@toCValue.w
+    this.h = this@toCValue.h
+}
+
+actual fun wgpuSurfacePresentWithDamage(surface: WGPUSurface?, damageRects: WGPUNativeRect?, damageRectCount: ULong): WGPUStatus {
+    return webgpu.native.wgpuSurfacePresentWithDamage(surface?.handler?.pointer?.takeIf { surface.handler.rawValue != 0L }?.reinterpret(), damageRects?.handler?.pointer?.takeIf { damageRects.handler.rawValue != 0L }?.reinterpret(), damageRectCount)
+}
+
+actual value class WGPUPipelineCache actual constructor(actual val handler: NativeAddress)
+
+actual interface WGPURenderPipelineDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var multiviewMask: UInt
+    actual var cache: WGPUPipelineCache?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURenderPipelineDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURenderPipelineDescriptorExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPURenderPipelineDescriptorExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPipelineDescriptorExtras) -> Unit): ArrayHolder<WGPURenderPipelineDescriptorExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPURenderPipelineDescriptorExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPURenderPipelineDescriptorExtras>) : WGPURenderPipelineDescriptorExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var multiviewMask: UInt
+            get() = handle.useContents { this.multiviewMask }
+            set(value) { error("Setters not supported on ByValue") }
+        override var cache: WGPUPipelineCache?
+            get() = handle.useContents { this.cache?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineCache(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPURenderPipelineDescriptorExtras {
+        private val struct: webgpu.native.WGPURenderPipelineDescriptorExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPURenderPipelineDescriptorExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var multiviewMask: UInt
+            get() = struct.multiviewMask
+            set(value) { struct.multiviewMask = value }
+        override var cache: WGPUPipelineCache?
+            get() = struct.cache?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineCache(it) }
+            set(value) { struct.cache = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPURenderPipelineDescriptorExtras.toCValue(): CValue<webgpu.native.WGPURenderPipelineDescriptorExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.multiviewMask = this@toCValue.multiviewMask
+    this.cache = this@toCValue.cache?.handler?.pointer?.takeIf { this@toCValue.cache?.handler?.rawValue != 0L }?.reinterpret()
+}
+
+actual interface WGPUComputePipelineDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var cache: WGPUPipelineCache?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUComputePipelineDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUComputePipelineDescriptorExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUComputePipelineDescriptorExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUComputePipelineDescriptorExtras) -> Unit): ArrayHolder<WGPUComputePipelineDescriptorExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUComputePipelineDescriptorExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUComputePipelineDescriptorExtras>) : WGPUComputePipelineDescriptorExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var cache: WGPUPipelineCache?
+            get() = handle.useContents { this.cache?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineCache(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUComputePipelineDescriptorExtras {
+        private val struct: webgpu.native.WGPUComputePipelineDescriptorExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUComputePipelineDescriptorExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var cache: WGPUPipelineCache?
+            get() = struct.cache?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineCache(it) }
+            set(value) { struct.cache = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPUComputePipelineDescriptorExtras.toCValue(): CValue<webgpu.native.WGPUComputePipelineDescriptorExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.cache = this@toCValue.cache?.handler?.pointer?.takeIf { this@toCValue.cache?.handler?.rawValue != 0L }?.reinterpret()
+}
+
+actual interface WGPUPipelineCacheDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var data: NativeAddress?
+    actual var dataSize: ULong
+    actual var fallback: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUPipelineCacheDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUPipelineCacheDescriptor =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUPipelineCacheDescriptor>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPipelineCacheDescriptor) -> Unit): ArrayHolder<WGPUPipelineCacheDescriptor> {
+            val byteSize = sizeOf<webgpu.native.WGPUPipelineCacheDescriptor>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUPipelineCacheDescriptor>) : WGPUPipelineCacheDescriptor {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var label: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.label.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var data: NativeAddress?
+            get() = handle.useContents { this.data?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var dataSize: ULong
+            get() = handle.useContents { this.dataSize }
+            set(value) { error("Setters not supported on ByValue") }
+        override var fallback: UInt
+            get() = handle.useContents { this.fallback }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUPipelineCacheDescriptor {
+        private val struct: webgpu.native.WGPUPipelineCacheDescriptor
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUPipelineCacheDescriptor>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.label.ptr))
+            set(value) {
+                val destBytes = struct.label.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var data: NativeAddress?
+            get() = struct.data?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.data = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var dataSize: ULong
+            get() = struct.dataSize
+            set(value) { struct.dataSize = value }
+        override var fallback: UInt
+            get() = struct.fallback
+            set(value) { struct.fallback = value }
+    }
+}
+
+fun WGPUPipelineCacheDescriptor.toCValue(): CValue<webgpu.native.WGPUPipelineCacheDescriptor> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_label = this.label.ptr.reinterpret<ByteVar>()
+    val src_label = requireNotNull(this@toCValue.label.handler.pointer).reinterpret<ByteVar>()
+    val size_label = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_label) {
+        dest_label[i.toInt()] = src_label[i.toInt()]
+    }
+    this.data = this@toCValue.data?.pointer?.takeIf { this@toCValue.data?.rawValue != 0L }?.reinterpret()
+    this.dataSize = this@toCValue.dataSize
+    this.fallback = this@toCValue.fallback
+}
+
+actual interface WGPURenderPassDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var multiviewMask: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURenderPassDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURenderPassDescriptorExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPURenderPassDescriptorExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassDescriptorExtras) -> Unit): ArrayHolder<WGPURenderPassDescriptorExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPURenderPassDescriptorExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPURenderPassDescriptorExtras>) : WGPURenderPassDescriptorExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var multiviewMask: UInt
+            get() = handle.useContents { this.multiviewMask }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPURenderPassDescriptorExtras {
+        private val struct: webgpu.native.WGPURenderPassDescriptorExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPURenderPassDescriptorExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var multiviewMask: UInt
+            get() = struct.multiviewMask
+            set(value) { struct.multiviewMask = value }
+    }
+}
+
+fun WGPURenderPassDescriptorExtras.toCValue(): CValue<webgpu.native.WGPURenderPassDescriptorExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.multiviewMask = this@toCValue.multiviewMask
+}
+
+actual interface WGPURenderBundleEncoderDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var multiview: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURenderBundleEncoderDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURenderBundleEncoderDescriptorExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPURenderBundleEncoderDescriptorExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderBundleEncoderDescriptorExtras) -> Unit): ArrayHolder<WGPURenderBundleEncoderDescriptorExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPURenderBundleEncoderDescriptorExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPURenderBundleEncoderDescriptorExtras>) : WGPURenderBundleEncoderDescriptorExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var multiview: UInt
+            get() = handle.useContents { this.multiview }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPURenderBundleEncoderDescriptorExtras {
+        private val struct: webgpu.native.WGPURenderBundleEncoderDescriptorExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPURenderBundleEncoderDescriptorExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var multiview: UInt
+            get() = struct.multiview
+            set(value) { struct.multiview = value }
+    }
+}
+
+fun WGPURenderBundleEncoderDescriptorExtras.toCValue(): CValue<webgpu.native.WGPURenderBundleEncoderDescriptorExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.multiview = this@toCValue.multiview
+}
+
+actual interface WGPUExperimentalFeaturesExtras {
+    actual var chain: WGPUChainedStruct
+    actual var enabled: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUExperimentalFeaturesExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUExperimentalFeaturesExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUExperimentalFeaturesExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExperimentalFeaturesExtras) -> Unit): ArrayHolder<WGPUExperimentalFeaturesExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUExperimentalFeaturesExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUExperimentalFeaturesExtras>) : WGPUExperimentalFeaturesExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var enabled: UInt
+            get() = handle.useContents { this.enabled }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUExperimentalFeaturesExtras {
+        private val struct: webgpu.native.WGPUExperimentalFeaturesExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUExperimentalFeaturesExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var enabled: UInt
+            get() = struct.enabled
+            set(value) { struct.enabled = value }
+    }
+}
+
+fun WGPUExperimentalFeaturesExtras.toCValue(): CValue<webgpu.native.WGPUExperimentalFeaturesExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.enabled = this@toCValue.enabled
+}
+
+actual interface WGPUShaderRuntimeChecksDescriptor {
+    actual var chain: WGPUChainedStruct
+    actual var checks: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUShaderRuntimeChecksDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUShaderRuntimeChecksDescriptor =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUShaderRuntimeChecksDescriptor>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderRuntimeChecksDescriptor) -> Unit): ArrayHolder<WGPUShaderRuntimeChecksDescriptor> {
+            val byteSize = sizeOf<webgpu.native.WGPUShaderRuntimeChecksDescriptor>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUShaderRuntimeChecksDescriptor>) : WGPUShaderRuntimeChecksDescriptor {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var checks: ULong
+            get() = handle.useContents { this.checks }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUShaderRuntimeChecksDescriptor {
+        private val struct: webgpu.native.WGPUShaderRuntimeChecksDescriptor
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUShaderRuntimeChecksDescriptor>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var checks: ULong
+            get() = struct.checks
+            set(value) { struct.checks = value }
+    }
+}
+
+fun WGPUShaderRuntimeChecksDescriptor.toCValue(): CValue<webgpu.native.WGPUShaderRuntimeChecksDescriptor> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.checks = this@toCValue.checks
+}
+
+actual fun wgpuDeviceCreatePipelineCache(device: WGPUDevice?, descriptor: WGPUPipelineCacheDescriptor?): WGPUPipelineCache? {
+    return webgpu.native.wgpuDeviceCreatePipelineCache(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), descriptor?.handler?.pointer?.takeIf { descriptor.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineCache(it) }
+}
+
+actual fun wgpuPipelineCacheGetData(pipelineCache: WGPUPipelineCache?, buffer: NativeAddress?, bufferSize: ULong): ULong {
+    return webgpu.native.wgpuPipelineCacheGetData(pipelineCache?.handler?.pointer?.takeIf { pipelineCache.handler.rawValue != 0L }?.reinterpret(), buffer?.pointer?.takeIf { buffer.rawValue != 0L }, bufferSize)
+}
+
+actual fun wgpuPipelineCacheAddRef(pipelineCache: WGPUPipelineCache?): Unit {
+    webgpu.native.wgpuPipelineCacheAddRef(pipelineCache?.handler?.pointer?.takeIf { pipelineCache.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuPipelineCacheRelease(pipelineCache: WGPUPipelineCache?): Unit {
+    webgpu.native.wgpuPipelineCacheRelease(pipelineCache?.handler?.pointer?.takeIf { pipelineCache.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuCommandEncoderTransitionResources(commandEncoder: WGPUCommandEncoder?, bufferTransitions: WGPUBufferTransition?, bufferTransitionCount: ULong, textureTransitions: WGPUNativeTextureTransition?, textureTransitionCount: ULong): Unit {
+    webgpu.native.wgpuCommandEncoderTransitionResources(commandEncoder?.handler?.pointer?.takeIf { commandEncoder.handler.rawValue != 0L }?.reinterpret(), bufferTransitions?.handler?.pointer?.takeIf { bufferTransitions.handler.rawValue != 0L }?.reinterpret(), bufferTransitionCount, textureTransitions?.handler?.pointer?.takeIf { textureTransitions.handler.rawValue != 0L }?.reinterpret(), textureTransitionCount)
+    return
+}
+
+actual interface WGPUFormatCapabilities {
+    actual var chain: WGPUChainedStruct
+    actual var allowedUsages: ULong
+    actual var flags: WGPUNativeFormatFeatureFlags
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUFormatCapabilities = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUFormatCapabilities =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUFormatCapabilities>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUFormatCapabilities) -> Unit): ArrayHolder<WGPUFormatCapabilities> {
+            val byteSize = sizeOf<webgpu.native.WGPUFormatCapabilities>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUFormatCapabilities>) : WGPUFormatCapabilities {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var allowedUsages: ULong
+            get() = handle.useContents { this.allowedUsages }
+            set(value) { error("Setters not supported on ByValue") }
+        override var flags: WGPUNativeFormatFeatureFlags
+            get() = handle.useContents { WGPUNativeFormatFeatureFlags(this.flags.toLong()) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUFormatCapabilities {
+        private val struct: webgpu.native.WGPUFormatCapabilities
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUFormatCapabilities>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var allowedUsages: ULong
+            get() = struct.allowedUsages
+            set(value) { struct.allowedUsages = value }
+        override var flags: WGPUNativeFormatFeatureFlags
+            get() = WGPUNativeFormatFeatureFlags(struct.flags.toLong())
+            set(value) { struct.flags = value.rawValue.toUInt() }
+    }
+}
+
+fun WGPUFormatCapabilities.toCValue(): CValue<webgpu.native.WGPUFormatCapabilities> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.allowedUsages = this@toCValue.allowedUsages
+    this.flags = this@toCValue.flags.rawValue.toUInt()
+}
+
+actual interface WGPUCooperativeMatrixProperties {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var mSize: UInt
+    actual var nSize: UInt
+    actual var kSize: UInt
+    actual var abType: WGPUNativeCooperativeScalarType
+    actual var crType: WGPUNativeCooperativeScalarType
+    actual var saturatingAccumulation: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUCooperativeMatrixProperties = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUCooperativeMatrixProperties =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUCooperativeMatrixProperties>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUCooperativeMatrixProperties) -> Unit): ArrayHolder<WGPUCooperativeMatrixProperties> {
+            val byteSize = sizeOf<webgpu.native.WGPUCooperativeMatrixProperties>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUCooperativeMatrixProperties>) : WGPUCooperativeMatrixProperties {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var mSize: UInt
+            get() = handle.useContents { this.mSize }
+            set(value) { error("Setters not supported on ByValue") }
+        override var nSize: UInt
+            get() = handle.useContents { this.nSize }
+            set(value) { error("Setters not supported on ByValue") }
+        override var kSize: UInt
+            get() = handle.useContents { this.kSize }
+            set(value) { error("Setters not supported on ByValue") }
+        override var abType: WGPUNativeCooperativeScalarType
+            get() = handle.useContents { this.abType as WGPUNativeCooperativeScalarType }
+            set(value) { error("Setters not supported on ByValue") }
+        override var crType: WGPUNativeCooperativeScalarType
+            get() = handle.useContents { this.crType as WGPUNativeCooperativeScalarType }
+            set(value) { error("Setters not supported on ByValue") }
+        override var saturatingAccumulation: UInt
+            get() = handle.useContents { this.saturatingAccumulation }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUCooperativeMatrixProperties {
+        private val struct: webgpu.native.WGPUCooperativeMatrixProperties
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUCooperativeMatrixProperties>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var mSize: UInt
+            get() = struct.mSize
+            set(value) { struct.mSize = value }
+        override var nSize: UInt
+            get() = struct.nSize
+            set(value) { struct.nSize = value }
+        override var kSize: UInt
+            get() = struct.kSize
+            set(value) { struct.kSize = value }
+        override var abType: WGPUNativeCooperativeScalarType
+            get() = struct.abType as WGPUNativeCooperativeScalarType
+            set(value) { struct.abType = value }
+        override var crType: WGPUNativeCooperativeScalarType
+            get() = struct.crType as WGPUNativeCooperativeScalarType
+            set(value) { struct.crType = value }
+        override var saturatingAccumulation: UInt
+            get() = struct.saturatingAccumulation
+            set(value) { struct.saturatingAccumulation = value }
+    }
+}
+
+fun WGPUCooperativeMatrixProperties.toCValue(): CValue<webgpu.native.WGPUCooperativeMatrixProperties> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    this.mSize = this@toCValue.mSize
+    this.nSize = this@toCValue.nSize
+    this.kSize = this@toCValue.kSize
+    this.abType = this@toCValue.abType
+    this.crType = this@toCValue.crType
+    this.saturatingAccumulation = this@toCValue.saturatingAccumulation
+}
+
+actual fun wgpuAdapterGetCooperativeMatrixProperties(adapter: WGPUAdapter?, count: NativeAddress?, properties: WGPUCooperativeMatrixProperties?): WGPUStatus {
+    return webgpu.native.wgpuAdapterGetCooperativeMatrixProperties(adapter?.handler?.pointer?.takeIf { adapter.handler.rawValue != 0L }?.reinterpret(), count?.pointer?.takeIf { count.rawValue != 0L }?.reinterpret<ULongVar>(), properties?.handler?.pointer?.takeIf { properties.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual interface WGPUDisplayCoarseRange {
+    actual var highDynamicRange: Int
+    actual var gamut: Int
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDisplayCoarseRange = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDisplayCoarseRange =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUDisplayCoarseRange>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayCoarseRange) -> Unit): ArrayHolder<WGPUDisplayCoarseRange> {
+            val byteSize = sizeOf<webgpu.native.WGPUDisplayCoarseRange>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUDisplayCoarseRange>) : WGPUDisplayCoarseRange {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var highDynamicRange: Int
+            get() = handle.useContents { this.highDynamicRange }
+            set(value) { error("Setters not supported on ByValue") }
+        override var gamut: Int
+            get() = handle.useContents { this.gamut }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUDisplayCoarseRange {
+        private val struct: webgpu.native.WGPUDisplayCoarseRange
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUDisplayCoarseRange>().pointed
+        
+        override var highDynamicRange: Int
+            get() = struct.highDynamicRange
+            set(value) { struct.highDynamicRange = value }
+        override var gamut: Int
+            get() = struct.gamut
+            set(value) { struct.gamut = value }
+    }
+}
+
+fun WGPUDisplayCoarseRange.toCValue(): CValue<webgpu.native.WGPUDisplayCoarseRange> = cValue {
+    this.highDynamicRange = this@toCValue.highDynamicRange
+    this.gamut = this@toCValue.gamut
+}
+
+actual interface WGPUDisplayLuminance {
+    actual var maxNits: Float
+    actual var maxFullFrameNits: Float
+    actual var minNits: Float
+    actual var sdrWhiteNits: Float
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDisplayLuminance = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDisplayLuminance =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUDisplayLuminance>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayLuminance) -> Unit): ArrayHolder<WGPUDisplayLuminance> {
+            val byteSize = sizeOf<webgpu.native.WGPUDisplayLuminance>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUDisplayLuminance>) : WGPUDisplayLuminance {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var maxNits: Float
+            get() = handle.useContents { this.maxNits }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxFullFrameNits: Float
+            get() = handle.useContents { this.maxFullFrameNits }
+            set(value) { error("Setters not supported on ByValue") }
+        override var minNits: Float
+            get() = handle.useContents { this.minNits }
+            set(value) { error("Setters not supported on ByValue") }
+        override var sdrWhiteNits: Float
+            get() = handle.useContents { this.sdrWhiteNits }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUDisplayLuminance {
+        private val struct: webgpu.native.WGPUDisplayLuminance
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUDisplayLuminance>().pointed
+        
+        override var maxNits: Float
+            get() = struct.maxNits
+            set(value) { struct.maxNits = value }
+        override var maxFullFrameNits: Float
+            get() = struct.maxFullFrameNits
+            set(value) { struct.maxFullFrameNits = value }
+        override var minNits: Float
+            get() = struct.minNits
+            set(value) { struct.minNits = value }
+        override var sdrWhiteNits: Float
+            get() = struct.sdrWhiteNits
+            set(value) { struct.sdrWhiteNits = value }
+    }
+}
+
+fun WGPUDisplayLuminance.toCValue(): CValue<webgpu.native.WGPUDisplayLuminance> = cValue {
+    this.maxNits = this@toCValue.maxNits
+    this.maxFullFrameNits = this@toCValue.maxFullFrameNits
+    this.minNits = this@toCValue.minNits
+    this.sdrWhiteNits = this@toCValue.sdrWhiteNits
+}
+
+actual interface WGPUDisplayHeadroom {
+    actual var current: Float
+    actual var potential: Float
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDisplayHeadroom = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDisplayHeadroom =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUDisplayHeadroom>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayHeadroom) -> Unit): ArrayHolder<WGPUDisplayHeadroom> {
+            val byteSize = sizeOf<webgpu.native.WGPUDisplayHeadroom>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUDisplayHeadroom>) : WGPUDisplayHeadroom {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var current: Float
+            get() = handle.useContents { this.current }
+            set(value) { error("Setters not supported on ByValue") }
+        override var potential: Float
+            get() = handle.useContents { this.potential }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUDisplayHeadroom {
+        private val struct: webgpu.native.WGPUDisplayHeadroom
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUDisplayHeadroom>().pointed
+        
+        override var current: Float
+            get() = struct.current
+            set(value) { struct.current = value }
+        override var potential: Float
+            get() = struct.potential
+            set(value) { struct.potential = value }
+    }
+}
+
+fun WGPUDisplayHeadroom.toCValue(): CValue<webgpu.native.WGPUDisplayHeadroom> = cValue {
+    this.current = this@toCValue.current
+    this.potential = this@toCValue.potential
+}
+
+actual interface WGPUDisplayChromaticity {
+    actual var red: NativeAddress
+    actual var green: NativeAddress
+    actual var blue: NativeAddress
+    actual var white: NativeAddress
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDisplayChromaticity = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDisplayChromaticity =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUDisplayChromaticity>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayChromaticity) -> Unit): ArrayHolder<WGPUDisplayChromaticity> {
+            val byteSize = sizeOf<webgpu.native.WGPUDisplayChromaticity>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUDisplayChromaticity>) : WGPUDisplayChromaticity {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var red: NativeAddress
+            get() = handle.useContents { this.red?.let { NativeAddress.fromPointer(it) } ?: NativeAddress(0L) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var green: NativeAddress
+            get() = handle.useContents { this.green?.let { NativeAddress.fromPointer(it) } ?: NativeAddress(0L) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var blue: NativeAddress
+            get() = handle.useContents { this.blue?.let { NativeAddress.fromPointer(it) } ?: NativeAddress(0L) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var white: NativeAddress
+            get() = handle.useContents { this.white?.let { NativeAddress.fromPointer(it) } ?: NativeAddress(0L) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUDisplayChromaticity {
+        private val struct: webgpu.native.WGPUDisplayChromaticity
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUDisplayChromaticity>().pointed
+        
+        override var red: NativeAddress
+            get() = NativeAddress.fromPointer(struct.red)
+            set(value) {
+                val dest_red = struct.red.reinterpret<ByteVar>()
+                val src_red = requireNotNull(value.pointer).reinterpret<ByteVar>()
+                val size_red = 2L * sizeOf<FloatVar>().toLong()
+                for (i in 0L until size_red) {
+                    dest_red[i.toInt()] = src_red[i.toInt()]
+                }
+            }
+        override var green: NativeAddress
+            get() = NativeAddress.fromPointer(struct.green)
+            set(value) {
+                val dest_green = struct.green.reinterpret<ByteVar>()
+                val src_green = requireNotNull(value.pointer).reinterpret<ByteVar>()
+                val size_green = 2L * sizeOf<FloatVar>().toLong()
+                for (i in 0L until size_green) {
+                    dest_green[i.toInt()] = src_green[i.toInt()]
+                }
+            }
+        override var blue: NativeAddress
+            get() = NativeAddress.fromPointer(struct.blue)
+            set(value) {
+                val dest_blue = struct.blue.reinterpret<ByteVar>()
+                val src_blue = requireNotNull(value.pointer).reinterpret<ByteVar>()
+                val size_blue = 2L * sizeOf<FloatVar>().toLong()
+                for (i in 0L until size_blue) {
+                    dest_blue[i.toInt()] = src_blue[i.toInt()]
+                }
+            }
+        override var white: NativeAddress
+            get() = NativeAddress.fromPointer(struct.white)
+            set(value) {
+                val dest_white = struct.white.reinterpret<ByteVar>()
+                val src_white = requireNotNull(value.pointer).reinterpret<ByteVar>()
+                val size_white = 2L * sizeOf<FloatVar>().toLong()
+                for (i in 0L until size_white) {
+                    dest_white[i.toInt()] = src_white[i.toInt()]
+                }
+            }
+    }
+}
+
+fun WGPUDisplayChromaticity.toCValue(): CValue<webgpu.native.WGPUDisplayChromaticity> = cValue {
+    val dest_red = this.red.reinterpret<ByteVar>()
+    val src_red = requireNotNull(this@toCValue.red.pointer).reinterpret<ByteVar>()
+    val size_red = 2L * sizeOf<FloatVar>().toLong()
+    for (i in 0L until size_red) {
+        dest_red[i.toInt()] = src_red[i.toInt()]
+    }
+    val dest_green = this.green.reinterpret<ByteVar>()
+    val src_green = requireNotNull(this@toCValue.green.pointer).reinterpret<ByteVar>()
+    val size_green = 2L * sizeOf<FloatVar>().toLong()
+    for (i in 0L until size_green) {
+        dest_green[i.toInt()] = src_green[i.toInt()]
+    }
+    val dest_blue = this.blue.reinterpret<ByteVar>()
+    val src_blue = requireNotNull(this@toCValue.blue.pointer).reinterpret<ByteVar>()
+    val size_blue = 2L * sizeOf<FloatVar>().toLong()
+    for (i in 0L until size_blue) {
+        dest_blue[i.toInt()] = src_blue[i.toInt()]
+    }
+    val dest_white = this.white.reinterpret<ByteVar>()
+    val src_white = requireNotNull(this@toCValue.white.pointer).reinterpret<ByteVar>()
+    val size_white = 2L * sizeOf<FloatVar>().toLong()
+    for (i in 0L until size_white) {
+        dest_white[i.toInt()] = src_white[i.toInt()]
+    }
+}
+
+actual interface WGPUDisplayHdrInfo {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var luminance: WGPUDisplayLuminance
+    actual var headroom: WGPUDisplayHeadroom
+    actual var chromaticity: WGPUDisplayChromaticity
+    actual var coarse: WGPUDisplayCoarseRange
+    actual var bitsPerColor: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDisplayHdrInfo = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDisplayHdrInfo =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUDisplayHdrInfo>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayHdrInfo) -> Unit): ArrayHolder<WGPUDisplayHdrInfo> {
+            val byteSize = sizeOf<webgpu.native.WGPUDisplayHdrInfo>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUDisplayHdrInfo>) : WGPUDisplayHdrInfo {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var luminance: WGPUDisplayLuminance
+            get() = handle.useContents { WGPUDisplayLuminance.ByReference(NativeAddress.fromPointer(this.luminance.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var headroom: WGPUDisplayHeadroom
+            get() = handle.useContents { WGPUDisplayHeadroom.ByReference(NativeAddress.fromPointer(this.headroom.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var chromaticity: WGPUDisplayChromaticity
+            get() = handle.useContents { WGPUDisplayChromaticity.ByReference(NativeAddress.fromPointer(this.chromaticity.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var coarse: WGPUDisplayCoarseRange
+            get() = handle.useContents { WGPUDisplayCoarseRange.ByReference(NativeAddress.fromPointer(this.coarse.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var bitsPerColor: UInt
+            get() = handle.useContents { this.bitsPerColor }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUDisplayHdrInfo {
+        private val struct: webgpu.native.WGPUDisplayHdrInfo
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUDisplayHdrInfo>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var luminance: WGPUDisplayLuminance
+            get() = WGPUDisplayLuminance.ByReference(NativeAddress.fromPointer(struct.luminance.ptr))
+            set(value) {
+                val destBytes = struct.luminance.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUDisplayLuminance>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var headroom: WGPUDisplayHeadroom
+            get() = WGPUDisplayHeadroom.ByReference(NativeAddress.fromPointer(struct.headroom.ptr))
+            set(value) {
+                val destBytes = struct.headroom.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUDisplayHeadroom>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var chromaticity: WGPUDisplayChromaticity
+            get() = WGPUDisplayChromaticity.ByReference(NativeAddress.fromPointer(struct.chromaticity.ptr))
+            set(value) {
+                val destBytes = struct.chromaticity.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUDisplayChromaticity>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var coarse: WGPUDisplayCoarseRange
+            get() = WGPUDisplayCoarseRange.ByReference(NativeAddress.fromPointer(struct.coarse.ptr))
+            set(value) {
+                val destBytes = struct.coarse.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUDisplayCoarseRange>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var bitsPerColor: UInt
+            get() = struct.bitsPerColor
+            set(value) { struct.bitsPerColor = value }
+    }
+}
+
+fun WGPUDisplayHdrInfo.toCValue(): CValue<webgpu.native.WGPUDisplayHdrInfo> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_luminance = this.luminance.ptr.reinterpret<ByteVar>()
+    val src_luminance = requireNotNull(this@toCValue.luminance.handler.pointer).reinterpret<ByteVar>()
+    val size_luminance = sizeOf<webgpu.native.WGPUDisplayLuminance>().toLong()
+    for (i in 0L until size_luminance) {
+        dest_luminance[i.toInt()] = src_luminance[i.toInt()]
+    }
+    val dest_headroom = this.headroom.ptr.reinterpret<ByteVar>()
+    val src_headroom = requireNotNull(this@toCValue.headroom.handler.pointer).reinterpret<ByteVar>()
+    val size_headroom = sizeOf<webgpu.native.WGPUDisplayHeadroom>().toLong()
+    for (i in 0L until size_headroom) {
+        dest_headroom[i.toInt()] = src_headroom[i.toInt()]
+    }
+    val dest_chromaticity = this.chromaticity.ptr.reinterpret<ByteVar>()
+    val src_chromaticity = requireNotNull(this@toCValue.chromaticity.handler.pointer).reinterpret<ByteVar>()
+    val size_chromaticity = sizeOf<webgpu.native.WGPUDisplayChromaticity>().toLong()
+    for (i in 0L until size_chromaticity) {
+        dest_chromaticity[i.toInt()] = src_chromaticity[i.toInt()]
+    }
+    val dest_coarse = this.coarse.ptr.reinterpret<ByteVar>()
+    val src_coarse = requireNotNull(this@toCValue.coarse.handler.pointer).reinterpret<ByteVar>()
+    val size_coarse = sizeOf<webgpu.native.WGPUDisplayCoarseRange>().toLong()
+    for (i in 0L until size_coarse) {
+        dest_coarse[i.toInt()] = src_coarse[i.toInt()]
+    }
+    this.bitsPerColor = this@toCValue.bitsPerColor
+}
+
+actual fun wgpuSurfaceGetDisplayHdrInfo(adapter: WGPUAdapter?, surface: WGPUSurface?, info: WGPUDisplayHdrInfo?): WGPUStatus {
+    return webgpu.native.wgpuSurfaceGetDisplayHdrInfo(adapter?.handler?.pointer?.takeIf { adapter.handler.rawValue != 0L }?.reinterpret(), surface?.handler?.pointer?.takeIf { surface.handler.rawValue != 0L }?.reinterpret(), info?.handler?.pointer?.takeIf { info.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual interface WGPUPassthroughShaderEntryPoint {
+    actual var name: WGPUStringView
+    actual var workgroupSizeX: UInt
+    actual var workgroupSizeY: UInt
+    actual var workgroupSizeZ: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUPassthroughShaderEntryPoint = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUPassthroughShaderEntryPoint =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUPassthroughShaderEntryPoint>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPassthroughShaderEntryPoint) -> Unit): ArrayHolder<WGPUPassthroughShaderEntryPoint> {
+            val byteSize = sizeOf<webgpu.native.WGPUPassthroughShaderEntryPoint>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUPassthroughShaderEntryPoint>) : WGPUPassthroughShaderEntryPoint {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var name: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.name.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var workgroupSizeX: UInt
+            get() = handle.useContents { this.workgroupSizeX }
+            set(value) { error("Setters not supported on ByValue") }
+        override var workgroupSizeY: UInt
+            get() = handle.useContents { this.workgroupSizeY }
+            set(value) { error("Setters not supported on ByValue") }
+        override var workgroupSizeZ: UInt
+            get() = handle.useContents { this.workgroupSizeZ }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUPassthroughShaderEntryPoint {
+        private val struct: webgpu.native.WGPUPassthroughShaderEntryPoint
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUPassthroughShaderEntryPoint>().pointed
+        
+        override var name: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.name.ptr))
+            set(value) {
+                val destBytes = struct.name.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var workgroupSizeX: UInt
+            get() = struct.workgroupSizeX
+            set(value) { struct.workgroupSizeX = value }
+        override var workgroupSizeY: UInt
+            get() = struct.workgroupSizeY
+            set(value) { struct.workgroupSizeY = value }
+        override var workgroupSizeZ: UInt
+            get() = struct.workgroupSizeZ
+            set(value) { struct.workgroupSizeZ = value }
+    }
+}
+
+fun WGPUPassthroughShaderEntryPoint.toCValue(): CValue<webgpu.native.WGPUPassthroughShaderEntryPoint> = cValue {
+    val dest_name = this.name.ptr.reinterpret<ByteVar>()
+    val src_name = requireNotNull(this@toCValue.name.handler.pointer).reinterpret<ByteVar>()
+    val size_name = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_name) {
+        dest_name[i.toInt()] = src_name[i.toInt()]
+    }
+    this.workgroupSizeX = this@toCValue.workgroupSizeX
+    this.workgroupSizeY = this@toCValue.workgroupSizeY
+    this.workgroupSizeZ = this@toCValue.workgroupSizeZ
+}
+
+actual interface WGPUShaderModuleDescriptorPassthrough {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var entryPoints: WGPUPassthroughShaderEntryPoint?
+    actual var entryPointCount: ULong
+    actual var spirv: NativeAddress?
+    actual var spirvWordCount: ULong
+    actual var dxil: NativeAddress?
+    actual var dxilSize: ULong
+    actual var hlsl: WGPUStringView
+    actual var metallib: NativeAddress?
+    actual var metallibSize: ULong
+    actual var msl: WGPUStringView
+    actual var glsl: WGPUStringView
+    actual var wgsl: WGPUStringView
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUShaderModuleDescriptorPassthrough = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUShaderModuleDescriptorPassthrough =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUShaderModuleDescriptorPassthrough>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderModuleDescriptorPassthrough) -> Unit): ArrayHolder<WGPUShaderModuleDescriptorPassthrough> {
+            val byteSize = sizeOf<webgpu.native.WGPUShaderModuleDescriptorPassthrough>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUShaderModuleDescriptorPassthrough>) : WGPUShaderModuleDescriptorPassthrough {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var label: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.label.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var entryPoints: WGPUPassthroughShaderEntryPoint?
+            get() = handle.useContents { this.entryPoints?.let { NativeAddress.fromPointer(it) }?.let { WGPUPassthroughShaderEntryPoint(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var entryPointCount: ULong
+            get() = handle.useContents { this.entryPointCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var spirv: NativeAddress?
+            get() = handle.useContents { this.spirv?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var spirvWordCount: ULong
+            get() = handle.useContents { this.spirvWordCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var dxil: NativeAddress?
+            get() = handle.useContents { this.dxil?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var dxilSize: ULong
+            get() = handle.useContents { this.dxilSize }
+            set(value) { error("Setters not supported on ByValue") }
+        override var hlsl: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.hlsl.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var metallib: NativeAddress?
+            get() = handle.useContents { this.metallib?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var metallibSize: ULong
+            get() = handle.useContents { this.metallibSize }
+            set(value) { error("Setters not supported on ByValue") }
+        override var msl: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.msl.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var glsl: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.glsl.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var wgsl: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.wgsl.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUShaderModuleDescriptorPassthrough {
+        private val struct: webgpu.native.WGPUShaderModuleDescriptorPassthrough
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUShaderModuleDescriptorPassthrough>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.label.ptr))
+            set(value) {
+                val destBytes = struct.label.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var entryPoints: WGPUPassthroughShaderEntryPoint?
+            get() = struct.entryPoints?.let { NativeAddress.fromPointer(it) }?.let { WGPUPassthroughShaderEntryPoint(it) }
+            set(value) { struct.entryPoints = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var entryPointCount: ULong
+            get() = struct.entryPointCount
+            set(value) { struct.entryPointCount = value }
+        override var spirv: NativeAddress?
+            get() = struct.spirv?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.spirv = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var spirvWordCount: ULong
+            get() = struct.spirvWordCount
+            set(value) { struct.spirvWordCount = value }
+        override var dxil: NativeAddress?
+            get() = struct.dxil?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.dxil = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var dxilSize: ULong
+            get() = struct.dxilSize
+            set(value) { struct.dxilSize = value }
+        override var hlsl: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.hlsl.ptr))
+            set(value) {
+                val destBytes = struct.hlsl.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var metallib: NativeAddress?
+            get() = struct.metallib?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.metallib = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var metallibSize: ULong
+            get() = struct.metallibSize
+            set(value) { struct.metallibSize = value }
+        override var msl: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.msl.ptr))
+            set(value) {
+                val destBytes = struct.msl.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var glsl: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.glsl.ptr))
+            set(value) {
+                val destBytes = struct.glsl.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var wgsl: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.wgsl.ptr))
+            set(value) {
+                val destBytes = struct.wgsl.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+    }
+}
+
+fun WGPUShaderModuleDescriptorPassthrough.toCValue(): CValue<webgpu.native.WGPUShaderModuleDescriptorPassthrough> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_label = this.label.ptr.reinterpret<ByteVar>()
+    val src_label = requireNotNull(this@toCValue.label.handler.pointer).reinterpret<ByteVar>()
+    val size_label = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_label) {
+        dest_label[i.toInt()] = src_label[i.toInt()]
+    }
+    this.entryPoints = this@toCValue.entryPoints?.handler?.pointer?.takeIf { this@toCValue.entryPoints?.handler?.rawValue != 0L }?.reinterpret()
+    this.entryPointCount = this@toCValue.entryPointCount
+    this.spirv = this@toCValue.spirv?.pointer?.takeIf { this@toCValue.spirv?.rawValue != 0L }?.reinterpret()
+    this.spirvWordCount = this@toCValue.spirvWordCount
+    this.dxil = this@toCValue.dxil?.pointer?.takeIf { this@toCValue.dxil?.rawValue != 0L }?.reinterpret()
+    this.dxilSize = this@toCValue.dxilSize
+    val dest_hlsl = this.hlsl.ptr.reinterpret<ByteVar>()
+    val src_hlsl = requireNotNull(this@toCValue.hlsl.handler.pointer).reinterpret<ByteVar>()
+    val size_hlsl = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_hlsl) {
+        dest_hlsl[i.toInt()] = src_hlsl[i.toInt()]
+    }
+    this.metallib = this@toCValue.metallib?.pointer?.takeIf { this@toCValue.metallib?.rawValue != 0L }?.reinterpret()
+    this.metallibSize = this@toCValue.metallibSize
+    val dest_msl = this.msl.ptr.reinterpret<ByteVar>()
+    val src_msl = requireNotNull(this@toCValue.msl.handler.pointer).reinterpret<ByteVar>()
+    val size_msl = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_msl) {
+        dest_msl[i.toInt()] = src_msl[i.toInt()]
+    }
+    val dest_glsl = this.glsl.ptr.reinterpret<ByteVar>()
+    val src_glsl = requireNotNull(this@toCValue.glsl.handler.pointer).reinterpret<ByteVar>()
+    val size_glsl = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_glsl) {
+        dest_glsl[i.toInt()] = src_glsl[i.toInt()]
+    }
+    val dest_wgsl = this.wgsl.ptr.reinterpret<ByteVar>()
+    val src_wgsl = requireNotNull(this@toCValue.wgsl.handler.pointer).reinterpret<ByteVar>()
+    val size_wgsl = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_wgsl) {
+        dest_wgsl[i.toInt()] = src_wgsl[i.toInt()]
+    }
+}
+
+actual fun wgpuDeviceCreateShaderModulePassthrough(device: WGPUDevice?, descriptor: WGPUShaderModuleDescriptorPassthrough?): WGPUShaderModule? {
+    return webgpu.native.wgpuDeviceCreateShaderModulePassthrough(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), descriptor?.handler?.pointer?.takeIf { descriptor.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }?.let { WGPUShaderModule(it) }
+}
+
+actual interface WGPUMeshPipelineDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var layout: WGPUPipelineLayout?
+    actual var task: WGPUComputeState?
+    actual var mesh: WGPUComputeState?
+    actual var primitive: WGPUPrimitiveState
+    actual var depthStencil: WGPUDepthStencilState?
+    actual var multisample: WGPUMultisampleState
+    actual var fragment: WGPUFragmentState?
+    actual var multiview: UInt
+    actual var cache: WGPUPipelineCache?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUMeshPipelineDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUMeshPipelineDescriptor =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUMeshPipelineDescriptor>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUMeshPipelineDescriptor) -> Unit): ArrayHolder<WGPUMeshPipelineDescriptor> {
+            val byteSize = sizeOf<webgpu.native.WGPUMeshPipelineDescriptor>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUMeshPipelineDescriptor>) : WGPUMeshPipelineDescriptor {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var label: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.label.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var layout: WGPUPipelineLayout?
+            get() = handle.useContents { this.layout?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineLayout(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var task: WGPUComputeState?
+            get() = handle.useContents { this.task?.let { NativeAddress.fromPointer(it) }?.let { WGPUComputeState(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var mesh: WGPUComputeState?
+            get() = handle.useContents { this.mesh?.let { NativeAddress.fromPointer(it) }?.let { WGPUComputeState(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var primitive: WGPUPrimitiveState
+            get() = handle.useContents { WGPUPrimitiveState.ByReference(NativeAddress.fromPointer(this.primitive.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var depthStencil: WGPUDepthStencilState?
+            get() = handle.useContents { this.depthStencil?.let { NativeAddress.fromPointer(it) }?.let { WGPUDepthStencilState(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var multisample: WGPUMultisampleState
+            get() = handle.useContents { WGPUMultisampleState.ByReference(NativeAddress.fromPointer(this.multisample.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var fragment: WGPUFragmentState?
+            get() = handle.useContents { this.fragment?.let { NativeAddress.fromPointer(it) }?.let { WGPUFragmentState(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var multiview: UInt
+            get() = handle.useContents { this.multiview }
+            set(value) { error("Setters not supported on ByValue") }
+        override var cache: WGPUPipelineCache?
+            get() = handle.useContents { this.cache?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineCache(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUMeshPipelineDescriptor {
+        private val struct: webgpu.native.WGPUMeshPipelineDescriptor
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUMeshPipelineDescriptor>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.label.ptr))
+            set(value) {
+                val destBytes = struct.label.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var layout: WGPUPipelineLayout?
+            get() = struct.layout?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineLayout(it) }
+            set(value) { struct.layout = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var task: WGPUComputeState?
+            get() = struct.task?.let { NativeAddress.fromPointer(it) }?.let { WGPUComputeState(it) }
+            set(value) { struct.task = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var mesh: WGPUComputeState?
+            get() = struct.mesh?.let { NativeAddress.fromPointer(it) }?.let { WGPUComputeState(it) }
+            set(value) { struct.mesh = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var primitive: WGPUPrimitiveState
+            get() = WGPUPrimitiveState.ByReference(NativeAddress.fromPointer(struct.primitive.ptr))
+            set(value) {
+                val destBytes = struct.primitive.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUPrimitiveState>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var depthStencil: WGPUDepthStencilState?
+            get() = struct.depthStencil?.let { NativeAddress.fromPointer(it) }?.let { WGPUDepthStencilState(it) }
+            set(value) { struct.depthStencil = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var multisample: WGPUMultisampleState
+            get() = WGPUMultisampleState.ByReference(NativeAddress.fromPointer(struct.multisample.ptr))
+            set(value) {
+                val destBytes = struct.multisample.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUMultisampleState>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var fragment: WGPUFragmentState?
+            get() = struct.fragment?.let { NativeAddress.fromPointer(it) }?.let { WGPUFragmentState(it) }
+            set(value) { struct.fragment = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var multiview: UInt
+            get() = struct.multiview
+            set(value) { struct.multiview = value }
+        override var cache: WGPUPipelineCache?
+            get() = struct.cache?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineCache(it) }
+            set(value) { struct.cache = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPUMeshPipelineDescriptor.toCValue(): CValue<webgpu.native.WGPUMeshPipelineDescriptor> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_label = this.label.ptr.reinterpret<ByteVar>()
+    val src_label = requireNotNull(this@toCValue.label.handler.pointer).reinterpret<ByteVar>()
+    val size_label = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_label) {
+        dest_label[i.toInt()] = src_label[i.toInt()]
+    }
+    this.layout = this@toCValue.layout?.handler?.pointer?.takeIf { this@toCValue.layout?.handler?.rawValue != 0L }?.reinterpret()
+    this.task = this@toCValue.task?.handler?.pointer?.takeIf { this@toCValue.task?.handler?.rawValue != 0L }?.reinterpret()
+    this.mesh = this@toCValue.mesh?.handler?.pointer?.takeIf { this@toCValue.mesh?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_primitive = this.primitive.ptr.reinterpret<ByteVar>()
+    val src_primitive = requireNotNull(this@toCValue.primitive.handler.pointer).reinterpret<ByteVar>()
+    val size_primitive = sizeOf<webgpu.native.WGPUPrimitiveState>().toLong()
+    for (i in 0L until size_primitive) {
+        dest_primitive[i.toInt()] = src_primitive[i.toInt()]
+    }
+    this.depthStencil = this@toCValue.depthStencil?.handler?.pointer?.takeIf { this@toCValue.depthStencil?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_multisample = this.multisample.ptr.reinterpret<ByteVar>()
+    val src_multisample = requireNotNull(this@toCValue.multisample.handler.pointer).reinterpret<ByteVar>()
+    val size_multisample = sizeOf<webgpu.native.WGPUMultisampleState>().toLong()
+    for (i in 0L until size_multisample) {
+        dest_multisample[i.toInt()] = src_multisample[i.toInt()]
+    }
+    this.fragment = this@toCValue.fragment?.handler?.pointer?.takeIf { this@toCValue.fragment?.handler?.rawValue != 0L }?.reinterpret()
+    this.multiview = this@toCValue.multiview
+    this.cache = this@toCValue.cache?.handler?.pointer?.takeIf { this@toCValue.cache?.handler?.rawValue != 0L }?.reinterpret()
+}
+
+actual fun wgpuDeviceCreateMeshPipeline(device: WGPUDevice?, descriptor: WGPUMeshPipelineDescriptor?): WGPURenderPipeline? {
+    return webgpu.native.wgpuDeviceCreateMeshPipeline(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), descriptor?.handler?.pointer?.takeIf { descriptor.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }?.let { WGPURenderPipeline(it) }
+}
+
+actual fun wgpuRenderPassEncoderDrawMeshTasks(encoder: WGPURenderPassEncoder?, groupCountX: UInt, groupCountY: UInt, groupCountZ: UInt): Unit {
+    webgpu.native.wgpuRenderPassEncoderDrawMeshTasks(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), groupCountX, groupCountY, groupCountZ)
+    return
+}
+
+actual fun wgpuRenderPassEncoderDrawMeshTasksIndirect(encoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong): Unit {
+    webgpu.native.wgpuRenderPassEncoderDrawMeshTasksIndirect(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), indirectBuffer?.handler?.pointer?.takeIf { indirectBuffer.handler.rawValue != 0L }?.reinterpret(), indirectOffset)
+    return
+}
+
+actual fun wgpuRenderPassEncoderMultiDrawMeshTasksIndirect(encoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong, maxCount: UInt): Unit {
+    webgpu.native.wgpuRenderPassEncoderMultiDrawMeshTasksIndirect(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), indirectBuffer?.handler?.pointer?.takeIf { indirectBuffer.handler.rawValue != 0L }?.reinterpret(), indirectOffset, maxCount)
+    return
+}
+
+actual fun wgpuRenderPassEncoderMultiDrawMeshTasksIndirectCount(encoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong, countBuffer: WGPUBuffer?, countBufferOffset: ULong, maxCount: UInt): Unit {
+    webgpu.native.wgpuRenderPassEncoderMultiDrawMeshTasksIndirectCount(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), indirectBuffer?.handler?.pointer?.takeIf { indirectBuffer.handler.rawValue != 0L }?.reinterpret(), indirectOffset, countBuffer?.handler?.pointer?.takeIf { countBuffer.handler.rawValue != 0L }?.reinterpret(), countBufferOffset, maxCount)
+    return
+}
+
+actual value class WGPUBlas actual constructor(actual val handler: NativeAddress)
+
+actual value class WGPUTlas actual constructor(actual val handler: NativeAddress)
+
+actual interface WGPUAccelerationStructureBindingLayout {
+    actual var chain: WGPUChainedStruct
+    actual var vertexReturn: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUAccelerationStructureBindingLayout = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUAccelerationStructureBindingLayout =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUAccelerationStructureBindingLayout>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAccelerationStructureBindingLayout) -> Unit): ArrayHolder<WGPUAccelerationStructureBindingLayout> {
+            val byteSize = sizeOf<webgpu.native.WGPUAccelerationStructureBindingLayout>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUAccelerationStructureBindingLayout>) : WGPUAccelerationStructureBindingLayout {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var vertexReturn: UInt
+            get() = handle.useContents { this.vertexReturn }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUAccelerationStructureBindingLayout {
+        private val struct: webgpu.native.WGPUAccelerationStructureBindingLayout
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUAccelerationStructureBindingLayout>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var vertexReturn: UInt
+            get() = struct.vertexReturn
+            set(value) { struct.vertexReturn = value }
+    }
+}
+
+fun WGPUAccelerationStructureBindingLayout.toCValue(): CValue<webgpu.native.WGPUAccelerationStructureBindingLayout> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.vertexReturn = this@toCValue.vertexReturn
+}
+
+actual interface WGPUAccelerationStructureBindingEntry {
+    actual var chain: WGPUChainedStruct
+    actual var tlas: WGPUTlas?
+    actual var tlases: NativeAddress?
+    actual var tlasCount: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUAccelerationStructureBindingEntry = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUAccelerationStructureBindingEntry =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUAccelerationStructureBindingEntry>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAccelerationStructureBindingEntry) -> Unit): ArrayHolder<WGPUAccelerationStructureBindingEntry> {
+            val byteSize = sizeOf<webgpu.native.WGPUAccelerationStructureBindingEntry>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUAccelerationStructureBindingEntry>) : WGPUAccelerationStructureBindingEntry {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var tlas: WGPUTlas?
+            get() = handle.useContents { this.tlas?.let { NativeAddress.fromPointer(it) }?.let { WGPUTlas(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var tlases: NativeAddress?
+            get() = handle.useContents { this.tlases?.let { NativeAddress.fromPointer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var tlasCount: ULong
+            get() = handle.useContents { this.tlasCount }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUAccelerationStructureBindingEntry {
+        private val struct: webgpu.native.WGPUAccelerationStructureBindingEntry
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUAccelerationStructureBindingEntry>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var tlas: WGPUTlas?
+            get() = struct.tlas?.let { NativeAddress.fromPointer(it) }?.let { WGPUTlas(it) }
+            set(value) { struct.tlas = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var tlases: NativeAddress?
+            get() = struct.tlases?.let { NativeAddress.fromPointer(it) }
+            set(value) { struct.tlases = value?.pointer?.takeIf { value.rawValue != 0L }?.reinterpret() }
+        override var tlasCount: ULong
+            get() = struct.tlasCount
+            set(value) { struct.tlasCount = value }
+    }
+}
+
+fun WGPUAccelerationStructureBindingEntry.toCValue(): CValue<webgpu.native.WGPUAccelerationStructureBindingEntry> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.tlas = this@toCValue.tlas?.handler?.pointer?.takeIf { this@toCValue.tlas?.handler?.rawValue != 0L }?.reinterpret()
+    this.tlases = this@toCValue.tlases?.pointer?.takeIf { this@toCValue.tlases?.rawValue != 0L }?.reinterpret()
+    this.tlasCount = this@toCValue.tlasCount
+}
+
+actual fun wgpuAdapterGetRayTracingInvocationReorderMode(adapter: WGPUAdapter?): WGPURayTracingInvocationReorderMode {
+    return webgpu.native.wgpuAdapterGetRayTracingInvocationReorderMode(adapter?.handler?.pointer?.takeIf { adapter.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual fun wgpuQueueCompactBlas(queue: WGPUQueue?, blas: WGPUBlas?): WGPUBlas? {
+    return webgpu.native.wgpuQueueCompactBlas(queue?.handler?.pointer?.takeIf { queue.handler.rawValue != 0L }?.reinterpret(), blas?.handler?.pointer?.takeIf { blas.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlas(it) }
+}
+
+actual value class WGPURayTracingPipeline actual constructor(actual val handler: NativeAddress)
+
+actual value class WGPURayTracingPassEncoder actual constructor(actual val handler: NativeAddress)
+
+actual interface WGPURayTracingIntersectionDescriptor {
+    actual var closestHit: WGPUComputeState
+    actual var anyHit: WGPUComputeState?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURayTracingIntersectionDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURayTracingIntersectionDescriptor =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPURayTracingIntersectionDescriptor>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURayTracingIntersectionDescriptor) -> Unit): ArrayHolder<WGPURayTracingIntersectionDescriptor> {
+            val byteSize = sizeOf<webgpu.native.WGPURayTracingIntersectionDescriptor>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPURayTracingIntersectionDescriptor>) : WGPURayTracingIntersectionDescriptor {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var closestHit: WGPUComputeState
+            get() = handle.useContents { WGPUComputeState.ByReference(NativeAddress.fromPointer(this.closestHit.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var anyHit: WGPUComputeState?
+            get() = handle.useContents { this.anyHit?.let { NativeAddress.fromPointer(it) }?.let { WGPUComputeState(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPURayTracingIntersectionDescriptor {
+        private val struct: webgpu.native.WGPURayTracingIntersectionDescriptor
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPURayTracingIntersectionDescriptor>().pointed
+        
+        override var closestHit: WGPUComputeState
+            get() = WGPUComputeState.ByReference(NativeAddress.fromPointer(struct.closestHit.ptr))
+            set(value) {
+                val destBytes = struct.closestHit.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUComputeState>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var anyHit: WGPUComputeState?
+            get() = struct.anyHit?.let { NativeAddress.fromPointer(it) }?.let { WGPUComputeState(it) }
+            set(value) { struct.anyHit = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPURayTracingIntersectionDescriptor.toCValue(): CValue<webgpu.native.WGPURayTracingIntersectionDescriptor> = cValue {
+    val dest_closestHit = this.closestHit.ptr.reinterpret<ByteVar>()
+    val src_closestHit = requireNotNull(this@toCValue.closestHit.handler.pointer).reinterpret<ByteVar>()
+    val size_closestHit = sizeOf<webgpu.native.WGPUComputeState>().toLong()
+    for (i in 0L until size_closestHit) {
+        dest_closestHit[i.toInt()] = src_closestHit[i.toInt()]
+    }
+    this.anyHit = this@toCValue.anyHit?.handler?.pointer?.takeIf { this@toCValue.anyHit?.handler?.rawValue != 0L }?.reinterpret()
+}
+
+actual interface WGPURayTracingPipelineDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var layout: WGPUPipelineLayout?
+    actual var rayGeneration: WGPUComputeState
+    actual var miss: WGPUComputeState
+    actual var intersections: WGPURayTracingIntersectionDescriptor?
+    actual var intersectionCount: ULong
+    actual var maxRecursionDepth: UInt
+    actual var cache: WGPUPipelineCache?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURayTracingPipelineDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURayTracingPipelineDescriptor =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPURayTracingPipelineDescriptor>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURayTracingPipelineDescriptor) -> Unit): ArrayHolder<WGPURayTracingPipelineDescriptor> {
+            val byteSize = sizeOf<webgpu.native.WGPURayTracingPipelineDescriptor>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPURayTracingPipelineDescriptor>) : WGPURayTracingPipelineDescriptor {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var label: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.label.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var layout: WGPUPipelineLayout?
+            get() = handle.useContents { this.layout?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineLayout(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var rayGeneration: WGPUComputeState
+            get() = handle.useContents { WGPUComputeState.ByReference(NativeAddress.fromPointer(this.rayGeneration.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var miss: WGPUComputeState
+            get() = handle.useContents { WGPUComputeState.ByReference(NativeAddress.fromPointer(this.miss.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var intersections: WGPURayTracingIntersectionDescriptor?
+            get() = handle.useContents { this.intersections?.let { NativeAddress.fromPointer(it) }?.let { WGPURayTracingIntersectionDescriptor(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var intersectionCount: ULong
+            get() = handle.useContents { this.intersectionCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxRecursionDepth: UInt
+            get() = handle.useContents { this.maxRecursionDepth }
+            set(value) { error("Setters not supported on ByValue") }
+        override var cache: WGPUPipelineCache?
+            get() = handle.useContents { this.cache?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineCache(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPURayTracingPipelineDescriptor {
+        private val struct: webgpu.native.WGPURayTracingPipelineDescriptor
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPURayTracingPipelineDescriptor>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.label.ptr))
+            set(value) {
+                val destBytes = struct.label.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var layout: WGPUPipelineLayout?
+            get() = struct.layout?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineLayout(it) }
+            set(value) { struct.layout = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var rayGeneration: WGPUComputeState
+            get() = WGPUComputeState.ByReference(NativeAddress.fromPointer(struct.rayGeneration.ptr))
+            set(value) {
+                val destBytes = struct.rayGeneration.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUComputeState>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var miss: WGPUComputeState
+            get() = WGPUComputeState.ByReference(NativeAddress.fromPointer(struct.miss.ptr))
+            set(value) {
+                val destBytes = struct.miss.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUComputeState>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var intersections: WGPURayTracingIntersectionDescriptor?
+            get() = struct.intersections?.let { NativeAddress.fromPointer(it) }?.let { WGPURayTracingIntersectionDescriptor(it) }
+            set(value) { struct.intersections = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var intersectionCount: ULong
+            get() = struct.intersectionCount
+            set(value) { struct.intersectionCount = value }
+        override var maxRecursionDepth: UInt
+            get() = struct.maxRecursionDepth
+            set(value) { struct.maxRecursionDepth = value }
+        override var cache: WGPUPipelineCache?
+            get() = struct.cache?.let { NativeAddress.fromPointer(it) }?.let { WGPUPipelineCache(it) }
+            set(value) { struct.cache = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+    }
+}
+
+fun WGPURayTracingPipelineDescriptor.toCValue(): CValue<webgpu.native.WGPURayTracingPipelineDescriptor> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_label = this.label.ptr.reinterpret<ByteVar>()
+    val src_label = requireNotNull(this@toCValue.label.handler.pointer).reinterpret<ByteVar>()
+    val size_label = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_label) {
+        dest_label[i.toInt()] = src_label[i.toInt()]
+    }
+    this.layout = this@toCValue.layout?.handler?.pointer?.takeIf { this@toCValue.layout?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_rayGeneration = this.rayGeneration.ptr.reinterpret<ByteVar>()
+    val src_rayGeneration = requireNotNull(this@toCValue.rayGeneration.handler.pointer).reinterpret<ByteVar>()
+    val size_rayGeneration = sizeOf<webgpu.native.WGPUComputeState>().toLong()
+    for (i in 0L until size_rayGeneration) {
+        dest_rayGeneration[i.toInt()] = src_rayGeneration[i.toInt()]
+    }
+    val dest_miss = this.miss.ptr.reinterpret<ByteVar>()
+    val src_miss = requireNotNull(this@toCValue.miss.handler.pointer).reinterpret<ByteVar>()
+    val size_miss = sizeOf<webgpu.native.WGPUComputeState>().toLong()
+    for (i in 0L until size_miss) {
+        dest_miss[i.toInt()] = src_miss[i.toInt()]
+    }
+    this.intersections = this@toCValue.intersections?.handler?.pointer?.takeIf { this@toCValue.intersections?.handler?.rawValue != 0L }?.reinterpret()
+    this.intersectionCount = this@toCValue.intersectionCount
+    this.maxRecursionDepth = this@toCValue.maxRecursionDepth
+    this.cache = this@toCValue.cache?.handler?.pointer?.takeIf { this@toCValue.cache?.handler?.rawValue != 0L }?.reinterpret()
+}
+
+actual interface WGPURayTracingPassDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURayTracingPassDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURayTracingPassDescriptor =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPURayTracingPassDescriptor>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURayTracingPassDescriptor) -> Unit): ArrayHolder<WGPURayTracingPassDescriptor> {
+            val byteSize = sizeOf<webgpu.native.WGPURayTracingPassDescriptor>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPURayTracingPassDescriptor>) : WGPURayTracingPassDescriptor {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var label: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.label.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPURayTracingPassDescriptor {
+        private val struct: webgpu.native.WGPURayTracingPassDescriptor
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPURayTracingPassDescriptor>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.label.ptr))
+            set(value) {
+                val destBytes = struct.label.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+    }
+}
+
+fun WGPURayTracingPassDescriptor.toCValue(): CValue<webgpu.native.WGPURayTracingPassDescriptor> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_label = this.label.ptr.reinterpret<ByteVar>()
+    val src_label = requireNotNull(this@toCValue.label.handler.pointer).reinterpret<ByteVar>()
+    val size_label = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_label) {
+        dest_label[i.toInt()] = src_label[i.toInt()]
+    }
+}
+
+actual fun wgpuDeviceCreateRayTracingPipeline(device: WGPUDevice?, descriptor: WGPURayTracingPipelineDescriptor?): WGPURayTracingPipeline? {
+    return webgpu.native.wgpuDeviceCreateRayTracingPipeline(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), descriptor?.handler?.pointer?.takeIf { descriptor.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }?.let { WGPURayTracingPipeline(it) }
+}
+
+actual fun wgpuRayTracingPipelineGetBindGroupLayout(pipeline: WGPURayTracingPipeline?, groupIndex: UInt): WGPUBindGroupLayout? {
+    return webgpu.native.wgpuRayTracingPipelineGetBindGroupLayout(pipeline?.handler?.pointer?.takeIf { pipeline.handler.rawValue != 0L }?.reinterpret(), groupIndex)?.let { NativeAddress.fromPointer(it) }?.let { WGPUBindGroupLayout(it) }
+}
+
+actual fun wgpuRayTracingPipelineAddRef(pipeline: WGPURayTracingPipeline?): Unit {
+    webgpu.native.wgpuRayTracingPipelineAddRef(pipeline?.handler?.pointer?.takeIf { pipeline.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuRayTracingPipelineRelease(pipeline: WGPURayTracingPipeline?): Unit {
+    webgpu.native.wgpuRayTracingPipelineRelease(pipeline?.handler?.pointer?.takeIf { pipeline.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuCommandEncoderBeginRayTracingPass(commandEncoder: WGPUCommandEncoder?, descriptor: WGPURayTracingPassDescriptor?): WGPURayTracingPassEncoder? {
+    return webgpu.native.wgpuCommandEncoderBeginRayTracingPass(commandEncoder?.handler?.pointer?.takeIf { commandEncoder.handler.rawValue != 0L }?.reinterpret(), descriptor?.handler?.pointer?.takeIf { descriptor.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }?.let { WGPURayTracingPassEncoder(it) }
+}
+
+actual fun wgpuRayTracingPassEncoderSetPipeline(encoder: WGPURayTracingPassEncoder?, pipeline: WGPURayTracingPipeline?): Unit {
+    webgpu.native.wgpuRayTracingPassEncoderSetPipeline(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), pipeline?.handler?.pointer?.takeIf { pipeline.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuRayTracingPassEncoderSetBindGroup(encoder: WGPURayTracingPassEncoder?, groupIndex: UInt, group: WGPUBindGroup?, dynamicOffsetCount: ULong, dynamicOffsets: NativeAddress?): Unit {
+    webgpu.native.wgpuRayTracingPassEncoderSetBindGroup(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), groupIndex, group?.handler?.pointer?.takeIf { group.handler.rawValue != 0L }?.reinterpret(), dynamicOffsetCount, dynamicOffsets?.pointer?.takeIf { dynamicOffsets.rawValue != 0L }?.reinterpret<UIntVar>())
+    return
+}
+
+actual fun wgpuRayTracingPassEncoderSetImmediates(encoder: WGPURayTracingPassEncoder?, offset: UInt, data: NativeAddress?, size: ULong): Unit {
+    webgpu.native.wgpuRayTracingPassEncoderSetImmediates(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), offset, data?.pointer?.takeIf { data.rawValue != 0L }, size)
+    return
+}
+
+actual fun wgpuRayTracingPassEncoderTraceRays(encoder: WGPURayTracingPassEncoder?, width: UInt, height: UInt, depth: UInt): Unit {
+    webgpu.native.wgpuRayTracingPassEncoderTraceRays(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), width, height, depth)
+    return
+}
+
+actual fun wgpuRayTracingPassEncoderTraceRaysIndirect(encoder: WGPURayTracingPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong): Unit {
+    webgpu.native.wgpuRayTracingPassEncoderTraceRaysIndirect(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), indirectBuffer?.handler?.pointer?.takeIf { indirectBuffer.handler.rawValue != 0L }?.reinterpret(), indirectOffset)
+    return
+}
+
+actual fun wgpuRayTracingPassEncoderPushDebugGroup(encoder: WGPURayTracingPassEncoder?, groupLabel: WGPUStringView): Unit {
+    webgpu.native.wgpuRayTracingPassEncoderPushDebugGroup(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), groupLabel.toCValue())
+    return
+}
+
+actual fun wgpuRayTracingPassEncoderPopDebugGroup(encoder: WGPURayTracingPassEncoder?): Unit {
+    webgpu.native.wgpuRayTracingPassEncoderPopDebugGroup(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuRayTracingPassEncoderInsertDebugMarker(encoder: WGPURayTracingPassEncoder?, markerLabel: WGPUStringView): Unit {
+    webgpu.native.wgpuRayTracingPassEncoderInsertDebugMarker(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret(), markerLabel.toCValue())
+    return
+}
+
+actual fun wgpuRayTracingPassEncoderEnd(encoder: WGPURayTracingPassEncoder?): Unit {
+    webgpu.native.wgpuRayTracingPassEncoderEnd(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuRayTracingPassEncoderAddRef(encoder: WGPURayTracingPassEncoder?): Unit {
+    webgpu.native.wgpuRayTracingPassEncoderAddRef(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuRayTracingPassEncoderRelease(encoder: WGPURayTracingPassEncoder?): Unit {
+    webgpu.native.wgpuRayTracingPassEncoderRelease(encoder?.handler?.pointer?.takeIf { encoder.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuAdapterIsSurfaceSupported(adapter: WGPUAdapter?, surface: WGPUSurface?): UInt {
+    return webgpu.native.wgpuAdapterIsSurfaceSupported(adapter?.handler?.pointer?.takeIf { adapter.handler.rawValue != 0L }?.reinterpret(), surface?.handler?.pointer?.takeIf { surface.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual fun wgpuDeviceIsSurfaceSupported(device: WGPUDevice?, surface: WGPUSurface?): UInt {
+    return webgpu.native.wgpuDeviceIsSurfaceSupported(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), surface?.handler?.pointer?.takeIf { surface.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual fun wgpuTextureMarkExternallyInitialized(texture: WGPUTexture?): Unit {
+    webgpu.native.wgpuTextureMarkExternallyInitialized(texture?.handler?.pointer?.takeIf { texture.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuAdapterValidateDeviceDescriptor(adapter: WGPUAdapter?, descriptor: WGPUDeviceDescriptor?): WGPUStatus {
+    return webgpu.native.wgpuAdapterValidateDeviceDescriptor(adapter?.handler?.pointer?.takeIf { adapter.handler.rawValue != 0L }?.reinterpret(), descriptor?.handler?.pointer?.takeIf { descriptor.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual fun wgpuDeviceValidateTextureDescriptor(device: WGPUDevice?, descriptor: WGPUTextureDescriptor?): WGPUStatus {
+    return webgpu.native.wgpuDeviceValidateTextureDescriptor(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), descriptor?.handler?.pointer?.takeIf { descriptor.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual interface WGPUBlasDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var flags: WGPUNativeAsFlags
+    actual var updateMode: WGPUNativeAsUpdateMode
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasDescriptor =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUBlasDescriptor>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasDescriptor) -> Unit): ArrayHolder<WGPUBlasDescriptor> {
+            val byteSize = sizeOf<webgpu.native.WGPUBlasDescriptor>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUBlasDescriptor>) : WGPUBlasDescriptor {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var label: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.label.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var flags: WGPUNativeAsFlags
+            get() = handle.useContents { WGPUNativeAsFlags(this.flags.toLong()) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var updateMode: WGPUNativeAsUpdateMode
+            get() = handle.useContents { this.updateMode as WGPUNativeAsUpdateMode }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUBlasDescriptor {
+        private val struct: webgpu.native.WGPUBlasDescriptor
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUBlasDescriptor>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.label.ptr))
+            set(value) {
+                val destBytes = struct.label.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var flags: WGPUNativeAsFlags
+            get() = WGPUNativeAsFlags(struct.flags.toLong())
+            set(value) { struct.flags = value.rawValue.toUInt() }
+        override var updateMode: WGPUNativeAsUpdateMode
+            get() = struct.updateMode as WGPUNativeAsUpdateMode
+            set(value) { struct.updateMode = value }
+    }
+}
+
+fun WGPUBlasDescriptor.toCValue(): CValue<webgpu.native.WGPUBlasDescriptor> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_label = this.label.ptr.reinterpret<ByteVar>()
+    val src_label = requireNotNull(this@toCValue.label.handler.pointer).reinterpret<ByteVar>()
+    val size_label = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_label) {
+        dest_label[i.toInt()] = src_label[i.toInt()]
+    }
+    this.flags = this@toCValue.flags.rawValue.toUInt()
+    this.updateMode = this@toCValue.updateMode
+}
+
+actual interface WGPUTlasDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var flags: WGPUNativeAsFlags
+    actual var updateMode: WGPUNativeAsUpdateMode
+    actual var maxInstances: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUTlasDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUTlasDescriptor =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUTlasDescriptor>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTlasDescriptor) -> Unit): ArrayHolder<WGPUTlasDescriptor> {
+            val byteSize = sizeOf<webgpu.native.WGPUTlasDescriptor>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUTlasDescriptor>) : WGPUTlasDescriptor {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var label: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.label.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var flags: WGPUNativeAsFlags
+            get() = handle.useContents { WGPUNativeAsFlags(this.flags.toLong()) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var updateMode: WGPUNativeAsUpdateMode
+            get() = handle.useContents { this.updateMode as WGPUNativeAsUpdateMode }
+            set(value) { error("Setters not supported on ByValue") }
+        override var maxInstances: UInt
+            get() = handle.useContents { this.maxInstances }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUTlasDescriptor {
+        private val struct: webgpu.native.WGPUTlasDescriptor
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUTlasDescriptor>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.label.ptr))
+            set(value) {
+                val destBytes = struct.label.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var flags: WGPUNativeAsFlags
+            get() = WGPUNativeAsFlags(struct.flags.toLong())
+            set(value) { struct.flags = value.rawValue.toUInt() }
+        override var updateMode: WGPUNativeAsUpdateMode
+            get() = struct.updateMode as WGPUNativeAsUpdateMode
+            set(value) { struct.updateMode = value }
+        override var maxInstances: UInt
+            get() = struct.maxInstances
+            set(value) { struct.maxInstances = value }
+    }
+}
+
+fun WGPUTlasDescriptor.toCValue(): CValue<webgpu.native.WGPUTlasDescriptor> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_label = this.label.ptr.reinterpret<ByteVar>()
+    val src_label = requireNotNull(this@toCValue.label.handler.pointer).reinterpret<ByteVar>()
+    val size_label = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_label) {
+        dest_label[i.toInt()] = src_label[i.toInt()]
+    }
+    this.flags = this@toCValue.flags.rawValue.toUInt()
+    this.updateMode = this@toCValue.updateMode
+    this.maxInstances = this@toCValue.maxInstances
+}
+
+actual interface WGPUBlasTriangleGeometrySize {
+    actual var vertexFormat: WGPUVertexFormat
+    actual var vertexCount: UInt
+    actual var indexFormat: WGPUIndexFormat
+    actual var indexCount: UInt
+    actual var flags: WGPUNativeAsGeometryFlags
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasTriangleGeometrySize = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasTriangleGeometrySize =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUBlasTriangleGeometrySize>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasTriangleGeometrySize) -> Unit): ArrayHolder<WGPUBlasTriangleGeometrySize> {
+            val byteSize = sizeOf<webgpu.native.WGPUBlasTriangleGeometrySize>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUBlasTriangleGeometrySize>) : WGPUBlasTriangleGeometrySize {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var vertexFormat: WGPUVertexFormat
+            get() = handle.useContents { this.vertexFormat as WGPUVertexFormat }
+            set(value) { error("Setters not supported on ByValue") }
+        override var vertexCount: UInt
+            get() = handle.useContents { this.vertexCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var indexFormat: WGPUIndexFormat
+            get() = handle.useContents { this.indexFormat as WGPUIndexFormat }
+            set(value) { error("Setters not supported on ByValue") }
+        override var indexCount: UInt
+            get() = handle.useContents { this.indexCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var flags: WGPUNativeAsGeometryFlags
+            get() = handle.useContents { WGPUNativeAsGeometryFlags(this.flags.toLong()) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUBlasTriangleGeometrySize {
+        private val struct: webgpu.native.WGPUBlasTriangleGeometrySize
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUBlasTriangleGeometrySize>().pointed
+        
+        override var vertexFormat: WGPUVertexFormat
+            get() = struct.vertexFormat as WGPUVertexFormat
+            set(value) { struct.vertexFormat = value }
+        override var vertexCount: UInt
+            get() = struct.vertexCount
+            set(value) { struct.vertexCount = value }
+        override var indexFormat: WGPUIndexFormat
+            get() = struct.indexFormat as WGPUIndexFormat
+            set(value) { struct.indexFormat = value }
+        override var indexCount: UInt
+            get() = struct.indexCount
+            set(value) { struct.indexCount = value }
+        override var flags: WGPUNativeAsGeometryFlags
+            get() = WGPUNativeAsGeometryFlags(struct.flags.toLong())
+            set(value) { struct.flags = value.rawValue.toUInt() }
+    }
+}
+
+fun WGPUBlasTriangleGeometrySize.toCValue(): CValue<webgpu.native.WGPUBlasTriangleGeometrySize> = cValue {
+    this.vertexFormat = this@toCValue.vertexFormat
+    this.vertexCount = this@toCValue.vertexCount
+    this.indexFormat = this@toCValue.indexFormat
+    this.indexCount = this@toCValue.indexCount
+    this.flags = this@toCValue.flags.rawValue.toUInt()
+}
+
+actual interface WGPUBlasAabbGeometrySize {
+    actual var primitiveCount: UInt
+    actual var flags: WGPUNativeAsGeometryFlags
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasAabbGeometrySize = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasAabbGeometrySize =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUBlasAabbGeometrySize>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasAabbGeometrySize) -> Unit): ArrayHolder<WGPUBlasAabbGeometrySize> {
+            val byteSize = sizeOf<webgpu.native.WGPUBlasAabbGeometrySize>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUBlasAabbGeometrySize>) : WGPUBlasAabbGeometrySize {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var primitiveCount: UInt
+            get() = handle.useContents { this.primitiveCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var flags: WGPUNativeAsGeometryFlags
+            get() = handle.useContents { WGPUNativeAsGeometryFlags(this.flags.toLong()) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUBlasAabbGeometrySize {
+        private val struct: webgpu.native.WGPUBlasAabbGeometrySize
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUBlasAabbGeometrySize>().pointed
+        
+        override var primitiveCount: UInt
+            get() = struct.primitiveCount
+            set(value) { struct.primitiveCount = value }
+        override var flags: WGPUNativeAsGeometryFlags
+            get() = WGPUNativeAsGeometryFlags(struct.flags.toLong())
+            set(value) { struct.flags = value.rawValue.toUInt() }
+    }
+}
+
+fun WGPUBlasAabbGeometrySize.toCValue(): CValue<webgpu.native.WGPUBlasAabbGeometrySize> = cValue {
+    this.primitiveCount = this@toCValue.primitiveCount
+    this.flags = this@toCValue.flags.rawValue.toUInt()
+}
+
+actual interface WGPUBlasGeometrySizeDescriptors {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var type: UInt
+    actual var triangleGeometries: WGPUBlasTriangleGeometrySize?
+    actual var triangleGeometryCount: ULong
+    actual var aabbGeometries: WGPUBlasAabbGeometrySize?
+    actual var aabbGeometryCount: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasGeometrySizeDescriptors = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasGeometrySizeDescriptors =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUBlasGeometrySizeDescriptors>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasGeometrySizeDescriptors) -> Unit): ArrayHolder<WGPUBlasGeometrySizeDescriptors> {
+            val byteSize = sizeOf<webgpu.native.WGPUBlasGeometrySizeDescriptors>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUBlasGeometrySizeDescriptors>) : WGPUBlasGeometrySizeDescriptors {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var type: UInt
+            get() = handle.useContents { this.type }
+            set(value) { error("Setters not supported on ByValue") }
+        override var triangleGeometries: WGPUBlasTriangleGeometrySize?
+            get() = handle.useContents { this.triangleGeometries?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlasTriangleGeometrySize(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var triangleGeometryCount: ULong
+            get() = handle.useContents { this.triangleGeometryCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var aabbGeometries: WGPUBlasAabbGeometrySize?
+            get() = handle.useContents { this.aabbGeometries?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlasAabbGeometrySize(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var aabbGeometryCount: ULong
+            get() = handle.useContents { this.aabbGeometryCount }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUBlasGeometrySizeDescriptors {
+        private val struct: webgpu.native.WGPUBlasGeometrySizeDescriptors
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUBlasGeometrySizeDescriptors>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var type: UInt
+            get() = struct.type
+            set(value) { struct.type = value }
+        override var triangleGeometries: WGPUBlasTriangleGeometrySize?
+            get() = struct.triangleGeometries?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlasTriangleGeometrySize(it) }
+            set(value) { struct.triangleGeometries = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var triangleGeometryCount: ULong
+            get() = struct.triangleGeometryCount
+            set(value) { struct.triangleGeometryCount = value }
+        override var aabbGeometries: WGPUBlasAabbGeometrySize?
+            get() = struct.aabbGeometries?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlasAabbGeometrySize(it) }
+            set(value) { struct.aabbGeometries = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var aabbGeometryCount: ULong
+            get() = struct.aabbGeometryCount
+            set(value) { struct.aabbGeometryCount = value }
+    }
+}
+
+fun WGPUBlasGeometrySizeDescriptors.toCValue(): CValue<webgpu.native.WGPUBlasGeometrySizeDescriptors> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    this.type = this@toCValue.type
+    this.triangleGeometries = this@toCValue.triangleGeometries?.handler?.pointer?.takeIf { this@toCValue.triangleGeometries?.handler?.rawValue != 0L }?.reinterpret()
+    this.triangleGeometryCount = this@toCValue.triangleGeometryCount
+    this.aabbGeometries = this@toCValue.aabbGeometries?.handler?.pointer?.takeIf { this@toCValue.aabbGeometries?.handler?.rawValue != 0L }?.reinterpret()
+    this.aabbGeometryCount = this@toCValue.aabbGeometryCount
+}
+
+actual interface WGPUBlasTriangleBuildGeometry {
+    actual var size: WGPUBlasTriangleGeometrySize
+    actual var vertexBuffer: WGPUBuffer?
+    actual var indexBuffer: WGPUBuffer?
+    actual var transformBuffer: WGPUBuffer?
+    actual var firstVertex: UInt
+    actual var vertexStride: ULong
+    actual var firstIndex: UInt
+    actual var transformBufferOffset: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasTriangleBuildGeometry = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasTriangleBuildGeometry =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUBlasTriangleBuildGeometry>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasTriangleBuildGeometry) -> Unit): ArrayHolder<WGPUBlasTriangleBuildGeometry> {
+            val byteSize = sizeOf<webgpu.native.WGPUBlasTriangleBuildGeometry>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUBlasTriangleBuildGeometry>) : WGPUBlasTriangleBuildGeometry {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var size: WGPUBlasTriangleGeometrySize
+            get() = handle.useContents { WGPUBlasTriangleGeometrySize.ByReference(NativeAddress.fromPointer(this.size.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var vertexBuffer: WGPUBuffer?
+            get() = handle.useContents { this.vertexBuffer?.let { NativeAddress.fromPointer(it) }?.let { WGPUBuffer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var indexBuffer: WGPUBuffer?
+            get() = handle.useContents { this.indexBuffer?.let { NativeAddress.fromPointer(it) }?.let { WGPUBuffer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var transformBuffer: WGPUBuffer?
+            get() = handle.useContents { this.transformBuffer?.let { NativeAddress.fromPointer(it) }?.let { WGPUBuffer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var firstVertex: UInt
+            get() = handle.useContents { this.firstVertex }
+            set(value) { error("Setters not supported on ByValue") }
+        override var vertexStride: ULong
+            get() = handle.useContents { this.vertexStride }
+            set(value) { error("Setters not supported on ByValue") }
+        override var firstIndex: UInt
+            get() = handle.useContents { this.firstIndex }
+            set(value) { error("Setters not supported on ByValue") }
+        override var transformBufferOffset: ULong
+            get() = handle.useContents { this.transformBufferOffset }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUBlasTriangleBuildGeometry {
+        private val struct: webgpu.native.WGPUBlasTriangleBuildGeometry
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUBlasTriangleBuildGeometry>().pointed
+        
+        override var size: WGPUBlasTriangleGeometrySize
+            get() = WGPUBlasTriangleGeometrySize.ByReference(NativeAddress.fromPointer(struct.size.ptr))
+            set(value) {
+                val destBytes = struct.size.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUBlasTriangleGeometrySize>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var vertexBuffer: WGPUBuffer?
+            get() = struct.vertexBuffer?.let { NativeAddress.fromPointer(it) }?.let { WGPUBuffer(it) }
+            set(value) { struct.vertexBuffer = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var indexBuffer: WGPUBuffer?
+            get() = struct.indexBuffer?.let { NativeAddress.fromPointer(it) }?.let { WGPUBuffer(it) }
+            set(value) { struct.indexBuffer = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var transformBuffer: WGPUBuffer?
+            get() = struct.transformBuffer?.let { NativeAddress.fromPointer(it) }?.let { WGPUBuffer(it) }
+            set(value) { struct.transformBuffer = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var firstVertex: UInt
+            get() = struct.firstVertex
+            set(value) { struct.firstVertex = value }
+        override var vertexStride: ULong
+            get() = struct.vertexStride
+            set(value) { struct.vertexStride = value }
+        override var firstIndex: UInt
+            get() = struct.firstIndex
+            set(value) { struct.firstIndex = value }
+        override var transformBufferOffset: ULong
+            get() = struct.transformBufferOffset
+            set(value) { struct.transformBufferOffset = value }
+    }
+}
+
+fun WGPUBlasTriangleBuildGeometry.toCValue(): CValue<webgpu.native.WGPUBlasTriangleBuildGeometry> = cValue {
+    val dest_size = this.size.ptr.reinterpret<ByteVar>()
+    val src_size = requireNotNull(this@toCValue.size.handler.pointer).reinterpret<ByteVar>()
+    val size_size = sizeOf<webgpu.native.WGPUBlasTriangleGeometrySize>().toLong()
+    for (i in 0L until size_size) {
+        dest_size[i.toInt()] = src_size[i.toInt()]
+    }
+    this.vertexBuffer = this@toCValue.vertexBuffer?.handler?.pointer?.takeIf { this@toCValue.vertexBuffer?.handler?.rawValue != 0L }?.reinterpret()
+    this.indexBuffer = this@toCValue.indexBuffer?.handler?.pointer?.takeIf { this@toCValue.indexBuffer?.handler?.rawValue != 0L }?.reinterpret()
+    this.transformBuffer = this@toCValue.transformBuffer?.handler?.pointer?.takeIf { this@toCValue.transformBuffer?.handler?.rawValue != 0L }?.reinterpret()
+    this.firstVertex = this@toCValue.firstVertex
+    this.vertexStride = this@toCValue.vertexStride
+    this.firstIndex = this@toCValue.firstIndex
+    this.transformBufferOffset = this@toCValue.transformBufferOffset
+}
+
+actual interface WGPUBlasAabbBuildGeometry {
+    actual var size: WGPUBlasAabbGeometrySize
+    actual var stride: ULong
+    actual var aabbBuffer: WGPUBuffer?
+    actual var primitiveOffset: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasAabbBuildGeometry = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasAabbBuildGeometry =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUBlasAabbBuildGeometry>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasAabbBuildGeometry) -> Unit): ArrayHolder<WGPUBlasAabbBuildGeometry> {
+            val byteSize = sizeOf<webgpu.native.WGPUBlasAabbBuildGeometry>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUBlasAabbBuildGeometry>) : WGPUBlasAabbBuildGeometry {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var size: WGPUBlasAabbGeometrySize
+            get() = handle.useContents { WGPUBlasAabbGeometrySize.ByReference(NativeAddress.fromPointer(this.size.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var stride: ULong
+            get() = handle.useContents { this.stride }
+            set(value) { error("Setters not supported on ByValue") }
+        override var aabbBuffer: WGPUBuffer?
+            get() = handle.useContents { this.aabbBuffer?.let { NativeAddress.fromPointer(it) }?.let { WGPUBuffer(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var primitiveOffset: UInt
+            get() = handle.useContents { this.primitiveOffset }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUBlasAabbBuildGeometry {
+        private val struct: webgpu.native.WGPUBlasAabbBuildGeometry
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUBlasAabbBuildGeometry>().pointed
+        
+        override var size: WGPUBlasAabbGeometrySize
+            get() = WGPUBlasAabbGeometrySize.ByReference(NativeAddress.fromPointer(struct.size.ptr))
+            set(value) {
+                val destBytes = struct.size.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUBlasAabbGeometrySize>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var stride: ULong
+            get() = struct.stride
+            set(value) { struct.stride = value }
+        override var aabbBuffer: WGPUBuffer?
+            get() = struct.aabbBuffer?.let { NativeAddress.fromPointer(it) }?.let { WGPUBuffer(it) }
+            set(value) { struct.aabbBuffer = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var primitiveOffset: UInt
+            get() = struct.primitiveOffset
+            set(value) { struct.primitiveOffset = value }
+    }
+}
+
+fun WGPUBlasAabbBuildGeometry.toCValue(): CValue<webgpu.native.WGPUBlasAabbBuildGeometry> = cValue {
+    val dest_size = this.size.ptr.reinterpret<ByteVar>()
+    val src_size = requireNotNull(this@toCValue.size.handler.pointer).reinterpret<ByteVar>()
+    val size_size = sizeOf<webgpu.native.WGPUBlasAabbGeometrySize>().toLong()
+    for (i in 0L until size_size) {
+        dest_size[i.toInt()] = src_size[i.toInt()]
+    }
+    this.stride = this@toCValue.stride
+    this.aabbBuffer = this@toCValue.aabbBuffer?.handler?.pointer?.takeIf { this@toCValue.aabbBuffer?.handler?.rawValue != 0L }?.reinterpret()
+    this.primitiveOffset = this@toCValue.primitiveOffset
+}
+
+actual interface WGPUBlasBuildEntry {
+    actual var blas: WGPUBlas?
+    actual var type: UInt
+    actual var triangleGeometries: WGPUBlasTriangleBuildGeometry?
+    actual var triangleGeometryCount: ULong
+    actual var aabbGeometries: WGPUBlasAabbBuildGeometry?
+    actual var aabbGeometryCount: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasBuildEntry = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasBuildEntry =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUBlasBuildEntry>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasBuildEntry) -> Unit): ArrayHolder<WGPUBlasBuildEntry> {
+            val byteSize = sizeOf<webgpu.native.WGPUBlasBuildEntry>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUBlasBuildEntry>) : WGPUBlasBuildEntry {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var blas: WGPUBlas?
+            get() = handle.useContents { this.blas?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlas(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var type: UInt
+            get() = handle.useContents { this.type }
+            set(value) { error("Setters not supported on ByValue") }
+        override var triangleGeometries: WGPUBlasTriangleBuildGeometry?
+            get() = handle.useContents { this.triangleGeometries?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlasTriangleBuildGeometry(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var triangleGeometryCount: ULong
+            get() = handle.useContents { this.triangleGeometryCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var aabbGeometries: WGPUBlasAabbBuildGeometry?
+            get() = handle.useContents { this.aabbGeometries?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlasAabbBuildGeometry(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var aabbGeometryCount: ULong
+            get() = handle.useContents { this.aabbGeometryCount }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUBlasBuildEntry {
+        private val struct: webgpu.native.WGPUBlasBuildEntry
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUBlasBuildEntry>().pointed
+        
+        override var blas: WGPUBlas?
+            get() = struct.blas?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlas(it) }
+            set(value) { struct.blas = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var type: UInt
+            get() = struct.type
+            set(value) { struct.type = value }
+        override var triangleGeometries: WGPUBlasTriangleBuildGeometry?
+            get() = struct.triangleGeometries?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlasTriangleBuildGeometry(it) }
+            set(value) { struct.triangleGeometries = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var triangleGeometryCount: ULong
+            get() = struct.triangleGeometryCount
+            set(value) { struct.triangleGeometryCount = value }
+        override var aabbGeometries: WGPUBlasAabbBuildGeometry?
+            get() = struct.aabbGeometries?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlasAabbBuildGeometry(it) }
+            set(value) { struct.aabbGeometries = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var aabbGeometryCount: ULong
+            get() = struct.aabbGeometryCount
+            set(value) { struct.aabbGeometryCount = value }
+    }
+}
+
+fun WGPUBlasBuildEntry.toCValue(): CValue<webgpu.native.WGPUBlasBuildEntry> = cValue {
+    this.blas = this@toCValue.blas?.handler?.pointer?.takeIf { this@toCValue.blas?.handler?.rawValue != 0L }?.reinterpret()
+    this.type = this@toCValue.type
+    this.triangleGeometries = this@toCValue.triangleGeometries?.handler?.pointer?.takeIf { this@toCValue.triangleGeometries?.handler?.rawValue != 0L }?.reinterpret()
+    this.triangleGeometryCount = this@toCValue.triangleGeometryCount
+    this.aabbGeometries = this@toCValue.aabbGeometries?.handler?.pointer?.takeIf { this@toCValue.aabbGeometries?.handler?.rawValue != 0L }?.reinterpret()
+    this.aabbGeometryCount = this@toCValue.aabbGeometryCount
+}
+
+actual interface WGPUTlasInstance {
+    actual var blas: WGPUBlas?
+    actual var transform: NativeAddress
+    actual var customData: UInt
+    actual var mask: UByte
+    actual var intersectionIndex: UInt
+    actual var flags: WGPUNativeAsInstanceFlags
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUTlasInstance = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUTlasInstance =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUTlasInstance>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTlasInstance) -> Unit): ArrayHolder<WGPUTlasInstance> {
+            val byteSize = sizeOf<webgpu.native.WGPUTlasInstance>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUTlasInstance>) : WGPUTlasInstance {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var blas: WGPUBlas?
+            get() = handle.useContents { this.blas?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlas(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var transform: NativeAddress
+            get() = handle.useContents { this.transform?.let { NativeAddress.fromPointer(it) } ?: NativeAddress(0L) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var customData: UInt
+            get() = handle.useContents { this.customData }
+            set(value) { error("Setters not supported on ByValue") }
+        override var mask: UByte
+            get() = handle.useContents { this.mask }
+            set(value) { error("Setters not supported on ByValue") }
+        override var intersectionIndex: UInt
+            get() = handle.useContents { this.intersectionIndex }
+            set(value) { error("Setters not supported on ByValue") }
+        override var flags: WGPUNativeAsInstanceFlags
+            get() = handle.useContents { WGPUNativeAsInstanceFlags(this.flags.toLong()) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUTlasInstance {
+        private val struct: webgpu.native.WGPUTlasInstance
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUTlasInstance>().pointed
+        
+        override var blas: WGPUBlas?
+            get() = struct.blas?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlas(it) }
+            set(value) { struct.blas = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var transform: NativeAddress
+            get() = NativeAddress.fromPointer(struct.transform)
+            set(value) {
+                val dest_transform = struct.transform.reinterpret<ByteVar>()
+                val src_transform = requireNotNull(value.pointer).reinterpret<ByteVar>()
+                val size_transform = 12L * sizeOf<FloatVar>().toLong()
+                for (i in 0L until size_transform) {
+                    dest_transform[i.toInt()] = src_transform[i.toInt()]
+                }
+            }
+        override var customData: UInt
+            get() = struct.customData
+            set(value) { struct.customData = value }
+        override var mask: UByte
+            get() = struct.mask
+            set(value) { struct.mask = value }
+        override var intersectionIndex: UInt
+            get() = struct.intersectionIndex
+            set(value) { struct.intersectionIndex = value }
+        override var flags: WGPUNativeAsInstanceFlags
+            get() = WGPUNativeAsInstanceFlags(struct.flags.toLong())
+            set(value) { struct.flags = value.rawValue.toUInt() }
+    }
+}
+
+fun WGPUTlasInstance.toCValue(): CValue<webgpu.native.WGPUTlasInstance> = cValue {
+    this.blas = this@toCValue.blas?.handler?.pointer?.takeIf { this@toCValue.blas?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_transform = this.transform.reinterpret<ByteVar>()
+    val src_transform = requireNotNull(this@toCValue.transform.pointer).reinterpret<ByteVar>()
+    val size_transform = 12L * sizeOf<FloatVar>().toLong()
+    for (i in 0L until size_transform) {
+        dest_transform[i.toInt()] = src_transform[i.toInt()]
+    }
+    this.customData = this@toCValue.customData
+    this.mask = this@toCValue.mask
+    this.intersectionIndex = this@toCValue.intersectionIndex
+    this.flags = this@toCValue.flags.rawValue.toUInt()
+}
+
+actual interface WGPUTlasPackage {
+    actual var tlas: WGPUTlas?
+    actual var instances: WGPUTlasInstance?
+    actual var instanceCount: ULong
+    actual var lowestUnmodified: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUTlasPackage = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUTlasPackage =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUTlasPackage>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTlasPackage) -> Unit): ArrayHolder<WGPUTlasPackage> {
+            val byteSize = sizeOf<webgpu.native.WGPUTlasPackage>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUTlasPackage>) : WGPUTlasPackage {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var tlas: WGPUTlas?
+            get() = handle.useContents { this.tlas?.let { NativeAddress.fromPointer(it) }?.let { WGPUTlas(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var instances: WGPUTlasInstance?
+            get() = handle.useContents { this.instances?.let { NativeAddress.fromPointer(it) }?.let { WGPUTlasInstance(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var instanceCount: ULong
+            get() = handle.useContents { this.instanceCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var lowestUnmodified: UInt
+            get() = handle.useContents { this.lowestUnmodified }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUTlasPackage {
+        private val struct: webgpu.native.WGPUTlasPackage
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUTlasPackage>().pointed
+        
+        override var tlas: WGPUTlas?
+            get() = struct.tlas?.let { NativeAddress.fromPointer(it) }?.let { WGPUTlas(it) }
+            set(value) { struct.tlas = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var instances: WGPUTlasInstance?
+            get() = struct.instances?.let { NativeAddress.fromPointer(it) }?.let { WGPUTlasInstance(it) }
+            set(value) { struct.instances = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var instanceCount: ULong
+            get() = struct.instanceCount
+            set(value) { struct.instanceCount = value }
+        override var lowestUnmodified: UInt
+            get() = struct.lowestUnmodified
+            set(value) { struct.lowestUnmodified = value }
+    }
+}
+
+fun WGPUTlasPackage.toCValue(): CValue<webgpu.native.WGPUTlasPackage> = cValue {
+    this.tlas = this@toCValue.tlas?.handler?.pointer?.takeIf { this@toCValue.tlas?.handler?.rawValue != 0L }?.reinterpret()
+    this.instances = this@toCValue.instances?.handler?.pointer?.takeIf { this@toCValue.instances?.handler?.rawValue != 0L }?.reinterpret()
+    this.instanceCount = this@toCValue.instanceCount
+    this.lowestUnmodified = this@toCValue.lowestUnmodified
+}
+
+actual fun wgpuDeviceCreateBlas(device: WGPUDevice?, descriptor: WGPUBlasDescriptor?, sizes: WGPUBlasGeometrySizeDescriptors?): WGPUBlas? {
+    return webgpu.native.wgpuDeviceCreateBlas(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), descriptor?.handler?.pointer?.takeIf { descriptor.handler.rawValue != 0L }?.reinterpret(), sizes?.handler?.pointer?.takeIf { sizes.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }?.let { WGPUBlas(it) }
+}
+
+actual fun wgpuDeviceCreateTlas(device: WGPUDevice?, descriptor: WGPUTlasDescriptor?): WGPUTlas? {
+    return webgpu.native.wgpuDeviceCreateTlas(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), descriptor?.handler?.pointer?.takeIf { descriptor.handler.rawValue != 0L }?.reinterpret())?.let { NativeAddress.fromPointer(it) }?.let { WGPUTlas(it) }
+}
+
+actual fun wgpuBlasAddRef(blas: WGPUBlas?): Unit {
+    webgpu.native.wgpuBlasAddRef(blas?.handler?.pointer?.takeIf { blas.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuBlasRelease(blas: WGPUBlas?): Unit {
+    webgpu.native.wgpuBlasRelease(blas?.handler?.pointer?.takeIf { blas.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuTlasAddRef(tlas: WGPUTlas?): Unit {
+    webgpu.native.wgpuTlasAddRef(tlas?.handler?.pointer?.takeIf { tlas.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuTlasRelease(tlas: WGPUTlas?): Unit {
+    webgpu.native.wgpuTlasRelease(tlas?.handler?.pointer?.takeIf { tlas.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuCommandEncoderBuildAccelerationStructures(commandEncoder: WGPUCommandEncoder?, blasEntries: WGPUBlasBuildEntry?, blasEntryCount: ULong, tlasPackages: WGPUTlasPackage?, tlasPackageCount: ULong): Unit {
+    webgpu.native.wgpuCommandEncoderBuildAccelerationStructures(commandEncoder?.handler?.pointer?.takeIf { commandEncoder.handler.rawValue != 0L }?.reinterpret(), blasEntries?.handler?.pointer?.takeIf { blasEntries.handler.rawValue != 0L }?.reinterpret(), blasEntryCount, tlasPackages?.handler?.pointer?.takeIf { tlasPackages.handler.rawValue != 0L }?.reinterpret(), tlasPackageCount)
+    return
+}
+
+actual fun wgpuCommandEncoderMarkAccelerationStructuresBuilt(commandEncoder: WGPUCommandEncoder?, blas: NativeAddress?, blasCount: ULong, tlas: NativeAddress?, tlasCount: ULong): Unit {
+    webgpu.native.wgpuCommandEncoderMarkAccelerationStructuresBuilt(commandEncoder?.handler?.pointer?.takeIf { commandEncoder.handler.rawValue != 0L }?.reinterpret(), blas?.pointer?.takeIf { blas.rawValue != 0L }?.reinterpret(), blasCount, tlas?.pointer?.takeIf { tlas.rawValue != 0L }?.reinterpret(), tlasCount)
+    return
+}
+
+actual fun wgpuBlasPrepareCompactAsync(blas: WGPUBlas?, callback: NativeAddress?, userdata1: NativeAddress?, userdata2: NativeAddress?): ULong {
+    return webgpu.native.wgpuBlasPrepareCompactAsync(blas?.handler?.pointer?.takeIf { blas.handler.rawValue != 0L }?.reinterpret(), callback?.pointer?.takeIf { callback.rawValue != 0L }?.reinterpret(), userdata1?.pointer?.takeIf { userdata1.rawValue != 0L }, userdata2?.pointer?.takeIf { userdata2.rawValue != 0L })
+}
+
+actual fun wgpuBlasReadyForCompaction(blas: WGPUBlas?): UInt {
+    return webgpu.native.wgpuBlasReadyForCompaction(blas?.handler?.pointer?.takeIf { blas.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual interface WGPUDownlevelCapabilities {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var flags: WGPUNativeDownlevelFlags
+    actual var shaderModel: WGPUNativeShaderModel
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDownlevelCapabilities = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDownlevelCapabilities =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUDownlevelCapabilities>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDownlevelCapabilities) -> Unit): ArrayHolder<WGPUDownlevelCapabilities> {
+            val byteSize = sizeOf<webgpu.native.WGPUDownlevelCapabilities>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUDownlevelCapabilities>) : WGPUDownlevelCapabilities {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var flags: WGPUNativeDownlevelFlags
+            get() = handle.useContents { WGPUNativeDownlevelFlags(this.flags.toLong()) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var shaderModel: WGPUNativeShaderModel
+            get() = handle.useContents { this.shaderModel as WGPUNativeShaderModel }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUDownlevelCapabilities {
+        private val struct: webgpu.native.WGPUDownlevelCapabilities
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUDownlevelCapabilities>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var flags: WGPUNativeDownlevelFlags
+            get() = WGPUNativeDownlevelFlags(struct.flags.toLong())
+            set(value) { struct.flags = value.rawValue.toUInt() }
+        override var shaderModel: WGPUNativeShaderModel
+            get() = struct.shaderModel as WGPUNativeShaderModel
+            set(value) { struct.shaderModel = value }
+    }
+}
+
+fun WGPUDownlevelCapabilities.toCValue(): CValue<webgpu.native.WGPUDownlevelCapabilities> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    this.flags = this@toCValue.flags.rawValue.toUInt()
+    this.shaderModel = this@toCValue.shaderModel
+}
+
+actual fun wgpuAdapterGetDownlevelCapabilities(adapter: WGPUAdapter?, capabilities: WGPUDownlevelCapabilities?): Unit {
+    webgpu.native.wgpuAdapterGetDownlevelCapabilities(adapter?.handler?.pointer?.takeIf { adapter.handler.rawValue != 0L }?.reinterpret(), capabilities?.handler?.pointer?.takeIf { capabilities.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual fun wgpuAdapterGetPresentationTimestamp(adapter: WGPUAdapter?): ULong {
+    return webgpu.native.wgpuAdapterGetPresentationTimestamp(adapter?.handler?.pointer?.takeIf { adapter.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual interface WGPUInternalCounters {
+    actual var Buffers: Long
+    actual var Textures: Long
+    actual var TextureViews: Long
+    actual var BindGroups: Long
+    actual var BindGroupLayouts: Long
+    actual var RenderPipelines: Long
+    actual var ComputePipelines: Long
+    actual var RayTracingPipelines: Long
+    actual var PipelineLayouts: Long
+    actual var Samplers: Long
+    actual var CommandEncoders: Long
+    actual var ShaderModules: Long
+    actual var QuerySets: Long
+    actual var Fences: Long
+    actual var BufferMemory: Long
+    actual var TextureMemory: Long
+    actual var AccelerationStructureMemory: Long
+    actual var MemoryAllocations: Long
+    actual var IndirectCommandBufferMemory: Long
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUInternalCounters = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUInternalCounters =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUInternalCounters>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUInternalCounters) -> Unit): ArrayHolder<WGPUInternalCounters> {
+            val byteSize = sizeOf<webgpu.native.WGPUInternalCounters>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUInternalCounters>) : WGPUInternalCounters {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var Buffers: Long
+            get() = handle.useContents { this.Buffers }
+            set(value) { error("Setters not supported on ByValue") }
+        override var Textures: Long
+            get() = handle.useContents { this.Textures }
+            set(value) { error("Setters not supported on ByValue") }
+        override var TextureViews: Long
+            get() = handle.useContents { this.TextureViews }
+            set(value) { error("Setters not supported on ByValue") }
+        override var BindGroups: Long
+            get() = handle.useContents { this.BindGroups }
+            set(value) { error("Setters not supported on ByValue") }
+        override var BindGroupLayouts: Long
+            get() = handle.useContents { this.BindGroupLayouts }
+            set(value) { error("Setters not supported on ByValue") }
+        override var RenderPipelines: Long
+            get() = handle.useContents { this.RenderPipelines }
+            set(value) { error("Setters not supported on ByValue") }
+        override var ComputePipelines: Long
+            get() = handle.useContents { this.ComputePipelines }
+            set(value) { error("Setters not supported on ByValue") }
+        override var RayTracingPipelines: Long
+            get() = handle.useContents { this.RayTracingPipelines }
+            set(value) { error("Setters not supported on ByValue") }
+        override var PipelineLayouts: Long
+            get() = handle.useContents { this.PipelineLayouts }
+            set(value) { error("Setters not supported on ByValue") }
+        override var Samplers: Long
+            get() = handle.useContents { this.Samplers }
+            set(value) { error("Setters not supported on ByValue") }
+        override var CommandEncoders: Long
+            get() = handle.useContents { this.CommandEncoders }
+            set(value) { error("Setters not supported on ByValue") }
+        override var ShaderModules: Long
+            get() = handle.useContents { this.ShaderModules }
+            set(value) { error("Setters not supported on ByValue") }
+        override var QuerySets: Long
+            get() = handle.useContents { this.QuerySets }
+            set(value) { error("Setters not supported on ByValue") }
+        override var Fences: Long
+            get() = handle.useContents { this.Fences }
+            set(value) { error("Setters not supported on ByValue") }
+        override var BufferMemory: Long
+            get() = handle.useContents { this.BufferMemory }
+            set(value) { error("Setters not supported on ByValue") }
+        override var TextureMemory: Long
+            get() = handle.useContents { this.TextureMemory }
+            set(value) { error("Setters not supported on ByValue") }
+        override var AccelerationStructureMemory: Long
+            get() = handle.useContents { this.AccelerationStructureMemory }
+            set(value) { error("Setters not supported on ByValue") }
+        override var MemoryAllocations: Long
+            get() = handle.useContents { this.MemoryAllocations }
+            set(value) { error("Setters not supported on ByValue") }
+        override var IndirectCommandBufferMemory: Long
+            get() = handle.useContents { this.IndirectCommandBufferMemory }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUInternalCounters {
+        private val struct: webgpu.native.WGPUInternalCounters
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUInternalCounters>().pointed
+        
+        override var Buffers: Long
+            get() = struct.Buffers
+            set(value) { struct.Buffers = value }
+        override var Textures: Long
+            get() = struct.Textures
+            set(value) { struct.Textures = value }
+        override var TextureViews: Long
+            get() = struct.TextureViews
+            set(value) { struct.TextureViews = value }
+        override var BindGroups: Long
+            get() = struct.BindGroups
+            set(value) { struct.BindGroups = value }
+        override var BindGroupLayouts: Long
+            get() = struct.BindGroupLayouts
+            set(value) { struct.BindGroupLayouts = value }
+        override var RenderPipelines: Long
+            get() = struct.RenderPipelines
+            set(value) { struct.RenderPipelines = value }
+        override var ComputePipelines: Long
+            get() = struct.ComputePipelines
+            set(value) { struct.ComputePipelines = value }
+        override var RayTracingPipelines: Long
+            get() = struct.RayTracingPipelines
+            set(value) { struct.RayTracingPipelines = value }
+        override var PipelineLayouts: Long
+            get() = struct.PipelineLayouts
+            set(value) { struct.PipelineLayouts = value }
+        override var Samplers: Long
+            get() = struct.Samplers
+            set(value) { struct.Samplers = value }
+        override var CommandEncoders: Long
+            get() = struct.CommandEncoders
+            set(value) { struct.CommandEncoders = value }
+        override var ShaderModules: Long
+            get() = struct.ShaderModules
+            set(value) { struct.ShaderModules = value }
+        override var QuerySets: Long
+            get() = struct.QuerySets
+            set(value) { struct.QuerySets = value }
+        override var Fences: Long
+            get() = struct.Fences
+            set(value) { struct.Fences = value }
+        override var BufferMemory: Long
+            get() = struct.BufferMemory
+            set(value) { struct.BufferMemory = value }
+        override var TextureMemory: Long
+            get() = struct.TextureMemory
+            set(value) { struct.TextureMemory = value }
+        override var AccelerationStructureMemory: Long
+            get() = struct.AccelerationStructureMemory
+            set(value) { struct.AccelerationStructureMemory = value }
+        override var MemoryAllocations: Long
+            get() = struct.MemoryAllocations
+            set(value) { struct.MemoryAllocations = value }
+        override var IndirectCommandBufferMemory: Long
+            get() = struct.IndirectCommandBufferMemory
+            set(value) { struct.IndirectCommandBufferMemory = value }
+    }
+}
+
+fun WGPUInternalCounters.toCValue(): CValue<webgpu.native.WGPUInternalCounters> = cValue {
+    this.Buffers = this@toCValue.Buffers
+    this.Textures = this@toCValue.Textures
+    this.TextureViews = this@toCValue.TextureViews
+    this.BindGroups = this@toCValue.BindGroups
+    this.BindGroupLayouts = this@toCValue.BindGroupLayouts
+    this.RenderPipelines = this@toCValue.RenderPipelines
+    this.ComputePipelines = this@toCValue.ComputePipelines
+    this.RayTracingPipelines = this@toCValue.RayTracingPipelines
+    this.PipelineLayouts = this@toCValue.PipelineLayouts
+    this.Samplers = this@toCValue.Samplers
+    this.CommandEncoders = this@toCValue.CommandEncoders
+    this.ShaderModules = this@toCValue.ShaderModules
+    this.QuerySets = this@toCValue.QuerySets
+    this.Fences = this@toCValue.Fences
+    this.BufferMemory = this@toCValue.BufferMemory
+    this.TextureMemory = this@toCValue.TextureMemory
+    this.AccelerationStructureMemory = this@toCValue.AccelerationStructureMemory
+    this.MemoryAllocations = this@toCValue.MemoryAllocations
+    this.IndirectCommandBufferMemory = this@toCValue.IndirectCommandBufferMemory
+}
+
+actual fun wgpuDeviceGetInternalCounters(device: WGPUDevice?, counters: WGPUInternalCounters?): Unit {
+    webgpu.native.wgpuDeviceGetInternalCounters(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), counters?.handler?.pointer?.takeIf { counters.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual interface WGPUAllocatorReport {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var totalAllocatedBytes: ULong
+    actual var totalReservedBytes: ULong
+    actual var allocationCount: ULong
+    actual var blockCount: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUAllocatorReport = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUAllocatorReport =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUAllocatorReport>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAllocatorReport) -> Unit): ArrayHolder<WGPUAllocatorReport> {
+            val byteSize = sizeOf<webgpu.native.WGPUAllocatorReport>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUAllocatorReport>) : WGPUAllocatorReport {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var totalAllocatedBytes: ULong
+            get() = handle.useContents { this.totalAllocatedBytes }
+            set(value) { error("Setters not supported on ByValue") }
+        override var totalReservedBytes: ULong
+            get() = handle.useContents { this.totalReservedBytes }
+            set(value) { error("Setters not supported on ByValue") }
+        override var allocationCount: ULong
+            get() = handle.useContents { this.allocationCount }
+            set(value) { error("Setters not supported on ByValue") }
+        override var blockCount: ULong
+            get() = handle.useContents { this.blockCount }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUAllocatorReport {
+        private val struct: webgpu.native.WGPUAllocatorReport
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUAllocatorReport>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var totalAllocatedBytes: ULong
+            get() = struct.totalAllocatedBytes
+            set(value) { struct.totalAllocatedBytes = value }
+        override var totalReservedBytes: ULong
+            get() = struct.totalReservedBytes
+            set(value) { struct.totalReservedBytes = value }
+        override var allocationCount: ULong
+            get() = struct.allocationCount
+            set(value) { struct.allocationCount = value }
+        override var blockCount: ULong
+            get() = struct.blockCount
+            set(value) { struct.blockCount = value }
+    }
+}
+
+fun WGPUAllocatorReport.toCValue(): CValue<webgpu.native.WGPUAllocatorReport> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    this.totalAllocatedBytes = this@toCValue.totalAllocatedBytes
+    this.totalReservedBytes = this@toCValue.totalReservedBytes
+    this.allocationCount = this@toCValue.allocationCount
+    this.blockCount = this@toCValue.blockCount
+}
+
+actual fun wgpuDeviceGetAllocatorReport(device: WGPUDevice?, report: WGPUAllocatorReport?): WGPUStatus {
+    return webgpu.native.wgpuDeviceGetAllocatorReport(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), report?.handler?.pointer?.takeIf { report.handler.rawValue != 0L }?.reinterpret())
+}
+
+actual interface WGPURequestAdapterOptionsExtras {
+    actual var chain: WGPUChainedStruct
+    actual var applyLimitBuckets: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURequestAdapterOptionsExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURequestAdapterOptionsExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPURequestAdapterOptionsExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURequestAdapterOptionsExtras) -> Unit): ArrayHolder<WGPURequestAdapterOptionsExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPURequestAdapterOptionsExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPURequestAdapterOptionsExtras>) : WGPURequestAdapterOptionsExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var applyLimitBuckets: UInt
+            get() = handle.useContents { this.applyLimitBuckets }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPURequestAdapterOptionsExtras {
+        private val struct: webgpu.native.WGPURequestAdapterOptionsExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPURequestAdapterOptionsExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var applyLimitBuckets: UInt
+            get() = struct.applyLimitBuckets
+            set(value) { struct.applyLimitBuckets = value }
+    }
+}
+
+fun WGPURequestAdapterOptionsExtras.toCValue(): CValue<webgpu.native.WGPURequestAdapterOptionsExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.applyLimitBuckets = this@toCValue.applyLimitBuckets
+}
+
+actual interface WGPUExternalTextureTransferFunction {
+    actual var a: Float
+    actual var b: Float
+    actual var g: Float
+    actual var k: Float
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUExternalTextureTransferFunction = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUExternalTextureTransferFunction =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUExternalTextureTransferFunction>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExternalTextureTransferFunction) -> Unit): ArrayHolder<WGPUExternalTextureTransferFunction> {
+            val byteSize = sizeOf<webgpu.native.WGPUExternalTextureTransferFunction>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUExternalTextureTransferFunction>) : WGPUExternalTextureTransferFunction {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var a: Float
+            get() = handle.useContents { this.a }
+            set(value) { error("Setters not supported on ByValue") }
+        override var b: Float
+            get() = handle.useContents { this.b }
+            set(value) { error("Setters not supported on ByValue") }
+        override var g: Float
+            get() = handle.useContents { this.g }
+            set(value) { error("Setters not supported on ByValue") }
+        override var k: Float
+            get() = handle.useContents { this.k }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUExternalTextureTransferFunction {
+        private val struct: webgpu.native.WGPUExternalTextureTransferFunction
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUExternalTextureTransferFunction>().pointed
+        
+        override var a: Float
+            get() = struct.a
+            set(value) { struct.a = value }
+        override var b: Float
+            get() = struct.b
+            set(value) { struct.b = value }
+        override var g: Float
+            get() = struct.g
+            set(value) { struct.g = value }
+        override var k: Float
+            get() = struct.k
+            set(value) { struct.k = value }
+    }
+}
+
+fun WGPUExternalTextureTransferFunction.toCValue(): CValue<webgpu.native.WGPUExternalTextureTransferFunction> = cValue {
+    this.a = this@toCValue.a
+    this.b = this@toCValue.b
+    this.g = this@toCValue.g
+    this.k = this@toCValue.k
+}
+
+actual interface WGPUExternalTextureDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var width: UInt
+    actual var height: UInt
+    actual var format: WGPUNativeExternalTextureFormat
+    actual var yuvConversionMatrix: NativeAddress
+    actual var gamutConversionMatrix: NativeAddress
+    actual var srcTransferFunction: WGPUExternalTextureTransferFunction
+    actual var dstTransferFunction: WGPUExternalTextureTransferFunction
+    actual var sampleTransform: NativeAddress
+    actual var loadTransform: NativeAddress
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUExternalTextureDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUExternalTextureDescriptor =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUExternalTextureDescriptor>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExternalTextureDescriptor) -> Unit): ArrayHolder<WGPUExternalTextureDescriptor> {
+            val byteSize = sizeOf<webgpu.native.WGPUExternalTextureDescriptor>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUExternalTextureDescriptor>) : WGPUExternalTextureDescriptor {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = handle.useContents { this.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) } }
+            set(value) { error("Setters not supported on ByValue") }
+        override var label: WGPUStringView
+            get() = handle.useContents { WGPUStringView.ByReference(NativeAddress.fromPointer(this.label.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var width: UInt
+            get() = handle.useContents { this.width }
+            set(value) { error("Setters not supported on ByValue") }
+        override var height: UInt
+            get() = handle.useContents { this.height }
+            set(value) { error("Setters not supported on ByValue") }
+        override var format: WGPUNativeExternalTextureFormat
+            get() = handle.useContents { this.format as WGPUNativeExternalTextureFormat }
+            set(value) { error("Setters not supported on ByValue") }
+        override var yuvConversionMatrix: NativeAddress
+            get() = handle.useContents { this.yuvConversionMatrix?.let { NativeAddress.fromPointer(it) } ?: NativeAddress(0L) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var gamutConversionMatrix: NativeAddress
+            get() = handle.useContents { this.gamutConversionMatrix?.let { NativeAddress.fromPointer(it) } ?: NativeAddress(0L) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var srcTransferFunction: WGPUExternalTextureTransferFunction
+            get() = handle.useContents { WGPUExternalTextureTransferFunction.ByReference(NativeAddress.fromPointer(this.srcTransferFunction.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var dstTransferFunction: WGPUExternalTextureTransferFunction
+            get() = handle.useContents { WGPUExternalTextureTransferFunction.ByReference(NativeAddress.fromPointer(this.dstTransferFunction.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var sampleTransform: NativeAddress
+            get() = handle.useContents { this.sampleTransform?.let { NativeAddress.fromPointer(it) } ?: NativeAddress(0L) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var loadTransform: NativeAddress
+            get() = handle.useContents { this.loadTransform?.let { NativeAddress.fromPointer(it) } ?: NativeAddress(0L) }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUExternalTextureDescriptor {
+        private val struct: webgpu.native.WGPUExternalTextureDescriptor
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUExternalTextureDescriptor>().pointed
+        
+        override var nextInChain: WGPUChainedStruct?
+            get() = struct.nextInChain?.let { NativeAddress.fromPointer(it) }?.let { WGPUChainedStruct(it) }
+            set(value) { struct.nextInChain = value?.handler?.pointer?.takeIf { value.handler.rawValue != 0L }?.reinterpret() }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByReference(NativeAddress.fromPointer(struct.label.ptr))
+            set(value) {
+                val destBytes = struct.label.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUStringView>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var width: UInt
+            get() = struct.width
+            set(value) { struct.width = value }
+        override var height: UInt
+            get() = struct.height
+            set(value) { struct.height = value }
+        override var format: WGPUNativeExternalTextureFormat
+            get() = struct.format as WGPUNativeExternalTextureFormat
+            set(value) { struct.format = value }
+        override var yuvConversionMatrix: NativeAddress
+            get() = NativeAddress.fromPointer(struct.yuvConversionMatrix)
+            set(value) {
+                val dest_yuvConversionMatrix = struct.yuvConversionMatrix.reinterpret<ByteVar>()
+                val src_yuvConversionMatrix = requireNotNull(value.pointer).reinterpret<ByteVar>()
+                val size_yuvConversionMatrix = 16L * sizeOf<FloatVar>().toLong()
+                for (i in 0L until size_yuvConversionMatrix) {
+                    dest_yuvConversionMatrix[i.toInt()] = src_yuvConversionMatrix[i.toInt()]
+                }
+            }
+        override var gamutConversionMatrix: NativeAddress
+            get() = NativeAddress.fromPointer(struct.gamutConversionMatrix)
+            set(value) {
+                val dest_gamutConversionMatrix = struct.gamutConversionMatrix.reinterpret<ByteVar>()
+                val src_gamutConversionMatrix = requireNotNull(value.pointer).reinterpret<ByteVar>()
+                val size_gamutConversionMatrix = 9L * sizeOf<FloatVar>().toLong()
+                for (i in 0L until size_gamutConversionMatrix) {
+                    dest_gamutConversionMatrix[i.toInt()] = src_gamutConversionMatrix[i.toInt()]
+                }
+            }
+        override var srcTransferFunction: WGPUExternalTextureTransferFunction
+            get() = WGPUExternalTextureTransferFunction.ByReference(NativeAddress.fromPointer(struct.srcTransferFunction.ptr))
+            set(value) {
+                val destBytes = struct.srcTransferFunction.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUExternalTextureTransferFunction>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var dstTransferFunction: WGPUExternalTextureTransferFunction
+            get() = WGPUExternalTextureTransferFunction.ByReference(NativeAddress.fromPointer(struct.dstTransferFunction.ptr))
+            set(value) {
+                val destBytes = struct.dstTransferFunction.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUExternalTextureTransferFunction>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var sampleTransform: NativeAddress
+            get() = NativeAddress.fromPointer(struct.sampleTransform)
+            set(value) {
+                val dest_sampleTransform = struct.sampleTransform.reinterpret<ByteVar>()
+                val src_sampleTransform = requireNotNull(value.pointer).reinterpret<ByteVar>()
+                val size_sampleTransform = 6L * sizeOf<FloatVar>().toLong()
+                for (i in 0L until size_sampleTransform) {
+                    dest_sampleTransform[i.toInt()] = src_sampleTransform[i.toInt()]
+                }
+            }
+        override var loadTransform: NativeAddress
+            get() = NativeAddress.fromPointer(struct.loadTransform)
+            set(value) {
+                val dest_loadTransform = struct.loadTransform.reinterpret<ByteVar>()
+                val src_loadTransform = requireNotNull(value.pointer).reinterpret<ByteVar>()
+                val size_loadTransform = 6L * sizeOf<FloatVar>().toLong()
+                for (i in 0L until size_loadTransform) {
+                    dest_loadTransform[i.toInt()] = src_loadTransform[i.toInt()]
+                }
+            }
+    }
+}
+
+fun WGPUExternalTextureDescriptor.toCValue(): CValue<webgpu.native.WGPUExternalTextureDescriptor> = cValue {
+    this.nextInChain = this@toCValue.nextInChain?.handler?.pointer?.takeIf { this@toCValue.nextInChain?.handler?.rawValue != 0L }?.reinterpret()
+    val dest_label = this.label.ptr.reinterpret<ByteVar>()
+    val src_label = requireNotNull(this@toCValue.label.handler.pointer).reinterpret<ByteVar>()
+    val size_label = sizeOf<webgpu.native.WGPUStringView>().toLong()
+    for (i in 0L until size_label) {
+        dest_label[i.toInt()] = src_label[i.toInt()]
+    }
+    this.width = this@toCValue.width
+    this.height = this@toCValue.height
+    this.format = this@toCValue.format
+    val dest_yuvConversionMatrix = this.yuvConversionMatrix.reinterpret<ByteVar>()
+    val src_yuvConversionMatrix = requireNotNull(this@toCValue.yuvConversionMatrix.pointer).reinterpret<ByteVar>()
+    val size_yuvConversionMatrix = 16L * sizeOf<FloatVar>().toLong()
+    for (i in 0L until size_yuvConversionMatrix) {
+        dest_yuvConversionMatrix[i.toInt()] = src_yuvConversionMatrix[i.toInt()]
+    }
+    val dest_gamutConversionMatrix = this.gamutConversionMatrix.reinterpret<ByteVar>()
+    val src_gamutConversionMatrix = requireNotNull(this@toCValue.gamutConversionMatrix.pointer).reinterpret<ByteVar>()
+    val size_gamutConversionMatrix = 9L * sizeOf<FloatVar>().toLong()
+    for (i in 0L until size_gamutConversionMatrix) {
+        dest_gamutConversionMatrix[i.toInt()] = src_gamutConversionMatrix[i.toInt()]
+    }
+    val dest_srcTransferFunction = this.srcTransferFunction.ptr.reinterpret<ByteVar>()
+    val src_srcTransferFunction = requireNotNull(this@toCValue.srcTransferFunction.handler.pointer).reinterpret<ByteVar>()
+    val size_srcTransferFunction = sizeOf<webgpu.native.WGPUExternalTextureTransferFunction>().toLong()
+    for (i in 0L until size_srcTransferFunction) {
+        dest_srcTransferFunction[i.toInt()] = src_srcTransferFunction[i.toInt()]
+    }
+    val dest_dstTransferFunction = this.dstTransferFunction.ptr.reinterpret<ByteVar>()
+    val src_dstTransferFunction = requireNotNull(this@toCValue.dstTransferFunction.handler.pointer).reinterpret<ByteVar>()
+    val size_dstTransferFunction = sizeOf<webgpu.native.WGPUExternalTextureTransferFunction>().toLong()
+    for (i in 0L until size_dstTransferFunction) {
+        dest_dstTransferFunction[i.toInt()] = src_dstTransferFunction[i.toInt()]
+    }
+    val dest_sampleTransform = this.sampleTransform.reinterpret<ByteVar>()
+    val src_sampleTransform = requireNotNull(this@toCValue.sampleTransform.pointer).reinterpret<ByteVar>()
+    val size_sampleTransform = 6L * sizeOf<FloatVar>().toLong()
+    for (i in 0L until size_sampleTransform) {
+        dest_sampleTransform[i.toInt()] = src_sampleTransform[i.toInt()]
+    }
+    val dest_loadTransform = this.loadTransform.reinterpret<ByteVar>()
+    val src_loadTransform = requireNotNull(this@toCValue.loadTransform.pointer).reinterpret<ByteVar>()
+    val size_loadTransform = 6L * sizeOf<FloatVar>().toLong()
+    for (i in 0L until size_loadTransform) {
+        dest_loadTransform[i.toInt()] = src_loadTransform[i.toInt()]
+    }
+}
+
+actual fun wgpuDeviceCreateExternalTexture(device: WGPUDevice?, descriptor: WGPUExternalTextureDescriptor?, planes: NativeAddress?, planeCount: ULong): WGPUExternalTexture? {
+    return webgpu.native.wgpuDeviceCreateExternalTexture(device?.handler?.pointer?.takeIf { device.handler.rawValue != 0L }?.reinterpret(), descriptor?.handler?.pointer?.takeIf { descriptor.handler.rawValue != 0L }?.reinterpret(), planes?.pointer?.takeIf { planes.rawValue != 0L }?.reinterpret(), planeCount)?.let { NativeAddress.fromPointer(it) }?.let { WGPUExternalTexture(it) }
+}
+
+actual fun wgpuExternalTextureDestroy(externalTexture: WGPUExternalTexture?): Unit {
+    webgpu.native.wgpuExternalTextureDestroy(externalTexture?.handler?.pointer?.takeIf { externalTexture.handler.rawValue != 0L }?.reinterpret())
+    return
+}
+
+actual interface WGPUMemoryHintsExtras {
+    actual var chain: WGPUChainedStruct
+    actual var mode: WGPUNativeMemoryHintsMode
+    actual var blockSizeMin: ULong
+    actual var blockSizeMax: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUMemoryHintsExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUMemoryHintsExtras =
+            ByReference(allocator.allocate(sizeOf<webgpu.native.WGPUMemoryHintsExtras>().toLong()))
+        
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUMemoryHintsExtras) -> Unit): ArrayHolder<WGPUMemoryHintsExtras> {
+            val byteSize = sizeOf<webgpu.native.WGPUMemoryHintsExtras>().toLong()
+            val segment = allocator.allocate(byteSize * size.toLong())
+            for (i in 0 until size.toInt()) {
+                val rawAddr = segment.rawValue + i.toLong() * byteSize
+                provider(i.toUInt(), ByReference(NativeAddress(rawAddr)))
+            }
+            return ArrayHolder(segment)
+        }
+    }
+    
+        value class ByValue(val handle: CValue<webgpu.native.WGPUMemoryHintsExtras>) : WGPUMemoryHintsExtras {
+        override val handler: NativeAddress
+            get() = error("should not be call on CValue")
+        
+        override var chain: WGPUChainedStruct
+            get() = handle.useContents { WGPUChainedStruct.ByReference(NativeAddress.fromPointer(this.chain.ptr)) }
+            set(value) { error("Setters not supported on ByValue") }
+        override var mode: WGPUNativeMemoryHintsMode
+            get() = handle.useContents { this.mode as WGPUNativeMemoryHintsMode }
+            set(value) { error("Setters not supported on ByValue") }
+        override var blockSizeMin: ULong
+            get() = handle.useContents { this.blockSizeMin }
+            set(value) { error("Setters not supported on ByValue") }
+        override var blockSizeMax: ULong
+            get() = handle.useContents { this.blockSizeMax }
+            set(value) { error("Setters not supported on ByValue") }
+        }
+    
+    class ByReference(override val handler: NativeAddress) : WGPUMemoryHintsExtras {
+        private val struct: webgpu.native.WGPUMemoryHintsExtras
+            get() = requireNotNull(handler.pointer).reinterpret<webgpu.native.WGPUMemoryHintsExtras>().pointed
+        
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByReference(NativeAddress.fromPointer(struct.chain.ptr))
+            set(value) {
+                val destBytes = struct.chain.ptr.reinterpret<ByteVar>()
+                val srcBytes = requireNotNull(value.handler.pointer).reinterpret<ByteVar>()
+                val byteSize = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+                for (i in 0L until byteSize) {
+                    destBytes[i.toInt()] = srcBytes[i.toInt()]
+                }
+            }
+        override var mode: WGPUNativeMemoryHintsMode
+            get() = struct.mode as WGPUNativeMemoryHintsMode
+            set(value) { struct.mode = value }
+        override var blockSizeMin: ULong
+            get() = struct.blockSizeMin
+            set(value) { struct.blockSizeMin = value }
+        override var blockSizeMax: ULong
+            get() = struct.blockSizeMax
+            set(value) { struct.blockSizeMax = value }
+    }
+}
+
+fun WGPUMemoryHintsExtras.toCValue(): CValue<webgpu.native.WGPUMemoryHintsExtras> = cValue {
+    val dest_chain = this.chain.ptr.reinterpret<ByteVar>()
+    val src_chain = requireNotNull(this@toCValue.chain.handler.pointer).reinterpret<ByteVar>()
+    val size_chain = sizeOf<webgpu.native.WGPUChainedStruct>().toLong()
+    for (i in 0L until size_chain) {
+        dest_chain[i.toInt()] = src_chain[i.toInt()]
+    }
+    this.mode = this@toCValue.mode
+    this.blockSizeMin = this@toCValue.blockSizeMin
+    this.blockSizeMax = this@toCValue.blockSizeMax
+}
+
+actual fun wgpuDebugTriggerPanic(): UInt {
+    return webgpu.native.wgpuDebugTriggerPanic()
+}
+
 @OptIn(CallbackRuntimeApi::class)
 private val WGPUProcTrampoline = staticCFunction<Unit> {
     try {
@@ -8916,6 +15568,49 @@ internal actual fun WGPUUncapturedErrorCallback.Companion.prepare(
 ): PreparedCallbackRegistration<WGPUUncapturedErrorCallback> = CallbackRuntime.prepare(
     type = WGPUUncapturedErrorCallbackType,
     trampoline = NativeAddress.fromPointer(WGPUUncapturedErrorCallbackTrampoline),
+    policy = policy,
+    onError = onError,
+    callback = callback,
+)
+
+@OptIn(CallbackRuntimeApi::class)
+private val WGPULogCallbackTrampoline = staticCFunction<UInt, CValue<webgpu.native.WGPUStringView>, COpaquePointer?, Unit> { level, message, userdata ->
+    try {
+        CallbackRuntime.dispatchSafely(
+            type = WGPULogCallbackType,
+            userdata = userdata?.let { NativeAddress.fromPointer(it) },
+        ) { callback ->
+            callback.invoke(
+                level.toUInt() as WGPULogLevel,
+                WGPUStringView.ByValue(message),
+            )
+        }
+    } catch (failure: Throwable) {
+        CallbackRuntime.reportUnroutedFailure(failure)
+    }
+}
+
+@OptIn(CallbackRuntimeApi::class)
+actual fun WGPULogCallback.Companion.register(
+    policy: CallbackPolicy,
+    onError: CallbackExceptionHandler,
+    callback: WGPULogCallback,
+): CallbackRegistration<WGPULogCallback> = CallbackRuntime.register(
+    type = WGPULogCallbackType,
+    trampoline = NativeAddress.fromPointer(WGPULogCallbackTrampoline),
+    policy = policy,
+    onError = onError,
+    callback = callback,
+)
+
+@OptIn(CallbackRuntimeApi::class)
+internal actual fun WGPULogCallback.Companion.prepare(
+    policy: CallbackPolicy,
+    onError: CallbackExceptionHandler,
+    callback: WGPULogCallback,
+): PreparedCallbackRegistration<WGPULogCallback> = CallbackRuntime.prepare(
+    type = WGPULogCallbackType,
+    trampoline = NativeAddress.fromPointer(WGPULogCallbackTrampoline),
     policy = policy,
     onError = onError,
     callback = callback,
