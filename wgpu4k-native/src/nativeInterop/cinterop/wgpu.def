@@ -1,5 +1,5 @@
-headers = webgpu.h wgpu4k_runtime.h
-headerFilter = webgpu.h wgpu4k_runtime.h
+headers = wgpu.h wgpu4k_runtime.h
+headerFilter = wgpu.h webgpu.h wgpu4k_runtime.h
 package = webgpu.native
 staticLibraries.macos_arm64 = libwgpu_packer.a
 staticLibraries.ios_arm64 = libwgpu_packer.a
