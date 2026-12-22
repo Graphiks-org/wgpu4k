@@ -10765,17 +10765,33 @@ actual interface WGPUDisplayChromaticity {
     class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisplayChromaticity {
         private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
         override var red: NativeAddress
-            get() = mem.readPointer(0uL)
-            set(value) { mem.writePointer(value, 0uL) }
+            get() = NativeAddress(handle.rawValue + 0L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 0uL, 8uL)
+            }
         override var green: NativeAddress
-            get() = mem.readPointer(8uL)
-            set(value) { mem.writePointer(value, 8uL) }
+            get() = NativeAddress(handle.rawValue + 8L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 8uL, 8uL)
+            }
         override var blue: NativeAddress
-            get() = mem.readPointer(16uL)
-            set(value) { mem.writePointer(value, 16uL) }
+            get() = NativeAddress(handle.rawValue + 16L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 16uL, 8uL)
+            }
         override var white: NativeAddress
-            get() = mem.readPointer(24uL)
-            set(value) { mem.writePointer(value, 24uL) }
+            get() = NativeAddress(handle.rawValue + 24L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 24uL, 8uL)
+            }
         override val handler: NativeAddress
             get() = handle
     }
@@ -10783,17 +10799,33 @@ actual interface WGPUDisplayChromaticity {
     class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisplayChromaticity {
         private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
         override var red: NativeAddress
-            get() = mem.readPointer(0uL)
-            set(value) { mem.writePointer(value, 0uL) }
+            get() = NativeAddress(handle.rawValue + 0L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 0uL, 8uL)
+            }
         override var green: NativeAddress
-            get() = mem.readPointer(8uL)
-            set(value) { mem.writePointer(value, 8uL) }
+            get() = NativeAddress(handle.rawValue + 8L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 8uL, 8uL)
+            }
         override var blue: NativeAddress
-            get() = mem.readPointer(16uL)
-            set(value) { mem.writePointer(value, 16uL) }
+            get() = NativeAddress(handle.rawValue + 16L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 16uL, 8uL)
+            }
         override var white: NativeAddress
-            get() = mem.readPointer(24uL)
-            set(value) { mem.writePointer(value, 24uL) }
+            get() = NativeAddress(handle.rawValue + 24L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 24uL, 8uL)
+            }
         override val handler: NativeAddress
             get() = handle
     }
@@ -12332,8 +12364,12 @@ actual interface WGPUTlasInstance {
             get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUBlas(it) }
             set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
         override var transform: NativeAddress
-            get() = mem.readPointer(8uL)
-            set(value) { mem.writePointer(value, 8uL) }
+            get() = NativeAddress(handle.rawValue + 8L)
+            set(value) {
+                val bytes = ByteArray(48)
+                MemoryBuffer(value, 48uL).readBytes(bytes, 0u, 0uL, 48uL)
+                mem.writeBytes(bytes, 0u, 8uL, 48uL)
+            }
         override var customData: UInt
             get() = mem.readUInt(56uL)
             set(value) { mem.writeUInt(value, 56uL) }
@@ -12356,8 +12392,12 @@ actual interface WGPUTlasInstance {
             get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUBlas(it) }
             set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
         override var transform: NativeAddress
-            get() = mem.readPointer(8uL)
-            set(value) { mem.writePointer(value, 8uL) }
+            get() = NativeAddress(handle.rawValue + 8L)
+            set(value) {
+                val bytes = ByteArray(48)
+                MemoryBuffer(value, 48uL).readBytes(bytes, 0u, 0uL, 48uL)
+                mem.writeBytes(bytes, 0u, 8uL, 48uL)
+            }
         override var customData: UInt
             get() = mem.readUInt(56uL)
             set(value) { mem.writeUInt(value, 56uL) }
@@ -12938,11 +12978,19 @@ actual interface WGPUExternalTextureDescriptor {
             get() = mem.readUInt(32uL) as WGPUNativeExternalTextureFormat
             set(value) { mem.writeUInt(value.toUInt(), 32uL) }
         override var yuvConversionMatrix: NativeAddress
-            get() = mem.readPointer(36uL)
-            set(value) { mem.writePointer(value, 36uL) }
+            get() = NativeAddress(handle.rawValue + 36L)
+            set(value) {
+                val bytes = ByteArray(64)
+                MemoryBuffer(value, 64uL).readBytes(bytes, 0u, 0uL, 64uL)
+                mem.writeBytes(bytes, 0u, 36uL, 64uL)
+            }
         override var gamutConversionMatrix: NativeAddress
-            get() = mem.readPointer(100uL)
-            set(value) { mem.writePointer(value, 100uL) }
+            get() = NativeAddress(handle.rawValue + 100L)
+            set(value) {
+                val bytes = ByteArray(36)
+                MemoryBuffer(value, 36uL).readBytes(bytes, 0u, 0uL, 36uL)
+                mem.writeBytes(bytes, 0u, 100uL, 36uL)
+            }
         override var srcTransferFunction: WGPUExternalTextureTransferFunction
             get() = WGPUExternalTextureTransferFunction.ByValue(NativeAddress(handle.rawValue + 136L))
             set(value) {
@@ -12958,11 +13006,19 @@ actual interface WGPUExternalTextureDescriptor {
                 mem.writeBytes(bytes, 0u, 152uL, 16uL)
             }
         override var sampleTransform: NativeAddress
-            get() = mem.readPointer(168uL)
-            set(value) { mem.writePointer(value, 168uL) }
+            get() = NativeAddress(handle.rawValue + 168L)
+            set(value) {
+                val bytes = ByteArray(24)
+                MemoryBuffer(value, 24uL).readBytes(bytes, 0u, 0uL, 24uL)
+                mem.writeBytes(bytes, 0u, 168uL, 24uL)
+            }
         override var loadTransform: NativeAddress
-            get() = mem.readPointer(192uL)
-            set(value) { mem.writePointer(value, 192uL) }
+            get() = NativeAddress(handle.rawValue + 192L)
+            set(value) {
+                val bytes = ByteArray(24)
+                MemoryBuffer(value, 24uL).readBytes(bytes, 0u, 0uL, 24uL)
+                mem.writeBytes(bytes, 0u, 192uL, 24uL)
+            }
         override val handler: NativeAddress
             get() = handle
     }
@@ -12989,11 +13045,19 @@ actual interface WGPUExternalTextureDescriptor {
             get() = mem.readUInt(32uL) as WGPUNativeExternalTextureFormat
             set(value) { mem.writeUInt(value.toUInt(), 32uL) }
         override var yuvConversionMatrix: NativeAddress
-            get() = mem.readPointer(36uL)
-            set(value) { mem.writePointer(value, 36uL) }
+            get() = NativeAddress(handle.rawValue + 36L)
+            set(value) {
+                val bytes = ByteArray(64)
+                MemoryBuffer(value, 64uL).readBytes(bytes, 0u, 0uL, 64uL)
+                mem.writeBytes(bytes, 0u, 36uL, 64uL)
+            }
         override var gamutConversionMatrix: NativeAddress
-            get() = mem.readPointer(100uL)
-            set(value) { mem.writePointer(value, 100uL) }
+            get() = NativeAddress(handle.rawValue + 100L)
+            set(value) {
+                val bytes = ByteArray(36)
+                MemoryBuffer(value, 36uL).readBytes(bytes, 0u, 0uL, 36uL)
+                mem.writeBytes(bytes, 0u, 100uL, 36uL)
+            }
         override var srcTransferFunction: WGPUExternalTextureTransferFunction
             get() = WGPUExternalTextureTransferFunction.ByValue(NativeAddress(handle.rawValue + 136L))
             set(value) {
@@ -13009,11 +13073,19 @@ actual interface WGPUExternalTextureDescriptor {
                 mem.writeBytes(bytes, 0u, 152uL, 16uL)
             }
         override var sampleTransform: NativeAddress
-            get() = mem.readPointer(168uL)
-            set(value) { mem.writePointer(value, 168uL) }
+            get() = NativeAddress(handle.rawValue + 168L)
+            set(value) {
+                val bytes = ByteArray(24)
+                MemoryBuffer(value, 24uL).readBytes(bytes, 0u, 0uL, 24uL)
+                mem.writeBytes(bytes, 0u, 168uL, 24uL)
+            }
         override var loadTransform: NativeAddress
-            get() = mem.readPointer(192uL)
-            set(value) { mem.writePointer(value, 192uL) }
+            get() = NativeAddress(handle.rawValue + 192L)
+            set(value) {
+                val bytes = ByteArray(24)
+                MemoryBuffer(value, 24uL).readBytes(bytes, 0u, 0uL, 24uL)
+                mem.writeBytes(bytes, 0u, 192uL, 24uL)
+            }
         override val handler: NativeAddress
             get() = handle
     }
@@ -15782,13 +15854,13 @@ private fun __kffiJvmRegisterStructLayout136() {
 }
 private fun __kffiJvmStructFields137_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("red", JvmDowncallEngine.FieldKind.FLOAT32, 0L),
-    JvmDowncallEngine.StructField("red", JvmDowncallEngine.FieldKind.FLOAT32, 0L),
+    JvmDowncallEngine.StructField("red", JvmDowncallEngine.FieldKind.FLOAT32, 4L),
     JvmDowncallEngine.StructField("green", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
-    JvmDowncallEngine.StructField("green", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
+    JvmDowncallEngine.StructField("green", JvmDowncallEngine.FieldKind.FLOAT32, 12L),
     JvmDowncallEngine.StructField("blue", JvmDowncallEngine.FieldKind.FLOAT32, 16L),
-    JvmDowncallEngine.StructField("blue", JvmDowncallEngine.FieldKind.FLOAT32, 16L),
+    JvmDowncallEngine.StructField("blue", JvmDowncallEngine.FieldKind.FLOAT32, 20L),
     JvmDowncallEngine.StructField("white", JvmDowncallEngine.FieldKind.FLOAT32, 24L),
-    JvmDowncallEngine.StructField("white", JvmDowncallEngine.FieldKind.FLOAT32, 24L),
+    JvmDowncallEngine.StructField("white", JvmDowncallEngine.FieldKind.FLOAT32, 28L),
 )
 private fun __kffiJvmRegisterStructLayout137() {
     JvmDowncallEngine.registerStructLayout(
@@ -16059,17 +16131,17 @@ private fun __kffiJvmRegisterStructLayout154() {
 private fun __kffiJvmStructFields155_0(): kotlin.collections.List<JvmDowncallEngine.StructField> = listOf(
     JvmDowncallEngine.StructField("blas", JvmDowncallEngine.FieldKind.POINTER, 0L),
     JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
-    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
-    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
-    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
-    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
-    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
-    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
-    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
-    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
-    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
-    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
-    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 8L),
+    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 12L),
+    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 16L),
+    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 20L),
+    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 24L),
+    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 28L),
+    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 32L),
+    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
+    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 40L),
+    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 44L),
+    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 48L),
+    JvmDowncallEngine.StructField("transform", JvmDowncallEngine.FieldKind.FLOAT32, 52L),
     JvmDowncallEngine.StructField("customData", JvmDowncallEngine.FieldKind.UINT32, 56L),
     JvmDowncallEngine.StructField("mask", JvmDowncallEngine.FieldKind.UINT8, 60L),
     JvmDowncallEngine.StructField("__pad", JvmDowncallEngine.FieldKind.PADDING, 3L),
@@ -16183,44 +16255,44 @@ private fun __kffiJvmStructFields162_0(): kotlin.collections.List<JvmDowncallEng
     JvmDowncallEngine.StructField("height", JvmDowncallEngine.FieldKind.UINT32, 28L),
     JvmDowncallEngine.StructField("format", JvmDowncallEngine.FieldKind.UINT32, 32L),
     JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
-    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 36L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 40L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 44L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 48L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 52L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 56L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 60L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 64L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 68L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 72L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 76L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 80L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 84L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 88L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 92L),
+    JvmDowncallEngine.StructField("yuvConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 96L),
     JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 100L),
-    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 100L),
-    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 100L),
-    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 100L),
-    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 100L),
-    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 100L),
-    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 100L),
-    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 100L),
-    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 100L),
+    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 104L),
+    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 108L),
+    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 112L),
+    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 116L),
+    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 120L),
+    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 124L),
+    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 128L),
+    JvmDowncallEngine.StructField("gamutConversionMatrix", JvmDowncallEngine.FieldKind.FLOAT32, 132L),
     JvmDowncallEngine.StructField("WGPUExternalTextureTransferFunction", JvmDowncallEngine.FieldKind.STRUCT, 136L),
     JvmDowncallEngine.StructField("WGPUExternalTextureTransferFunction", JvmDowncallEngine.FieldKind.STRUCT, 152L),
     JvmDowncallEngine.StructField("sampleTransform", JvmDowncallEngine.FieldKind.FLOAT32, 168L),
-    JvmDowncallEngine.StructField("sampleTransform", JvmDowncallEngine.FieldKind.FLOAT32, 168L),
-    JvmDowncallEngine.StructField("sampleTransform", JvmDowncallEngine.FieldKind.FLOAT32, 168L),
-    JvmDowncallEngine.StructField("sampleTransform", JvmDowncallEngine.FieldKind.FLOAT32, 168L),
-    JvmDowncallEngine.StructField("sampleTransform", JvmDowncallEngine.FieldKind.FLOAT32, 168L),
-    JvmDowncallEngine.StructField("sampleTransform", JvmDowncallEngine.FieldKind.FLOAT32, 168L),
+    JvmDowncallEngine.StructField("sampleTransform", JvmDowncallEngine.FieldKind.FLOAT32, 172L),
+    JvmDowncallEngine.StructField("sampleTransform", JvmDowncallEngine.FieldKind.FLOAT32, 176L),
+    JvmDowncallEngine.StructField("sampleTransform", JvmDowncallEngine.FieldKind.FLOAT32, 180L),
+    JvmDowncallEngine.StructField("sampleTransform", JvmDowncallEngine.FieldKind.FLOAT32, 184L),
+    JvmDowncallEngine.StructField("sampleTransform", JvmDowncallEngine.FieldKind.FLOAT32, 188L),
     JvmDowncallEngine.StructField("loadTransform", JvmDowncallEngine.FieldKind.FLOAT32, 192L),
-    JvmDowncallEngine.StructField("loadTransform", JvmDowncallEngine.FieldKind.FLOAT32, 192L),
-    JvmDowncallEngine.StructField("loadTransform", JvmDowncallEngine.FieldKind.FLOAT32, 192L),
-    JvmDowncallEngine.StructField("loadTransform", JvmDowncallEngine.FieldKind.FLOAT32, 192L),
-    JvmDowncallEngine.StructField("loadTransform", JvmDowncallEngine.FieldKind.FLOAT32, 192L),
-    JvmDowncallEngine.StructField("loadTransform", JvmDowncallEngine.FieldKind.FLOAT32, 192L),
+    JvmDowncallEngine.StructField("loadTransform", JvmDowncallEngine.FieldKind.FLOAT32, 196L),
+    JvmDowncallEngine.StructField("loadTransform", JvmDowncallEngine.FieldKind.FLOAT32, 200L),
+    JvmDowncallEngine.StructField("loadTransform", JvmDowncallEngine.FieldKind.FLOAT32, 204L),
+    JvmDowncallEngine.StructField("loadTransform", JvmDowncallEngine.FieldKind.FLOAT32, 208L),
+    JvmDowncallEngine.StructField("loadTransform", JvmDowncallEngine.FieldKind.FLOAT32, 212L),
 )
 private fun __kffiJvmRegisterStructLayout162() {
     JvmDowncallEngine.registerStructLayout(

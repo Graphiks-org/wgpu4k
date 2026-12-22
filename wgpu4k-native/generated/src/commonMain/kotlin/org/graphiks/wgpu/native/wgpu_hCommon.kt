@@ -27,6 +27,8 @@ const val WGPUBufferUsage_Storage : WGPUBufferUsage = 128uL
 const val WGPUBufferUsage_Indirect : WGPUBufferUsage = 256uL
 const val WGPUBufferUsage_QueryResolve : WGPUBufferUsage = 512uL
 const val WGPUBufferUsage_TexelBuffer : WGPUBufferUsage = 1024uL
+const val WGPUNativeBufferUsage_BlasInput : WGPUBufferUsage = 4294967296uL
+const val WGPUNativeBufferUsage_TlasInput : WGPUBufferUsage = 8589934592uL
 
 typealias WGPUColorWriteMask = ULong
 const val WGPUColorWriteMask_None : WGPUColorWriteMask = 0uL
@@ -46,6 +48,12 @@ const val WGPUShaderStage_None : WGPUShaderStage = 0uL
 const val WGPUShaderStage_Vertex : WGPUShaderStage = 1uL
 const val WGPUShaderStage_Fragment : WGPUShaderStage = 2uL
 const val WGPUShaderStage_Compute : WGPUShaderStage = 4uL
+const val WGPUNativeShaderStage_Task : WGPUShaderStage = 4294967296uL
+const val WGPUNativeShaderStage_Mesh : WGPUShaderStage = 8589934592uL
+const val WGPUNativeShaderStage_RayGeneration : WGPUShaderStage = 17179869184uL
+const val WGPUNativeShaderStage_AnyHit : WGPUShaderStage = 34359738368uL
+const val WGPUNativeShaderStage_ClosestHit : WGPUShaderStage = 68719476736uL
+const val WGPUNativeShaderStage_Miss : WGPUShaderStage = 137438953472uL
 
 typealias WGPUTextureUsage = ULong
 const val WGPUTextureUsage_None : WGPUTextureUsage = 0uL
