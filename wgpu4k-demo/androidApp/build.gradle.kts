@@ -25,12 +25,10 @@ kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarg
 base { archivesName.set("androidApp") }
 
 dependencies {
+    // TEMPORARY (uncommitted): the remote snapshot's api-android module lacks its
+    // .module/.pom (AAR published, metadata 404), so the transitive webgpu-api edge
+    // from :wgpu4k is dropped on Android. mavenLocal carries the complete chain.
+    implementation("org.graphiks.webgpu:api:0.1.0-SNAPSHOT")
     implementation(project(":wgpu4k-demo"))
     implementation(libs.androidx.activity.compose)
-}
-
-// The published toolkit artifacts pull org.graphiks.webgpu:api, whose AAR namespace duplicates
-// org.graphiks:webgpu-api (already on the classpath via :wgpu4k); drop the duplicate.
-configurations.all {
-    exclude(group = "org.graphiks.webgpu", module = "api")
 }
