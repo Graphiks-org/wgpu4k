@@ -1,5 +1,6 @@
 package org.graphiks.wgpu.demo
 
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -70,10 +71,11 @@ class ToolkitViewLeaseTest {
             assertEquals(listOf(5L, 6L), attached.value.map { it.generation }, "the superseded lease must be replaced")
             withTimeout(5_000) { detached.first { it.count { generation -> generation == 5L } == 1 } }
         } finally {
-            // Cancelling the collector must retire whatever lease is still outstanding.
-            collector.cancel()
+            // A collector cancelled over a still-live target must not retire its lease:
+            // the replacement collector re-attaches over the same generation and the
+            // controller swaps it without tearing down the open presentation.
+            collector.cancelAndJoin()
         }
-        withTimeout(5_000) { detached.first { it.count { generation -> generation == 6L } == 1 } }
-        assertEquals(setOf(5L, 6L), detached.value.toSet())
+        assertEquals(listOf(5L), detached.value, "only the superseded generation is detached; the live lease survives the cancel")
     }
 }
