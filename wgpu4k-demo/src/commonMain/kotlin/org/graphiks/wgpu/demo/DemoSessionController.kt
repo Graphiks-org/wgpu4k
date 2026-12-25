@@ -105,8 +105,15 @@ internal class DemoSessionController(
             if (finalized || state.value.phase !in listOf(DemoPhase.Initializing, DemoPhase.Running) || !lease.valid) {
                 lease.close()
             } else if (surface.value !== lease) {
-                retireSurface()
-                frameLock.withLock { mutableSurface.value = lease }
+                val current = surface.value
+                if (current != null && current.generation == lease.generation) {
+                    // Same live native target re-leased (the view bridge restarted): swap the
+                    // lease object and keep the presentation bound to that target.
+                    frameLock.withLock { mutableSurface.value = lease }
+                } else {
+                    retireSurface()
+                    frameLock.withLock { mutableSurface.value = lease }
+                }
             }
         }
         if (sent.isFailure) lease.close()

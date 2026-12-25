@@ -147,8 +147,11 @@ internal suspend fun runParticleDemo(controller: DemoSessionController, sessionI
                         }
                         val extent = lease.pixelExtent()
                         if (extent.width <= 0 || extent.height <= 0) { clock.suspend(); return@withSurface }
-                        if (generation != lease.generation) {
+                        if (generation != lease.generation || presentation.configuration.value == null) {
                             check(lease.backend == backend) { "replacement viewport requires a different backend" }
+                            // A null configuration means the presentation was retired under a lease
+                            // that still names a live target: re-negotiate instead of spinning
+                            // forever on the null guard.
                             presentation.replaceTarget(lease.target, demoPresentationOptions(book?.format))
                             generation = lease.generation
                             surfaceCreations++

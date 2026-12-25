@@ -80,5 +80,13 @@ internal suspend fun bridgeTargetInto(
                 attach(created)
             }
         }
-    } finally { retireOutstanding() }
+    } finally {
+        // A collector cancelled while its target is still live (a recomposition restarted the
+        // bridge) must not retire the lease: the replacement collector re-attaches over the same
+        // generation and the controller swaps it without tearing down the open presentation.
+        val state = target.state.value
+        lease?.let { outstanding ->
+            if (!state.available || state.generation != outstanding.generation) retireOutstanding()
+        }
+    }
 }
