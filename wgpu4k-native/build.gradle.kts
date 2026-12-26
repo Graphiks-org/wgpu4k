@@ -196,7 +196,7 @@ val generateBindingsFromHeader = tasks.register<GenerateWgpuBindingsTask>("gener
     description = "Regenerate raw wgpu bindings with the pinned kextract tool into build/regenerated/src."
     dependsOn(prepareWgpu, stageJvmNativeResources)
     kextractHome.set(layout.buildDirectory.dir("tooling/kextract/checkout/build/kextract"))
-    headerFile.set(layout.buildDirectory.file("native/macosArm64/shared/include/webgpu.h"))
+    headerFile.set(layout.buildDirectory.file("native/macosArm64/shared/include/wgpu.h"))
     includeDir.set(layout.buildDirectory.dir("native/macosArm64/shared/include"))
     callbackBindings.set(rootProject.layout.projectDirectory.file("bindings/callback-bindings.yml"))
     kextractVersion.set(rootProject.layout.projectDirectory.file("bindings/kextract.version"))
@@ -207,7 +207,7 @@ val generateBindingsFromHeader = tasks.register<GenerateWgpuBindingsTask>("gener
 }
 
 val generatedJvmFile =
-    layout.projectDirectory.file("generated/src/jvmMain/kotlin/org/graphiks/wgpu/native/webgpu_hJvm.kt")
+    layout.projectDirectory.file("generated/src/jvmMain/kotlin/org/graphiks/wgpu/native/wgpu_hJvm.kt")
 
 fun sha256(file: File): String =
     MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it.toInt() and 255) }

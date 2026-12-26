@@ -2,7 +2,9 @@
 
 `wgpu4k-native` est le binding bas niveau vers [wgpu-native](https://github.com/Graphiks-org/wgpu-packer),
 l'implémentation WebGPU servie par les prébuilds du wgpu-packer Graphiks. Il expose l'API C brute
-(`webgpu.h`) dans le package
+(`wgpu.h` — le header unique du packer : `webgpu.h` plus tout ce que le packer ajoute en natif —
+hooks de log, `wgpuDevicePoll`, interop Metal natif, ray tracing, mesh pipelines, immediates,
+external textures, compteurs internes et les structs d'extras natifs) dans le package
 `org.graphiks.wgpu.native` et ne dépend que de
 [kffi](https://central.sonatype.com/artifact/org.graphiks.kffi/kffi) ; il **ne** dépend
 **pas** du module de plus haut niveau `webgpu-api`.
@@ -13,7 +15,7 @@ l'implémentation WebGPU servie par les prébuilds du wgpu-packer Graphiks. Il e
 | --- | --- | --- |
 | API C brute | `wgpu4k-native/generated/src` | sortie de kextract ; jamais éditée à la main |
 | Bootstrap JVM | `KextractNativeBootstrap` généré | extrait et charge la bibliothèque partagée embarquée |
-| cinterop Kotlin/Native | `wgpu4k-native/src/nativeInterop/cinterop/wgpu.def` | package interne `webgpu.native` lié à la bibliothèque statique |
+| cinterop Kotlin/Native | `wgpu4k-native/src/nativeInterop/cinterop/wgpu.def` | package interne `webgpu.native` lié depuis `wgpu.h` à la bibliothèque statique |
 
 Les sources générées sont versionnées. La compilation ordinaire les consomme et
 n'exécute jamais kextract.

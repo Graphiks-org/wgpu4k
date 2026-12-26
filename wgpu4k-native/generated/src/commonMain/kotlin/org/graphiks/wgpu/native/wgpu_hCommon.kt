@@ -27,6 +27,8 @@ const val WGPUBufferUsage_Storage : WGPUBufferUsage = 128uL
 const val WGPUBufferUsage_Indirect : WGPUBufferUsage = 256uL
 const val WGPUBufferUsage_QueryResolve : WGPUBufferUsage = 512uL
 const val WGPUBufferUsage_TexelBuffer : WGPUBufferUsage = 1024uL
+const val WGPUNativeBufferUsage_BlasInput : WGPUBufferUsage = 4294967296uL
+const val WGPUNativeBufferUsage_TlasInput : WGPUBufferUsage = 8589934592uL
 
 typealias WGPUColorWriteMask = ULong
 const val WGPUColorWriteMask_None : WGPUColorWriteMask = 0uL
@@ -46,6 +48,12 @@ const val WGPUShaderStage_None : WGPUShaderStage = 0uL
 const val WGPUShaderStage_Vertex : WGPUShaderStage = 1uL
 const val WGPUShaderStage_Fragment : WGPUShaderStage = 2uL
 const val WGPUShaderStage_Compute : WGPUShaderStage = 4uL
+const val WGPUNativeShaderStage_Task : WGPUShaderStage = 4294967296uL
+const val WGPUNativeShaderStage_Mesh : WGPUShaderStage = 8589934592uL
+const val WGPUNativeShaderStage_RayGeneration : WGPUShaderStage = 17179869184uL
+const val WGPUNativeShaderStage_AnyHit : WGPUShaderStage = 34359738368uL
+const val WGPUNativeShaderStage_ClosestHit : WGPUShaderStage = 68719476736uL
+const val WGPUNativeShaderStage_Miss : WGPUShaderStage = 137438953472uL
 
 typealias WGPUTextureUsage = ULong
 const val WGPUTextureUsage_None : WGPUTextureUsage = 0uL
@@ -56,6 +64,75 @@ const val WGPUTextureUsage_StorageBinding : WGPUTextureUsage = 8uL
 const val WGPUTextureUsage_RenderAttachment : WGPUTextureUsage = 16uL
 const val WGPUTextureUsage_TransientAttachment : WGPUTextureUsage = 32uL
 const val WGPUTextureUsage_StorageAttachment : WGPUTextureUsage = 64uL
+
+/**
+ * Bitflags selecting which graphics backends the @ref WGPUInstance should
+ * enable.
+ *
+ * Pass in the @c backends field of @ref WGPUInstanceExtras.
+ */
+typealias WGPUInstanceBackend = ULong
+const val WGPUInstanceBackend_All : WGPUInstanceBackend = 0uL
+const val WGPUInstanceBackend_Vulkan : WGPUInstanceBackend = 1uL
+const val WGPUInstanceBackend_GL : WGPUInstanceBackend = 2uL
+const val WGPUInstanceBackend_Metal : WGPUInstanceBackend = 4uL
+const val WGPUInstanceBackend_DX12 : WGPUInstanceBackend = 8uL
+const val WGPUInstanceBackend_BrowserWebGPU : WGPUInstanceBackend = 32uL
+const val WGPUInstanceBackend_Primary : WGPUInstanceBackend = 45uL
+const val WGPUInstanceBackend_Secondary : WGPUInstanceBackend = 2uL
+const val WGPUInstanceBackend_Force32 : WGPUInstanceBackend = 2147483647uL
+const val WGPUInstanceBackend_Noop : WGPUInstanceBackend = 64uL
+
+/**
+ * Bitflags controlling instance debugging and validation behavior.
+ *
+ * These are not part of the WebGPU standard.
+ *
+ * Pass in the @c flags field of @ref WGPUInstanceExtras.
+ */
+typealias WGPUInstanceFlag = ULong
+const val WGPUInstanceFlag_Empty : WGPUInstanceFlag = 0uL
+const val WGPUInstanceFlag_Debug : WGPUInstanceFlag = 1uL
+const val WGPUInstanceFlag_Validation : WGPUInstanceFlag = 2uL
+const val WGPUInstanceFlag_DiscardHalLabels : WGPUInstanceFlag = 4uL
+const val WGPUInstanceFlag_AllowUnderlyingNoncompliantAdapter : WGPUInstanceFlag = 8uL
+const val WGPUInstanceFlag_GPUBasedValidation : WGPUInstanceFlag = 16uL
+const val WGPUInstanceFlag_ValidationIndirectCall : WGPUInstanceFlag = 32uL
+const val WGPUInstanceFlag_AutomaticTimestampNormalization : WGPUInstanceFlag = 64uL
+const val WGPUInstanceFlag_Default : WGPUInstanceFlag = 16777216uL
+const val WGPUInstanceFlag_Debugging : WGPUInstanceFlag = 33554432uL
+const val WGPUInstanceFlag_AdvancedDebugging : WGPUInstanceFlag = 67108864uL
+const val WGPUInstanceFlag_WithEnv : WGPUInstanceFlag = 134217728uL
+const val WGPUInstanceFlag_StrictWebGPUCompliance : WGPUInstanceFlag = 128uL
+const val WGPUInstanceFlag_DebugPrintf : WGPUInstanceFlag = 256uL
+const val WGPUInstanceFlag_Force32 : WGPUInstanceFlag = 2147483647uL
+
+/**
+ * Describes how shader bound checks should be performed.
+ */
+typealias WGPUShaderRuntimeChecks = ULong
+const val WGPUShaderRuntimeChecks_None : WGPUShaderRuntimeChecks = 0uL
+const val WGPUShaderRuntimeChecks_BoundsChecks : WGPUShaderRuntimeChecks = 1uL
+const val WGPUShaderRuntimeChecks_ForceLoopBounding : WGPUShaderRuntimeChecks = 2uL
+const val WGPUShaderRuntimeChecks_RayQueryInitializationTracking : WGPUShaderRuntimeChecks = 4uL
+const val WGPUShaderRuntimeChecks_TaskShaderDispatchTracking : WGPUShaderRuntimeChecks = 8uL
+const val WGPUShaderRuntimeChecks_MeshShaderPrimitiveIndicesClamp : WGPUShaderRuntimeChecks = 16uL
+const val WGPUShaderRuntimeChecks_IntDivChecks : WGPUShaderRuntimeChecks = 32uL
+
+/**
+ * Color spaces a surface format can be presented in: wgpu-types'
+ * SurfaceColorSpaces, bit for bit.
+ */
+typealias WGPUNativeSurfaceColorSpaceFlags = ULong
+const val WGPUNativeSurfaceColorSpaceFlags_None : WGPUNativeSurfaceColorSpaceFlags = 0uL
+const val WGPUNativeSurfaceColorSpaceFlags_Srgb : WGPUNativeSurfaceColorSpaceFlags = 1uL
+const val WGPUNativeSurfaceColorSpaceFlags_ExtendedSrgbLinear : WGPUNativeSurfaceColorSpaceFlags = 2uL
+const val WGPUNativeSurfaceColorSpaceFlags_DisplayP3 : WGPUNativeSurfaceColorSpaceFlags = 4uL
+const val WGPUNativeSurfaceColorSpaceFlags_Bt2100Pq : WGPUNativeSurfaceColorSpaceFlags = 8uL
+const val WGPUNativeSurfaceColorSpaceFlags_Bt2100Hlg : WGPUNativeSurfaceColorSpaceFlags = 16uL
+const val WGPUNativeSurfaceColorSpaceFlags_ExtendedSrgb : WGPUNativeSurfaceColorSpaceFlags = 32uL
+const val WGPUNativeSurfaceColorSpaceFlags_ExtendedDisplayP3 : WGPUNativeSurfaceColorSpaceFlags = 64uL
+const val WGPUNativeSurfaceColorSpaceFlags_PassThrough : WGPUNativeSurfaceColorSpaceFlags = 128uL
 
 expect interface WGPUStringView {
     var data: CString?
@@ -3365,6 +3442,3376 @@ expect fun wgpuTextureViewAddRef(textureView: WGPUTextureView?): Unit
 
 expect fun wgpuTextureViewRelease(textureView: WGPUTextureView?): Unit
 
+typealias WGPUNativeSType = UInt
+/**
+ * Identifies @ref WGPUDeviceExtras.
+ */
+const val WGPUSType_DeviceExtras : WGPUNativeSType = 196609u
+/**
+ * Identifies @ref WGPUNativeLimits.
+ */
+const val WGPUSType_NativeLimits : WGPUNativeSType = 196610u
+/**
+ * Identifies @ref WGPUShaderSourceGLSL.
+ */
+const val WGPUSType_ShaderSourceGLSL : WGPUNativeSType = 196611u
+/**
+ * Identifies @ref WGPUInstanceExtras.
+ */
+const val WGPUSType_InstanceExtras : WGPUNativeSType = 196612u
+/**
+ * Identifies @ref WGPUBindGroupEntryExtras.
+ */
+const val WGPUSType_BindGroupEntryExtras : WGPUNativeSType = 196613u
+/**
+ * Identifies @ref WGPUBindGroupLayoutEntryExtras.
+ */
+const val WGPUSType_BindGroupLayoutEntryExtras : WGPUNativeSType = 196614u
+/**
+ * Identifies @ref WGPUQuerySetDescriptorExtras.
+ */
+const val WGPUSType_QuerySetDescriptorExtras : WGPUNativeSType = 196615u
+/**
+ * Identifies @ref WGPUSurfaceConfigurationExtras.
+ */
+const val WGPUSType_SurfaceConfigurationExtras : WGPUNativeSType = 196616u
+/**
+ * Identifies @ref WGPUSurfaceSourceSwapChainPanel.
+ */
+const val WGPUSType_SurfaceSourceSwapChainPanel : WGPUNativeSType = 196617u
+/**
+ * Identifies @ref WGPUPrimitiveStateExtras.
+ */
+const val WGPUSType_PrimitiveStateExtras : WGPUNativeSType = 196618u
+/**
+ * Identifies @ref WGPUSamplerDescriptorExtras.
+ */
+const val WGPUSType_SamplerDescriptorExtras : WGPUNativeSType = 196619u
+/**
+ * Identifies @ref WGPURenderPipelineDescriptorExtras.
+ */
+const val WGPUSType_RenderPipelineDescriptorExtras : WGPUNativeSType = 196620u
+/**
+ * Identifies @ref WGPURenderPassDescriptorExtras.
+ */
+const val WGPUSType_RenderPassDescriptorExtras : WGPUNativeSType = 196621u
+/**
+ * Identifies @ref WGPURenderBundleEncoderDescriptorExtras.
+ */
+const val WGPUSType_RenderBundleEncoderDescriptorExtras : WGPUNativeSType = 196622u
+/**
+ * Identifies @ref WGPUExperimentalFeaturesExtras.
+ */
+const val WGPUSType_ExperimentalFeaturesExtras : WGPUNativeSType = 196623u
+/**
+ * Identifies @ref WGPUShaderRuntimeChecksDescriptor.
+ */
+const val WGPUSType_ShaderRuntimeChecksDescriptor : WGPUNativeSType = 196624u
+/**
+ * Identifies @ref WGPUSurfaceColorManagementExtras.
+ */
+const val WGPUSType_SurfaceColorManagementExtras : WGPUNativeSType = 196625u
+/**
+ * Identifies @ref WGPUProgrammableStageDescriptorExtras.
+ */
+const val WGPUSType_ProgrammableStageDescriptorExtras : WGPUNativeSType = 196626u
+/**
+ * Identifies @ref WGPUComputePipelineDescriptorExtras.
+ */
+const val WGPUSType_ComputePipelineDescriptorExtras : WGPUNativeSType = 196627u
+/**
+ * Identifies the @ref WGPUFormatCapabilities OUT-chain.
+ */
+const val WGPUSType_FormatCapabilities : WGPUNativeSType = 196628u
+/**
+ * Identifies @ref WGPURequestAdapterOptionsExtras.
+ */
+const val WGPUSType_RequestAdapterOptionsExtras : WGPUNativeSType = 196629u
+/**
+ * Identifies @ref WGPUMemoryHintsExtras.
+ */
+const val WGPUSType_MemoryHintsExtras : WGPUNativeSType = 196630u
+/**
+ * Identifies the @ref WGPUSurfaceCapabilitiesColorSpaces OUT-chain.
+ */
+const val WGPUSType_SurfaceCapabilitiesColorSpaces : WGPUNativeSType = 196631u
+/**
+ * Identifies @ref WGPUVulkanBackendOptionsExtras.
+ */
+const val WGPUSType_VulkanBackendOptionsExtras : WGPUNativeSType = 196632u
+/**
+ * Identifies @ref WGPUDx12BackendOptionsExtras.
+ */
+const val WGPUSType_Dx12BackendOptionsExtras : WGPUNativeSType = 196633u
+/**
+ * Identifies @ref WGPUAccelerationStructureBindingLayout.
+ */
+const val WGPUSType_AccelerationStructureBindingLayout : WGPUNativeSType = 196634u
+/**
+ * Identifies @ref WGPUAccelerationStructureBindingEntry.
+ */
+const val WGPUSType_AccelerationStructureBindingEntry : WGPUNativeSType = 196635u
+/**
+ * Identifies @ref WGPUAccelerationStructureBindingEntry.
+ */
+const val WGPUNativeSType_Force32 : WGPUNativeSType = 2147483647u
+
+/**
+ * Additional surface-get-current-texture status codes defined by wgpu-native.
+ *
+ * These extend the standard @c WGPUSurfaceGetCurrentTextureStatus values.
+ */
+typealias WGPUNativeSurfaceGetCurrentTextureStatus = UInt
+/**
+ * The surface texture was not acquired because the window is occluded
+ * (e.g. minimized or fully covered by another window).
+ *
+ * No texture is returned and the @c texture field of
+ * @c WGPUSurfaceTexture will be NULL. The surface and swapchain remain
+ * valid -- there is no need to reconfigure or recreate the surface.
+ *
+ * Applications should skip rendering for the current frame and try
+ * again once the window is no longer occluded. If you are using a
+ * windowing library such as winit, listen for the window's "occluded"
+ * event and request a new redraw when the window becomes visible again.
+ *
+ * When does this occur?
+ *
+ * Currently this status is only produced by the Metal backend on macOS.
+ * When a window is not visible (checked via the @c NSWindow
+ * @c occlusionState property), acquiring the next drawable would block
+ * for up to one second waiting for vsync. wgpu-native returns
+ * @c Occluded instead to avoid that hang.
+ *
+ * Other backends (Vulkan, DX12, GL) do not currently report this
+ * status; an occluded window on those backends may produce
+ * @c WGPUSurfaceGetCurrentTextureStatus_Timeout or simply succeed
+ * normally.
+ */
+const val WGPUSurfaceGetCurrentTextureStatus_Occluded : WGPUNativeSurfaceGetCurrentTextureStatus = 196609u
+/**
+ * The surface texture was not acquired because the window is occluded
+ * (e.g. minimized or fully covered by another window).
+ *
+ * No texture is returned and the @c texture field of
+ * @c WGPUSurfaceTexture will be NULL. The surface and swapchain remain
+ * valid -- there is no need to reconfigure or recreate the surface.
+ *
+ * Applications should skip rendering for the current frame and try
+ * again once the window is no longer occluded. If you are using a
+ * windowing library such as winit, listen for the window's "occluded"
+ * event and request a new redraw when the window becomes visible again.
+ *
+ * When does this occur?
+ *
+ * Currently this status is only produced by the Metal backend on macOS.
+ * When a window is not visible (checked via the @c NSWindow
+ * @c occlusionState property), acquiring the next drawable would block
+ * for up to one second waiting for vsync. wgpu-native returns
+ * @c Occluded instead to avoid that hang.
+ *
+ * Other backends (Vulkan, DX12, GL) do not currently report this
+ * status; an occluded window on those backends may produce
+ * @c WGPUSurfaceGetCurrentTextureStatus_Timeout or simply succeed
+ * normally.
+ */
+const val WGPUNativeSurfaceGetCurrentTextureStatus_Force32 : WGPUNativeSurfaceGetCurrentTextureStatus = 2147483647u
+
+/**
+ * Native-only device features.
+ *
+ * These extend the standard @c WGPUFeatureName values and can be passed to
+ * @c WGPUDeviceDescriptor::requiredFeatures to request additional
+ * capabilities when creating a device.
+ */
+typealias WGPUNativeFeature = UInt
+/**
+ * Allows the use of immediate data: small, fast blocks of memory
+ * that can be updated inside a render pass, compute pass, or render
+ * bundle encoder.
+ *
+ * Enables @ref wgpuRenderPassEncoderSetImmediates,
+ * @ref wgpuComputePassEncoderSetImmediates,
+ * @ref wgpuRenderBundleEncoderSetImmediates,
+ * non-zero @c immediateSize in @ref WGPUPipelineLayout,
+ * and non-zero @c maxImmediateSize in @ref WGPULimits.
+ *
+ * A block of immediate data can be declared in WGSL with
+ * @c var<immediate>:
+ * @code
+ * struct Immediates { example: f32, }
+ * var<immediate> c: Immediates;
+ * @endcode
+ *
+ * In GLSL, this corresponds to @c layout(immediates) @c uniform @c Name @c {..}.
+ *
+ * Supported platforms:
+ * - DX12
+ * - Vulkan
+ * - Metal
+ * - OpenGL (emulated with uniforms)
+ * - WebGPU
+ *
+ * This is a web and native feature.
+ */
+const val WGPUNativeFeature_Immediates : WGPUNativeFeature = 196609u
+/**
+ * Enables device-specific texture format features.
+ *
+ * By default only texture format properties as defined by the WebGPU
+ * specification are allowed. Enabling this feature flag extends the
+ * features of each format to the ones supported by the current device.
+ * Note that without this flag, read/write storage access is not allowed
+ * at all.
+ *
+ * This extension does not enable additional formats.
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - DX12
+ * - Metal
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_TextureAdapterSpecificFormatFeatures : WGPUNativeFeature = 196610u
+/**
+ * Allows the use of a buffer containing the actual number of draw calls.
+ *
+ * Enables @ref wgpuRenderPassEncoderMultiDrawIndirectCount and
+ * @ref wgpuRenderPassEncoderMultiDrawIndexedIndirectCount.
+ *
+ * This feature being present also implies that all calls to
+ * @ref wgpuRenderPassEncoderMultiDrawIndirect and
+ * @ref wgpuRenderPassEncoderMultiDrawIndexedIndirect are not being
+ * emulated with a series of @c draw_indirect calls.
+ *
+ * Supported platforms:
+ * - DX12
+ * - Vulkan 1.2+ (or VK_KHR_draw_indirect_count)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_MultiDrawIndirectCount : WGPUNativeFeature = 196612u
+/**
+ * Enables bindings of writable storage buffers and textures visible
+ * to vertex shaders.
+ *
+ * Note: some (tiled-based) platforms do not support vertex shaders
+ * with any side-effects.
+ *
+ * Supported platforms:
+ * - All
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_VertexWritableStorage : WGPUNativeFeature = 196613u
+/**
+ * Allows the user to create uniform arrays of textures in shaders:
+ *
+ * - WGSL: @c var @c textures: @c binding_array<texture_2d<f32>, @c 10>
+ * - GLSL: @c uniform @c texture2D @c textures[10]
+ *
+ * If @ref WGPUNativeFeature_StorageResourceBindingArray is supported
+ * as well as this, the user may also create uniform arrays of storage
+ * textures.
+ *
+ * This capability allows them to exist and to be indexed by dynamically
+ * uniform values.
+ *
+ * Supported platforms:
+ * - DX12
+ * - Metal (with MSL 2.0+ on macOS 10.13+)
+ * - Vulkan
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_TextureBindingArray : WGPUNativeFeature = 196614u
+/**
+ * Allows shaders to index sampled texture and storage buffer resource
+ * arrays with dynamically non-uniform values:
+ *
+ * e.g. @c texture_array[vertex_data]
+ *
+ * In order to use this capability, the corresponding GLSL extension must
+ * be enabled:
+ *
+ * @c \#extension @c GL_EXT_nonuniform_qualifier @c : @c require
+ *
+ * and then used either as @c nonuniformEXT qualifier in variable
+ * declaration or as @c nonuniformEXT constructor.
+ *
+ * WGSL and HLSL do not need any extension.
+ *
+ * Supported platforms:
+ * - DX12
+ * - Metal (with MSL 2.0+ on macOS 10.13+)
+ * - Vulkan 1.2+ (or VK_EXT_descriptor_indexing)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_SampledTextureAndStorageBufferArrayNonUniformIndexing : WGPUNativeFeature = 196615u
+/**
+ * Enables use of Pipeline Statistics Queries. These queries report the
+ * count of various operations performed between the start and stop call.
+ *
+ * Use @ref wgpuRenderPassEncoderBeginPipelineStatisticsQuery /
+ * @ref wgpuRenderPassEncoderEndPipelineStatisticsQuery (or the compute
+ * pass equivalents) to start and stop a query.
+ *
+ * They must be resolved using @c wgpuCommandEncoderResolveQuerySet into
+ * a buffer. See @ref WGPUPipelineStatisticName for the list of available
+ * statistics.
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - DX12
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_PipelineStatisticsQuery : WGPUNativeFeature = 196616u
+/**
+ * Allows the user to create uniform arrays of storage buffers or
+ * textures in shaders, if @ref WGPUNativeFeature_BufferBindingArray
+ * or @ref WGPUNativeFeature_TextureBindingArray (respectively)
+ * is also supported.
+ *
+ * This capability allows them to exist and to be indexed by dynamically
+ * uniform values.
+ *
+ * Supported platforms:
+ * - Metal (with MSL 2.2+ on macOS 10.13+)
+ * - Vulkan
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_StorageResourceBindingArray : WGPUNativeFeature = 196617u
+/**
+ * Allows the user to create bind groups containing arrays with fewer
+ * bindings than the @c WGPUBindGroupLayout requires.
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - DX12
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_PartiallyBoundBindingArray : WGPUNativeFeature = 196618u
+/**
+ * Enables normalized 16-bit texture formats:
+ * @ref WGPUTextureFormat_R16Unorm, @ref WGPUTextureFormat_R16Snorm,
+ * @ref WGPUTextureFormat_RG16Unorm, @ref WGPUTextureFormat_RG16Snorm,
+ * @ref WGPUTextureFormat_RGBA16Unorm, @ref WGPUTextureFormat_RGBA16Snorm.
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - DX12
+ * - Metal
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_TextureFormat16bitNorm : WGPUNativeFeature = 196619u
+/**
+ * Enables ASTC HDR family of compressed textures.
+ *
+ * Compressed textures sacrifice some quality in exchange for
+ * significantly reduced bandwidth usage.
+ *
+ * Support for this feature guarantees availability of
+ * @c COPY_SRC | @c COPY_DST | @c TEXTURE_BINDING for ASTC formats
+ * with the HDR channel type.
+ * @ref WGPUNativeFeature_TextureAdapterSpecificFormatFeatures may
+ * enable additional usages.
+ *
+ * Supported platforms:
+ * - Metal
+ * - Vulkan
+ * - OpenGL
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_TextureCompressionAstcHdr : WGPUNativeFeature = 196620u
+/**
+ * Removes the WebGPU restriction that @c MAP_READ and @c MAP_WRITE
+ * buffer usages must be paired exclusively with @c COPY_DST and
+ * @c COPY_SRC respectively.
+ *
+ * This is only beneficial on systems that share memory between CPU and
+ * GPU. If enabled on a system that doesn't, this can severely hinder
+ * performance. Only use if you understand the consequences.
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - DX12
+ * - Metal
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_MappablePrimaryBuffers : WGPUNativeFeature = 196622u
+/**
+ * Allows the user to create arrays of buffers in shaders:
+ *
+ * - WGSL: @c var<uniform> @c buffer_array: @c array<MyBuffer, @c 10>
+ * - GLSL: @c uniform @c myBuffer @c { @c ... @c } @c buffer_array[10]
+ *
+ * This capability allows them to exist and to be indexed by dynamically
+ * uniform values.
+ *
+ * If @ref WGPUNativeFeature_StorageResourceBindingArray is supported as
+ * well as this, the user may also create arrays of storage buffers.
+ *
+ * Supported platforms:
+ * - Vulkan
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_BufferBindingArray : WGPUNativeFeature = 196623u
+/**
+ * Allows shaders to index storage texture resource
+ * arrays with dynamically non-uniform values.
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_StorageTextureArrayNonUniformIndexing : WGPUNativeFeature = 196624u
+/**
+ * Allows shaders to index storage texture resource
+ * arrays with dynamically non-uniform values.
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_AddressModeClampToZero : WGPUNativeFeature = 196625u
+/**
+ * Allows shaders to index storage texture resource
+ * arrays with dynamically non-uniform values.
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_AddressModeClampToBorder : WGPUNativeFeature = 196626u
+/**
+ * Allows the user to set @ref WGPUPolygonMode_Line in
+ * @ref WGPUPrimitiveStateExtras::polygonMode.
+ *
+ * This allows drawing polygons/triangles as lines (wireframe) instead
+ * of filled.
+ *
+ * Supported platforms:
+ * - DX12
+ * - Vulkan
+ * - Metal
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_PolygonModeLine : WGPUNativeFeature = 196627u
+/**
+ * Allows the user to set @ref WGPUPolygonMode_Point in
+ * @ref WGPUPrimitiveStateExtras::polygonMode.
+ *
+ * This allows only drawing the vertices of polygons/triangles instead
+ * of filled.
+ *
+ * Supported platforms:
+ * - Vulkan
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_PolygonModePoint : WGPUNativeFeature = 196628u
+/**
+ * Allows the user to enable overestimation conservative rasterization
+ * via @ref WGPUPrimitiveStateExtras::conservative.
+ *
+ * Processing of degenerate triangles/lines is hardware specific.
+ * Only triangles are supported.
+ *
+ * Supported platforms:
+ * - Vulkan
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_ConservativeRasterization : WGPUNativeFeature = 196629u
+/**
+ * Enables clear to zero for textures.
+ *
+ * Supported platforms:
+ * - All
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_ClearTexture : WGPUNativeFeature = 196630u
+/**
+ * Enables multiview render passes and `builtin(view_index)` in vertex/mesh shaders.
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - Metal
+ * - DX12
+ * - OpenGL (web only)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_Multiview : WGPUNativeFeature = 196632u
+/**
+ * Enables using 64-bit types for vertex attributes.
+ *
+ * Requires @ref WGPUNativeFeature_ShaderF64.
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_VertexAttribute64bit : WGPUNativeFeature = 196633u
+/**
+ * Allows for creation of textures of format
+ * @ref WGPUNativeTextureFormat_NV12.
+ *
+ * Supported platforms:
+ * - DX12
+ * - Vulkan
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_TextureFormatNv12 : WGPUNativeFeature = 196634u
+/**
+ * Allows for the creation of ray-tracing queries within shaders.
+ *
+ * @b EXPERIMENTAL: Features enabled by this may have major bugs and are
+ * expected to be subject to breaking changes.
+ *
+ * Supported platforms:
+ * - Vulkan
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_RayQuery : WGPUNativeFeature = 196636u
+/**
+ * Enables 64-bit floating point types in SPIR-V shaders.
+ *
+ * Note: even when supported by GPU hardware, 64-bit floating point
+ * operations are frequently between 16 and 64 @e times slower than
+ * equivalent operations on 32-bit floats.
+ *
+ * Supported platforms:
+ * - Vulkan
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_ShaderF64 : WGPUNativeFeature = 196637u
+/**
+ * Allows shaders to use i16. Not currently supported in naga, only
+ * available through SPIR-V passthrough.
+ *
+ * Supported platforms:
+ * - Vulkan
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_ShaderI16 : WGPUNativeFeature = 196638u
+/**
+ * Allows shaders to use the @c early_depth_test attribute.
+ *
+ * The attribute is applied to the fragment shader entry point and can be
+ * used in two ways:
+ *
+ * 1. Force early depth/stencil tests:
+ * - WGSL: @c \@early_depth_test(force)
+ * - GLSL: @c layout(early_fragment_tests) @c in;
+ *
+ * 2. Provide a conservative depth specifier that allows an additional
+ * early depth test under certain conditions:
+ * - WGSL: @c \@early_depth_test(greater_equal/less_equal/unchanged)
+ * - GLSL: @c layout(depth_<greater/less/unchanged>) @c out @c float @c gl_FragDepth;
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - GLES 3.1+
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_ShaderEarlyDepthTest : WGPUNativeFeature = 196640u
+/**
+ * Allows compute and fragment shaders to use the subgroup operation
+ * built-ins and perform subgroup operations (except barriers).
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - DX12
+ * - Metal
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_Subgroup : WGPUNativeFeature = 196641u
+/**
+ * Allows vertex shaders to use the subgroup operation built-ins and
+ * perform subgroup operations (except barriers).
+ *
+ * Supported platforms:
+ * - Vulkan
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_SubgroupVertex : WGPUNativeFeature = 196642u
+/**
+ * Allows compute shaders to use the subgroup barrier.
+ *
+ * Requires @ref WGPUNativeFeature_Subgroup. Without it, enables nothing.
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - Metal
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_SubgroupBarrier : WGPUNativeFeature = 196643u
+/**
+ * Allows for timestamp queries directly on command encoders.
+ *
+ * Implies @c WGPUFeatureName_TimestampQuery is supported.
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - DX12
+ * - Metal
+ * - OpenGL (with GL_ARB_timer_query)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_TimestampQueryInsideEncoders : WGPUNativeFeature = 196644u
+/**
+ * Allows for timestamp queries inside render and compute passes.
+ *
+ * Implies @c WGPUFeatureName_TimestampQuery and
+ * @ref WGPUNativeFeature_TimestampQueryInsideEncoders are supported.
+ *
+ * Enables @ref wgpuRenderPassEncoderWriteTimestamp and
+ * @ref wgpuComputePassEncoderWriteTimestamp.
+ *
+ * This is generally not available on tile-based rasterization GPUs.
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - DX12
+ * - Metal (AMD & Intel, not Apple GPUs)
+ * - OpenGL (with GL_ARB_timer_query)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_TimestampQueryInsidePasses : WGPUNativeFeature = 196645u
+/**
+ * Allows shaders to use i64 and u64.
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - DX12 (DXC only)
+ * - Metal (with MSL 2.3+)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_ShaderInt64 : WGPUNativeFeature = 196646u
+/**
+ * Allows shaders to use f32 atomic load, store, add, sub, and exchange.
+ *
+ * Supported platforms:
+ * - Metal (with MSL 3.0+ and Apple7+/Mac2)
+ * - Vulkan (with [VK_EXT_shader_atomic_float])
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_ShaderFloat32Atomic : WGPUNativeFeature = 196647u
+/**
+ * Enables image atomic fetch add, and, xor, or, min, and max for R32Uint and R32Sint textures.
+ *
+ * Supported platforms:
+ * - Vulkan
+ * - DX12
+ * - Metal (with MSL 3.1+)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_TextureAtomic : WGPUNativeFeature = 196648u
+/**
+ * Allows for creation of textures of format
+ * @ref WGPUNativeTextureFormat_P010.
+ *
+ * Supported platforms:
+ * - DX12
+ * - Vulkan
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_TextureFormatP010 : WGPUNativeFeature = 196649u
+/**
+ * Allows the use of pipeline cache objects
+ *
+ * Supported platforms:
+ * - Vulkan
+ *
+ * Unimplemented Platforms:
+ * - DX12
+ * - Metal
+ */
+const val WGPUNativeFeature_PipelineCache : WGPUNativeFeature = 196651u
+/**
+ * Allows shaders to use i64 and u64 atomic min and max.
+ *
+ * Supported platforms:
+ * - Vulkan (with VK_KHR_shader_atomic_int64)
+ * - DX12 (with SM 6.6+)
+ * - Metal (with MSL 2.4+)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_ShaderInt64AtomicMinMax : WGPUNativeFeature = 196652u
+/**
+ * Allows shaders to use all i64 and u64 atomic operations.
+ *
+ * Supported platforms:
+ * - Vulkan (with VK_KHR_shader_atomic_int64)
+ * - DX12 (with SM 6.6+)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_ShaderInt64AtomicAllOps : WGPUNativeFeature = 196653u
+/**
+ * Enables R64Uint image atomic min and max.
+ *
+ * Supported platforms:
+ * - Vulkan (with VK_EXT_shader_image_atomic_int64)
+ * - DX12 (with SM 6.6+)
+ * - Metal (with MSL 3.1+)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_TextureInt64Atomic : WGPUNativeFeature = 196656u
+/**
+ * Enables shader barycentric coordinates.
+ *
+ * Supported platforms:
+ * - Vulkan (with VK_KHR_fragment_shader_barycentric)
+ * - DX12 (with SM 6.1+)
+ * - Metal (with MSL 2.2+)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_ShaderBarycentrics : WGPUNativeFeature = 196663u
+/**
+ * Enables using multiview where not all texture array layers are rendered to in a single render pass/render pipeline. Making
+ * use of this feature also requires enabling `Features::MULTIVIEW`.
+ *
+ * Supported platforms
+ * - Vulkan
+ * - DX12
+ *
+ * While metal supports this in theory, the behavior of `view_index` differs from vulkan and dx12 so the feature isn't exposed.
+ */
+const val WGPUNativeFeature_SelectiveMultiview : WGPUNativeFeature = 196664u
+/**
+ * Enables using multiview where not all texture array layers are rendered to in a single render pass/render pipeline. Making
+ * use of this feature also requires enabling `Features::MULTIVIEW`.
+ *
+ * Supported platforms
+ * - Vulkan
+ * - DX12
+ *
+ * While metal supports this in theory, the behavior of `view_index` differs from vulkan and dx12 so the feature isn't exposed.
+ */
+const val WGPUNativeFeature_MultisampleArray : WGPUNativeFeature = 196666u
+/**
+ * Enables cooperative matrix operations (also known as tensor cores on NVIDIA GPUs
+ * or simdgroup matrix operations on Apple GPUs).
+ *
+ * Cooperative matrices allow a workgroup to collectively load, store, and perform
+ * matrix multiply-accumulate operations on small tiles of data, enabling
+ * hardware-accelerated matrix math.
+ *
+ * @b EXPERIMENTAL: Features enabled by this may have major bugs and are
+ * expected to be subject to breaking changes.
+ *
+ * **Current limitations:** The implementation currently only supports 8x8 f32 matrices.
+ * On Vulkan, support is determined by querying `vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR`
+ * for configurations matching 8x8x8 f32. Most Vulkan implementations (NVIDIA, AMD) primarily
+ * support f16 inputs at larger sizes (e.g., 16x16), so Vulkan support may be limited.
+ *
+ * Supported platforms:
+ * - Metal (with MSL 2.3+ and Apple7+/Mac2+, using simdgroup matrix operations)
+ * - Vulkan (with [VK_KHR_cooperative_matrix](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_KHR_cooperative_matrix.html), if 8x8 f32 is supported)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_CooperativeMatrix : WGPUNativeFeature = 196667u
+/**
+ * Enables shader per-vertex attributes.
+ *
+ * Supported platforms:
+ * - Vulkan (with VK_KHR_fragment_shader_barycentric)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_ShaderPerVertex : WGPUNativeFeature = 196668u
+/**
+ * Enables shader `draw_index` builtin.
+ *
+ * Supported platforms:
+ * - GLES
+ * - Vulkan
+ *
+ * Potential platforms:
+ * - DX12
+ * - Metal
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_ShaderDrawIndex : WGPUNativeFeature = 196669u
+/**
+ * Allows the user to create arrays of acceleration structures in shaders:
+ *
+ * ex.
+ * - `var tlas: binding_array<acceleration_structure, 10>` (WGSL)
+ *
+ * This capability allows them to exist and to be indexed by dynamically uniform values.
+ *
+ * Supported platforms:
+ * - DX12
+ * - Vulkan
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_AccelerationStructureBindingArray : WGPUNativeFeature = 196670u
+/**
+ * Enables the `@coherent` memory decoration on storage buffer variables.
+ *
+ * Backend mapping:
+ * - Vulkan
+ * - DX12
+ * - Metal (3.2+)
+ * - GLES (ES 3.1+ / GL 4.3+)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_MemoryDecorationCoherent : WGPUNativeFeature = 196671u
+/**
+ * Enables the `@volatile` memory decoration on storage buffer variables.
+ *
+ * Backend mapping:
+ * - Vulkan
+ * - GLES (ES 3.1+ / GL 4.3+)
+ *
+ * This is a native only feature.
+ */
+const val WGPUNativeFeature_MemoryDecorationVolatile : WGPUNativeFeature = 196672u
+/**
+ * Enables external textures (video frames imported from the platform):
+ * wgpuDeviceCreateExternalTexture and the standard binding chains.
+ */
+const val WGPUNativeFeature_ExternalTexture : WGPUNativeFeature = 196673u
+/**
+ * Vulkan: VK_GOOGLE_display_timing.
+ */
+const val WGPUNativeFeature_VulkanGoogleDisplayTiming : WGPUNativeFeature = 196674u
+/**
+ * Vulkan: VK_KHR_external_memory_win32.
+ */
+const val WGPUNativeFeature_VulkanExternalMemoryWin32 : WGPUNativeFeature = 196675u
+/**
+ * Vulkan: VK_KHR_external_memory_fd.
+ */
+const val WGPUNativeFeature_VulkanExternalMemoryFd : WGPUNativeFeature = 196683u
+/**
+ * Vulkan: Linux DMA-BUF import.
+ */
+const val WGPUNativeFeature_VulkanExternalMemoryDmaBuf : WGPUNativeFeature = 196684u
+/**
+ * Experimental ray-tracing pipelines: acceleration structure bindings,
+ * ray-tracing pipelines and their passes.
+ */
+const val WGPUNativeFeature_RayTracingPipelines : WGPUNativeFeature = 196685u
+/**
+ * Uniform buffer binding arrays.
+ */
+const val WGPUNativeFeature_UniformBufferBindingArrays : WGPUNativeFeature = 196676u
+/**
+ * Experimental mesh shaders.
+ */
+const val WGPUNativeFeature_MeshShader : WGPUNativeFeature = 196677u
+/**
+ * Experimental ray-hit vertex return.
+ */
+const val WGPUNativeFeature_RayHitVertexReturn : WGPUNativeFeature = 196678u
+/**
+ * Experimental mesh shader multiview.
+ */
+const val WGPUNativeFeature_MeshShaderMultiview : WGPUNativeFeature = 196679u
+/**
+ * Extended acceleration-structure vertex formats.
+ */
+const val WGPUNativeFeature_ExtendedAccelerationStructureVertexFormats : WGPUNativeFeature = 196680u
+/**
+ * Passthrough shaders (SPIR-V / HLSL / MSL source).
+ */
+const val WGPUNativeFeature_PassthroughShaders : WGPUNativeFeature = 196681u
+/**
+ * Experimental mesh shader points.
+ */
+const val WGPUNativeFeature_MeshShaderPoints : WGPUNativeFeature = 196682u
+/**
+ * Copy with an arbitrary bytesPerRow (multiple of 4, no block
+ * alignment constraint).
+ */
+const val WGPUNativeFeature_UnrestrictedBytesPerRow : WGPUNativeFeature = 196686u
+/**
+ * wgpuComputePipelineGetSubgroupSize is meaningful.
+ */
+const val WGPUNativeFeature_ComputePipelineSubgroupSize : WGPUNativeFeature = 196687u
+/**
+ * Shaders may use debug printf statements.
+ */
+const val WGPUNativeFeature_DebugPrintf : WGPUNativeFeature = 196688u
+/**
+ * Experimental indirect dispatch of ray-tracing pipelines.
+ */
+const val WGPUNativeFeature_RayTracingPipelinesIndirect : WGPUNativeFeature = 196689u
+/**
+ * Experimental ray-tracing invocation reorder (shader execution
+ * reordering).
+ */
+const val WGPUNativeFeature_RayTracingInvocationReorder : WGPUNativeFeature = 196690u
+/**
+ * Experimental ray-tracing invocation reorder (shader execution
+ * reordering).
+ */
+const val WGPUNativeFeature_Force32 : WGPUNativeFeature = 2147483647u
+
+typealias WGPULogLevel = UInt
+const val WGPULogLevel_Off : WGPULogLevel = 0u
+/**
+ * Only error messages.
+ */
+const val WGPULogLevel_Error : WGPULogLevel = 1u
+/**
+ * Errors and warnings.
+ */
+const val WGPULogLevel_Warn : WGPULogLevel = 2u
+/**
+ * Errors, warnings, and informational messages.
+ */
+const val WGPULogLevel_Info : WGPULogLevel = 3u
+/**
+ * Errors, warnings, informational, and debug messages.
+ */
+const val WGPULogLevel_Debug : WGPULogLevel = 4u
+/**
+ * All messages, including very verbose trace-level output.
+ */
+const val WGPULogLevel_Trace : WGPULogLevel = 5u
+/**
+ * All messages, including very verbose trace-level output.
+ */
+const val WGPULogLevel_Force32 : WGPULogLevel = 2147483647u
+
+typealias WGPUDx12Compiler = UInt
+const val WGPUDx12Compiler_Undefined : WGPUDx12Compiler = 0u
+/**
+ * Use the FXC (D3DCompile) shader compiler.
+ *
+ * The FXC compiler is old, slow, and unmaintained. However, it doesn't
+ * require any additional DLLs to be shipped with the application.
+ */
+const val WGPUDx12Compiler_Fxc : WGPUDx12Compiler = 1u
+/**
+ * Use the DXC (DirectX Shader Compiler).
+ *
+ * The DXC compiler is new, fast, and maintained. However, it requires
+ * @c dxcompiler.dll to be available. The path to this DLL can be
+ * specified via @ref WGPUInstanceExtras::dxcPath.
+ *
+ * Minimum supported version: v1.8.2502.
+ * Requires WDDM 2.1 (Windows 10 version 1607).
+ */
+const val WGPUDx12Compiler_Dxc : WGPUDx12Compiler = 2u
+/**
+ * Use the DXC (DirectX Shader Compiler).
+ *
+ * The DXC compiler is new, fast, and maintained. However, it requires
+ * @c dxcompiler.dll to be available. The path to this DLL can be
+ * specified via @ref WGPUInstanceExtras::dxcPath.
+ *
+ * Minimum supported version: v1.8.2502.
+ * Requires WDDM 2.1 (Windows 10 version 1607).
+ */
+const val WGPUDx12Compiler_Force32 : WGPUDx12Compiler = 2147483647u
+
+typealias WGPUGles3MinorVersion = UInt
+const val WGPUGles3MinorVersion_Automatic : WGPUGles3MinorVersion = 0u
+/**
+ * Request an ES 3.0 context.
+ */
+const val WGPUGles3MinorVersion_Version0 : WGPUGles3MinorVersion = 1u
+/**
+ * Request an ES 3.1 context.
+ */
+const val WGPUGles3MinorVersion_Version1 : WGPUGles3MinorVersion = 2u
+/**
+ * Request an ES 3.2 context.
+ */
+const val WGPUGles3MinorVersion_Version2 : WGPUGles3MinorVersion = 3u
+/**
+ * Request an ES 3.2 context.
+ */
+const val WGPUGles3MinorVersion_Force32 : WGPUGles3MinorVersion = 2147483647u
+
+typealias WGPUPipelineStatisticName = UInt
+const val WGPUPipelineStatisticName_VertexShaderInvocations : WGPUPipelineStatisticName = 0u
+/**
+ * Number of times the clipper is invoked. This is also the number of
+ * triangles output by the vertex shader.
+ */
+const val WGPUPipelineStatisticName_ClipperInvocations : WGPUPipelineStatisticName = 1u
+/**
+ * Number of primitives that are not culled by the clipper. This is the
+ * number of triangles that are actually on screen and will be rasterized
+ * and rendered.
+ */
+const val WGPUPipelineStatisticName_ClipperPrimitivesOut : WGPUPipelineStatisticName = 2u
+/**
+ * Number of times the fragment shader is invoked. Accounts for fragment
+ * shaders running in 2x2 blocks in order to get derivatives.
+ */
+const val WGPUPipelineStatisticName_FragmentShaderInvocations : WGPUPipelineStatisticName = 3u
+/**
+ * Number of times a compute shader is invoked. This will be equivalent
+ * to the dispatch count times the workgroup size.
+ */
+const val WGPUPipelineStatisticName_ComputeShaderInvocations : WGPUPipelineStatisticName = 4u
+/**
+ * Number of times a compute shader is invoked. This will be equivalent
+ * to the dispatch count times the workgroup size.
+ */
+const val WGPUPipelineStatisticName_Force32 : WGPUPipelineStatisticName = 2147483647u
+
+typealias WGPUNativeQueryType = UInt
+const val WGPUNativeQueryType_PipelineStatistics : WGPUNativeQueryType = 196608u
+const val WGPUNativeQueryType_Force32 : WGPUNativeQueryType = 2147483647u
+
+/**
+ * Maximum shader model version that DXC should target (instance extras'
+ * dxcMaxShaderModel). A value forces a ceiling: the DX12 adapter then only
+ * exposes the features that shader model supports. WGPUDxcMaxShaderModel_V6_0
+ * (zero) and any value outside the enumerators leave the choice to wgpu: the
+ * maximum of the DXC compiler in use. An instance extras zero-initialized is
+ * therefore not capped.
+ */
+typealias WGPUDxcMaxShaderModel = UInt
+/**
+ * No ceiling: the compiler's own maximum.
+ */
+const val WGPUDxcMaxShaderModel_V6_0 : WGPUDxcMaxShaderModel = 0u
+/**
+ * Shader Model 6.1
+ */
+const val WGPUDxcMaxShaderModel_V6_1 : WGPUDxcMaxShaderModel = 1u
+/**
+ * Shader Model 6.2
+ */
+const val WGPUDxcMaxShaderModel_V6_2 : WGPUDxcMaxShaderModel = 2u
+/**
+ * Shader Model 6.3
+ */
+const val WGPUDxcMaxShaderModel_V6_3 : WGPUDxcMaxShaderModel = 3u
+/**
+ * Shader Model 6.4
+ */
+const val WGPUDxcMaxShaderModel_V6_4 : WGPUDxcMaxShaderModel = 4u
+/**
+ * Shader Model 6.5
+ */
+const val WGPUDxcMaxShaderModel_V6_5 : WGPUDxcMaxShaderModel = 5u
+/**
+ * Shader Model 6.6
+ */
+const val WGPUDxcMaxShaderModel_V6_6 : WGPUDxcMaxShaderModel = 6u
+/**
+ * Shader Model 6.7
+ */
+const val WGPUDxcMaxShaderModel_V6_7 : WGPUDxcMaxShaderModel = 7u
+/**
+ * Shader Model 6.8
+ */
+const val WGPUDxcMaxShaderModel_V6_8 : WGPUDxcMaxShaderModel = 8u
+/**
+ * Shader Model 6.9
+ */
+const val WGPUDxcMaxShaderModel_V6_9 : WGPUDxcMaxShaderModel = 9u
+/**
+ * Shader Model 6.9
+ */
+const val WGPUDxcMaxShaderModel_Force32 : WGPUDxcMaxShaderModel = 2147483647u
+
+typealias WGPUGLFenceBehaviour = UInt
+const val WGPUGLFenceBehaviour_Normal : WGPUGLFenceBehaviour = 0u
+/**
+ * Fences are short-circuited to always report completion immediately.
+ *
+ * This solves a specific issue that arose due to a bug in wgpu-core that
+ * made many WebGL programs work when they shouldn't have. If you have
+ * code that calls @ref wgpuDevicePoll with @c wait=true on WebGL, you
+ * may need to enable this option for "wait" to behave how you expect.
+ *
+ * When this is set, @c wgpuQueueOnCompletedWorkDone callbacks will fire
+ * the next time the device is polled, not when work is actually done on
+ * the GPU.
+ */
+const val WGPUGLFenceBehaviour_AutoFinish : WGPUGLFenceBehaviour = 1u
+/**
+ * Fences are short-circuited to always report completion immediately.
+ *
+ * This solves a specific issue that arose due to a bug in wgpu-core that
+ * made many WebGL programs work when they shouldn't have. If you have
+ * code that calls @ref wgpuDevicePoll with @c wait=true on WebGL, you
+ * may need to enable this option for "wait" to behave how you expect.
+ *
+ * When this is set, @c wgpuQueueOnCompletedWorkDone callbacks will fire
+ * the next time the device is polled, not when work is actually done on
+ * the GPU.
+ */
+const val WGPUGLFenceBehaviour_Force32 : WGPUGLFenceBehaviour = 2147483647u
+
+typealias WGPUDx12SwapchainKind = UInt
+const val WGPUDx12SwapchainKind_Undefined : WGPUDx12SwapchainKind = 0u
+/**
+ * Use a DXGI swapchain created directly from the window's HWND.
+ *
+ * This does not support transparency but has better support from
+ * developer tooling such as RenderDoc.
+ */
+const val WGPUDx12SwapchainKind_DxgiFromHwnd : WGPUDx12SwapchainKind = 1u
+/**
+ * Use a DXGI swapchain created from a DirectComposition visual made
+ * automatically from the window's HWND.
+ *
+ * This creates a single @c IDCompositionVisual over the entire window.
+ * Supports transparency. If you want to manage the composition tree
+ * yourself, create your own device and composition and pass the relevant
+ * visual via the surface target.
+ */
+const val WGPUDx12SwapchainKind_DxgiFromVisual : WGPUDx12SwapchainKind = 2u
+/**
+ * Use a DXGI swapchain created from a DirectComposition visual made
+ * automatically from the window's HWND.
+ *
+ * This creates a single @c IDCompositionVisual over the entire window.
+ * Supports transparency. If you want to manage the composition tree
+ * yourself, create your own device and composition and pass the relevant
+ * visual via the surface target.
+ */
+const val WGPUDx12SwapchainKind_Force32 : WGPUDx12SwapchainKind = 2147483647u
+
+/**
+ * Discriminant for @ref WGPUNativeDisplayHandle.
+ *
+ * Identifies which platform's display connection is stored in the tagged union.
+ * Use @ref WGPUNativeDisplayHandleType_None (the default when zero-initialized) when
+ * no display handle is needed. Platforms with no display connection data (Windows,
+ * macOS, iOS, Android) should use @ref WGPUNativeDisplayHandleType_None.
+ */
+typealias WGPUNativeDisplayHandleType = UInt
+/**
+ * No display handle provided.
+ */
+const val WGPUNativeDisplayHandleType_None : WGPUNativeDisplayHandleType = 0u
+/**
+ * X11 display connection via Xlib. See @ref WGPUXlibDisplayHandle.
+ */
+const val WGPUNativeDisplayHandleType_Xlib : WGPUNativeDisplayHandleType = 1u
+/**
+ * X11 display connection via XCB. See @ref WGPUXcbDisplayHandle.
+ */
+const val WGPUNativeDisplayHandleType_Xcb : WGPUNativeDisplayHandleType = 2u
+/**
+ * Wayland display connection. See @ref WGPUWaylandDisplayHandle.
+ */
+const val WGPUNativeDisplayHandleType_Wayland : WGPUNativeDisplayHandleType = 3u
+/**
+ * Wayland display connection. See @ref WGPUWaylandDisplayHandle.
+ */
+const val WGPUNativeDisplayHandleType_Force32 : WGPUNativeDisplayHandleType = 2147483647u
+
+/**
+ * Xlib display connection data for @ref WGPUNativeDisplayHandle.
+ */
+expect interface WGPUXlibDisplayHandle {
+    /**
+     * Pointer to the X11 @c Display (i.e. @c Display*). Must not be NULL.
+     */
+    var display: NativeAddress?
+    /**
+     * X11 screen number.
+     */
+    var screen: Int
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUXlibDisplayHandle
+        fun allocate(allocator: MemoryAllocator): WGPUXlibDisplayHandle
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUXlibDisplayHandle) -> Unit): ArrayHolder<WGPUXlibDisplayHandle>
+    }
+}
+
+/**
+ * XCB display connection data for @ref WGPUNativeDisplayHandle.
+ */
+expect interface WGPUXcbDisplayHandle {
+    /**
+     * Pointer to the XCB connection (i.e. @c xcb_connection_t*). Must not be NULL.
+     */
+    var connection: NativeAddress?
+    /**
+     * X11 screen number.
+     */
+    var screen: Int
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUXcbDisplayHandle
+        fun allocate(allocator: MemoryAllocator): WGPUXcbDisplayHandle
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUXcbDisplayHandle) -> Unit): ArrayHolder<WGPUXcbDisplayHandle>
+    }
+}
+
+/**
+ * Wayland display connection data for @ref WGPUNativeDisplayHandle.
+ */
+expect interface WGPUWaylandDisplayHandle {
+    /**
+     * Pointer to the Wayland display (i.e. @c wl_display*). Must not be NULL.
+     */
+    var display: NativeAddress?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUWaylandDisplayHandle
+        fun allocate(allocator: MemoryAllocator): WGPUWaylandDisplayHandle
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUWaylandDisplayHandle) -> Unit): ArrayHolder<WGPUWaylandDisplayHandle>
+    }
+}
+
+/**
+ * Platform display connection, passed as a field of @ref WGPUInstanceExtras.
+ *
+ * This is a tagged union. Set @c type to indicate which variant is active, then
+ * populate the corresponding field in @c data. Zero-initialization yields
+ * @ref WGPUNativeDisplayHandleType_None, meaning no display handle is provided.
+ *
+ * Currently required by the GLES backend when presenting on Wayland. Other
+ * backends ignore this field. If the instance is created with a display handle,
+ * all surfaces created from it must use the same display connection.
+ */
+expect interface WGPUNativeDisplayHandle {
+    var type: WGPUNativeDisplayHandleType
+    val xlib: WGPUXlibDisplayHandle?
+    fun setXlib(value: WGPUXlibDisplayHandle)
+    val xcb: WGPUXcbDisplayHandle?
+    fun setXcb(value: WGPUXcbDisplayHandle)
+    val wayland: WGPUWaylandDisplayHandle?
+    fun setWayland(value: WGPUWaylandDisplayHandle)
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUNativeDisplayHandle
+        fun allocate(allocator: MemoryAllocator): WGPUNativeDisplayHandle
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeDisplayHandle) -> Unit): ArrayHolder<WGPUNativeDisplayHandle>
+    }
+}
+
+expect interface WGPUInstanceExtras {
+    var chain: WGPUChainedStruct
+    /**
+     * Which backends to enable.
+     * Zero (@ref WGPUInstanceBackend_All) enables all backends.
+     */
+    var backends: ULong
+    /**
+     * Flags controlling debug/validation behavior.
+     * See @ref WGPUInstanceFlag for available flags.
+     */
+    var flags: ULong
+    /**
+     * Which DX12 shader compiler to use.
+     * See @ref WGPUDx12Compiler. Ignored on non-DX12 backends.
+     */
+    var dx12ShaderCompiler: WGPUDx12Compiler
+    /**
+     * Which OpenGL ES 3 minor version to request.
+     * See @ref WGPUGles3MinorVersion. Ignored on non-GL backends.
+     */
+    var gles3MinorVersion: WGPUGles3MinorVersion
+    /**
+     * Controls OpenGL fence synchronization behavior.
+     * See @ref WGPUGLFenceBehaviour. Ignored on non-GL backends.
+     */
+    var glFenceBehaviour: WGPUGLFenceBehaviour
+    /**
+     * File system path to @c dxcompiler.dll for dynamic DXC loading.
+     * Only used when @c dx12ShaderCompiler is @ref WGPUDx12Compiler_Dxc.
+     * An empty/undefined string view means the DLL will be searched for
+     * on the system PATH.
+     */
+    var dxcPath: WGPUStringView
+    /**
+     * Maximum HLSL shader model version that DXC should target.
+     * See @ref WGPUDxcMaxShaderModel. Only used with the DXC compiler.
+     */
+    var dxcMaxShaderModel: WGPUDxcMaxShaderModel
+    /**
+     * Which DX12 presentation system (swapchain kind) to use.
+     * See @ref WGPUDx12SwapchainKind. Ignored on non-DX12 backends.
+     */
+    var dx12PresentationSystem: WGPUDx12SwapchainKind
+    var budgetForDeviceCreation: NativeAddress?
+    var budgetForDeviceLoss: NativeAddress?
+    /**
+     * Platform display connection to associate with this instance.
+     * Zero-initialized yields @ref WGPUNativeDisplayHandleType_None (no handle).
+     */
+    var displayHandle: WGPUNativeDisplayHandle
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUInstanceExtras
+        fun allocate(allocator: MemoryAllocator): WGPUInstanceExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUInstanceExtras) -> Unit): ArrayHolder<WGPUInstanceExtras>
+    }
+}
+
+/**
+ * Chained in @ref WGPUInstanceDescriptor: the Vulkan backend options
+ * (wgpu-types' VulkanBackendOptions). Read whether or not a
+ * @ref WGPUInstanceExtras is chained.
+ */
+typealias WGPUVulkanSwapchainKind = UInt
+/**
+ * A native Vulkan swapchain (VK_KHR_swapchain).
+ */
+const val WGPUVulkanSwapchainKind_Native : WGPUVulkanSwapchainKind = 0u
+/**
+ * A DXGI swapchain presenting directly to a HWND (Windows).
+ */
+const val WGPUVulkanSwapchainKind_DxgiFromHwnd : WGPUVulkanSwapchainKind = 1u
+/**
+ * A DXGI swapchain presenting to a DirectComposition visual (Windows).
+ */
+const val WGPUVulkanSwapchainKind_DxgiFromVisual : WGPUVulkanSwapchainKind = 2u
+/**
+ * A DXGI swapchain presenting to a DirectComposition visual (Windows).
+ */
+const val WGPUVulkanSwapchainKind_Force32 : WGPUVulkanSwapchainKind = 2147483647u
+
+/**
+ * What wgpu does when the D3D12 Agility SDK fails to load.
+ */
+typealias WGPUDx12AgilitySdkLoadFailure = UInt
+/**
+ * Fall back to the system-installed D3D12 runtime.
+ */
+const val WGPUDx12AgilitySdkLoadFailure_Fallback : WGPUDx12AgilitySdkLoadFailure = 0u
+/**
+ * Do not initialize the DX12 backend at all when the SDK fails to
+ * load: no DX12 adapter is enumerated (the instance is still created).
+ */
+const val WGPUDx12AgilitySdkLoadFailure_Error : WGPUDx12AgilitySdkLoadFailure = 1u
+/**
+ * Do not initialize the DX12 backend at all when the SDK fails to
+ * load: no DX12 adapter is enumerated (the instance is still created).
+ */
+const val WGPUDx12AgilitySdkLoadFailure_Force32 : WGPUDx12AgilitySdkLoadFailure = 2147483647u
+
+/**
+ * The D3D12 Agility SDK to load: for the DX12 backend, and for the interop
+ * D3D12 device backing a DXGI Vulkan swapchain.
+ */
+expect interface WGPUDx12AgilitySdk {
+    /**
+     * The SDK version number (614 for 1.614.0): it must match the
+     * D3D12Core.dll exactly.
+     */
+    var sdkVersion: UInt
+    /**
+     * The directory containing D3D12Core.dll.
+     */
+    var sdkPath: WGPUStringView
+    var onLoadFailure: WGPUDx12AgilitySdkLoadFailure
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUDx12AgilitySdk
+        fun allocate(allocator: MemoryAllocator): WGPUDx12AgilitySdk
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDx12AgilitySdk) -> Unit): ArrayHolder<WGPUDx12AgilitySdk>
+    }
+}
+
+expect interface WGPUVulkanBackendOptionsExtras {
+    var chain: WGPUChainedStruct
+    /**
+     * Which swapchain to use on Windows.
+     */
+    var swapchainKind: WGPUVulkanSwapchainKind
+    /**
+     * The Agility SDK of the interop D3D12 device of a DXGI swapchain
+     * kind (NULL = none; ignored for a native swapchain).
+     */
+    var agilitySdk: WGPUDx12AgilitySdk?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUVulkanBackendOptionsExtras
+        fun allocate(allocator: MemoryAllocator): WGPUVulkanBackendOptionsExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUVulkanBackendOptionsExtras) -> Unit): ArrayHolder<WGPUVulkanBackendOptionsExtras>
+    }
+}
+
+expect interface WGPUDx12BackendOptionsExtras {
+    var chain: WGPUChainedStruct
+    /**
+     * The Agility SDK to load for the DX12 backend (NULL = none).
+     */
+    var agilitySdk: WGPUDx12AgilitySdk?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUDx12BackendOptionsExtras
+        fun allocate(allocator: MemoryAllocator): WGPUDx12BackendOptionsExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDx12BackendOptionsExtras) -> Unit): ArrayHolder<WGPUDx12BackendOptionsExtras>
+    }
+}
+
+expect interface WGPUDeviceExtras {
+    var chain: WGPUChainedStruct
+    /**
+     * File system path for API trace output.
+     *
+     * When set to a non-empty path, wgpu will record all API calls to
+     * the given directory, which can later be replayed for debugging.
+     * An empty/undefined string view disables tracing.
+     */
+    var tracePath: WGPUStringView
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUDeviceExtras
+        fun allocate(allocator: MemoryAllocator): WGPUDeviceExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDeviceExtras) -> Unit): ArrayHolder<WGPUDeviceExtras>
+    }
+}
+
+expect interface WGPUNativeLimits {
+    /**
+     * This struct chain is used as mutable in some places and immutable in others.
+     */
+    var chain: WGPUChainedStruct
+    /**
+     * Maximum number of live non-sampler bindings.
+     *
+     * Default is 1,000,000. Only meaningful on D3D12.
+     *
+     * @b Warning: On integrated GPUs, large values can cause significant
+     * system RAM consumption.
+     */
+    var maxNonSamplerBindings: UInt
+    /**
+     * Maximum number of individual resources within binding arrays that can be accessed
+     * in a single shader stage. Applies to all types of bindings except samplers.
+     */
+    var maxBindingArrayElementsPerShaderStage: UInt
+    /**
+     * Maximum number of individual samplers within binding arrays that
+     * can be accessed in a single shader stage.
+     */
+    var maxBindingArraySamplerElementsPerShaderStage: UInt
+    /**
+     * The maximum number of views that can be used in multiview rendering.
+     */
+    var maxMultiviewViewCount: UInt
+    /**
+     * Mesh-shader limits (wgpu-types; all default to 0 — request
+     * explicitly). Undefined (0xFFFFFFFF) means "adapter default".
+     */
+    var maxTaskWorkgroupTotalCount: UInt
+    var maxTaskWorkgroupsPerDimension: UInt
+    var maxMeshWorkgroupTotalCount: UInt
+    var maxMeshWorkgroupsPerDimension: UInt
+    var maxTaskInvocationsPerWorkgroup: UInt
+    var maxTaskInvocationsPerDimension: UInt
+    var maxMeshInvocationsPerWorkgroup: UInt
+    var maxMeshInvocationsPerDimension: UInt
+    var maxTaskPayloadSize: UInt
+    var maxMeshOutputVertices: UInt
+    var maxMeshOutputPrimitives: UInt
+    var maxMeshOutputLayers: UInt
+    var maxMeshMultiviewViewCount: UInt
+    /**
+     * Ray-tracing limits (wgpu-types; default 0 — request explicitly).
+     */
+    var maxBlasPrimitiveCount: UInt
+    var maxBlasGeometryCount: UInt
+    var maxTlasInstanceCount: UInt
+    var maxAccelerationStructuresPerShaderStage: UInt
+    var maxBuffersAndAccelerationStructuresPerShaderStage: UInt
+    var maxRayDispatchCount: UInt
+    var maxRayRecursionDepth: UInt
+    /**
+     * Maximum number of acceleration structures within binding arrays
+     * that can be accessed in a single shader stage.
+     */
+    var maxBindingArrayAccelerationStructureElementsPerShaderStage: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUNativeLimits
+        fun allocate(allocator: MemoryAllocator): WGPUNativeLimits
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeLimits) -> Unit): ArrayHolder<WGPUNativeLimits>
+    }
+}
+
+expect interface WGPUShaderDefine {
+    var name: WGPUStringView
+    /**
+     * The value of the preprocessor macro (e.g. @c "1").
+     */
+    var value: WGPUStringView
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUShaderDefine
+        fun allocate(allocator: MemoryAllocator): WGPUShaderDefine
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderDefine) -> Unit): ArrayHolder<WGPUShaderDefine>
+    }
+}
+
+expect interface WGPUShaderSourceGLSL {
+    var chain: WGPUChainedStruct
+    /**
+     * The shader stage this GLSL source targets.
+     */
+    var stage: ULong
+    /**
+     * GLSL source code.
+     */
+    var code: WGPUStringView
+    /**
+     * Number of entries in @c defines.
+     */
+    var defineCount: UInt
+    var defines: WGPUShaderDefine?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUShaderSourceGLSL
+        fun allocate(allocator: MemoryAllocator): WGPUShaderSourceGLSL
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderSourceGLSL) -> Unit): ArrayHolder<WGPUShaderSourceGLSL>
+    }
+}
+
+expect interface WGPUShaderModuleDescriptorSpirV {
+    var label: WGPUStringView
+    /**
+     * Number of 32-bit words in @c source.
+     */
+    var sourceSize: UInt
+    var source: NativeAddress?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUShaderModuleDescriptorSpirV
+        fun allocate(allocator: MemoryAllocator): WGPUShaderModuleDescriptorSpirV
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderModuleDescriptorSpirV) -> Unit): ArrayHolder<WGPUShaderModuleDescriptorSpirV>
+    }
+}
+
+expect interface WGPURegistryReport {
+    var numAllocated: ULong
+    var numKeptFromUser: ULong
+    var numReleasedFromUser: ULong
+    var elementSize: ULong
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPURegistryReport
+        fun allocate(allocator: MemoryAllocator): WGPURegistryReport
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURegistryReport) -> Unit): ArrayHolder<WGPURegistryReport>
+    }
+}
+
+expect interface WGPUHubReport {
+    var adapters: WGPURegistryReport
+    var devices: WGPURegistryReport
+    var queues: WGPURegistryReport
+    var pipelineLayouts: WGPURegistryReport
+    var shaderModules: WGPURegistryReport
+    var bindGroupLayouts: WGPURegistryReport
+    var bindGroups: WGPURegistryReport
+    var commandBuffers: WGPURegistryReport
+    var renderBundles: WGPURegistryReport
+    var renderPipelines: WGPURegistryReport
+    var computePipelines: WGPURegistryReport
+    var pipelineCaches: WGPURegistryReport
+    var querySets: WGPURegistryReport
+    var buffers: WGPURegistryReport
+    var textures: WGPURegistryReport
+    var textureViews: WGPURegistryReport
+    var samplers: WGPURegistryReport
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUHubReport
+        fun allocate(allocator: MemoryAllocator): WGPUHubReport
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUHubReport) -> Unit): ArrayHolder<WGPUHubReport>
+    }
+}
+
+expect interface WGPUGlobalReport {
+    var surfaces: WGPURegistryReport
+    /**
+     * Statistics for all other resource types, grouped by backend hub.
+     */
+    var hub: WGPUHubReport
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUGlobalReport
+        fun allocate(allocator: MemoryAllocator): WGPUGlobalReport
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUGlobalReport) -> Unit): ArrayHolder<WGPUGlobalReport>
+    }
+}
+
+expect interface WGPUInstanceEnumerateAdapterOptions {
+    var nextInChain: WGPUChainedStruct?
+    var backends: ULong
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUInstanceEnumerateAdapterOptions
+        fun allocate(allocator: MemoryAllocator): WGPUInstanceEnumerateAdapterOptions
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUInstanceEnumerateAdapterOptions) -> Unit): ArrayHolder<WGPUInstanceEnumerateAdapterOptions>
+    }
+}
+
+expect interface WGPUBindGroupEntryExtras {
+    var chain: WGPUChainedStruct
+    var buffers: NativeAddress?
+    var bufferCount: ULong
+    var samplers: NativeAddress?
+    var samplerCount: ULong
+    var textureViews: NativeAddress?
+    var textureViewCount: ULong
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUBindGroupEntryExtras
+        fun allocate(allocator: MemoryAllocator): WGPUBindGroupEntryExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBindGroupEntryExtras) -> Unit): ArrayHolder<WGPUBindGroupEntryExtras>
+    }
+}
+
+expect interface WGPUBindGroupLayoutEntryExtras {
+    var chain: WGPUChainedStruct
+    /**
+     * Number of resources in this binding array slot. Corresponds to the
+     * array size in the shader (e.g. @c binding_array<T, @c N>).
+     */
+    var count: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUBindGroupLayoutEntryExtras
+        fun allocate(allocator: MemoryAllocator): WGPUBindGroupLayoutEntryExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBindGroupLayoutEntryExtras) -> Unit): ArrayHolder<WGPUBindGroupLayoutEntryExtras>
+    }
+}
+
+expect interface WGPUQuerySetDescriptorExtras {
+    var chain: WGPUChainedStruct
+    var pipelineStatistics: NativeAddress?
+    var pipelineStatisticCount: ULong
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUQuerySetDescriptorExtras
+        fun allocate(allocator: MemoryAllocator): WGPUQuerySetDescriptorExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUQuerySetDescriptorExtras) -> Unit): ArrayHolder<WGPUQuerySetDescriptorExtras>
+    }
+}
+
+expect interface WGPUSurfaceConfigurationExtras {
+    var chain: WGPUChainedStruct
+    /**
+     * Desired maximum number of frames in flight (i.e. the number of monitor
+     * refreshes between @c wgpuSurfaceGetCurrentTexture and presentation).
+     *
+     * - 1: Minimize latency (CPU and GPU cannot run in parallel).
+     * - 2: Balance between latency and throughput (the default).
+     * - 3+: Maximize throughput.
+     */
+    var desiredMaximumFrameLatency: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUSurfaceConfigurationExtras
+        fun allocate(allocator: MemoryAllocator): WGPUSurfaceConfigurationExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceConfigurationExtras) -> Unit): ArrayHolder<WGPUSurfaceConfigurationExtras>
+    }
+}
+
+/**
+ * Chained in @ref WGPUSurfaceDescriptor to make a @ref WGPUSurface wrapping a WinUI [`SwapChainPanel`](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.swapchainpanel).
+ */
+expect interface WGPUSurfaceSourceSwapChainPanel {
+    var chain: WGPUChainedStruct
+    /**
+     * A pointer to the [`ISwapChainPanelNative`](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/win32/microsoft.ui.xaml.media.dxinterop/nn-microsoft-ui-xaml-media-dxinterop-iswapchainpanelnative)
+     * interface of the SwapChainPanel that will be wrapped by the @ref WGPUSurface.
+     */
+    var panelNative: NativeAddress?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUSurfaceSourceSwapChainPanel
+        fun allocate(allocator: MemoryAllocator): WGPUSurfaceSourceSwapChainPanel
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceSourceSwapChainPanel) -> Unit): ArrayHolder<WGPUSurfaceSourceSwapChainPanel>
+    }
+}
+
+typealias WGPUPolygonMode = UInt
+const val WGPUPolygonMode_Fill : WGPUPolygonMode = 0u
+/**
+ * Polygons are drawn as line segments (wireframe).
+ * Requires @ref WGPUNativeFeature_PolygonModeLine.
+ */
+const val WGPUPolygonMode_Line : WGPUPolygonMode = 1u
+/**
+ * Polygons are drawn as points (vertices only).
+ * Requires @ref WGPUNativeFeature_PolygonModePoint.
+ */
+const val WGPUPolygonMode_Point : WGPUPolygonMode = 2u
+
+expect interface WGPUPrimitiveStateExtras {
+    var chain: WGPUChainedStruct
+    /**
+     * Controls the way each polygon is rasterized.
+     * See @ref WGPUPolygonMode. Defaults to @ref WGPUPolygonMode_Fill.
+     */
+    var polygonMode: WGPUPolygonMode
+    /**
+     * If set to true, the primitives are rendered with conservative
+     * overestimation. Only valid when @c polygonMode is
+     * @ref WGPUPolygonMode_Fill.
+     * Requires @ref WGPUNativeFeature_ConservativeRasterization.
+     */
+    var conservative: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUPrimitiveStateExtras
+        fun allocate(allocator: MemoryAllocator): WGPUPrimitiveStateExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPrimitiveStateExtras) -> Unit): ArrayHolder<WGPUPrimitiveStateExtras>
+    }
+}
+
+typealias WGPUNativeTextureFormat = UInt
+/**
+ * YUV 4:2:0 chroma subsampled format (NV12).
+ * Plane 0 contains R8Unorm luminance (Y), Plane 1 contains Rg8Unorm
+ * chrominance (UV) at half width and half height.
+ * Requires @ref WGPUNativeFeature_TextureFormatNv12.
+ */
+const val WGPUNativeTextureFormat_NV12 : WGPUNativeTextureFormat = 196615u
+/**
+ * YUV 4:2:0 with 10 bits used from 16-bit channels (P010).
+ * Plane 0 contains R16Unorm luminance (Y), Plane 1 contains Rg16Unorm
+ * chrominance (UV) at half width and half height.
+ */
+const val WGPUNativeTextureFormat_P010 : WGPUNativeTextureFormat = 196616u
+
+expect interface WGPUImageSubresourceRange {
+    var aspect: WGPUTextureAspect
+    var baseMipLevel: UInt
+    var mipLevelCount: UInt
+    var baseArrayLayer: UInt
+    var arrayLayerCount: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUImageSubresourceRange
+        fun allocate(allocator: MemoryAllocator): WGPUImageSubresourceRange
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUImageSubresourceRange) -> Unit): ArrayHolder<WGPUImageSubresourceRange>
+    }
+}
+
+typealias WGPUNativeAddressMode = UInt
+const val WGPUNativeAddressMode_ClampToBorder : WGPUNativeAddressMode = 4u
+const val WGPUNativeAddressMode_Force32 : WGPUNativeAddressMode = 2147483647u
+
+typealias WGPUSamplerBorderColor = UInt
+const val WGPUSamplerBorderColor_Undefined : WGPUSamplerBorderColor = 0u
+const val WGPUSamplerBorderColor_TransparentBlack : WGPUSamplerBorderColor = 1u
+const val WGPUSamplerBorderColor_OpaqueBlack : WGPUSamplerBorderColor = 2u
+const val WGPUSamplerBorderColor_OpaqueWhite : WGPUSamplerBorderColor = 3u
+const val WGPUSamplerBorderColor_Zero : WGPUSamplerBorderColor = 4u
+const val WGPUSamplerBorderColor_Force32 : WGPUSamplerBorderColor = 2147483647u
+
+expect interface WGPUSamplerDescriptorExtras {
+    var chain: WGPUChainedStruct
+    var samplerBorderColor: WGPUSamplerBorderColor
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUSamplerDescriptorExtras
+        fun allocate(allocator: MemoryAllocator): WGPUSamplerDescriptorExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSamplerDescriptorExtras) -> Unit): ArrayHolder<WGPUSamplerDescriptorExtras>
+    }
+}
+
+expect fun wgpuGenerateReport(instance: WGPUInstance?, report: WGPUGlobalReport?): Unit
+
+expect fun wgpuDeviceGetAdapter(device: WGPUDevice?): WGPUAdapter?
+
+/**
+ * Capabilities struct of wgpuAdapterGetFormatCapabilities: chain a
+ * WGPUFormatCapabilities in nextInChain to receive the format's allowed
+ * usages and feature flags.
+ */
+expect interface WGPUDawnFormatCapabilities {
+    var nextInChain: WGPUChainedStruct?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUDawnFormatCapabilities
+        fun allocate(allocator: MemoryAllocator): WGPUDawnFormatCapabilities
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnFormatCapabilities) -> Unit): ArrayHolder<WGPUDawnFormatCapabilities>
+    }
+}
+
+expect fun wgpuAdapterGetFormatCapabilities(adapter: WGPUAdapter?, format: WGPUTextureFormat, capabilities: WGPUDawnFormatCapabilities?): WGPUStatus
+
+expect fun wgpuAdapterGetInstance(adapter: WGPUAdapter?): WGPUInstance?
+
+/**
+ * Enumerates the adapters of the instance, in two calls: first with
+ * `adapters == NULL`, which returns their count; then with an array of
+ * that size, which is filled and returns the number written. The two
+ * calls are served by one enumeration: whatever happens to the machine
+ * in between (a plugged GPU, a restarted driver), the second call never
+ * writes more adapters than the first announced. Every adapter returned
+ * must be released with wgpuAdapterRelease. A filling call that did not
+ * follow a counting call on the same thread enumerates live, and the
+ * size of the array is then the caller's own contract.
+ */
+expect fun wgpuInstanceEnumerateAdapters(instance: WGPUInstance?, options: WGPUInstanceEnumerateAdapterOptions?, adapters: NativeAddress?): ULong
+
+expect fun wgpuQueueSubmitForIndex(queue: WGPUQueue?, commandCount: ULong, commands: NativeAddress?): ULong
+
+expect fun wgpuQueueGetTimestampPeriod(queue: WGPUQueue?): Float
+
+expect fun wgpuDevicePoll(device: WGPUDevice?, wait: UInt, submissionIndex: NativeAddress?): UInt
+
+expect fun wgpuDeviceCreateShaderModuleSpirV(device: WGPUDevice?, descriptor: WGPUShaderModuleDescriptorSpirV?): WGPUShaderModule?
+
+expect fun wgpuSetLogCallback(callback: NativeAddress?, userdata: NativeAddress?): Unit
+
+expect fun wgpuSetLogLevel(level: WGPULogLevel): Unit
+
+expect fun wgpuGetVersion(): UInt
+
+/**
+ * Returns the backend-native `id<MTLDevice>` as an opaque pointer.
+ *
+ * The returned pointer is borrowed and remains valid only while `device` is alive.
+ * Ownership is retained by wgpu-native; callers must not release or destroy it.
+ * Returns NULL when the active backend is not Metal or when the handle is unavailable.
+ */
+expect fun wgpuDeviceGetNativeMetalDevice(device: WGPUDevice?): NativeAddress?
+
+/**
+ * Returns the backend-native `id<MTLCommandQueue>` as an opaque pointer.
+ *
+ * The returned pointer is borrowed and remains valid only while `queue` is alive.
+ * Ownership is retained by wgpu-native; callers must not release or destroy it.
+ * Returns NULL when the active backend is not Metal or when the handle is unavailable.
+ */
+expect fun wgpuQueueGetNativeMetalCommandQueue(queue: WGPUQueue?): NativeAddress?
+
+/**
+ * Returns the backend-native `id<MTLTexture>` as an opaque pointer.
+ *
+ * The returned pointer is borrowed and remains valid only while `texture` is alive.
+ * Ownership is retained by wgpu-native; callers must not release or destroy it.
+ * Returns NULL when the active backend is not Metal or when the handle is unavailable.
+ */
+expect fun wgpuTextureGetNativeMetalTexture(texture: WGPUTexture?): NativeAddress?
+
+expect fun wgpuRenderPassEncoderMultiDrawIndirect(encoder: WGPURenderPassEncoder?, buffer: WGPUBuffer?, offset: ULong, count: UInt): Unit
+
+expect fun wgpuRenderPassEncoderMultiDrawIndexedIndirect(encoder: WGPURenderPassEncoder?, buffer: WGPUBuffer?, offset: ULong, count: UInt): Unit
+
+expect fun wgpuRenderPassEncoderMultiDrawIndirectCount(encoder: WGPURenderPassEncoder?, buffer: WGPUBuffer?, offset: ULong, count_buffer: WGPUBuffer?, count_buffer_offset: ULong, max_count: UInt): Unit
+
+expect fun wgpuRenderPassEncoderMultiDrawIndexedIndirectCount(encoder: WGPURenderPassEncoder?, buffer: WGPUBuffer?, offset: ULong, count_buffer: WGPUBuffer?, count_buffer_offset: ULong, max_count: UInt): Unit
+
+expect fun wgpuComputePassEncoderBeginPipelineStatisticsQuery(computePassEncoder: WGPUComputePassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit
+
+expect fun wgpuComputePassEncoderEndPipelineStatisticsQuery(computePassEncoder: WGPUComputePassEncoder?): Unit
+
+expect fun wgpuRenderPassEncoderBeginPipelineStatisticsQuery(renderPassEncoder: WGPURenderPassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit
+
+expect fun wgpuRenderPassEncoderEndPipelineStatisticsQuery(renderPassEncoder: WGPURenderPassEncoder?): Unit
+
+expect fun wgpuComputePassEncoderWriteTimestamp(computePassEncoder: WGPUComputePassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit
+
+expect fun wgpuRenderPassEncoderWriteTimestamp(renderPassEncoder: WGPURenderPassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit
+
+expect fun wgpuDeviceStartGraphicsDebuggerCapture(device: WGPUDevice?): UInt
+
+expect fun wgpuDeviceStopGraphicsDebuggerCapture(device: WGPUDevice?): Unit
+
+expect fun wgpuCommandEncoderClearTexture(commandEncoder: WGPUCommandEncoder?, texture: WGPUTexture?, range: WGPUImageSubresourceRange?): Unit
+
+expect fun wgpuDeviceCreateShaderModuleTrusted(device: WGPUDevice?, descriptor: WGPUShaderModuleDescriptor?, runtimeChecks: ULong): WGPUShaderModule?
+
+/**
+ * Native present modes (@ref WGPUPresentMode has no Auto* values): let the
+ * backend pick vsync, like the browser does. Values live in the packer's
+ * native range (0x30000+).
+ */
+typealias WGPUNativePresentMode = UInt
+const val WGPUNativePresentMode_AutoVsync : WGPUNativePresentMode = 196617u
+const val WGPUNativePresentMode_AutoNoVsync : WGPUNativePresentMode = 196618u
+const val WGPUNativePresentMode_Force32 : WGPUNativePresentMode = 2147483647u
+
+/**
+ * The full @ref wgt::SurfaceColorSpace set: @ref WGPUPredefinedColorSpace
+ * (standard) covers only SRGB and DisplayP3. Chained through
+ * @ref WGPUSurfaceColorManagementExtras, which takes precedence over the
+ * standard color-management chain.
+ */
+typealias WGPUNativeSurfaceColorSpace = UInt
+const val WGPUNativeSurfaceColorSpace_Auto : WGPUNativeSurfaceColorSpace = 0u
+const val WGPUNativeSurfaceColorSpace_Srgb : WGPUNativeSurfaceColorSpace = 1u
+const val WGPUNativeSurfaceColorSpace_ExtendedSrgbLinear : WGPUNativeSurfaceColorSpace = 2u
+const val WGPUNativeSurfaceColorSpace_DisplayP3 : WGPUNativeSurfaceColorSpace = 3u
+const val WGPUNativeSurfaceColorSpace_Bt2100Pq : WGPUNativeSurfaceColorSpace = 4u
+const val WGPUNativeSurfaceColorSpace_Bt2100Hlg : WGPUNativeSurfaceColorSpace = 5u
+const val WGPUNativeSurfaceColorSpace_ExtendedSrgb : WGPUNativeSurfaceColorSpace = 6u
+/**
+ * Extended-range Display-P3 (encoded): HDR counterpart of
+ * @ref WGPUNativeSurfaceColorSpace_DisplayP3 (Metal).
+ */
+const val WGPUNativeSurfaceColorSpace_ExtendedDisplayP3 : WGPUNativeSurfaceColorSpace = 7u
+/**
+ * Presentation without a predefined color space: the application
+ * matches the window system's encoding itself.
+ */
+const val WGPUNativeSurfaceColorSpace_PassThrough : WGPUNativeSurfaceColorSpace = 8u
+/**
+ * Presentation without a predefined color space: the application
+ * matches the window system's encoding itself.
+ */
+const val WGPUNativeSurfaceColorSpace_Force32 : WGPUNativeSurfaceColorSpace = 2147483647u
+
+/**
+ * Chained in @ref WGPUSurfaceConfiguration: the full color space set,
+ * overriding the standard @ref WGPUSurfaceColorManagement chain when
+ * present. PQ/HLG HDR presentation requires this chain.
+ * /
+ * / **
+ * Native texture aspects (@ref WGPUTextureAspect has no plane values):
+ * selecting a plane of a multi-planar (NV12/P010) texture.
+ */
+typealias WGPUNativeTextureAspect = UInt
+const val WGPUNativeTextureAspect_Plane0 : WGPUNativeTextureAspect = 196619u
+const val WGPUNativeTextureAspect_Plane1 : WGPUNativeTextureAspect = 196620u
+const val WGPUNativeTextureAspect_Plane2 : WGPUNativeTextureAspect = 196621u
+const val WGPUNativeTextureAspect_Force32 : WGPUNativeTextureAspect = 2147483647u
+
+/**
+ * Internal buffer uses, wgpu-types' BufferUses bit for bit (u16). Only
+ * meaningful to wgpuCommandEncoderTransitionResources.
+ */
+typealias WGPUBufferUses = UInt
+const val WGPUBufferUses_MapRead : WGPUBufferUses = 1u
+const val WGPUBufferUses_MapWrite : WGPUBufferUses = 2u
+const val WGPUBufferUses_CopySrc : WGPUBufferUses = 4u
+const val WGPUBufferUses_CopyDst : WGPUBufferUses = 8u
+const val WGPUBufferUses_Index : WGPUBufferUses = 16u
+const val WGPUBufferUses_Vertex : WGPUBufferUses = 32u
+const val WGPUBufferUses_Uniform : WGPUBufferUses = 64u
+const val WGPUBufferUses_StorageReadOnly : WGPUBufferUses = 128u
+const val WGPUBufferUses_StorageReadWrite : WGPUBufferUses = 256u
+const val WGPUBufferUses_Indirect : WGPUBufferUses = 512u
+const val WGPUBufferUses_QueryResolve : WGPUBufferUses = 1024u
+const val WGPUBufferUses_AccelerationStructureScratch : WGPUBufferUses = 2048u
+const val WGPUBufferUses_BottomLevelAccelerationStructureInput : WGPUBufferUses = 4096u
+const val WGPUBufferUses_TopLevelAccelerationStructureInput : WGPUBufferUses = 8192u
+const val WGPUBufferUses_AccelerationStructureQuery : WGPUBufferUses = 16384u
+const val WGPUBufferUses_Force32 : WGPUBufferUses = 2147483647u
+
+/**
+ * Internal texture uses: the names of wgpu-types' TextureUses, for
+ * wgpuCommandEncoderTransitionResources. Each bit is mapped by name (the
+ * numeric values differ from wgpu-types'). @ref WGPUNativeTextureUses_DepthStencilRead
+ * and @ref WGPUNativeTextureUses_DepthStencilWrite combine the depth and
+ * stencil aspects; the depth-only and stencil-only bits select one.
+ */
+typealias WGPUNativeTextureUses = UInt
+const val WGPUNativeTextureUses_Uninitialized : WGPUNativeTextureUses = 1u
+const val WGPUNativeTextureUses_Present : WGPUNativeTextureUses = 2u
+const val WGPUNativeTextureUses_CopySrc : WGPUNativeTextureUses = 4u
+const val WGPUNativeTextureUses_CopyDst : WGPUNativeTextureUses = 8u
+const val WGPUNativeTextureUses_Resource : WGPUNativeTextureUses = 16u
+const val WGPUNativeTextureUses_ColorTarget : WGPUNativeTextureUses = 32u
+const val WGPUNativeTextureUses_DepthStencilRead : WGPUNativeTextureUses = 64u
+const val WGPUNativeTextureUses_DepthStencilWrite : WGPUNativeTextureUses = 128u
+const val WGPUNativeTextureUses_StorageReadOnly : WGPUNativeTextureUses = 256u
+const val WGPUNativeTextureUses_StorageWriteOnly : WGPUNativeTextureUses = 512u
+const val WGPUNativeTextureUses_StorageReadWrite : WGPUNativeTextureUses = 1024u
+const val WGPUNativeTextureUses_StorageAtomic : WGPUNativeTextureUses = 2048u
+const val WGPUNativeTextureUses_DepthRead : WGPUNativeTextureUses = 4096u
+const val WGPUNativeTextureUses_DepthWrite : WGPUNativeTextureUses = 8192u
+const val WGPUNativeTextureUses_StencilRead : WGPUNativeTextureUses = 16384u
+const val WGPUNativeTextureUses_StencilWrite : WGPUNativeTextureUses = 32768u
+const val WGPUNativeTextureUses_Force32 : WGPUNativeTextureUses = 2147483647u
+
+/**
+ * A buffer state transition for wgpuCommandEncoderTransitionResources.
+ */
+expect interface WGPUBufferTransition {
+    var buffer: WGPUBuffer?
+    var state: WGPUBufferUses
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUBufferTransition
+        fun allocate(allocator: MemoryAllocator): WGPUBufferTransition
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBufferTransition) -> Unit): ArrayHolder<WGPUBufferTransition>
+    }
+}
+
+/**
+ * A texture state transition for wgpuCommandEncoderTransitionResources.
+ */
+expect interface WGPUNativeTextureTransition {
+    var texture: WGPUTexture?
+    /**
+     * NULL = the whole texture.
+     */
+    var selector: WGPUImageSubresourceRange?
+    var state: WGPUNativeTextureUses
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUNativeTextureTransition
+        fun allocate(allocator: MemoryAllocator): WGPUNativeTextureTransition
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeTextureTransition) -> Unit): ArrayHolder<WGPUNativeTextureTransition>
+    }
+}
+
+/**
+ * A texture view state transition for wgpuComputePassEncoderTransitionResources.
+ */
+expect interface WGPUNativeTextureViewTransition {
+    var textureView: WGPUTextureView?
+    /**
+     * NULL = the whole view.
+     */
+    var selector: WGPUImageSubresourceRange?
+    var state: WGPUNativeTextureUses
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUNativeTextureViewTransition
+        fun allocate(allocator: MemoryAllocator): WGPUNativeTextureViewTransition
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeTextureViewTransition) -> Unit): ArrayHolder<WGPUNativeTextureViewTransition>
+    }
+}
+
+/**
+ * Transitions buffers and texture views to the given states inside a
+ * compute pass (same states as @ref wgpuCommandEncoderTransitionResources).
+ * Validation errors go to the device error handler.
+ */
+expect fun wgpuComputePassEncoderTransitionResources(computePassEncoder: WGPUComputePassEncoder?, bufferTransitions: WGPUBufferTransition?, bufferTransitionCount: ULong, textureTransitions: WGPUNativeTextureViewTransition?, textureTransitionCount: ULong): Unit
+
+/**
+ * The subgroup size a compute pipeline runs with. 0 when unknown: the
+ * ComputePipelineSubgroupSize feature was not enabled on the device, or
+ * the pipeline is invalid.
+ */
+expect fun wgpuComputePipelineGetSubgroupSize(pipeline: WGPUComputePipeline?): UInt
+
+/**
+ * The MTLBuffer behind a buffer (Apple platforms, Metal backend).
+ * Ownership is retained by the packer: callers must not release or destroy it.
+ * Returns NULL when the active backend is not Metal or when the handle is unavailable.
+ */
+expect fun wgpuBufferGetNativeMetalBuffer(buffer: WGPUBuffer?): NativeAddress?
+
+/**
+ * Chained in @ref WGPUProgrammableStageDescriptor: whether workgroup
+ * memory in WGSL is zero-initialized (WebGPU-conformant default is false
+ * in wgpu; true costs a memset).
+ */
+expect interface WGPUProgrammableStageDescriptorExtras {
+    var chain: WGPUChainedStruct
+    var zeroInitializeWorkgroupMemory: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUProgrammableStageDescriptorExtras
+        fun allocate(allocator: MemoryAllocator): WGPUProgrammableStageDescriptorExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUProgrammableStageDescriptorExtras) -> Unit): ArrayHolder<WGPUProgrammableStageDescriptorExtras>
+    }
+}
+
+expect interface WGPUSurfaceColorManagementExtras {
+    var chain: WGPUChainedStruct
+    var colorSpace: WGPUNativeSurfaceColorSpace
+    var toneMappingMode: WGPUToneMappingMode
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUSurfaceColorManagementExtras
+        fun allocate(allocator: MemoryAllocator): WGPUSurfaceColorManagementExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceColorManagementExtras) -> Unit): ArrayHolder<WGPUSurfaceColorManagementExtras>
+    }
+}
+
+/**
+ * The color spaces one surface format can be presented in.
+ */
+expect interface WGPUSurfaceFormatCapabilities {
+    var format: WGPUTextureFormat
+    var colorSpaces: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUSurfaceFormatCapabilities
+        fun allocate(allocator: MemoryAllocator): WGPUSurfaceFormatCapabilities
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceFormatCapabilities) -> Unit): ArrayHolder<WGPUSurfaceFormatCapabilities>
+    }
+}
+
+/**
+ * OUT-chain of @ref WGPUSurfaceCapabilities: the color spaces of each
+ * format the surface supports. Consumers chain it in their
+ * WGPUSurfaceCapabilities.nextInChain before @ref wgpuSurfaceGetCapabilities,
+ * with @ref chain.sType set to @ref WGPUSType_SurfaceCapabilitiesColorSpaces.
+ * The formatCapabilities array is owned by the caller: free it with
+ * @ref wgpuSurfaceCapabilitiesColorSpacesFreeMembers (the node then keeps a
+ * dangling pointer: re-initialize it before asking again).
+ */
+expect interface WGPUSurfaceCapabilitiesColorSpaces {
+    var chain: WGPUChainedStruct
+    var formatCapabilityCount: ULong
+    var formatCapabilities: WGPUSurfaceFormatCapabilities?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUSurfaceCapabilitiesColorSpaces
+        fun allocate(allocator: MemoryAllocator): WGPUSurfaceCapabilitiesColorSpaces
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceCapabilitiesColorSpaces) -> Unit): ArrayHolder<WGPUSurfaceCapabilitiesColorSpaces>
+    }
+}
+
+expect fun wgpuSurfaceCapabilitiesColorSpacesFreeMembers(capabilities: WGPUSurfaceCapabilitiesColorSpaces): Unit
+
+/**
+ * A rectangle, in pixels of the surface.
+ */
+expect interface WGPUNativeRect {
+    var x: UInt
+    var y: UInt
+    var w: UInt
+    var h: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUNativeRect
+        fun allocate(allocator: MemoryAllocator): WGPUNativeRect
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeRect) -> Unit): ArrayHolder<WGPUNativeRect>
+    }
+}
+
+/**
+ * Like @ref wgpuSurfacePresent, declaring the rectangles that changed since
+ * the previous present: the rest may keep its previous content. No
+ * rectangle is a full present.
+ */
+expect fun wgpuSurfacePresentWithDamage(surface: WGPUSurface?, damageRects: WGPUNativeRect?, damageRectCount: ULong): WGPUStatus
+
+/**
+ * Chained in @ref WGPURenderPipelineDescriptor: the multiview mask
+ * (wgpu-core RenderPipelineDescriptor::multiview_mask). 0 = all views
+ * (the previous behaviour). Requires the MULTIVIEW / SELECTIVE_MULTIVIEW
+ * feature as applicable.
+ * /
+ * / ** Opaque pipeline cache handle (wgpu-core pipeline::PipelineCache).
+ */
+expect value class WGPUPipelineCache(val handler: NativeAddress)
+
+expect interface WGPURenderPipelineDescriptorExtras {
+    var chain: WGPUChainedStruct
+    var multiviewMask: UInt
+    /**
+     * Optional pipeline cache (wgpuDeviceCreatePipelineCache).
+     */
+    var cache: WGPUPipelineCache?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPURenderPipelineDescriptorExtras
+        fun allocate(allocator: MemoryAllocator): WGPURenderPipelineDescriptorExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPipelineDescriptorExtras) -> Unit): ArrayHolder<WGPURenderPipelineDescriptorExtras>
+    }
+}
+
+/**
+ * Chained in @ref WGPUComputePipelineDescriptor: the optional pipeline
+ * cache, same field as the render pipeline extras.
+ */
+expect interface WGPUComputePipelineDescriptorExtras {
+    var chain: WGPUChainedStruct
+    var cache: WGPUPipelineCache?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUComputePipelineDescriptorExtras
+        fun allocate(allocator: MemoryAllocator): WGPUComputePipelineDescriptorExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUComputePipelineDescriptorExtras) -> Unit): ArrayHolder<WGPUComputePipelineDescriptorExtras>
+    }
+}
+
+/**
+ * Creation descriptor: optional seed data from a previous GetData call.
+ */
+expect interface WGPUPipelineCacheDescriptor {
+    var nextInChain: WGPUChainedStruct?
+    var label: WGPUStringView
+    /**
+     * Previously saved cache data (wgpuPipelineCacheGetData).
+     */
+    var data: NativeAddress?
+    var dataSize: ULong
+    /**
+     * Fail loudly instead of ignoring unusable seed data.
+     */
+    var fallback: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUPipelineCacheDescriptor
+        fun allocate(allocator: MemoryAllocator): WGPUPipelineCacheDescriptor
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPipelineCacheDescriptor) -> Unit): ArrayHolder<WGPUPipelineCacheDescriptor>
+    }
+}
+
+/**
+ * Chained in @ref WGPURenderPassDescriptor: the multiview mask
+ * (wgpu-core RenderPassDescriptor::multiview_mask). 0 = all views.
+ */
+expect interface WGPURenderPassDescriptorExtras {
+    var chain: WGPUChainedStruct
+    var multiviewMask: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPURenderPassDescriptorExtras
+        fun allocate(allocator: MemoryAllocator): WGPURenderPassDescriptorExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassDescriptorExtras) -> Unit): ArrayHolder<WGPURenderPassDescriptorExtras>
+    }
+}
+
+/**
+ * Chained in @ref WGPURenderBundleEncoderDescriptor: the view count
+ * (wgpu-core RenderBundleEncoderDescriptor::multiview). 0 = none.
+ */
+expect interface WGPURenderBundleEncoderDescriptorExtras {
+    var chain: WGPUChainedStruct
+    var multiview: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPURenderBundleEncoderDescriptorExtras
+        fun allocate(allocator: MemoryAllocator): WGPURenderBundleEncoderDescriptorExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderBundleEncoderDescriptorExtras) -> Unit): ArrayHolder<WGPURenderBundleEncoderDescriptorExtras>
+    }
+}
+
+/**
+ * Chained in @ref WGPUDeviceDescriptor: the unsafe opt-in to wgpu's
+ * EXPERIMENTAL_* features (mesh shaders, ray tracing, cooperative
+ * matrix). By giving access to still work-in-progress APIs, the consumer
+ * acknowledges there may be UB-containing bugs in those APIs — the same
+ * contract as wgpu-types' ExperimentalFeatures::enabled().
+ */
+expect interface WGPUExperimentalFeaturesExtras {
+    var chain: WGPUChainedStruct
+    var enabled: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUExperimentalFeaturesExtras
+        fun allocate(allocator: MemoryAllocator): WGPUExperimentalFeaturesExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExperimentalFeaturesExtras) -> Unit): ArrayHolder<WGPUExperimentalFeaturesExtras>
+    }
+}
+
+/**
+ * Chained in @ref WGPUShaderModuleDescriptor (the standard creation
+ * path): the runtime checks the compiled shaders must respect. Without
+ * this chain the packer applies wgpu-types' safe defaults. The same
+ * control exists as an explicit parameter of
+ * wgpuDeviceCreateShaderModuleTrusted.
+ */
+expect interface WGPUShaderRuntimeChecksDescriptor {
+    var chain: WGPUChainedStruct
+    var checks: ULong
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUShaderRuntimeChecksDescriptor
+        fun allocate(allocator: MemoryAllocator): WGPUShaderRuntimeChecksDescriptor
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderRuntimeChecksDescriptor) -> Unit): ArrayHolder<WGPUShaderRuntimeChecksDescriptor>
+    }
+}
+
+/**
+ * Creates a pipeline cache. Validation problems go to the device error
+ * sink; the returned handle must be released with
+ * wgpuPipelineCacheRelease. Requires the PipelineCache feature to be
+ * effective; backends without support create an inert cache.
+ */
+expect fun wgpuDeviceCreatePipelineCache(device: WGPUDevice?, descriptor: WGPUPipelineCacheDescriptor?): WGPUPipelineCache?
+
+/**
+ * Two-call pattern: with a NULL buffer, returns the data size; otherwise
+ * copies at most bufferSize bytes and returns the copied size. Returns 0
+ * when the cache holds no data yet.
+ */
+expect fun wgpuPipelineCacheGetData(pipelineCache: WGPUPipelineCache?, buffer: NativeAddress?, bufferSize: ULong): ULong
+
+expect fun wgpuPipelineCacheAddRef(pipelineCache: WGPUPipelineCache?): Unit
+
+expect fun wgpuPipelineCacheRelease(pipelineCache: WGPUPipelineCache?): Unit
+
+/**
+ * Aliasing/explicit barrier transitions (tile-memory workflows). States
+ * are internal wgpu uses, not @ref WGPUBufferUsage flags.
+ */
+expect fun wgpuCommandEncoderTransitionResources(commandEncoder: WGPUCommandEncoder?, bufferTransitions: WGPUBufferTransition?, bufferTransitionCount: ULong, textureTransitions: WGPUNativeTextureTransition?, textureTransitionCount: ULong): Unit
+
+/**
+ * wgpu-types' TextureFormatFeatureFlags, bit for bit: what a format
+ * supports beyond its allowed usages.
+ */
+@kotlin.jvm.JvmInline
+value class WGPUNativeFormatFeatureFlags(val rawValue: Long) {
+    companion object {
+        val WGPUNativeFormatFeatureFlags_Filterable = WGPUNativeFormatFeatureFlags(1L)
+        val WGPUNativeFormatFeatureFlags_MultisampleX2 = WGPUNativeFormatFeatureFlags(2L)
+        val WGPUNativeFormatFeatureFlags_MultisampleX4 = WGPUNativeFormatFeatureFlags(4L)
+        val WGPUNativeFormatFeatureFlags_MultisampleX8 = WGPUNativeFormatFeatureFlags(8L)
+        val WGPUNativeFormatFeatureFlags_MultisampleX16 = WGPUNativeFormatFeatureFlags(16L)
+        val WGPUNativeFormatFeatureFlags_MultisampleResolve = WGPUNativeFormatFeatureFlags(32L)
+        val WGPUNativeFormatFeatureFlags_StorageReadOnly = WGPUNativeFormatFeatureFlags(64L)
+        val WGPUNativeFormatFeatureFlags_StorageWriteOnly = WGPUNativeFormatFeatureFlags(128L)
+        val WGPUNativeFormatFeatureFlags_Force32 = WGPUNativeFormatFeatureFlags(2147483647L)
+    }
+    
+    operator fun plus(o: WGPUNativeFormatFeatureFlags) = WGPUNativeFormatFeatureFlags(rawValue or o.rawValue)
+    operator fun contains(o: WGPUNativeFormatFeatureFlags) = (rawValue and o.rawValue) != 0L
+}
+
+/**
+ * OUT-chain of @ref WGPUDawnFormatCapabilities: the real per-format
+ * capabilities (allowed usages + feature flags). Consumers chain it in
+ * their WGPUDawnFormatCapabilities.nextInChain before the call, with
+ * @ref chain.sType set to @ref WGPUSType_FormatCapabilities.
+ */
+expect interface WGPUFormatCapabilities {
+    var chain: WGPUChainedStruct
+    var allowedUsages: ULong
+    var flags: WGPUNativeFormatFeatureFlags
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUFormatCapabilities
+        fun allocate(allocator: MemoryAllocator): WGPUFormatCapabilities
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUFormatCapabilities) -> Unit): ArrayHolder<WGPUFormatCapabilities>
+    }
+}
+
+/**
+ * Element types of a cooperative-matrix configuration.
+ */
+typealias WGPUNativeCooperativeScalarType = UInt
+const val WGPUNativeCooperativeScalarType_F32 : WGPUNativeCooperativeScalarType = 0u
+const val WGPUNativeCooperativeScalarType_F16 : WGPUNativeCooperativeScalarType = 1u
+const val WGPUNativeCooperativeScalarType_I32 : WGPUNativeCooperativeScalarType = 2u
+const val WGPUNativeCooperativeScalarType_U32 : WGPUNativeCooperativeScalarType = 3u
+const val WGPUNativeCooperativeScalarType_Force32 : WGPUNativeCooperativeScalarType = 2147483647u
+
+/**
+ * One supported cooperative-matrix (MxNxK, types) configuration.
+ */
+expect interface WGPUCooperativeMatrixProperties {
+    var nextInChain: WGPUChainedStruct?
+    var mSize: UInt
+    var nSize: UInt
+    var kSize: UInt
+    var abType: WGPUNativeCooperativeScalarType
+    var crType: WGPUNativeCooperativeScalarType
+    var saturatingAccumulation: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUCooperativeMatrixProperties
+        fun allocate(allocator: MemoryAllocator): WGPUCooperativeMatrixProperties
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUCooperativeMatrixProperties) -> Unit): ArrayHolder<WGPUCooperativeMatrixProperties>
+    }
+}
+
+/**
+ * Two-call query: with a NULL out, writes the total to *count; otherwise
+ * fills at most *count entries and writes the filled count.
+ */
+expect fun wgpuAdapterGetCooperativeMatrixProperties(adapter: WGPUAdapter?, count: NativeAddress?, properties: WGPUCooperativeMatrixProperties?): WGPUStatus
+
+/**
+ * CSS color-gamut bucket of a display.
+ */
+typealias WGPUNativeDisplayGamut = UInt
+const val WGPUNativeDisplayGamut_Srgb : WGPUNativeDisplayGamut = 0u
+const val WGPUNativeDisplayGamut_DisplayP3 : WGPUNativeDisplayGamut = 1u
+const val WGPUNativeDisplayGamut_Rec2020 : WGPUNativeDisplayGamut = 2u
+const val WGPUNativeDisplayGamut_Force32 : WGPUNativeDisplayGamut = 2147483647u
+
+/**
+ * Coarse dynamic-range + gamut bucket. -1 = unknown.
+ */
+expect interface WGPUDisplayCoarseRange {
+    /**
+     * 1 = HDR-capable, 0 = definitively SDR, -1 = unknown.
+     */
+    var highDynamicRange: Int
+    /**
+     * Gamut bucket, or -1 = unknown.
+     */
+    var gamut: Int
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUDisplayCoarseRange
+        fun allocate(allocator: MemoryAllocator): WGPUDisplayCoarseRange
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayCoarseRange) -> Unit): ArrayHolder<WGPUDisplayCoarseRange>
+    }
+}
+
+/**
+ * Absolute nits (cd/m^2). NAN = unreported (Windows/DXGI only).
+ */
+expect interface WGPUDisplayLuminance {
+    var maxNits: Float
+    var maxFullFrameNits: Float
+    var minNits: Float
+    var sdrWhiteNits: Float
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUDisplayLuminance
+        fun allocate(allocator: MemoryAllocator): WGPUDisplayLuminance
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayLuminance) -> Unit): ArrayHolder<WGPUDisplayLuminance>
+    }
+}
+
+/**
+ * Relative EDR multipliers. NAN = unreported (Apple only).
+ */
+expect interface WGPUDisplayHeadroom {
+    var current: Float
+    var potential: Float
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUDisplayHeadroom
+        fun allocate(allocator: MemoryAllocator): WGPUDisplayHeadroom
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayHeadroom) -> Unit): ArrayHolder<WGPUDisplayHeadroom>
+    }
+}
+
+/**
+ * CIE 1931 xy chromaticities. NAN = unreported.
+ */
+expect interface WGPUDisplayChromaticity {
+    var red: NativeAddress
+    var green: NativeAddress
+    var blue: NativeAddress
+    var white: NativeAddress
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUDisplayChromaticity
+        fun allocate(allocator: MemoryAllocator): WGPUDisplayChromaticity
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayChromaticity) -> Unit): ArrayHolder<WGPUDisplayChromaticity>
+    }
+}
+
+/**
+ * HDR metadata of a surface's display. Absent platform values are NAN
+ * (or -1 for the integer buckets); bitsPerColor 0 = unreported.
+ */
+expect interface WGPUDisplayHdrInfo {
+    var nextInChain: WGPUChainedStruct?
+    var luminance: WGPUDisplayLuminance
+    var headroom: WGPUDisplayHeadroom
+    var chromaticity: WGPUDisplayChromaticity
+    var coarse: WGPUDisplayCoarseRange
+    var bitsPerColor: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUDisplayHdrInfo
+        fun allocate(allocator: MemoryAllocator): WGPUDisplayHdrInfo
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayHdrInfo) -> Unit): ArrayHolder<WGPUDisplayHdrInfo>
+    }
+}
+
+expect fun wgpuSurfaceGetDisplayHdrInfo(adapter: WGPUAdapter?, surface: WGPUSurface?, info: WGPUDisplayHdrInfo?): WGPUStatus
+
+/**
+ * One entry point of a passthrough shader (workgroup sizes: Metal).
+ */
+expect interface WGPUPassthroughShaderEntryPoint {
+    var name: WGPUStringView
+    var workgroupSizeX: UInt
+    var workgroupSizeY: UInt
+    var workgroupSizeZ: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUPassthroughShaderEntryPoint
+        fun allocate(allocator: MemoryAllocator): WGPUPassthroughShaderEntryPoint
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPassthroughShaderEntryPoint) -> Unit): ArrayHolder<WGPUPassthroughShaderEntryPoint>
+    }
+}
+
+/**
+ * Precompiled shader sources passed through to the backend. Set the
+ * source(s) your target backends consume; at least one must be non-empty
+ * (wgpu-core panics otherwise - the packer validates first). Bindings
+ * only work for SPIR-V. Requires the PassthroughShaders feature.
+ */
+expect interface WGPUShaderModuleDescriptorPassthrough {
+    var nextInChain: WGPUChainedStruct?
+    var label: WGPUStringView
+    var entryPoints: WGPUPassthroughShaderEntryPoint?
+    var entryPointCount: ULong
+    /**
+     * SPIR-V words.
+     */
+    var spirv: NativeAddress?
+    var spirvWordCount: ULong
+    var dxil: NativeAddress?
+    var dxilSize: ULong
+    var hlsl: WGPUStringView
+    var metallib: NativeAddress?
+    var metallibSize: ULong
+    var msl: WGPUStringView
+    var glsl: WGPUStringView
+    var wgsl: WGPUStringView
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUShaderModuleDescriptorPassthrough
+        fun allocate(allocator: MemoryAllocator): WGPUShaderModuleDescriptorPassthrough
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderModuleDescriptorPassthrough) -> Unit): ArrayHolder<WGPUShaderModuleDescriptorPassthrough>
+    }
+}
+
+expect fun wgpuDeviceCreateShaderModulePassthrough(device: WGPUDevice?, descriptor: WGPUShaderModuleDescriptorPassthrough?): WGPUShaderModule?
+
+/**
+ * A mesh-shading pipeline: task (optional) + mesh + fragment stages, no
+ * vertex stage. Requires the experimental opt-in
+ * (WGPUExperimentalFeaturesExtras) and the MeshShader feature(s).
+ */
+expect interface WGPUMeshPipelineDescriptor {
+    var nextInChain: WGPUChainedStruct?
+    var label: WGPUStringView
+    var layout: WGPUPipelineLayout?
+    /**
+     * Optional task (amplification) stage.
+     */
+    var task: WGPUComputeState?
+    var mesh: WGPUComputeState?
+    var primitive: WGPUPrimitiveState
+    var depthStencil: WGPUDepthStencilState?
+    var multisample: WGPUMultisampleState
+    var fragment: WGPUFragmentState?
+    /**
+     * 0 = all views.
+     */
+    var multiview: UInt
+    var cache: WGPUPipelineCache?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUMeshPipelineDescriptor
+        fun allocate(allocator: MemoryAllocator): WGPUMeshPipelineDescriptor
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUMeshPipelineDescriptor) -> Unit): ArrayHolder<WGPUMeshPipelineDescriptor>
+    }
+}
+
+expect fun wgpuDeviceCreateMeshPipeline(device: WGPUDevice?, descriptor: WGPUMeshPipelineDescriptor?): WGPURenderPipeline?
+
+expect fun wgpuRenderPassEncoderDrawMeshTasks(encoder: WGPURenderPassEncoder?, groupCountX: UInt, groupCountY: UInt, groupCountZ: UInt): Unit
+
+expect fun wgpuRenderPassEncoderDrawMeshTasksIndirect(encoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong): Unit
+
+expect fun wgpuRenderPassEncoderMultiDrawMeshTasksIndirect(encoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong, maxCount: UInt): Unit
+
+expect fun wgpuRenderPassEncoderMultiDrawMeshTasksIndirectCount(encoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong, countBuffer: WGPUBuffer?, countBufferOffset: ULong, maxCount: UInt): Unit
+
+/**
+ * Opaque bottom-level acceleration structure handle.
+ */
+expect value class WGPUBlas(val handler: NativeAddress)
+
+/**
+ * Opaque top-level acceleration structure handle.
+ */
+expect value class WGPUTlas(val handler: NativeAddress)
+
+/**
+ * Chained in @ref WGPUBindGroupLayoutEntry: an acceleration structure
+ * binding (a TLAS bound to a shader stage). Requires the experimental
+ * opt-in and the RayQuery or RayTracingPipelines feature on the device. An
+ * array of TLAS is declared with the entry's bindingArraySize (it also
+ * needs the AccelerationStructureBindingArray feature and the
+ * maxBindingArrayAccelerationStructureElementsPerShaderStage limit).
+ */
+expect interface WGPUAccelerationStructureBindingLayout {
+    var chain: WGPUChainedStruct
+    /**
+     * The bound TLAS must be created with
+     * @ref WGPUNativeAsFlags_AllowRayHitVertexReturn.
+     */
+    var vertexReturn: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUAccelerationStructureBindingLayout
+        fun allocate(allocator: MemoryAllocator): WGPUAccelerationStructureBindingLayout
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAccelerationStructureBindingLayout) -> Unit): ArrayHolder<WGPUAccelerationStructureBindingLayout>
+    }
+}
+
+/**
+ * Chained in @ref WGPUBindGroupEntry: the TLAS bound to an acceleration
+ * structure binding. A TLAS array when tlasCount is not 0, else the single
+ * @ref tlas.
+ */
+expect interface WGPUAccelerationStructureBindingEntry {
+    var chain: WGPUChainedStruct
+    var tlas: WGPUTlas?
+    var tlases: NativeAddress?
+    var tlasCount: ULong
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUAccelerationStructureBindingEntry
+        fun allocate(allocator: MemoryAllocator): WGPUAccelerationStructureBindingEntry
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAccelerationStructureBindingEntry) -> Unit): ArrayHolder<WGPUAccelerationStructureBindingEntry>
+    }
+}
+
+/**
+ * Whether the adapter can reorder ray-tracing shader invocations (better
+ * ray coherence). The query needs no feature; reordering is only used with
+ * @ref WGPUNativeFeature_RayTracingInvocationReorder on the device.
+ */
+typealias WGPURayTracingInvocationReorderMode = UInt
+const val WGPURayTracingInvocationReorderMode_None : WGPURayTracingInvocationReorderMode = 0u
+const val WGPURayTracingInvocationReorderMode_Reorder : WGPURayTracingInvocationReorderMode = 1u
+const val WGPURayTracingInvocationReorderMode_Force32 : WGPURayTracingInvocationReorderMode = 2147483647u
+
+expect fun wgpuAdapterGetRayTracingInvocationReorderMode(adapter: WGPUAdapter?): WGPURayTracingInvocationReorderMode
+
+/**
+ * Compacts a built BLAS into a new, smaller one. The source BLAS must have
+ * been created with @ref WGPUNativeAsFlags_AllowCompaction and built, and
+ * its compacted size known (@ref wgpuBlasPrepareCompactAsync). NULL when
+ * the compaction failed: the cause goes to the device error handler.
+ */
+expect fun wgpuQueueCompactBlas(queue: WGPUQueue?, blas: WGPUBlas?): WGPUBlas?
+
+/**
+ * Opaque ray-tracing pipeline handle.
+ */
+expect value class WGPURayTracingPipeline(val handler: NativeAddress)
+
+/**
+ * Opaque ray-tracing pass encoder handle.
+ */
+expect value class WGPURayTracingPassEncoder(val handler: NativeAddress)
+
+/**
+ * The shader groups of an intersection of a ray-tracing pipeline
+ * (triangles): the closest-hit group, and an optional any-hit group.
+ */
+expect interface WGPURayTracingIntersectionDescriptor {
+    var closestHit: WGPUComputeState
+    var anyHit: WGPUComputeState?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPURayTracingIntersectionDescriptor
+        fun allocate(allocator: MemoryAllocator): WGPURayTracingIntersectionDescriptor
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURayTracingIntersectionDescriptor) -> Unit): ArrayHolder<WGPURayTracingIntersectionDescriptor>
+    }
+}
+
+/**
+ * A ray-tracing pipeline: one ray-generation group, one miss group and one
+ * intersection group per geometry. Requires the experimental opt-in and the
+ * RayTracingPipelines feature on the device.
+ */
+expect interface WGPURayTracingPipelineDescriptor {
+    var nextInChain: WGPUChainedStruct?
+    var label: WGPUStringView
+    var layout: WGPUPipelineLayout?
+    /**
+     * The ray-generation shader group.
+     */
+    var rayGeneration: WGPUComputeState
+    /**
+     * The miss shader group.
+     */
+    var miss: WGPUComputeState
+    var intersections: WGPURayTracingIntersectionDescriptor?
+    var intersectionCount: ULong
+    /**
+     * The recursion limit: the sum of the ray generation, miss and
+     * closest-hit groups a ray can go through (device limit
+     * maxRayRecursionDepth).
+     */
+    var maxRecursionDepth: UInt
+    var cache: WGPUPipelineCache?
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPURayTracingPipelineDescriptor
+        fun allocate(allocator: MemoryAllocator): WGPURayTracingPipelineDescriptor
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURayTracingPipelineDescriptor) -> Unit): ArrayHolder<WGPURayTracingPipelineDescriptor>
+    }
+}
+
+expect interface WGPURayTracingPassDescriptor {
+    var nextInChain: WGPUChainedStruct?
+    var label: WGPUStringView
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPURayTracingPassDescriptor
+        fun allocate(allocator: MemoryAllocator): WGPURayTracingPassDescriptor
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURayTracingPassDescriptor) -> Unit): ArrayHolder<WGPURayTracingPassDescriptor>
+    }
+}
+
+/**
+ * Creates a ray-tracing pipeline. NULL when the creation failed: the cause
+ * goes to the device error handler.
+ */
+expect fun wgpuDeviceCreateRayTracingPipeline(device: WGPUDevice?, descriptor: WGPURayTracingPipelineDescriptor?): WGPURayTracingPipeline?
+
+/**
+ * An out-of-range index is reported to the device error handler.
+ */
+expect fun wgpuRayTracingPipelineGetBindGroupLayout(pipeline: WGPURayTracingPipeline?, groupIndex: UInt): WGPUBindGroupLayout?
+
+expect fun wgpuRayTracingPipelineAddRef(pipeline: WGPURayTracingPipeline?): Unit
+
+expect fun wgpuRayTracingPipelineRelease(pipeline: WGPURayTracingPipeline?): Unit
+
+/**
+ * Begins a ray-tracing pass. The pass must be ended with
+ * @ref wgpuRayTracingPassEncoderEnd before the encoder finishes; the
+ * validation errors go to the device error handler.
+ */
+expect fun wgpuCommandEncoderBeginRayTracingPass(commandEncoder: WGPUCommandEncoder?, descriptor: WGPURayTracingPassDescriptor?): WGPURayTracingPassEncoder?
+
+expect fun wgpuRayTracingPassEncoderSetPipeline(encoder: WGPURayTracingPassEncoder?, pipeline: WGPURayTracingPipeline?): Unit
+
+expect fun wgpuRayTracingPassEncoderSetBindGroup(encoder: WGPURayTracingPassEncoder?, groupIndex: UInt, group: WGPUBindGroup?, dynamicOffsetCount: ULong, dynamicOffsets: NativeAddress?): Unit
+
+expect fun wgpuRayTracingPassEncoderSetImmediates(encoder: WGPURayTracingPassEncoder?, offset: UInt, data: NativeAddress?, size: ULong): Unit
+
+/**
+ * Traces rays over width x height x depth dispatches of the ray-generation group.
+ */
+expect fun wgpuRayTracingPassEncoderTraceRays(encoder: WGPURayTracingPassEncoder?, width: UInt, height: UInt, depth: UInt): Unit
+
+/**
+ * Traces rays with the dispatch dimensions read from an indirect buffer (three uint32 at the offset).
+ * Requires the RayTracingPipelinesIndirect feature.
+ */
+expect fun wgpuRayTracingPassEncoderTraceRaysIndirect(encoder: WGPURayTracingPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong): Unit
+
+expect fun wgpuRayTracingPassEncoderPushDebugGroup(encoder: WGPURayTracingPassEncoder?, groupLabel: WGPUStringView): Unit
+
+expect fun wgpuRayTracingPassEncoderPopDebugGroup(encoder: WGPURayTracingPassEncoder?): Unit
+
+expect fun wgpuRayTracingPassEncoderInsertDebugMarker(encoder: WGPURayTracingPassEncoder?, markerLabel: WGPUStringView): Unit
+
+expect fun wgpuRayTracingPassEncoderEnd(encoder: WGPURayTracingPassEncoder?): Unit
+
+expect fun wgpuRayTracingPassEncoderAddRef(encoder: WGPURayTracingPassEncoder?): Unit
+
+expect fun wgpuRayTracingPassEncoderRelease(encoder: WGPURayTracingPassEncoder?): Unit
+
+/**
+ * Whether the adapter can present to the surface.
+ */
+expect fun wgpuAdapterIsSurfaceSupported(adapter: WGPUAdapter?, surface: WGPUSurface?): UInt
+
+/**
+ * Whether the adapter of the device can present to the surface.
+ */
+expect fun wgpuDeviceIsSurfaceSupported(device: WGPUDevice?, surface: WGPUSurface?): UInt
+
+/**
+ * Marks the whole texture as already initialized: wgpu will not clear it on
+ * first use. The caller guarantees that the entire content is initialized
+ * (otherwise the shaders read uninitialized memory).
+ */
+expect fun wgpuTextureMarkExternallyInitialized(texture: WGPUTexture?): Unit
+
+/**
+ * Validates a device descriptor against the adapter without creating the
+ * device: the checks of wgpuAdapterRequestDevice. NULL is the default
+ * descriptor. The cause of a refusal is logged.
+ */
+expect fun wgpuAdapterValidateDeviceDescriptor(adapter: WGPUAdapter?, descriptor: WGPUDeviceDescriptor?): WGPUStatus
+
+/**
+ * Validates a texture descriptor against the device without creating the
+ * texture: the checks of wgpuDeviceCreateTexture. The cause of a refusal is
+ * logged.
+ */
+expect fun wgpuDeviceValidateTextureDescriptor(device: WGPUDevice?, descriptor: WGPUTextureDescriptor?): WGPUStatus
+
+/**
+ * wgpu-types' AccelerationStructureFlags, bit for bit.
+ */
+@kotlin.jvm.JvmInline
+value class WGPUNativeAsFlags(val rawValue: Long) {
+    companion object {
+        val WGPUNativeAsFlags_AllowUpdate = WGPUNativeAsFlags(1L)
+        val WGPUNativeAsFlags_AllowCompaction = WGPUNativeAsFlags(2L)
+        val WGPUNativeAsFlags_PreferFastTrace = WGPUNativeAsFlags(4L)
+        val WGPUNativeAsFlags_PreferFastBuild = WGPUNativeAsFlags(8L)
+        val WGPUNativeAsFlags_LowMemory = WGPUNativeAsFlags(16L)
+        /**
+         * Build the BLAS with the triangle geometries' transform buffers
+         * (BLAS creation only: refused on a TLAS).
+         */
+        val WGPUNativeAsFlags_UseTransform = WGPUNativeAsFlags(32L)
+        /**
+         * Ray-hit shaders may return a vertex position (requires the
+         * RayHitVertexReturn feature).
+         */
+        val WGPUNativeAsFlags_AllowRayHitVertexReturn = WGPUNativeAsFlags(64L)
+        /**
+         * Ray-hit shaders may return a vertex position (requires the
+         * RayHitVertexReturn feature).
+         */
+        val WGPUNativeAsFlags_Force32 = WGPUNativeAsFlags(2147483647L)
+    }
+    
+    operator fun plus(o: WGPUNativeAsFlags) = WGPUNativeAsFlags(rawValue or o.rawValue)
+    operator fun contains(o: WGPUNativeAsFlags) = (rawValue and o.rawValue) != 0L
+}
+
+/**
+ * wgpu-types' AccelerationStructureInstanceFlags, bit for bit.
+ */
+@kotlin.jvm.JvmInline
+value class WGPUNativeAsInstanceFlags(val rawValue: Long) {
+    companion object {
+        val WGPUNativeAsInstanceFlags_None = WGPUNativeAsInstanceFlags(0L)
+        /**
+         * The instance's triangles wind counter-clockwise as front faces.
+         */
+        val WGPUNativeAsInstanceFlags_FrontFaceCCW = WGPUNativeAsInstanceFlags(1L)
+        /**
+         * The instance is always treated as opaque.
+         */
+        val WGPUNativeAsInstanceFlags_ForceOpaque = WGPUNativeAsInstanceFlags(2L)
+        /**
+         * The instance is always treated as non-opaque.
+         */
+        val WGPUNativeAsInstanceFlags_ForceNoOpaque = WGPUNativeAsInstanceFlags(4L)
+        /**
+         * The instance is always treated as non-opaque.
+         */
+        val WGPUNativeAsInstanceFlags_Force32 = WGPUNativeAsInstanceFlags(2147483647L)
+    }
+    
+    operator fun plus(o: WGPUNativeAsInstanceFlags) = WGPUNativeAsInstanceFlags(rawValue or o.rawValue)
+    operator fun contains(o: WGPUNativeAsInstanceFlags) = (rawValue and o.rawValue) != 0L
+}
+
+/**
+ * wgpu-types' AccelerationStructureGeometryFlags, bit for bit.
+ */
+@kotlin.jvm.JvmInline
+value class WGPUNativeAsGeometryFlags(val rawValue: Long) {
+    companion object {
+        val WGPUNativeAsGeometryFlags_Opaque = WGPUNativeAsGeometryFlags(1L)
+        val WGPUNativeAsGeometryFlags_NoDuplicateAnyHitInvocation = WGPUNativeAsGeometryFlags(2L)
+        val WGPUNativeAsGeometryFlags_Force32 = WGPUNativeAsGeometryFlags(2147483647L)
+    }
+    
+    operator fun plus(o: WGPUNativeAsGeometryFlags) = WGPUNativeAsGeometryFlags(rawValue or o.rawValue)
+    operator fun contains(o: WGPUNativeAsGeometryFlags) = (rawValue and o.rawValue) != 0L
+}
+
+/**
+ * Build or (when the flags allow it) prefer an incremental update.
+ */
+typealias WGPUNativeAsUpdateMode = UInt
+const val WGPUNativeAsUpdateMode_Build : WGPUNativeAsUpdateMode = 0u
+const val WGPUNativeAsUpdateMode_PreferUpdate : WGPUNativeAsUpdateMode = 1u
+const val WGPUNativeAsUpdateMode_Force32 : WGPUNativeAsUpdateMode = 2147483647u
+
+expect interface WGPUBlasDescriptor {
+    var nextInChain: WGPUChainedStruct?
+    var label: WGPUStringView
+    var flags: WGPUNativeAsFlags
+    var updateMode: WGPUNativeAsUpdateMode
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUBlasDescriptor
+        fun allocate(allocator: MemoryAllocator): WGPUBlasDescriptor
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasDescriptor) -> Unit): ArrayHolder<WGPUBlasDescriptor>
+    }
+}
+
+expect interface WGPUTlasDescriptor {
+    var nextInChain: WGPUChainedStruct?
+    var label: WGPUStringView
+    var flags: WGPUNativeAsFlags
+    var updateMode: WGPUNativeAsUpdateMode
+    var maxInstances: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUTlasDescriptor
+        fun allocate(allocator: MemoryAllocator): WGPUTlasDescriptor
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTlasDescriptor) -> Unit): ArrayHolder<WGPUTlasDescriptor>
+    }
+}
+
+/**
+ * Size of one triangle geometry of a BLAS (creation time).
+ */
+expect interface WGPUBlasTriangleGeometrySize {
+    var vertexFormat: WGPUVertexFormat
+    var vertexCount: UInt
+    /**
+     * WGPUIndexFormat_Undefined = not indexed.
+     */
+    var indexFormat: WGPUIndexFormat
+    /**
+     * 0xFFFFFFFF = not indexed.
+     */
+    var indexCount: UInt
+    var flags: WGPUNativeAsGeometryFlags
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUBlasTriangleGeometrySize
+        fun allocate(allocator: MemoryAllocator): WGPUBlasTriangleGeometrySize
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasTriangleGeometrySize) -> Unit): ArrayHolder<WGPUBlasTriangleGeometrySize>
+    }
+}
+
+/**
+ * Size of one AABB geometry of a BLAS (creation time).
+ */
+expect interface WGPUBlasAabbGeometrySize {
+    var primitiveCount: UInt
+    var flags: WGPUNativeAsGeometryFlags
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUBlasAabbGeometrySize
+        fun allocate(allocator: MemoryAllocator): WGPUBlasAabbGeometrySize
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasAabbGeometrySize) -> Unit): ArrayHolder<WGPUBlasAabbGeometrySize>
+    }
+}
+
+/**
+ * All geometry sizes of a BLAS: one kind at a time.
+ */
+expect interface WGPUBlasGeometrySizeDescriptors {
+    var nextInChain: WGPUChainedStruct?
+    /**
+     * 0 = triangles, 1 = AABBs.
+     */
+    var type: UInt
+    var triangleGeometries: WGPUBlasTriangleGeometrySize?
+    var triangleGeometryCount: ULong
+    var aabbGeometries: WGPUBlasAabbGeometrySize?
+    var aabbGeometryCount: ULong
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUBlasGeometrySizeDescriptors
+        fun allocate(allocator: MemoryAllocator): WGPUBlasGeometrySizeDescriptors
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasGeometrySizeDescriptors) -> Unit): ArrayHolder<WGPUBlasGeometrySizeDescriptors>
+    }
+}
+
+/**
+ * One triangle geometry to build into a BLAS.
+ */
+expect interface WGPUBlasTriangleBuildGeometry {
+    var size: WGPUBlasTriangleGeometrySize
+    var vertexBuffer: WGPUBuffer?
+    /**
+     * NULL = no index buffer.
+     */
+    var indexBuffer: WGPUBuffer?
+    /**
+     * NULL = identity transform.
+     */
+    var transformBuffer: WGPUBuffer?
+    var firstVertex: UInt
+    var vertexStride: ULong
+    /**
+     * 0xFFFFFFFF = none.
+     */
+    var firstIndex: UInt
+    /**
+     * UINT64_MAX = none.
+     */
+    var transformBufferOffset: ULong
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUBlasTriangleBuildGeometry
+        fun allocate(allocator: MemoryAllocator): WGPUBlasTriangleBuildGeometry
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasTriangleBuildGeometry) -> Unit): ArrayHolder<WGPUBlasTriangleBuildGeometry>
+    }
+}
+
+/**
+ * One AABB geometry to build into a BLAS.
+ */
+expect interface WGPUBlasAabbBuildGeometry {
+    var size: WGPUBlasAabbGeometrySize
+    var stride: ULong
+    var aabbBuffer: WGPUBuffer?
+    var primitiveOffset: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUBlasAabbBuildGeometry
+        fun allocate(allocator: MemoryAllocator): WGPUBlasAabbBuildGeometry
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasAabbBuildGeometry) -> Unit): ArrayHolder<WGPUBlasAabbBuildGeometry>
+    }
+}
+
+/**
+ * One BLAS build entry: geometries of one kind.
+ */
+expect interface WGPUBlasBuildEntry {
+    var blas: WGPUBlas?
+    /**
+     * 0 = triangles, 1 = AABBs.
+     */
+    var type: UInt
+    var triangleGeometries: WGPUBlasTriangleBuildGeometry?
+    var triangleGeometryCount: ULong
+    var aabbGeometries: WGPUBlasAabbBuildGeometry?
+    var aabbGeometryCount: ULong
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUBlasBuildEntry
+        fun allocate(allocator: MemoryAllocator): WGPUBlasBuildEntry
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasBuildEntry) -> Unit): ArrayHolder<WGPUBlasBuildEntry>
+    }
+}
+
+/**
+ * One TLAS instance. A NULL blas means "leave untouched".
+ * intersectionIndex selects the intersection shader group for procedural
+ * geometries (0 for triangles); flags are the wgpu-types instance flags.
+ */
+expect interface WGPUTlasInstance {
+    var blas: WGPUBlas?
+    var transform: NativeAddress
+    var customData: UInt
+    var mask: UByte
+    var intersectionIndex: UInt
+    var flags: WGPUNativeAsInstanceFlags
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUTlasInstance
+        fun allocate(allocator: MemoryAllocator): WGPUTlasInstance
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTlasInstance) -> Unit): ArrayHolder<WGPUTlasInstance>
+    }
+}
+
+/**
+ * One TLAS build package.
+ */
+expect interface WGPUTlasPackage {
+    var tlas: WGPUTlas?
+    var instances: WGPUTlasInstance?
+    var instanceCount: ULong
+    var lowestUnmodified: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUTlasPackage
+        fun allocate(allocator: MemoryAllocator): WGPUTlasPackage
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTlasPackage) -> Unit): ArrayHolder<WGPUTlasPackage>
+    }
+}
+
+expect fun wgpuDeviceCreateBlas(device: WGPUDevice?, descriptor: WGPUBlasDescriptor?, sizes: WGPUBlasGeometrySizeDescriptors?): WGPUBlas?
+
+expect fun wgpuDeviceCreateTlas(device: WGPUDevice?, descriptor: WGPUTlasDescriptor?): WGPUTlas?
+
+expect fun wgpuBlasAddRef(blas: WGPUBlas?): Unit
+
+expect fun wgpuBlasRelease(blas: WGPUBlas?): Unit
+
+expect fun wgpuTlasAddRef(tlas: WGPUTlas?): Unit
+
+expect fun wgpuTlasRelease(tlas: WGPUTlas?): Unit
+
+expect fun wgpuCommandEncoderBuildAccelerationStructures(commandEncoder: WGPUCommandEncoder?, blasEntries: WGPUBlasBuildEntry?, blasEntryCount: ULong, tlasPackages: WGPUTlasPackage?, tlasPackageCount: ULong): Unit
+
+/**
+ * Records nothing, and is kept for the C ABI only. wgpu tracks the builds
+ * of @ref wgpuCommandEncoderBuildAccelerationStructures itself. The mark
+ * only serves builds encoded through the raw HAL encoder, which this packer
+ * does not expose; forwarded, it would make wgpu panic on an encoder that
+ * received any regular command. A warning says so once.
+ */
+expect fun wgpuCommandEncoderMarkAccelerationStructuresBuilt(commandEncoder: WGPUCommandEncoder?, blas: NativeAddress?, blasCount: ULong, tlas: NativeAddress?, tlasCount: ULong): Unit
+
+/**
+ * Asks the driver for the compacted size of a built BLAS that allows
+ * compaction (@ref WGPUNativeAsFlags_AllowCompaction). The callback fires
+ * once the size is known, with ok = 1; the BLAS is then ready for
+ * compaction (@ref wgpuBlasReadyForCompaction). The return value is the
+ * submission the query waits for: 0 also when the build is already complete
+ * ("no wait is necessary"), so the callback — not the return value — tells
+ * acceptance from a refusal. A refused query (BLAS not built, compaction
+ * not allowed, already asked...) returns 0, calls the callback with ok = 0
+ * and reports its cause to the device error handler exactly once.
+ */
+expect fun wgpuBlasPrepareCompactAsync(blas: WGPUBlas?, callback: NativeAddress?, userdata1: NativeAddress?, userdata2: NativeAddress?): ULong
+
+/**
+ * Whether the compacted size is known. 0 when it is not, or when the BLAS is no longer valid (the cause goes to the device error handler).
+ */
+expect fun wgpuBlasReadyForCompaction(blas: WGPUBlas?): UInt
+
+/**
+ * wgpu-types' DownlevelFlags, bit for bit (28 bits): what the adapter
+ * lacks compared to full WebGPU.
+ */
+@kotlin.jvm.JvmInline
+value class WGPUNativeDownlevelFlags(val rawValue: Long) {
+    companion object {
+        val WGPUNativeDownlevelFlags_Computeshaders = WGPUNativeDownlevelFlags(1L)
+        val WGPUNativeDownlevelFlags_Fragmentwritablestorage = WGPUNativeDownlevelFlags(2L)
+        val WGPUNativeDownlevelFlags_Indirectexecution = WGPUNativeDownlevelFlags(4L)
+        val WGPUNativeDownlevelFlags_Basevertex = WGPUNativeDownlevelFlags(8L)
+        val WGPUNativeDownlevelFlags_Readonlydepthstencil = WGPUNativeDownlevelFlags(16L)
+        val WGPUNativeDownlevelFlags_Nonpoweroftwomipmappedtextures = WGPUNativeDownlevelFlags(32L)
+        val WGPUNativeDownlevelFlags_Cubearraytextures = WGPUNativeDownlevelFlags(64L)
+        val WGPUNativeDownlevelFlags_Comparisonsamplers = WGPUNativeDownlevelFlags(128L)
+        val WGPUNativeDownlevelFlags_Independentblend = WGPUNativeDownlevelFlags(256L)
+        val WGPUNativeDownlevelFlags_Vertexstorage = WGPUNativeDownlevelFlags(512L)
+        val WGPUNativeDownlevelFlags_Anisotropicfiltering = WGPUNativeDownlevelFlags(1024L)
+        val WGPUNativeDownlevelFlags_Fragmentstorage = WGPUNativeDownlevelFlags(2048L)
+        val WGPUNativeDownlevelFlags_Multisampledshading = WGPUNativeDownlevelFlags(4096L)
+        val WGPUNativeDownlevelFlags_Depthtextureandbuffercopies = WGPUNativeDownlevelFlags(8192L)
+        val WGPUNativeDownlevelFlags_Webgputextureformatsupport = WGPUNativeDownlevelFlags(16384L)
+        val WGPUNativeDownlevelFlags_Bufferbindingsnot16Bytealigned = WGPUNativeDownlevelFlags(32768L)
+        val WGPUNativeDownlevelFlags_Unrestrictedindexbuffer = WGPUNativeDownlevelFlags(65536L)
+        val WGPUNativeDownlevelFlags_Fulldrawindexuint32 = WGPUNativeDownlevelFlags(131072L)
+        val WGPUNativeDownlevelFlags_Depthbiasclamp = WGPUNativeDownlevelFlags(262144L)
+        val WGPUNativeDownlevelFlags_Viewformats = WGPUNativeDownlevelFlags(524288L)
+        val WGPUNativeDownlevelFlags_Unrestrictedexternaltexturecopies = WGPUNativeDownlevelFlags(1048576L)
+        val WGPUNativeDownlevelFlags_Surfaceviewformats = WGPUNativeDownlevelFlags(2097152L)
+        val WGPUNativeDownlevelFlags_Nonblockingqueryresolve = WGPUNativeDownlevelFlags(4194304L)
+        val WGPUNativeDownlevelFlags_Shaderf16Inf32 = WGPUNativeDownlevelFlags(8388608L)
+        val WGPUNativeDownlevelFlags_Msl21 = WGPUNativeDownlevelFlags(16777216L)
+        val WGPUNativeDownlevelFlags_Texturecompression = WGPUNativeDownlevelFlags(33554432L)
+        val WGPUNativeDownlevelFlags_LinearInterpolation = WGPUNativeDownlevelFlags(67108864L)
+        val WGPUNativeDownlevelFlags_ArbitraryBindingViewDimensions = WGPUNativeDownlevelFlags(134217728L)
+        val WGPUNativeDownlevelFlags_Force32 = WGPUNativeDownlevelFlags(2147483647L)
+    }
+    
+    operator fun plus(o: WGPUNativeDownlevelFlags) = WGPUNativeDownlevelFlags(rawValue or o.rawValue)
+    operator fun contains(o: WGPUNativeDownlevelFlags) = (rawValue and o.rawValue) != 0L
+}
+
+/**
+ * Shader model families, in D3D terms.
+ */
+typealias WGPUNativeShaderModel = UInt
+const val WGPUNativeShaderModel_WebGPU : WGPUNativeShaderModel = 0u
+const val WGPUNativeShaderModel_Sm2 : WGPUNativeShaderModel = 1u
+const val WGPUNativeShaderModel_Sm4 : WGPUNativeShaderModel = 2u
+const val WGPUNativeShaderModel_Sm5 : WGPUNativeShaderModel = 3u
+const val WGPUNativeShaderModel_Force32 : WGPUNativeShaderModel = 2147483647u
+
+expect interface WGPUDownlevelCapabilities {
+    var nextInChain: WGPUChainedStruct?
+    var flags: WGPUNativeDownlevelFlags
+    var shaderModel: WGPUNativeShaderModel
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUDownlevelCapabilities
+        fun allocate(allocator: MemoryAllocator): WGPUDownlevelCapabilities
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDownlevelCapabilities) -> Unit): ArrayHolder<WGPUDownlevelCapabilities>
+    }
+}
+
+expect fun wgpuAdapterGetDownlevelCapabilities(adapter: WGPUAdapter?, capabilities: WGPUDownlevelCapabilities?): Unit
+
+/**
+ * Nanoseconds, 0 = invalid/unsupported.
+ */
+expect fun wgpuAdapterGetPresentationTimestamp(adapter: WGPUAdapter?): ULong
+
+/**
+ * Live resource counters (requires nothing; enabled at build time).
+ */
+expect interface WGPUInternalCounters {
+    var Buffers: Long
+    var Textures: Long
+    var TextureViews: Long
+    var BindGroups: Long
+    var BindGroupLayouts: Long
+    var RenderPipelines: Long
+    var ComputePipelines: Long
+    var RayTracingPipelines: Long
+    var PipelineLayouts: Long
+    var Samplers: Long
+    var CommandEncoders: Long
+    var ShaderModules: Long
+    var QuerySets: Long
+    var Fences: Long
+    var BufferMemory: Long
+    var TextureMemory: Long
+    var AccelerationStructureMemory: Long
+    var MemoryAllocations: Long
+    var IndirectCommandBufferMemory: Long
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUInternalCounters
+        fun allocate(allocator: MemoryAllocator): WGPUInternalCounters
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUInternalCounters) -> Unit): ArrayHolder<WGPUInternalCounters>
+    }
+}
+
+expect fun wgpuDeviceGetInternalCounters(device: WGPUDevice?, counters: WGPUInternalCounters?): Unit
+
+/**
+ * Allocator totals; per-allocation details are a documented follow-up.
+ */
+expect interface WGPUAllocatorReport {
+    var nextInChain: WGPUChainedStruct?
+    var totalAllocatedBytes: ULong
+    var totalReservedBytes: ULong
+    var allocationCount: ULong
+    var blockCount: ULong
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUAllocatorReport
+        fun allocate(allocator: MemoryAllocator): WGPUAllocatorReport
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAllocatorReport) -> Unit): ArrayHolder<WGPUAllocatorReport>
+    }
+}
+
+/**
+ * WGPUStatus_Success with zeroed totals when the backend allocates directly.
+ */
+expect fun wgpuDeviceGetAllocatorReport(device: WGPUDevice?, report: WGPUAllocatorReport?): WGPUStatus
+
+/**
+ * Chained in @ref WGPURequestAdapterOptions: map the reported limits to a
+ * pre-defined bucket, mitigating fingerprinting of untrusted content.
+ */
+expect interface WGPURequestAdapterOptionsExtras {
+    var chain: WGPUChainedStruct
+    var applyLimitBuckets: UInt
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPURequestAdapterOptionsExtras
+        fun allocate(allocator: MemoryAllocator): WGPURequestAdapterOptionsExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURequestAdapterOptionsExtras) -> Unit): ArrayHolder<WGPURequestAdapterOptionsExtras>
+    }
+}
+
+/**
+ * Plane composition of an external texture.
+ */
+typealias WGPUNativeExternalTextureFormat = UInt
+/**
+ * Single Rgba8Unorm/Bgra8Unorm plane.
+ */
+const val WGPUNativeExternalTextureFormat_Rgba : WGPUNativeExternalTextureFormat = 0u
+/**
+ * R8Unorm Y plane + Rg8Unorm interleaved CbCr plane.
+ */
+const val WGPUNativeExternalTextureFormat_Nv12 : WGPUNativeExternalTextureFormat = 1u
+/**
+ * Separate R8Unorm Y, Cb and Cr planes.
+ */
+const val WGPUNativeExternalTextureFormat_Yu12 : WGPUNativeExternalTextureFormat = 2u
+/**
+ * Separate R8Unorm Y, Cb and Cr planes.
+ */
+const val WGPUNativeExternalTextureFormat_Force32 : WGPUNativeExternalTextureFormat = 2147483647u
+
+/**
+ * Parametric gamma transfer function tf: {k*linear | linear < b},
+ * {a*pow(linear, 1/g) - (a-1) | linear >= b}. All 1.0 = identity.
+ */
+expect interface WGPUExternalTextureTransferFunction {
+    var a: Float
+    var b: Float
+    var g: Float
+    var k: Float
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUExternalTextureTransferFunction
+        fun allocate(allocator: MemoryAllocator): WGPUExternalTextureTransferFunction
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExternalTextureTransferFunction) -> Unit): ArrayHolder<WGPUExternalTextureTransferFunction>
+    }
+}
+
+/**
+ * Native video path: an external texture bundles 1 (RGBA), 2 (NV12) or
+ * 3 (Yu12) plane TEXTURE VIEWS with the YUV/gamut conversion matrices the
+ * shader must apply. Bind it through the standard
+ * WGPUExternalTextureBindingEntry / BindingLayout chains. Requires the
+ * ExternalTextures feature. (The web-only copy_external_image_to_texture
+ * has no native equivalent: its sources are web_sys types.)
+ */
+expect interface WGPUExternalTextureDescriptor {
+    var nextInChain: WGPUChainedStruct?
+    var label: WGPUStringView
+    var width: UInt
+    var height: UInt
+    var format: WGPUNativeExternalTextureFormat
+    /**
+     * Column-major 4x4, YCbCr -> RGBA. Ignored for Rgba.
+     */
+    var yuvConversionMatrix: NativeAddress
+    /**
+     * Column-major 3x3 linear-RGB source -> destination gamut.
+     */
+    var gamutConversionMatrix: NativeAddress
+    var srcTransferFunction: WGPUExternalTextureTransferFunction
+    var dstTransferFunction: WGPUExternalTextureTransferFunction
+    /**
+     * Column-major 3x2 affine transform for ImageSample coordinates.
+     */
+    var sampleTransform: NativeAddress
+    /**
+     * Column-major 3x2 affine transform for ImageLoad coordinates.
+     */
+    var loadTransform: NativeAddress
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUExternalTextureDescriptor
+        fun allocate(allocator: MemoryAllocator): WGPUExternalTextureDescriptor
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExternalTextureDescriptor) -> Unit): ArrayHolder<WGPUExternalTextureDescriptor>
+    }
+}
+
+expect fun wgpuDeviceCreateExternalTexture(device: WGPUDevice?, descriptor: WGPUExternalTextureDescriptor?, planes: NativeAddress?, planeCount: ULong): WGPUExternalTexture?
+
+expect fun wgpuExternalTextureDestroy(externalTexture: WGPUExternalTexture?): Unit
+
+/**
+ * wgpu-types' MemoryHints: how the allocator trades performance vs memory.
+ */
+typealias WGPUNativeMemoryHintsMode = UInt
+const val WGPUNativeMemoryHintsMode_Performance : WGPUNativeMemoryHintsMode = 0u
+const val WGPUNativeMemoryHintsMode_MemoryUsage : WGPUNativeMemoryHintsMode = 1u
+const val WGPUNativeMemoryHintsMode_Manual : WGPUNativeMemoryHintsMode = 2u
+const val WGPUNativeMemoryHintsMode_Force32 : WGPUNativeMemoryHintsMode = 2147483647u
+
+/**
+ * Chained in @ref WGPUDeviceDescriptor: the allocator strategy. Manual
+ * caps the sub-allocated device memory block growth to
+ * [blockSizeMin, blockSizeMax] bytes.
+ */
+expect interface WGPUMemoryHintsExtras {
+    var chain: WGPUChainedStruct
+    var mode: WGPUNativeMemoryHintsMode
+    var blockSizeMin: ULong
+    var blockSizeMax: ULong
+    val handler: NativeAddress
+    companion object {
+        operator fun invoke(address: NativeAddress): WGPUMemoryHintsExtras
+        fun allocate(allocator: MemoryAllocator): WGPUMemoryHintsExtras
+        fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUMemoryHintsExtras) -> Unit): ArrayHolder<WGPUMemoryHintsExtras>
+    }
+}
+
+expect fun wgpuDebugTriggerPanic(): UInt
+
 fun interface WGPUProc : Callback {
     fun invoke()
     companion object
@@ -3692,6 +7139,30 @@ internal expect fun WGPUUncapturedErrorCallback.Companion.prepare(
     onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
     callback: WGPUUncapturedErrorCallback,
 ): PreparedCallbackRegistration<WGPUUncapturedErrorCallback>
+
+fun interface WGPULogCallback : Callback {
+    fun invoke(level: WGPULogLevel, message: WGPUStringView)
+    companion object
+}
+
+@CallbackRuntimeApi
+internal val WGPULogCallbackType: CallbackType<WGPULogCallback> = CallbackType(
+    canonicalId = "typedef:WGPULogCallback",
+    hasRoutingUserdata = true,
+)
+
+expect fun WGPULogCallback.Companion.register(
+    policy: CallbackPolicy,
+    onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
+    callback: WGPULogCallback,
+): CallbackRegistration<WGPULogCallback>
+
+@CallbackRuntimeApi
+internal expect fun WGPULogCallback.Companion.prepare(
+    policy: CallbackPolicy,
+    onError: CallbackExceptionHandler = CallbackExceptionHandler.Default,
+    callback: WGPULogCallback,
+): PreparedCallbackRegistration<WGPULogCallback>
 
 /**
  * CONSUMED_DURING_CALL: the owning native call copies the callback-info value or containing descriptor, so the allocator scope may close after the call while the registration remains live.

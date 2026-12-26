@@ -7872,6 +7872,5739 @@ actual fun wgpuTextureViewRelease(textureView: WGPUTextureView?): Unit {
     return
 }
 
+actual interface WGPUXlibDisplayHandle {
+    actual var display: NativeAddress?
+    actual var screen: Int
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUXlibDisplayHandle = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUXlibDisplayHandle = ByReference(allocator.allocateBuffer(16uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUXlibDisplayHandle) -> Unit): ArrayHolder<WGPUXlibDisplayHandle> {
+            val buffer = allocator.allocateBuffer(16uL * size)
+            val result = ArrayHolder<WGPUXlibDisplayHandle>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUXlibDisplayHandle {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var display: NativeAddress?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 0uL) }
+        override var screen: Int
+            get() = mem.readInt(8uL)
+            set(value) { mem.writeInt(value, 8uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUXlibDisplayHandle {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var display: NativeAddress?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 0uL) }
+        override var screen: Int
+            get() = mem.readInt(8uL)
+            set(value) { mem.writeInt(value, 8uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUXcbDisplayHandle {
+    actual var connection: NativeAddress?
+    actual var screen: Int
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUXcbDisplayHandle = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUXcbDisplayHandle = ByReference(allocator.allocateBuffer(16uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUXcbDisplayHandle) -> Unit): ArrayHolder<WGPUXcbDisplayHandle> {
+            val buffer = allocator.allocateBuffer(16uL * size)
+            val result = ArrayHolder<WGPUXcbDisplayHandle>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUXcbDisplayHandle {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var connection: NativeAddress?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 0uL) }
+        override var screen: Int
+            get() = mem.readInt(8uL)
+            set(value) { mem.writeInt(value, 8uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUXcbDisplayHandle {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var connection: NativeAddress?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 0uL) }
+        override var screen: Int
+            get() = mem.readInt(8uL)
+            set(value) { mem.writeInt(value, 8uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUWaylandDisplayHandle {
+    actual var display: NativeAddress?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUWaylandDisplayHandle = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUWaylandDisplayHandle = ByReference(allocator.allocateBuffer(8uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUWaylandDisplayHandle) -> Unit): ArrayHolder<WGPUWaylandDisplayHandle> {
+            val buffer = allocator.allocateBuffer(8uL * size)
+            val result = ArrayHolder<WGPUWaylandDisplayHandle>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 8L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUWaylandDisplayHandle {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
+        override var display: NativeAddress?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 0uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUWaylandDisplayHandle {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
+        override var display: NativeAddress?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 0uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUNativeDisplayHandle {
+    actual var type: WGPUNativeDisplayHandleType
+    actual val xlib: WGPUXlibDisplayHandle?
+    actual fun setXlib(value: WGPUXlibDisplayHandle)
+    actual val xcb: WGPUXcbDisplayHandle?
+    actual fun setXcb(value: WGPUXcbDisplayHandle)
+    actual val wayland: WGPUWaylandDisplayHandle?
+    actual fun setWayland(value: WGPUWaylandDisplayHandle)
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUNativeDisplayHandle = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUNativeDisplayHandle = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeDisplayHandle) -> Unit): ArrayHolder<WGPUNativeDisplayHandle> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUNativeDisplayHandle>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUNativeDisplayHandle {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var type: WGPUNativeDisplayHandleType
+            get() = mem.readUInt(0uL) as WGPUNativeDisplayHandleType
+            set(value) { mem.writeUInt(value.toUInt(), 0uL) }
+        override val xlib: WGPUXlibDisplayHandle?
+            get() = if (type != WGPUNativeDisplayHandleType_Xlib) null else WGPUXlibDisplayHandle.ByValue(NativeAddress(handle.rawValue + 8L))
+        override fun setXlib(value: WGPUXlibDisplayHandle) {
+            type = WGPUNativeDisplayHandleType_Xlib
+            val bytes = ByteArray(16)
+            MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+            mem.writeBytes(bytes, 0u, 8uL, 16uL)
+        }
+        override val xcb: WGPUXcbDisplayHandle?
+            get() = if (type != WGPUNativeDisplayHandleType_Xcb) null else WGPUXcbDisplayHandle.ByValue(NativeAddress(handle.rawValue + 8L))
+        override fun setXcb(value: WGPUXcbDisplayHandle) {
+            type = WGPUNativeDisplayHandleType_Xcb
+            val bytes = ByteArray(16)
+            MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+            mem.writeBytes(bytes, 0u, 8uL, 16uL)
+        }
+        override val wayland: WGPUWaylandDisplayHandle?
+            get() = if (type != WGPUNativeDisplayHandleType_Wayland) null else WGPUWaylandDisplayHandle.ByValue(NativeAddress(handle.rawValue + 8L))
+        override fun setWayland(value: WGPUWaylandDisplayHandle) {
+            type = WGPUNativeDisplayHandleType_Wayland
+            val bytes = ByteArray(8)
+            MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+            mem.writeBytes(bytes, 0u, 8uL, 8uL)
+        }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUNativeDisplayHandle {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var type: WGPUNativeDisplayHandleType
+            get() = mem.readUInt(0uL) as WGPUNativeDisplayHandleType
+            set(value) { mem.writeUInt(value.toUInt(), 0uL) }
+        override val xlib: WGPUXlibDisplayHandle?
+            get() = if (type != WGPUNativeDisplayHandleType_Xlib) null else WGPUXlibDisplayHandle.ByValue(NativeAddress(handle.rawValue + 8L))
+        override fun setXlib(value: WGPUXlibDisplayHandle) {
+            type = WGPUNativeDisplayHandleType_Xlib
+            val bytes = ByteArray(16)
+            MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+            mem.writeBytes(bytes, 0u, 8uL, 16uL)
+        }
+        override val xcb: WGPUXcbDisplayHandle?
+            get() = if (type != WGPUNativeDisplayHandleType_Xcb) null else WGPUXcbDisplayHandle.ByValue(NativeAddress(handle.rawValue + 8L))
+        override fun setXcb(value: WGPUXcbDisplayHandle) {
+            type = WGPUNativeDisplayHandleType_Xcb
+            val bytes = ByteArray(16)
+            MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+            mem.writeBytes(bytes, 0u, 8uL, 16uL)
+        }
+        override val wayland: WGPUWaylandDisplayHandle?
+            get() = if (type != WGPUNativeDisplayHandleType_Wayland) null else WGPUWaylandDisplayHandle.ByValue(NativeAddress(handle.rawValue + 8L))
+        override fun setWayland(value: WGPUWaylandDisplayHandle) {
+            type = WGPUNativeDisplayHandleType_Wayland
+            val bytes = ByteArray(8)
+            MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+            mem.writeBytes(bytes, 0u, 8uL, 8uL)
+        }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUInstanceExtras {
+    actual var chain: WGPUChainedStruct
+    actual var backends: ULong
+    actual var flags: ULong
+    actual var dx12ShaderCompiler: WGPUDx12Compiler
+    actual var gles3MinorVersion: WGPUGles3MinorVersion
+    actual var glFenceBehaviour: WGPUGLFenceBehaviour
+    actual var dxcPath: WGPUStringView
+    actual var dxcMaxShaderModel: WGPUDxcMaxShaderModel
+    actual var dx12PresentationSystem: WGPUDx12SwapchainKind
+    actual var budgetForDeviceCreation: NativeAddress?
+    actual var budgetForDeviceLoss: NativeAddress?
+    actual var displayHandle: WGPUNativeDisplayHandle
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUInstanceExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUInstanceExtras = ByReference(allocator.allocateBuffer(112uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUInstanceExtras) -> Unit): ArrayHolder<WGPUInstanceExtras> {
+            val buffer = allocator.allocateBuffer(112uL * size)
+            val result = ArrayHolder<WGPUInstanceExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 112L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUInstanceExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 112uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var backends: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var flags: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override var dx12ShaderCompiler: WGPUDx12Compiler
+            get() = mem.readUInt(32uL) as WGPUDx12Compiler
+            set(value) { mem.writeUInt(value.toUInt(), 32uL) }
+        override var gles3MinorVersion: WGPUGles3MinorVersion
+            get() = mem.readUInt(36uL) as WGPUGles3MinorVersion
+            set(value) { mem.writeUInt(value.toUInt(), 36uL) }
+        override var glFenceBehaviour: WGPUGLFenceBehaviour
+            get() = mem.readUInt(40uL) as WGPUGLFenceBehaviour
+            set(value) { mem.writeUInt(value.toUInt(), 40uL) }
+        override var dxcPath: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 48L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 48uL, 16uL)
+            }
+        override var dxcMaxShaderModel: WGPUDxcMaxShaderModel
+            get() = mem.readUInt(64uL) as WGPUDxcMaxShaderModel
+            set(value) { mem.writeUInt(value.toUInt(), 64uL) }
+        override var dx12PresentationSystem: WGPUDx12SwapchainKind
+            get() = mem.readUInt(68uL) as WGPUDx12SwapchainKind
+            set(value) { mem.writeUInt(value.toUInt(), 68uL) }
+        override var budgetForDeviceCreation: NativeAddress?
+            get() = mem.readPointer(72uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 72uL) }
+        override var budgetForDeviceLoss: NativeAddress?
+            get() = mem.readPointer(80uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 80uL) }
+        override var displayHandle: WGPUNativeDisplayHandle
+            get() = WGPUNativeDisplayHandle.ByValue(NativeAddress(handle.rawValue + 88L))
+            set(value) {
+                val bytes = ByteArray(24)
+                MemoryBuffer(value.handler, 24uL).readBytes(bytes, 0u, 0uL, 24uL)
+                mem.writeBytes(bytes, 0u, 88uL, 24uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUInstanceExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 112uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var backends: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var flags: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override var dx12ShaderCompiler: WGPUDx12Compiler
+            get() = mem.readUInt(32uL) as WGPUDx12Compiler
+            set(value) { mem.writeUInt(value.toUInt(), 32uL) }
+        override var gles3MinorVersion: WGPUGles3MinorVersion
+            get() = mem.readUInt(36uL) as WGPUGles3MinorVersion
+            set(value) { mem.writeUInt(value.toUInt(), 36uL) }
+        override var glFenceBehaviour: WGPUGLFenceBehaviour
+            get() = mem.readUInt(40uL) as WGPUGLFenceBehaviour
+            set(value) { mem.writeUInt(value.toUInt(), 40uL) }
+        override var dxcPath: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 48L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 48uL, 16uL)
+            }
+        override var dxcMaxShaderModel: WGPUDxcMaxShaderModel
+            get() = mem.readUInt(64uL) as WGPUDxcMaxShaderModel
+            set(value) { mem.writeUInt(value.toUInt(), 64uL) }
+        override var dx12PresentationSystem: WGPUDx12SwapchainKind
+            get() = mem.readUInt(68uL) as WGPUDx12SwapchainKind
+            set(value) { mem.writeUInt(value.toUInt(), 68uL) }
+        override var budgetForDeviceCreation: NativeAddress?
+            get() = mem.readPointer(72uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 72uL) }
+        override var budgetForDeviceLoss: NativeAddress?
+            get() = mem.readPointer(80uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 80uL) }
+        override var displayHandle: WGPUNativeDisplayHandle
+            get() = WGPUNativeDisplayHandle.ByValue(NativeAddress(handle.rawValue + 88L))
+            set(value) {
+                val bytes = ByteArray(24)
+                MemoryBuffer(value.handler, 24uL).readBytes(bytes, 0u, 0uL, 24uL)
+                mem.writeBytes(bytes, 0u, 88uL, 24uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUDx12AgilitySdk {
+    actual var sdkVersion: UInt
+    actual var sdkPath: WGPUStringView
+    actual var onLoadFailure: WGPUDx12AgilitySdkLoadFailure
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDx12AgilitySdk = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDx12AgilitySdk = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDx12AgilitySdk) -> Unit): ArrayHolder<WGPUDx12AgilitySdk> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUDx12AgilitySdk>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDx12AgilitySdk {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var sdkVersion: UInt
+            get() = mem.readUInt(0uL)
+            set(value) { mem.writeUInt(value, 0uL) }
+        override var sdkPath: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var onLoadFailure: WGPUDx12AgilitySdkLoadFailure
+            get() = mem.readUInt(24uL) as WGPUDx12AgilitySdkLoadFailure
+            set(value) { mem.writeUInt(value.toUInt(), 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDx12AgilitySdk {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var sdkVersion: UInt
+            get() = mem.readUInt(0uL)
+            set(value) { mem.writeUInt(value, 0uL) }
+        override var sdkPath: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var onLoadFailure: WGPUDx12AgilitySdkLoadFailure
+            get() = mem.readUInt(24uL) as WGPUDx12AgilitySdkLoadFailure
+            set(value) { mem.writeUInt(value.toUInt(), 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUVulkanBackendOptionsExtras {
+    actual var chain: WGPUChainedStruct
+    actual var swapchainKind: WGPUVulkanSwapchainKind
+    actual var agilitySdk: WGPUDx12AgilitySdk?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUVulkanBackendOptionsExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUVulkanBackendOptionsExtras = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUVulkanBackendOptionsExtras) -> Unit): ArrayHolder<WGPUVulkanBackendOptionsExtras> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUVulkanBackendOptionsExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUVulkanBackendOptionsExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var swapchainKind: WGPUVulkanSwapchainKind
+            get() = mem.readUInt(16uL) as WGPUVulkanSwapchainKind
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override var agilitySdk: WGPUDx12AgilitySdk?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUDx12AgilitySdk(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUVulkanBackendOptionsExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var swapchainKind: WGPUVulkanSwapchainKind
+            get() = mem.readUInt(16uL) as WGPUVulkanSwapchainKind
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override var agilitySdk: WGPUDx12AgilitySdk?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUDx12AgilitySdk(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUDx12BackendOptionsExtras {
+    actual var chain: WGPUChainedStruct
+    actual var agilitySdk: WGPUDx12AgilitySdk?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDx12BackendOptionsExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDx12BackendOptionsExtras = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDx12BackendOptionsExtras) -> Unit): ArrayHolder<WGPUDx12BackendOptionsExtras> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUDx12BackendOptionsExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDx12BackendOptionsExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var agilitySdk: WGPUDx12AgilitySdk?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUDx12AgilitySdk(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDx12BackendOptionsExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var agilitySdk: WGPUDx12AgilitySdk?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUDx12AgilitySdk(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUDeviceExtras {
+    actual var chain: WGPUChainedStruct
+    actual var tracePath: WGPUStringView
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDeviceExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDeviceExtras = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDeviceExtras) -> Unit): ArrayHolder<WGPUDeviceExtras> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUDeviceExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDeviceExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var tracePath: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 16L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 16uL, 16uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDeviceExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var tracePath: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 16L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 16uL, 16uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUNativeLimits {
+    actual var chain: WGPUChainedStruct
+    actual var maxNonSamplerBindings: UInt
+    actual var maxBindingArrayElementsPerShaderStage: UInt
+    actual var maxBindingArraySamplerElementsPerShaderStage: UInt
+    actual var maxMultiviewViewCount: UInt
+    actual var maxTaskWorkgroupTotalCount: UInt
+    actual var maxTaskWorkgroupsPerDimension: UInt
+    actual var maxMeshWorkgroupTotalCount: UInt
+    actual var maxMeshWorkgroupsPerDimension: UInt
+    actual var maxTaskInvocationsPerWorkgroup: UInt
+    actual var maxTaskInvocationsPerDimension: UInt
+    actual var maxMeshInvocationsPerWorkgroup: UInt
+    actual var maxMeshInvocationsPerDimension: UInt
+    actual var maxTaskPayloadSize: UInt
+    actual var maxMeshOutputVertices: UInt
+    actual var maxMeshOutputPrimitives: UInt
+    actual var maxMeshOutputLayers: UInt
+    actual var maxMeshMultiviewViewCount: UInt
+    actual var maxBlasPrimitiveCount: UInt
+    actual var maxBlasGeometryCount: UInt
+    actual var maxTlasInstanceCount: UInt
+    actual var maxAccelerationStructuresPerShaderStage: UInt
+    actual var maxBuffersAndAccelerationStructuresPerShaderStage: UInt
+    actual var maxRayDispatchCount: UInt
+    actual var maxRayRecursionDepth: UInt
+    actual var maxBindingArrayAccelerationStructureElementsPerShaderStage: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUNativeLimits = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUNativeLimits = ByReference(allocator.allocateBuffer(120uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeLimits) -> Unit): ArrayHolder<WGPUNativeLimits> {
+            val buffer = allocator.allocateBuffer(120uL * size)
+            val result = ArrayHolder<WGPUNativeLimits>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 120L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUNativeLimits {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 120uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var maxNonSamplerBindings: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override var maxBindingArrayElementsPerShaderStage: UInt
+            get() = mem.readUInt(20uL)
+            set(value) { mem.writeUInt(value, 20uL) }
+        override var maxBindingArraySamplerElementsPerShaderStage: UInt
+            get() = mem.readUInt(24uL)
+            set(value) { mem.writeUInt(value, 24uL) }
+        override var maxMultiviewViewCount: UInt
+            get() = mem.readUInt(28uL)
+            set(value) { mem.writeUInt(value, 28uL) }
+        override var maxTaskWorkgroupTotalCount: UInt
+            get() = mem.readUInt(32uL)
+            set(value) { mem.writeUInt(value, 32uL) }
+        override var maxTaskWorkgroupsPerDimension: UInt
+            get() = mem.readUInt(36uL)
+            set(value) { mem.writeUInt(value, 36uL) }
+        override var maxMeshWorkgroupTotalCount: UInt
+            get() = mem.readUInt(40uL)
+            set(value) { mem.writeUInt(value, 40uL) }
+        override var maxMeshWorkgroupsPerDimension: UInt
+            get() = mem.readUInt(44uL)
+            set(value) { mem.writeUInt(value, 44uL) }
+        override var maxTaskInvocationsPerWorkgroup: UInt
+            get() = mem.readUInt(48uL)
+            set(value) { mem.writeUInt(value, 48uL) }
+        override var maxTaskInvocationsPerDimension: UInt
+            get() = mem.readUInt(52uL)
+            set(value) { mem.writeUInt(value, 52uL) }
+        override var maxMeshInvocationsPerWorkgroup: UInt
+            get() = mem.readUInt(56uL)
+            set(value) { mem.writeUInt(value, 56uL) }
+        override var maxMeshInvocationsPerDimension: UInt
+            get() = mem.readUInt(60uL)
+            set(value) { mem.writeUInt(value, 60uL) }
+        override var maxTaskPayloadSize: UInt
+            get() = mem.readUInt(64uL)
+            set(value) { mem.writeUInt(value, 64uL) }
+        override var maxMeshOutputVertices: UInt
+            get() = mem.readUInt(68uL)
+            set(value) { mem.writeUInt(value, 68uL) }
+        override var maxMeshOutputPrimitives: UInt
+            get() = mem.readUInt(72uL)
+            set(value) { mem.writeUInt(value, 72uL) }
+        override var maxMeshOutputLayers: UInt
+            get() = mem.readUInt(76uL)
+            set(value) { mem.writeUInt(value, 76uL) }
+        override var maxMeshMultiviewViewCount: UInt
+            get() = mem.readUInt(80uL)
+            set(value) { mem.writeUInt(value, 80uL) }
+        override var maxBlasPrimitiveCount: UInt
+            get() = mem.readUInt(84uL)
+            set(value) { mem.writeUInt(value, 84uL) }
+        override var maxBlasGeometryCount: UInt
+            get() = mem.readUInt(88uL)
+            set(value) { mem.writeUInt(value, 88uL) }
+        override var maxTlasInstanceCount: UInt
+            get() = mem.readUInt(92uL)
+            set(value) { mem.writeUInt(value, 92uL) }
+        override var maxAccelerationStructuresPerShaderStage: UInt
+            get() = mem.readUInt(96uL)
+            set(value) { mem.writeUInt(value, 96uL) }
+        override var maxBuffersAndAccelerationStructuresPerShaderStage: UInt
+            get() = mem.readUInt(100uL)
+            set(value) { mem.writeUInt(value, 100uL) }
+        override var maxRayDispatchCount: UInt
+            get() = mem.readUInt(104uL)
+            set(value) { mem.writeUInt(value, 104uL) }
+        override var maxRayRecursionDepth: UInt
+            get() = mem.readUInt(108uL)
+            set(value) { mem.writeUInt(value, 108uL) }
+        override var maxBindingArrayAccelerationStructureElementsPerShaderStage: UInt
+            get() = mem.readUInt(112uL)
+            set(value) { mem.writeUInt(value, 112uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUNativeLimits {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 120uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var maxNonSamplerBindings: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override var maxBindingArrayElementsPerShaderStage: UInt
+            get() = mem.readUInt(20uL)
+            set(value) { mem.writeUInt(value, 20uL) }
+        override var maxBindingArraySamplerElementsPerShaderStage: UInt
+            get() = mem.readUInt(24uL)
+            set(value) { mem.writeUInt(value, 24uL) }
+        override var maxMultiviewViewCount: UInt
+            get() = mem.readUInt(28uL)
+            set(value) { mem.writeUInt(value, 28uL) }
+        override var maxTaskWorkgroupTotalCount: UInt
+            get() = mem.readUInt(32uL)
+            set(value) { mem.writeUInt(value, 32uL) }
+        override var maxTaskWorkgroupsPerDimension: UInt
+            get() = mem.readUInt(36uL)
+            set(value) { mem.writeUInt(value, 36uL) }
+        override var maxMeshWorkgroupTotalCount: UInt
+            get() = mem.readUInt(40uL)
+            set(value) { mem.writeUInt(value, 40uL) }
+        override var maxMeshWorkgroupsPerDimension: UInt
+            get() = mem.readUInt(44uL)
+            set(value) { mem.writeUInt(value, 44uL) }
+        override var maxTaskInvocationsPerWorkgroup: UInt
+            get() = mem.readUInt(48uL)
+            set(value) { mem.writeUInt(value, 48uL) }
+        override var maxTaskInvocationsPerDimension: UInt
+            get() = mem.readUInt(52uL)
+            set(value) { mem.writeUInt(value, 52uL) }
+        override var maxMeshInvocationsPerWorkgroup: UInt
+            get() = mem.readUInt(56uL)
+            set(value) { mem.writeUInt(value, 56uL) }
+        override var maxMeshInvocationsPerDimension: UInt
+            get() = mem.readUInt(60uL)
+            set(value) { mem.writeUInt(value, 60uL) }
+        override var maxTaskPayloadSize: UInt
+            get() = mem.readUInt(64uL)
+            set(value) { mem.writeUInt(value, 64uL) }
+        override var maxMeshOutputVertices: UInt
+            get() = mem.readUInt(68uL)
+            set(value) { mem.writeUInt(value, 68uL) }
+        override var maxMeshOutputPrimitives: UInt
+            get() = mem.readUInt(72uL)
+            set(value) { mem.writeUInt(value, 72uL) }
+        override var maxMeshOutputLayers: UInt
+            get() = mem.readUInt(76uL)
+            set(value) { mem.writeUInt(value, 76uL) }
+        override var maxMeshMultiviewViewCount: UInt
+            get() = mem.readUInt(80uL)
+            set(value) { mem.writeUInt(value, 80uL) }
+        override var maxBlasPrimitiveCount: UInt
+            get() = mem.readUInt(84uL)
+            set(value) { mem.writeUInt(value, 84uL) }
+        override var maxBlasGeometryCount: UInt
+            get() = mem.readUInt(88uL)
+            set(value) { mem.writeUInt(value, 88uL) }
+        override var maxTlasInstanceCount: UInt
+            get() = mem.readUInt(92uL)
+            set(value) { mem.writeUInt(value, 92uL) }
+        override var maxAccelerationStructuresPerShaderStage: UInt
+            get() = mem.readUInt(96uL)
+            set(value) { mem.writeUInt(value, 96uL) }
+        override var maxBuffersAndAccelerationStructuresPerShaderStage: UInt
+            get() = mem.readUInt(100uL)
+            set(value) { mem.writeUInt(value, 100uL) }
+        override var maxRayDispatchCount: UInt
+            get() = mem.readUInt(104uL)
+            set(value) { mem.writeUInt(value, 104uL) }
+        override var maxRayRecursionDepth: UInt
+            get() = mem.readUInt(108uL)
+            set(value) { mem.writeUInt(value, 108uL) }
+        override var maxBindingArrayAccelerationStructureElementsPerShaderStage: UInt
+            get() = mem.readUInt(112uL)
+            set(value) { mem.writeUInt(value, 112uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUShaderDefine {
+    actual var name: WGPUStringView
+    actual var value: WGPUStringView
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUShaderDefine = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUShaderDefine = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderDefine) -> Unit): ArrayHolder<WGPUShaderDefine> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUShaderDefine>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUShaderDefine {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var name: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var value: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 16L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 16uL, 16uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUShaderDefine {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var name: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var value: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 16L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 16uL, 16uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUShaderSourceGLSL {
+    actual var chain: WGPUChainedStruct
+    actual var stage: ULong
+    actual var code: WGPUStringView
+    actual var defineCount: UInt
+    actual var defines: WGPUShaderDefine?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUShaderSourceGLSL = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUShaderSourceGLSL = ByReference(allocator.allocateBuffer(56uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderSourceGLSL) -> Unit): ArrayHolder<WGPUShaderSourceGLSL> {
+            val buffer = allocator.allocateBuffer(56uL * size)
+            val result = ArrayHolder<WGPUShaderSourceGLSL>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 56L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUShaderSourceGLSL {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 56uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var stage: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var code: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 24L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 24uL, 16uL)
+            }
+        override var defineCount: UInt
+            get() = mem.readUInt(40uL)
+            set(value) { mem.writeUInt(value, 40uL) }
+        override var defines: WGPUShaderDefine?
+            get() = mem.readPointer(48uL).takeIf { it.rawValue != 0L }?.let { WGPUShaderDefine(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 48uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUShaderSourceGLSL {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 56uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var stage: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var code: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 24L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 24uL, 16uL)
+            }
+        override var defineCount: UInt
+            get() = mem.readUInt(40uL)
+            set(value) { mem.writeUInt(value, 40uL) }
+        override var defines: WGPUShaderDefine?
+            get() = mem.readPointer(48uL).takeIf { it.rawValue != 0L }?.let { WGPUShaderDefine(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 48uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUShaderModuleDescriptorSpirV {
+    actual var label: WGPUStringView
+    actual var sourceSize: UInt
+    actual var source: NativeAddress?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUShaderModuleDescriptorSpirV = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUShaderModuleDescriptorSpirV = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderModuleDescriptorSpirV) -> Unit): ArrayHolder<WGPUShaderModuleDescriptorSpirV> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUShaderModuleDescriptorSpirV>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUShaderModuleDescriptorSpirV {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var sourceSize: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override var source: NativeAddress?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUShaderModuleDescriptorSpirV {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var sourceSize: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override var source: NativeAddress?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPURegistryReport {
+    actual var numAllocated: ULong
+    actual var numKeptFromUser: ULong
+    actual var numReleasedFromUser: ULong
+    actual var elementSize: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURegistryReport = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURegistryReport = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURegistryReport) -> Unit): ArrayHolder<WGPURegistryReport> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPURegistryReport>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURegistryReport {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var numAllocated: ULong
+            get() = mem.readULong(0uL)
+            set(value) { mem.writeULong(value, 0uL) }
+        override var numKeptFromUser: ULong
+            get() = mem.readULong(8uL)
+            set(value) { mem.writeULong(value, 8uL) }
+        override var numReleasedFromUser: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var elementSize: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURegistryReport {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var numAllocated: ULong
+            get() = mem.readULong(0uL)
+            set(value) { mem.writeULong(value, 0uL) }
+        override var numKeptFromUser: ULong
+            get() = mem.readULong(8uL)
+            set(value) { mem.writeULong(value, 8uL) }
+        override var numReleasedFromUser: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var elementSize: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUHubReport {
+    actual var adapters: WGPURegistryReport
+    actual var devices: WGPURegistryReport
+    actual var queues: WGPURegistryReport
+    actual var pipelineLayouts: WGPURegistryReport
+    actual var shaderModules: WGPURegistryReport
+    actual var bindGroupLayouts: WGPURegistryReport
+    actual var bindGroups: WGPURegistryReport
+    actual var commandBuffers: WGPURegistryReport
+    actual var renderBundles: WGPURegistryReport
+    actual var renderPipelines: WGPURegistryReport
+    actual var computePipelines: WGPURegistryReport
+    actual var pipelineCaches: WGPURegistryReport
+    actual var querySets: WGPURegistryReport
+    actual var buffers: WGPURegistryReport
+    actual var textures: WGPURegistryReport
+    actual var textureViews: WGPURegistryReport
+    actual var samplers: WGPURegistryReport
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUHubReport = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUHubReport = ByReference(allocator.allocateBuffer(544uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUHubReport) -> Unit): ArrayHolder<WGPUHubReport> {
+            val buffer = allocator.allocateBuffer(544uL * size)
+            val result = ArrayHolder<WGPUHubReport>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 544L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUHubReport {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 544uL) }
+        override var adapters: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 0uL, 32uL)
+            }
+        override var devices: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 32L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 32uL, 32uL)
+            }
+        override var queues: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 64L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 64uL, 32uL)
+            }
+        override var pipelineLayouts: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 96L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 96uL, 32uL)
+            }
+        override var shaderModules: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 128L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 128uL, 32uL)
+            }
+        override var bindGroupLayouts: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 160L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 160uL, 32uL)
+            }
+        override var bindGroups: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 192L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 192uL, 32uL)
+            }
+        override var commandBuffers: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 224L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 224uL, 32uL)
+            }
+        override var renderBundles: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 256L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 256uL, 32uL)
+            }
+        override var renderPipelines: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 288L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 288uL, 32uL)
+            }
+        override var computePipelines: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 320L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 320uL, 32uL)
+            }
+        override var pipelineCaches: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 352L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 352uL, 32uL)
+            }
+        override var querySets: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 384L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 384uL, 32uL)
+            }
+        override var buffers: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 416L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 416uL, 32uL)
+            }
+        override var textures: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 448L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 448uL, 32uL)
+            }
+        override var textureViews: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 480L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 480uL, 32uL)
+            }
+        override var samplers: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 512L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 512uL, 32uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUHubReport {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 544uL) }
+        override var adapters: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 0uL, 32uL)
+            }
+        override var devices: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 32L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 32uL, 32uL)
+            }
+        override var queues: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 64L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 64uL, 32uL)
+            }
+        override var pipelineLayouts: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 96L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 96uL, 32uL)
+            }
+        override var shaderModules: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 128L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 128uL, 32uL)
+            }
+        override var bindGroupLayouts: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 160L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 160uL, 32uL)
+            }
+        override var bindGroups: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 192L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 192uL, 32uL)
+            }
+        override var commandBuffers: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 224L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 224uL, 32uL)
+            }
+        override var renderBundles: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 256L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 256uL, 32uL)
+            }
+        override var renderPipelines: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 288L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 288uL, 32uL)
+            }
+        override var computePipelines: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 320L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 320uL, 32uL)
+            }
+        override var pipelineCaches: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 352L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 352uL, 32uL)
+            }
+        override var querySets: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 384L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 384uL, 32uL)
+            }
+        override var buffers: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 416L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 416uL, 32uL)
+            }
+        override var textures: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 448L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 448uL, 32uL)
+            }
+        override var textureViews: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 480L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 480uL, 32uL)
+            }
+        override var samplers: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 512L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 512uL, 32uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUGlobalReport {
+    actual var surfaces: WGPURegistryReport
+    actual var hub: WGPUHubReport
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUGlobalReport = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUGlobalReport = ByReference(allocator.allocateBuffer(576uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUGlobalReport) -> Unit): ArrayHolder<WGPUGlobalReport> {
+            val buffer = allocator.allocateBuffer(576uL * size)
+            val result = ArrayHolder<WGPUGlobalReport>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 576L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUGlobalReport {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 576uL) }
+        override var surfaces: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 0uL, 32uL)
+            }
+        override var hub: WGPUHubReport
+            get() = WGPUHubReport.ByValue(NativeAddress(handle.rawValue + 32L))
+            set(value) {
+                val bytes = ByteArray(544)
+                MemoryBuffer(value.handler, 544uL).readBytes(bytes, 0u, 0uL, 544uL)
+                mem.writeBytes(bytes, 0u, 32uL, 544uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUGlobalReport {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 576uL) }
+        override var surfaces: WGPURegistryReport
+            get() = WGPURegistryReport.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 0uL, 32uL)
+            }
+        override var hub: WGPUHubReport
+            get() = WGPUHubReport.ByValue(NativeAddress(handle.rawValue + 32L))
+            set(value) {
+                val bytes = ByteArray(544)
+                MemoryBuffer(value.handler, 544uL).readBytes(bytes, 0u, 0uL, 544uL)
+                mem.writeBytes(bytes, 0u, 32uL, 544uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUInstanceEnumerateAdapterOptions {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var backends: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUInstanceEnumerateAdapterOptions = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUInstanceEnumerateAdapterOptions = ByReference(allocator.allocateBuffer(16uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUInstanceEnumerateAdapterOptions) -> Unit): ArrayHolder<WGPUInstanceEnumerateAdapterOptions> {
+            val buffer = allocator.allocateBuffer(16uL * size)
+            val result = ArrayHolder<WGPUInstanceEnumerateAdapterOptions>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUInstanceEnumerateAdapterOptions {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var backends: ULong
+            get() = mem.readULong(8uL)
+            set(value) { mem.writeULong(value, 8uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUInstanceEnumerateAdapterOptions {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var backends: ULong
+            get() = mem.readULong(8uL)
+            set(value) { mem.writeULong(value, 8uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUBindGroupEntryExtras {
+    actual var chain: WGPUChainedStruct
+    actual var buffers: NativeAddress?
+    actual var bufferCount: ULong
+    actual var samplers: NativeAddress?
+    actual var samplerCount: ULong
+    actual var textureViews: NativeAddress?
+    actual var textureViewCount: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBindGroupEntryExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBindGroupEntryExtras = ByReference(allocator.allocateBuffer(64uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBindGroupEntryExtras) -> Unit): ArrayHolder<WGPUBindGroupEntryExtras> {
+            val buffer = allocator.allocateBuffer(64uL * size)
+            val result = ArrayHolder<WGPUBindGroupEntryExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 64L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUBindGroupEntryExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 64uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var buffers: NativeAddress?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
+        override var bufferCount: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override var samplers: NativeAddress?
+            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 32uL) }
+        override var samplerCount: ULong
+            get() = mem.readULong(40uL)
+            set(value) { mem.writeULong(value, 40uL) }
+        override var textureViews: NativeAddress?
+            get() = mem.readPointer(48uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 48uL) }
+        override var textureViewCount: ULong
+            get() = mem.readULong(56uL)
+            set(value) { mem.writeULong(value, 56uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUBindGroupEntryExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 64uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var buffers: NativeAddress?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
+        override var bufferCount: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override var samplers: NativeAddress?
+            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 32uL) }
+        override var samplerCount: ULong
+            get() = mem.readULong(40uL)
+            set(value) { mem.writeULong(value, 40uL) }
+        override var textureViews: NativeAddress?
+            get() = mem.readPointer(48uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 48uL) }
+        override var textureViewCount: ULong
+            get() = mem.readULong(56uL)
+            set(value) { mem.writeULong(value, 56uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUBindGroupLayoutEntryExtras {
+    actual var chain: WGPUChainedStruct
+    actual var count: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBindGroupLayoutEntryExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBindGroupLayoutEntryExtras = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBindGroupLayoutEntryExtras) -> Unit): ArrayHolder<WGPUBindGroupLayoutEntryExtras> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUBindGroupLayoutEntryExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUBindGroupLayoutEntryExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var count: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUBindGroupLayoutEntryExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var count: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUQuerySetDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var pipelineStatistics: NativeAddress?
+    actual var pipelineStatisticCount: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUQuerySetDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUQuerySetDescriptorExtras = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUQuerySetDescriptorExtras) -> Unit): ArrayHolder<WGPUQuerySetDescriptorExtras> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUQuerySetDescriptorExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUQuerySetDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var pipelineStatistics: NativeAddress?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
+        override var pipelineStatisticCount: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUQuerySetDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var pipelineStatistics: NativeAddress?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
+        override var pipelineStatisticCount: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUSurfaceConfigurationExtras {
+    actual var chain: WGPUChainedStruct
+    actual var desiredMaximumFrameLatency: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUSurfaceConfigurationExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceConfigurationExtras = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceConfigurationExtras) -> Unit): ArrayHolder<WGPUSurfaceConfigurationExtras> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUSurfaceConfigurationExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceConfigurationExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var desiredMaximumFrameLatency: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceConfigurationExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var desiredMaximumFrameLatency: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUSurfaceSourceSwapChainPanel {
+    actual var chain: WGPUChainedStruct
+    actual var panelNative: NativeAddress?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUSurfaceSourceSwapChainPanel = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceSourceSwapChainPanel = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceSourceSwapChainPanel) -> Unit): ArrayHolder<WGPUSurfaceSourceSwapChainPanel> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUSurfaceSourceSwapChainPanel>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceSourceSwapChainPanel {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var panelNative: NativeAddress?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceSourceSwapChainPanel {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var panelNative: NativeAddress?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUPrimitiveStateExtras {
+    actual var chain: WGPUChainedStruct
+    actual var polygonMode: WGPUPolygonMode
+    actual var conservative: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUPrimitiveStateExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUPrimitiveStateExtras = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPrimitiveStateExtras) -> Unit): ArrayHolder<WGPUPrimitiveStateExtras> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUPrimitiveStateExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUPrimitiveStateExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var polygonMode: WGPUPolygonMode
+            get() = mem.readUInt(16uL) as WGPUPolygonMode
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override var conservative: UInt
+            get() = mem.readUInt(20uL)
+            set(value) { mem.writeUInt(value, 20uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUPrimitiveStateExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var polygonMode: WGPUPolygonMode
+            get() = mem.readUInt(16uL) as WGPUPolygonMode
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override var conservative: UInt
+            get() = mem.readUInt(20uL)
+            set(value) { mem.writeUInt(value, 20uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUImageSubresourceRange {
+    actual var aspect: WGPUTextureAspect
+    actual var baseMipLevel: UInt
+    actual var mipLevelCount: UInt
+    actual var baseArrayLayer: UInt
+    actual var arrayLayerCount: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUImageSubresourceRange = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUImageSubresourceRange = ByReference(allocator.allocateBuffer(20uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUImageSubresourceRange) -> Unit): ArrayHolder<WGPUImageSubresourceRange> {
+            val buffer = allocator.allocateBuffer(20uL * size)
+            val result = ArrayHolder<WGPUImageSubresourceRange>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 20L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUImageSubresourceRange {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 20uL) }
+        override var aspect: WGPUTextureAspect
+            get() = mem.readUInt(0uL) as WGPUTextureAspect
+            set(value) { mem.writeUInt(value.toUInt(), 0uL) }
+        override var baseMipLevel: UInt
+            get() = mem.readUInt(4uL)
+            set(value) { mem.writeUInt(value, 4uL) }
+        override var mipLevelCount: UInt
+            get() = mem.readUInt(8uL)
+            set(value) { mem.writeUInt(value, 8uL) }
+        override var baseArrayLayer: UInt
+            get() = mem.readUInt(12uL)
+            set(value) { mem.writeUInt(value, 12uL) }
+        override var arrayLayerCount: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUImageSubresourceRange {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 20uL) }
+        override var aspect: WGPUTextureAspect
+            get() = mem.readUInt(0uL) as WGPUTextureAspect
+            set(value) { mem.writeUInt(value.toUInt(), 0uL) }
+        override var baseMipLevel: UInt
+            get() = mem.readUInt(4uL)
+            set(value) { mem.writeUInt(value, 4uL) }
+        override var mipLevelCount: UInt
+            get() = mem.readUInt(8uL)
+            set(value) { mem.writeUInt(value, 8uL) }
+        override var baseArrayLayer: UInt
+            get() = mem.readUInt(12uL)
+            set(value) { mem.writeUInt(value, 12uL) }
+        override var arrayLayerCount: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUSamplerDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var samplerBorderColor: WGPUSamplerBorderColor
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUSamplerDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUSamplerDescriptorExtras = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSamplerDescriptorExtras) -> Unit): ArrayHolder<WGPUSamplerDescriptorExtras> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUSamplerDescriptorExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSamplerDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var samplerBorderColor: WGPUSamplerBorderColor
+            get() = mem.readUInt(16uL) as WGPUSamplerBorderColor
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSamplerDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var samplerBorderColor: WGPUSamplerBorderColor
+            get() = mem.readUInt(16uL) as WGPUSamplerBorderColor
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuGenerateReport_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuGenerateReport") }
+actual fun wgpuGenerateReport(instance: WGPUInstance?, report: WGPUGlobalReport?): Unit {
+    NativeEngine.callV2PP(wgpuGenerateReport_ADDR, instance?.handler?.rawValue ?: 0L, report?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuDeviceGetAdapter_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceGetAdapter") }
+actual fun wgpuDeviceGetAdapter(device: WGPUDevice?): WGPUAdapter? {
+    return NativeEngine.callP1P(wgpuDeviceGetAdapter_ADDR, device?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUAdapter)
+}
+
+actual interface WGPUDawnFormatCapabilities {
+    actual var nextInChain: WGPUChainedStruct?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDawnFormatCapabilities = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDawnFormatCapabilities = ByReference(allocator.allocateBuffer(8uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDawnFormatCapabilities) -> Unit): ArrayHolder<WGPUDawnFormatCapabilities> {
+            val buffer = allocator.allocateBuffer(8uL * size)
+            val result = ArrayHolder<WGPUDawnFormatCapabilities>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 8L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnFormatCapabilities {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDawnFormatCapabilities {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuAdapterGetFormatCapabilities_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuAdapterGetFormatCapabilities") }
+actual fun wgpuAdapterGetFormatCapabilities(adapter: WGPUAdapter?, format: WGPUTextureFormat, capabilities: WGPUDawnFormatCapabilities?): WGPUStatus {
+    return (NativeEngine.callI3PIP(wgpuAdapterGetFormatCapabilities_ADDR, adapter?.handler?.rawValue ?: 0L, format.toInt(), capabilities?.handler?.rawValue ?: 0L).toInt()).toUInt()
+}
+
+private val wgpuAdapterGetInstance_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuAdapterGetInstance") }
+actual fun wgpuAdapterGetInstance(adapter: WGPUAdapter?): WGPUInstance? {
+    return NativeEngine.callP1P(wgpuAdapterGetInstance_ADDR, adapter?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUInstance)
+}
+
+private val wgpuInstanceEnumerateAdapters_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuInstanceEnumerateAdapters") }
+actual fun wgpuInstanceEnumerateAdapters(instance: WGPUInstance?, options: WGPUInstanceEnumerateAdapterOptions?, adapters: NativeAddress?): ULong {
+    return NativeEngine.callL3PPP(wgpuInstanceEnumerateAdapters_ADDR, instance?.handler?.rawValue ?: 0L, options?.handler?.rawValue ?: 0L, adapters.toAddress()).toULong()
+}
+
+private val wgpuQueueSubmitForIndex_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuQueueSubmitForIndex") }
+actual fun wgpuQueueSubmitForIndex(queue: WGPUQueue?, commandCount: ULong, commands: NativeAddress?): ULong {
+    return NativeEngine.callL3PLP(wgpuQueueSubmitForIndex_ADDR, queue?.handler?.rawValue ?: 0L, commandCount.toLong(), commands.toAddress()).toULong()
+}
+
+private val wgpuQueueGetTimestampPeriod_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuQueueGetTimestampPeriod") }
+actual fun wgpuQueueGetTimestampPeriod(queue: WGPUQueue?): Float {
+    return NativeEngine.callF1P(wgpuQueueGetTimestampPeriod_ADDR, queue?.handler?.rawValue ?: 0L)
+}
+
+private val wgpuDevicePoll_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDevicePoll") }
+actual fun wgpuDevicePoll(device: WGPUDevice?, wait: UInt, submissionIndex: NativeAddress?): UInt {
+    return NativeEngine.callI3PIP(wgpuDevicePoll_ADDR, device?.handler?.rawValue ?: 0L, wait.toInt(), submissionIndex.toAddress()).toInt().toUInt()
+}
+
+private val wgpuDeviceCreateShaderModuleSpirV_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceCreateShaderModuleSpirV") }
+actual fun wgpuDeviceCreateShaderModuleSpirV(device: WGPUDevice?, descriptor: WGPUShaderModuleDescriptorSpirV?): WGPUShaderModule? {
+    return NativeEngine.callP2PP(wgpuDeviceCreateShaderModuleSpirV_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUShaderModule)
+}
+
+private val wgpuSetLogCallback_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuSetLogCallback") }
+actual fun wgpuSetLogCallback(callback: NativeAddress?, userdata: NativeAddress?): Unit {
+    NativeEngine.callV2PP(wgpuSetLogCallback_ADDR, callback.toAddress(), userdata.toAddress())
+    return
+}
+
+private val wgpuSetLogLevel_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuSetLogLevel") }
+actual fun wgpuSetLogLevel(level: WGPULogLevel): Unit {
+    NativeEngine.callV1I(wgpuSetLogLevel_ADDR, level.toInt())
+    return
+}
+
+private val wgpuGetVersion_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuGetVersion") }
+actual fun wgpuGetVersion(): UInt {
+    return NativeEngine.callI0(wgpuGetVersion_ADDR).toInt().toUInt()
+}
+
+private val wgpuDeviceGetNativeMetalDevice_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceGetNativeMetalDevice") }
+actual fun wgpuDeviceGetNativeMetalDevice(device: WGPUDevice?): NativeAddress? {
+    return NativeEngine.callP1P(wgpuDeviceGetNativeMetalDevice_ADDR, device?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)
+}
+
+private val wgpuQueueGetNativeMetalCommandQueue_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuQueueGetNativeMetalCommandQueue") }
+actual fun wgpuQueueGetNativeMetalCommandQueue(queue: WGPUQueue?): NativeAddress? {
+    return NativeEngine.callP1P(wgpuQueueGetNativeMetalCommandQueue_ADDR, queue?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)
+}
+
+private val wgpuTextureGetNativeMetalTexture_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuTextureGetNativeMetalTexture") }
+actual fun wgpuTextureGetNativeMetalTexture(texture: WGPUTexture?): NativeAddress? {
+    return NativeEngine.callP1P(wgpuTextureGetNativeMetalTexture_ADDR, texture?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)
+}
+
+private val wgpuRenderPassEncoderMultiDrawIndirect_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRenderPassEncoderMultiDrawIndirect") }
+actual fun wgpuRenderPassEncoderMultiDrawIndirect(encoder: WGPURenderPassEncoder?, buffer: WGPUBuffer?, offset: ULong, count: UInt): Unit {
+    NativeEngine.callV4PPLI(wgpuRenderPassEncoderMultiDrawIndirect_ADDR, encoder?.handler?.rawValue ?: 0L, buffer?.handler?.rawValue ?: 0L, offset.toLong(), count.toInt())
+    return
+}
+
+private val wgpuRenderPassEncoderMultiDrawIndexedIndirect_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRenderPassEncoderMultiDrawIndexedIndirect") }
+actual fun wgpuRenderPassEncoderMultiDrawIndexedIndirect(encoder: WGPURenderPassEncoder?, buffer: WGPUBuffer?, offset: ULong, count: UInt): Unit {
+    NativeEngine.callV4PPLI(wgpuRenderPassEncoderMultiDrawIndexedIndirect_ADDR, encoder?.handler?.rawValue ?: 0L, buffer?.handler?.rawValue ?: 0L, offset.toLong(), count.toInt())
+    return
+}
+
+private val wgpuRenderPassEncoderMultiDrawIndirectCount_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRenderPassEncoderMultiDrawIndirectCount") }
+actual fun wgpuRenderPassEncoderMultiDrawIndirectCount(encoder: WGPURenderPassEncoder?, buffer: WGPUBuffer?, offset: ULong, count_buffer: WGPUBuffer?, count_buffer_offset: ULong, max_count: UInt): Unit {
+    NativeEngine.callV6PPLPLI(wgpuRenderPassEncoderMultiDrawIndirectCount_ADDR, encoder?.handler?.rawValue ?: 0L, buffer?.handler?.rawValue ?: 0L, offset.toLong(), count_buffer?.handler?.rawValue ?: 0L, count_buffer_offset.toLong(), max_count.toInt())
+    return
+}
+
+private val wgpuRenderPassEncoderMultiDrawIndexedIndirectCount_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRenderPassEncoderMultiDrawIndexedIndirectCount") }
+actual fun wgpuRenderPassEncoderMultiDrawIndexedIndirectCount(encoder: WGPURenderPassEncoder?, buffer: WGPUBuffer?, offset: ULong, count_buffer: WGPUBuffer?, count_buffer_offset: ULong, max_count: UInt): Unit {
+    NativeEngine.callV6PPLPLI(wgpuRenderPassEncoderMultiDrawIndexedIndirectCount_ADDR, encoder?.handler?.rawValue ?: 0L, buffer?.handler?.rawValue ?: 0L, offset.toLong(), count_buffer?.handler?.rawValue ?: 0L, count_buffer_offset.toLong(), max_count.toInt())
+    return
+}
+
+private val wgpuComputePassEncoderBeginPipelineStatisticsQuery_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuComputePassEncoderBeginPipelineStatisticsQuery") }
+actual fun wgpuComputePassEncoderBeginPipelineStatisticsQuery(computePassEncoder: WGPUComputePassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit {
+    NativeEngine.callV3PPI(wgpuComputePassEncoderBeginPipelineStatisticsQuery_ADDR, computePassEncoder?.handler?.rawValue ?: 0L, querySet?.handler?.rawValue ?: 0L, queryIndex.toInt())
+    return
+}
+
+private val wgpuComputePassEncoderEndPipelineStatisticsQuery_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuComputePassEncoderEndPipelineStatisticsQuery") }
+actual fun wgpuComputePassEncoderEndPipelineStatisticsQuery(computePassEncoder: WGPUComputePassEncoder?): Unit {
+    NativeEngine.callV1P(wgpuComputePassEncoderEndPipelineStatisticsQuery_ADDR, computePassEncoder?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuRenderPassEncoderBeginPipelineStatisticsQuery_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRenderPassEncoderBeginPipelineStatisticsQuery") }
+actual fun wgpuRenderPassEncoderBeginPipelineStatisticsQuery(renderPassEncoder: WGPURenderPassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit {
+    NativeEngine.callV3PPI(wgpuRenderPassEncoderBeginPipelineStatisticsQuery_ADDR, renderPassEncoder?.handler?.rawValue ?: 0L, querySet?.handler?.rawValue ?: 0L, queryIndex.toInt())
+    return
+}
+
+private val wgpuRenderPassEncoderEndPipelineStatisticsQuery_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRenderPassEncoderEndPipelineStatisticsQuery") }
+actual fun wgpuRenderPassEncoderEndPipelineStatisticsQuery(renderPassEncoder: WGPURenderPassEncoder?): Unit {
+    NativeEngine.callV1P(wgpuRenderPassEncoderEndPipelineStatisticsQuery_ADDR, renderPassEncoder?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuComputePassEncoderWriteTimestamp_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuComputePassEncoderWriteTimestamp") }
+actual fun wgpuComputePassEncoderWriteTimestamp(computePassEncoder: WGPUComputePassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit {
+    NativeEngine.callV3PPI(wgpuComputePassEncoderWriteTimestamp_ADDR, computePassEncoder?.handler?.rawValue ?: 0L, querySet?.handler?.rawValue ?: 0L, queryIndex.toInt())
+    return
+}
+
+private val wgpuRenderPassEncoderWriteTimestamp_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRenderPassEncoderWriteTimestamp") }
+actual fun wgpuRenderPassEncoderWriteTimestamp(renderPassEncoder: WGPURenderPassEncoder?, querySet: WGPUQuerySet?, queryIndex: UInt): Unit {
+    NativeEngine.callV3PPI(wgpuRenderPassEncoderWriteTimestamp_ADDR, renderPassEncoder?.handler?.rawValue ?: 0L, querySet?.handler?.rawValue ?: 0L, queryIndex.toInt())
+    return
+}
+
+private val wgpuDeviceStartGraphicsDebuggerCapture_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceStartGraphicsDebuggerCapture") }
+actual fun wgpuDeviceStartGraphicsDebuggerCapture(device: WGPUDevice?): UInt {
+    return NativeEngine.callI1P(wgpuDeviceStartGraphicsDebuggerCapture_ADDR, device?.handler?.rawValue ?: 0L).toInt().toUInt()
+}
+
+private val wgpuDeviceStopGraphicsDebuggerCapture_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceStopGraphicsDebuggerCapture") }
+actual fun wgpuDeviceStopGraphicsDebuggerCapture(device: WGPUDevice?): Unit {
+    NativeEngine.callV1P(wgpuDeviceStopGraphicsDebuggerCapture_ADDR, device?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuCommandEncoderClearTexture_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuCommandEncoderClearTexture") }
+actual fun wgpuCommandEncoderClearTexture(commandEncoder: WGPUCommandEncoder?, texture: WGPUTexture?, range: WGPUImageSubresourceRange?): Unit {
+    val argsAllocator = MemoryAllocator()
+    try {
+        val args = argsAllocator.allocateBuffer(24uL)
+        args.writeLong(commandEncoder?.handler?.rawValue ?: 0L, 0uL)
+        args.writeLong(texture?.handler?.rawValue ?: 0L, 8uL)
+        args.writeLong(range?.handler?.rawValue ?: 0L, 16uL)
+        NativeEngine.callGeneric(wgpuCommandEncoderClearTexture_ADDR, 3, "v:p,p,p", args.handler.rawValue, 0L)
+    } finally {
+        argsAllocator.close()
+    }
+    return
+}
+
+private val wgpuDeviceCreateShaderModuleTrusted_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceCreateShaderModuleTrusted") }
+actual fun wgpuDeviceCreateShaderModuleTrusted(device: WGPUDevice?, descriptor: WGPUShaderModuleDescriptor?, runtimeChecks: ULong): WGPUShaderModule? {
+    val argsAllocator = MemoryAllocator()
+    try {
+        val args = argsAllocator.allocateBuffer(24uL)
+        args.writeLong(device?.handler?.rawValue ?: 0L, 0uL)
+        args.writeLong(descriptor?.handler?.rawValue ?: 0L, 8uL)
+        args.writeLong(runtimeChecks.toLong(), 16uL)
+        val out = argsAllocator.allocateBuffer(8uL)
+        NativeEngine.callGeneric(wgpuDeviceCreateShaderModuleTrusted_ADDR, 3, "p:p,p,u64", args.handler.rawValue, out.handler.rawValue)
+        return out.readLong(0uL).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUShaderModule)
+    } finally {
+        argsAllocator.close()
+    }
+}
+
+actual interface WGPUBufferTransition {
+    actual var buffer: WGPUBuffer?
+    actual var state: WGPUBufferUses
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBufferTransition = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBufferTransition = ByReference(allocator.allocateBuffer(16uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBufferTransition) -> Unit): ArrayHolder<WGPUBufferTransition> {
+            val buffer = allocator.allocateBuffer(16uL * size)
+            val result = ArrayHolder<WGPUBufferTransition>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUBufferTransition {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var buffer: WGPUBuffer?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUBuffer(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var state: WGPUBufferUses
+            get() = mem.readUInt(8uL) as WGPUBufferUses
+            set(value) { mem.writeUInt(value.toUInt(), 8uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUBufferTransition {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var buffer: WGPUBuffer?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUBuffer(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var state: WGPUBufferUses
+            get() = mem.readUInt(8uL) as WGPUBufferUses
+            set(value) { mem.writeUInt(value.toUInt(), 8uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUNativeTextureTransition {
+    actual var texture: WGPUTexture?
+    actual var selector: WGPUImageSubresourceRange?
+    actual var state: WGPUNativeTextureUses
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUNativeTextureTransition = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUNativeTextureTransition = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeTextureTransition) -> Unit): ArrayHolder<WGPUNativeTextureTransition> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUNativeTextureTransition>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUNativeTextureTransition {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var texture: WGPUTexture?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUTexture(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var selector: WGPUImageSubresourceRange?
+            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }?.let { WGPUImageSubresourceRange(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 8uL) }
+        override var state: WGPUNativeTextureUses
+            get() = mem.readUInt(16uL) as WGPUNativeTextureUses
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUNativeTextureTransition {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var texture: WGPUTexture?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUTexture(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var selector: WGPUImageSubresourceRange?
+            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }?.let { WGPUImageSubresourceRange(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 8uL) }
+        override var state: WGPUNativeTextureUses
+            get() = mem.readUInt(16uL) as WGPUNativeTextureUses
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUNativeTextureViewTransition {
+    actual var textureView: WGPUTextureView?
+    actual var selector: WGPUImageSubresourceRange?
+    actual var state: WGPUNativeTextureUses
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUNativeTextureViewTransition = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUNativeTextureViewTransition = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeTextureViewTransition) -> Unit): ArrayHolder<WGPUNativeTextureViewTransition> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUNativeTextureViewTransition>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUNativeTextureViewTransition {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var textureView: WGPUTextureView?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUTextureView(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var selector: WGPUImageSubresourceRange?
+            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }?.let { WGPUImageSubresourceRange(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 8uL) }
+        override var state: WGPUNativeTextureUses
+            get() = mem.readUInt(16uL) as WGPUNativeTextureUses
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUNativeTextureViewTransition {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var textureView: WGPUTextureView?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUTextureView(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var selector: WGPUImageSubresourceRange?
+            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }?.let { WGPUImageSubresourceRange(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 8uL) }
+        override var state: WGPUNativeTextureUses
+            get() = mem.readUInt(16uL) as WGPUNativeTextureUses
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuComputePassEncoderTransitionResources_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuComputePassEncoderTransitionResources") }
+actual fun wgpuComputePassEncoderTransitionResources(computePassEncoder: WGPUComputePassEncoder?, bufferTransitions: WGPUBufferTransition?, bufferTransitionCount: ULong, textureTransitions: WGPUNativeTextureViewTransition?, textureTransitionCount: ULong): Unit {
+    NativeEngine.callV5PPLPL(wgpuComputePassEncoderTransitionResources_ADDR, computePassEncoder?.handler?.rawValue ?: 0L, bufferTransitions?.handler?.rawValue ?: 0L, bufferTransitionCount.toLong(), textureTransitions?.handler?.rawValue ?: 0L, textureTransitionCount.toLong())
+    return
+}
+
+private val wgpuComputePipelineGetSubgroupSize_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuComputePipelineGetSubgroupSize") }
+actual fun wgpuComputePipelineGetSubgroupSize(pipeline: WGPUComputePipeline?): UInt {
+    return NativeEngine.callI1P(wgpuComputePipelineGetSubgroupSize_ADDR, pipeline?.handler?.rawValue ?: 0L).toInt().toUInt()
+}
+
+private val wgpuBufferGetNativeMetalBuffer_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuBufferGetNativeMetalBuffer") }
+actual fun wgpuBufferGetNativeMetalBuffer(buffer: WGPUBuffer?): NativeAddress? {
+    return NativeEngine.callP1P(wgpuBufferGetNativeMetalBuffer_ADDR, buffer?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)
+}
+
+actual interface WGPUProgrammableStageDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var zeroInitializeWorkgroupMemory: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUProgrammableStageDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUProgrammableStageDescriptorExtras = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUProgrammableStageDescriptorExtras) -> Unit): ArrayHolder<WGPUProgrammableStageDescriptorExtras> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUProgrammableStageDescriptorExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUProgrammableStageDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var zeroInitializeWorkgroupMemory: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUProgrammableStageDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var zeroInitializeWorkgroupMemory: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUSurfaceColorManagementExtras {
+    actual var chain: WGPUChainedStruct
+    actual var colorSpace: WGPUNativeSurfaceColorSpace
+    actual var toneMappingMode: WGPUToneMappingMode
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUSurfaceColorManagementExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceColorManagementExtras = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceColorManagementExtras) -> Unit): ArrayHolder<WGPUSurfaceColorManagementExtras> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUSurfaceColorManagementExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceColorManagementExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var colorSpace: WGPUNativeSurfaceColorSpace
+            get() = mem.readUInt(16uL) as WGPUNativeSurfaceColorSpace
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override var toneMappingMode: WGPUToneMappingMode
+            get() = mem.readUInt(20uL) as WGPUToneMappingMode
+            set(value) { mem.writeUInt(value.toUInt(), 20uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceColorManagementExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var colorSpace: WGPUNativeSurfaceColorSpace
+            get() = mem.readUInt(16uL) as WGPUNativeSurfaceColorSpace
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override var toneMappingMode: WGPUToneMappingMode
+            get() = mem.readUInt(20uL) as WGPUToneMappingMode
+            set(value) { mem.writeUInt(value.toUInt(), 20uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUSurfaceFormatCapabilities {
+    actual var format: WGPUTextureFormat
+    actual var colorSpaces: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUSurfaceFormatCapabilities = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceFormatCapabilities = ByReference(allocator.allocateBuffer(8uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceFormatCapabilities) -> Unit): ArrayHolder<WGPUSurfaceFormatCapabilities> {
+            val buffer = allocator.allocateBuffer(8uL * size)
+            val result = ArrayHolder<WGPUSurfaceFormatCapabilities>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 8L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceFormatCapabilities {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
+        override var format: WGPUTextureFormat
+            get() = mem.readUInt(0uL) as WGPUTextureFormat
+            set(value) { mem.writeUInt(value.toUInt(), 0uL) }
+        override var colorSpaces: UInt
+            get() = mem.readUInt(4uL)
+            set(value) { mem.writeUInt(value, 4uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceFormatCapabilities {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
+        override var format: WGPUTextureFormat
+            get() = mem.readUInt(0uL) as WGPUTextureFormat
+            set(value) { mem.writeUInt(value.toUInt(), 0uL) }
+        override var colorSpaces: UInt
+            get() = mem.readUInt(4uL)
+            set(value) { mem.writeUInt(value, 4uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUSurfaceCapabilitiesColorSpaces {
+    actual var chain: WGPUChainedStruct
+    actual var formatCapabilityCount: ULong
+    actual var formatCapabilities: WGPUSurfaceFormatCapabilities?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUSurfaceCapabilitiesColorSpaces = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUSurfaceCapabilitiesColorSpaces = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUSurfaceCapabilitiesColorSpaces) -> Unit): ArrayHolder<WGPUSurfaceCapabilitiesColorSpaces> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUSurfaceCapabilitiesColorSpaces>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceCapabilitiesColorSpaces {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var formatCapabilityCount: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var formatCapabilities: WGPUSurfaceFormatCapabilities?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUSurfaceFormatCapabilities(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUSurfaceCapabilitiesColorSpaces {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var formatCapabilityCount: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var formatCapabilities: WGPUSurfaceFormatCapabilities?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUSurfaceFormatCapabilities(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuSurfaceCapabilitiesColorSpacesFreeMembers_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuSurfaceCapabilitiesColorSpacesFreeMembers") }
+actual fun wgpuSurfaceCapabilitiesColorSpacesFreeMembers(capabilities: WGPUSurfaceCapabilitiesColorSpaces): Unit {
+    val argsAllocator = MemoryAllocator()
+    try {
+        val args = argsAllocator.allocateBuffer(32uL)
+        val capabilitiesBytes = ByteArray(32)
+        MemoryBuffer(capabilities.handler, 32uL).readBytes(capabilitiesBytes, 0u, 0uL, 32uL)
+        args.writeBytes(capabilitiesBytes, 0u, 0uL, 32uL)
+        NativeEngine.callGeneric(wgpuSurfaceCapabilitiesColorSpacesFreeMembers_ADDR, 1, "v:s32@8(s16@8(p,u32),i64,p)", args.handler.rawValue, 0L)
+    } finally {
+        argsAllocator.close()
+    }
+    return
+}
+
+actual interface WGPUNativeRect {
+    actual var x: UInt
+    actual var y: UInt
+    actual var w: UInt
+    actual var h: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUNativeRect = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUNativeRect = ByReference(allocator.allocateBuffer(16uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUNativeRect) -> Unit): ArrayHolder<WGPUNativeRect> {
+            val buffer = allocator.allocateBuffer(16uL * size)
+            val result = ArrayHolder<WGPUNativeRect>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUNativeRect {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var x: UInt
+            get() = mem.readUInt(0uL)
+            set(value) { mem.writeUInt(value, 0uL) }
+        override var y: UInt
+            get() = mem.readUInt(4uL)
+            set(value) { mem.writeUInt(value, 4uL) }
+        override var w: UInt
+            get() = mem.readUInt(8uL)
+            set(value) { mem.writeUInt(value, 8uL) }
+        override var h: UInt
+            get() = mem.readUInt(12uL)
+            set(value) { mem.writeUInt(value, 12uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUNativeRect {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var x: UInt
+            get() = mem.readUInt(0uL)
+            set(value) { mem.writeUInt(value, 0uL) }
+        override var y: UInt
+            get() = mem.readUInt(4uL)
+            set(value) { mem.writeUInt(value, 4uL) }
+        override var w: UInt
+            get() = mem.readUInt(8uL)
+            set(value) { mem.writeUInt(value, 8uL) }
+        override var h: UInt
+            get() = mem.readUInt(12uL)
+            set(value) { mem.writeUInt(value, 12uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuSurfacePresentWithDamage_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuSurfacePresentWithDamage") }
+actual fun wgpuSurfacePresentWithDamage(surface: WGPUSurface?, damageRects: WGPUNativeRect?, damageRectCount: ULong): WGPUStatus {
+    val argsAllocator = MemoryAllocator()
+    try {
+        val args = argsAllocator.allocateBuffer(24uL)
+        args.writeLong(surface?.handler?.rawValue ?: 0L, 0uL)
+        args.writeLong(damageRects?.handler?.rawValue ?: 0L, 8uL)
+        args.writeLong(damageRectCount.toLong(), 16uL)
+        val out = argsAllocator.allocateBuffer(8uL)
+        NativeEngine.callGeneric(wgpuSurfacePresentWithDamage_ADDR, 3, "u32:p,p,u64", args.handler.rawValue, out.handler.rawValue)
+        return (out.readInt(0uL)).toUInt()
+    } finally {
+        argsAllocator.close()
+    }
+}
+
+@kotlin.jvm.JvmInline
+actual value class WGPUPipelineCache actual constructor(actual val handler: NativeAddress)
+
+actual interface WGPURenderPipelineDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var multiviewMask: UInt
+    actual var cache: WGPUPipelineCache?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURenderPipelineDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURenderPipelineDescriptorExtras = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPipelineDescriptorExtras) -> Unit): ArrayHolder<WGPURenderPipelineDescriptorExtras> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPURenderPipelineDescriptorExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderPipelineDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var multiviewMask: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override var cache: WGPUPipelineCache?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineCache(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderPipelineDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var multiviewMask: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override var cache: WGPUPipelineCache?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineCache(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUComputePipelineDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var cache: WGPUPipelineCache?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUComputePipelineDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUComputePipelineDescriptorExtras = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUComputePipelineDescriptorExtras) -> Unit): ArrayHolder<WGPUComputePipelineDescriptorExtras> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUComputePipelineDescriptorExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUComputePipelineDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var cache: WGPUPipelineCache?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineCache(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUComputePipelineDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var cache: WGPUPipelineCache?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineCache(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUPipelineCacheDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var data: NativeAddress?
+    actual var dataSize: ULong
+    actual var fallback: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUPipelineCacheDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUPipelineCacheDescriptor = ByReference(allocator.allocateBuffer(48uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPipelineCacheDescriptor) -> Unit): ArrayHolder<WGPUPipelineCacheDescriptor> {
+            val buffer = allocator.allocateBuffer(48uL * size)
+            val result = ArrayHolder<WGPUPipelineCacheDescriptor>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 48L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUPipelineCacheDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var data: NativeAddress?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
+        override var dataSize: ULong
+            get() = mem.readULong(32uL)
+            set(value) { mem.writeULong(value, 32uL) }
+        override var fallback: UInt
+            get() = mem.readUInt(40uL)
+            set(value) { mem.writeUInt(value, 40uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUPipelineCacheDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var data: NativeAddress?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
+        override var dataSize: ULong
+            get() = mem.readULong(32uL)
+            set(value) { mem.writeULong(value, 32uL) }
+        override var fallback: UInt
+            get() = mem.readUInt(40uL)
+            set(value) { mem.writeUInt(value, 40uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPURenderPassDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var multiviewMask: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURenderPassDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURenderPassDescriptorExtras = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderPassDescriptorExtras) -> Unit): ArrayHolder<WGPURenderPassDescriptorExtras> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPURenderPassDescriptorExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderPassDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var multiviewMask: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderPassDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var multiviewMask: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPURenderBundleEncoderDescriptorExtras {
+    actual var chain: WGPUChainedStruct
+    actual var multiview: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURenderBundleEncoderDescriptorExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURenderBundleEncoderDescriptorExtras = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURenderBundleEncoderDescriptorExtras) -> Unit): ArrayHolder<WGPURenderBundleEncoderDescriptorExtras> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPURenderBundleEncoderDescriptorExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderBundleEncoderDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var multiview: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURenderBundleEncoderDescriptorExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var multiview: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUExperimentalFeaturesExtras {
+    actual var chain: WGPUChainedStruct
+    actual var enabled: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUExperimentalFeaturesExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUExperimentalFeaturesExtras = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExperimentalFeaturesExtras) -> Unit): ArrayHolder<WGPUExperimentalFeaturesExtras> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUExperimentalFeaturesExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUExperimentalFeaturesExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var enabled: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUExperimentalFeaturesExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var enabled: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUShaderRuntimeChecksDescriptor {
+    actual var chain: WGPUChainedStruct
+    actual var checks: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUShaderRuntimeChecksDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUShaderRuntimeChecksDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderRuntimeChecksDescriptor) -> Unit): ArrayHolder<WGPUShaderRuntimeChecksDescriptor> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUShaderRuntimeChecksDescriptor>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUShaderRuntimeChecksDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var checks: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUShaderRuntimeChecksDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var checks: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuDeviceCreatePipelineCache_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceCreatePipelineCache") }
+actual fun wgpuDeviceCreatePipelineCache(device: WGPUDevice?, descriptor: WGPUPipelineCacheDescriptor?): WGPUPipelineCache? {
+    return NativeEngine.callP2PP(wgpuDeviceCreatePipelineCache_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUPipelineCache)
+}
+
+private val wgpuPipelineCacheGetData_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuPipelineCacheGetData") }
+actual fun wgpuPipelineCacheGetData(pipelineCache: WGPUPipelineCache?, buffer: NativeAddress?, bufferSize: ULong): ULong {
+    val argsAllocator = MemoryAllocator()
+    try {
+        val args = argsAllocator.allocateBuffer(24uL)
+        args.writeLong(pipelineCache?.handler?.rawValue ?: 0L, 0uL)
+        args.writeLong(buffer.toAddress(), 8uL)
+        args.writeLong(bufferSize.toLong(), 16uL)
+        val out = argsAllocator.allocateBuffer(8uL)
+        NativeEngine.callGeneric(wgpuPipelineCacheGetData_ADDR, 3, "u64:p,p,u64", args.handler.rawValue, out.handler.rawValue)
+        return out.readLong(0uL).toULong()
+    } finally {
+        argsAllocator.close()
+    }
+}
+
+private val wgpuPipelineCacheAddRef_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuPipelineCacheAddRef") }
+actual fun wgpuPipelineCacheAddRef(pipelineCache: WGPUPipelineCache?): Unit {
+    NativeEngine.callV1P(wgpuPipelineCacheAddRef_ADDR, pipelineCache?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuPipelineCacheRelease_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuPipelineCacheRelease") }
+actual fun wgpuPipelineCacheRelease(pipelineCache: WGPUPipelineCache?): Unit {
+    NativeEngine.callV1P(wgpuPipelineCacheRelease_ADDR, pipelineCache?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuCommandEncoderTransitionResources_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuCommandEncoderTransitionResources") }
+actual fun wgpuCommandEncoderTransitionResources(commandEncoder: WGPUCommandEncoder?, bufferTransitions: WGPUBufferTransition?, bufferTransitionCount: ULong, textureTransitions: WGPUNativeTextureTransition?, textureTransitionCount: ULong): Unit {
+    NativeEngine.callV5PPLPL(wgpuCommandEncoderTransitionResources_ADDR, commandEncoder?.handler?.rawValue ?: 0L, bufferTransitions?.handler?.rawValue ?: 0L, bufferTransitionCount.toLong(), textureTransitions?.handler?.rawValue ?: 0L, textureTransitionCount.toLong())
+    return
+}
+
+actual interface WGPUFormatCapabilities {
+    actual var chain: WGPUChainedStruct
+    actual var allowedUsages: ULong
+    actual var flags: WGPUNativeFormatFeatureFlags
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUFormatCapabilities = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUFormatCapabilities = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUFormatCapabilities) -> Unit): ArrayHolder<WGPUFormatCapabilities> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUFormatCapabilities>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUFormatCapabilities {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var allowedUsages: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var flags: WGPUNativeFormatFeatureFlags
+            get() = WGPUNativeFormatFeatureFlags((mem.readInt(24uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUFormatCapabilities {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var allowedUsages: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var flags: WGPUNativeFormatFeatureFlags
+            get() = WGPUNativeFormatFeatureFlags((mem.readInt(24uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUCooperativeMatrixProperties {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var mSize: UInt
+    actual var nSize: UInt
+    actual var kSize: UInt
+    actual var abType: WGPUNativeCooperativeScalarType
+    actual var crType: WGPUNativeCooperativeScalarType
+    actual var saturatingAccumulation: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUCooperativeMatrixProperties = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUCooperativeMatrixProperties = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUCooperativeMatrixProperties) -> Unit): ArrayHolder<WGPUCooperativeMatrixProperties> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUCooperativeMatrixProperties>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUCooperativeMatrixProperties {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var mSize: UInt
+            get() = mem.readUInt(8uL)
+            set(value) { mem.writeUInt(value, 8uL) }
+        override var nSize: UInt
+            get() = mem.readUInt(12uL)
+            set(value) { mem.writeUInt(value, 12uL) }
+        override var kSize: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override var abType: WGPUNativeCooperativeScalarType
+            get() = mem.readUInt(20uL) as WGPUNativeCooperativeScalarType
+            set(value) { mem.writeUInt(value.toUInt(), 20uL) }
+        override var crType: WGPUNativeCooperativeScalarType
+            get() = mem.readUInt(24uL) as WGPUNativeCooperativeScalarType
+            set(value) { mem.writeUInt(value.toUInt(), 24uL) }
+        override var saturatingAccumulation: UInt
+            get() = mem.readUInt(28uL)
+            set(value) { mem.writeUInt(value, 28uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUCooperativeMatrixProperties {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var mSize: UInt
+            get() = mem.readUInt(8uL)
+            set(value) { mem.writeUInt(value, 8uL) }
+        override var nSize: UInt
+            get() = mem.readUInt(12uL)
+            set(value) { mem.writeUInt(value, 12uL) }
+        override var kSize: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override var abType: WGPUNativeCooperativeScalarType
+            get() = mem.readUInt(20uL) as WGPUNativeCooperativeScalarType
+            set(value) { mem.writeUInt(value.toUInt(), 20uL) }
+        override var crType: WGPUNativeCooperativeScalarType
+            get() = mem.readUInt(24uL) as WGPUNativeCooperativeScalarType
+            set(value) { mem.writeUInt(value.toUInt(), 24uL) }
+        override var saturatingAccumulation: UInt
+            get() = mem.readUInt(28uL)
+            set(value) { mem.writeUInt(value, 28uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuAdapterGetCooperativeMatrixProperties_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuAdapterGetCooperativeMatrixProperties") }
+actual fun wgpuAdapterGetCooperativeMatrixProperties(adapter: WGPUAdapter?, count: NativeAddress?, properties: WGPUCooperativeMatrixProperties?): WGPUStatus {
+    return (NativeEngine.callI3PPP(wgpuAdapterGetCooperativeMatrixProperties_ADDR, adapter?.handler?.rawValue ?: 0L, count.toAddress(), properties?.handler?.rawValue ?: 0L).toInt()).toUInt()
+}
+
+actual interface WGPUDisplayCoarseRange {
+    actual var highDynamicRange: Int
+    actual var gamut: Int
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDisplayCoarseRange = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDisplayCoarseRange = ByReference(allocator.allocateBuffer(8uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayCoarseRange) -> Unit): ArrayHolder<WGPUDisplayCoarseRange> {
+            val buffer = allocator.allocateBuffer(8uL * size)
+            val result = ArrayHolder<WGPUDisplayCoarseRange>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 8L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisplayCoarseRange {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
+        override var highDynamicRange: Int
+            get() = mem.readInt(0uL)
+            set(value) { mem.writeInt(value, 0uL) }
+        override var gamut: Int
+            get() = mem.readInt(4uL)
+            set(value) { mem.writeInt(value, 4uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisplayCoarseRange {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
+        override var highDynamicRange: Int
+            get() = mem.readInt(0uL)
+            set(value) { mem.writeInt(value, 0uL) }
+        override var gamut: Int
+            get() = mem.readInt(4uL)
+            set(value) { mem.writeInt(value, 4uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUDisplayLuminance {
+    actual var maxNits: Float
+    actual var maxFullFrameNits: Float
+    actual var minNits: Float
+    actual var sdrWhiteNits: Float
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDisplayLuminance = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDisplayLuminance = ByReference(allocator.allocateBuffer(16uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayLuminance) -> Unit): ArrayHolder<WGPUDisplayLuminance> {
+            val buffer = allocator.allocateBuffer(16uL * size)
+            val result = ArrayHolder<WGPUDisplayLuminance>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisplayLuminance {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var maxNits: Float
+            get() = mem.readFloat(0uL)
+            set(value) { mem.writeFloat(value, 0uL) }
+        override var maxFullFrameNits: Float
+            get() = mem.readFloat(4uL)
+            set(value) { mem.writeFloat(value, 4uL) }
+        override var minNits: Float
+            get() = mem.readFloat(8uL)
+            set(value) { mem.writeFloat(value, 8uL) }
+        override var sdrWhiteNits: Float
+            get() = mem.readFloat(12uL)
+            set(value) { mem.writeFloat(value, 12uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisplayLuminance {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var maxNits: Float
+            get() = mem.readFloat(0uL)
+            set(value) { mem.writeFloat(value, 0uL) }
+        override var maxFullFrameNits: Float
+            get() = mem.readFloat(4uL)
+            set(value) { mem.writeFloat(value, 4uL) }
+        override var minNits: Float
+            get() = mem.readFloat(8uL)
+            set(value) { mem.writeFloat(value, 8uL) }
+        override var sdrWhiteNits: Float
+            get() = mem.readFloat(12uL)
+            set(value) { mem.writeFloat(value, 12uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUDisplayHeadroom {
+    actual var current: Float
+    actual var potential: Float
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDisplayHeadroom = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDisplayHeadroom = ByReference(allocator.allocateBuffer(8uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayHeadroom) -> Unit): ArrayHolder<WGPUDisplayHeadroom> {
+            val buffer = allocator.allocateBuffer(8uL * size)
+            val result = ArrayHolder<WGPUDisplayHeadroom>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 8L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisplayHeadroom {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
+        override var current: Float
+            get() = mem.readFloat(0uL)
+            set(value) { mem.writeFloat(value, 0uL) }
+        override var potential: Float
+            get() = mem.readFloat(4uL)
+            set(value) { mem.writeFloat(value, 4uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisplayHeadroom {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
+        override var current: Float
+            get() = mem.readFloat(0uL)
+            set(value) { mem.writeFloat(value, 0uL) }
+        override var potential: Float
+            get() = mem.readFloat(4uL)
+            set(value) { mem.writeFloat(value, 4uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUDisplayChromaticity {
+    actual var red: NativeAddress
+    actual var green: NativeAddress
+    actual var blue: NativeAddress
+    actual var white: NativeAddress
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDisplayChromaticity = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDisplayChromaticity = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayChromaticity) -> Unit): ArrayHolder<WGPUDisplayChromaticity> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUDisplayChromaticity>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisplayChromaticity {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var red: NativeAddress
+            get() = NativeAddress(handle.rawValue + 0L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 0uL, 8uL)
+            }
+        override var green: NativeAddress
+            get() = NativeAddress(handle.rawValue + 8L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 8uL, 8uL)
+            }
+        override var blue: NativeAddress
+            get() = NativeAddress(handle.rawValue + 16L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 16uL, 8uL)
+            }
+        override var white: NativeAddress
+            get() = NativeAddress(handle.rawValue + 24L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 24uL, 8uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisplayChromaticity {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var red: NativeAddress
+            get() = NativeAddress(handle.rawValue + 0L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 0uL, 8uL)
+            }
+        override var green: NativeAddress
+            get() = NativeAddress(handle.rawValue + 8L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 8uL, 8uL)
+            }
+        override var blue: NativeAddress
+            get() = NativeAddress(handle.rawValue + 16L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 16uL, 8uL)
+            }
+        override var white: NativeAddress
+            get() = NativeAddress(handle.rawValue + 24L)
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 24uL, 8uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUDisplayHdrInfo {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var luminance: WGPUDisplayLuminance
+    actual var headroom: WGPUDisplayHeadroom
+    actual var chromaticity: WGPUDisplayChromaticity
+    actual var coarse: WGPUDisplayCoarseRange
+    actual var bitsPerColor: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDisplayHdrInfo = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDisplayHdrInfo = ByReference(allocator.allocateBuffer(80uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDisplayHdrInfo) -> Unit): ArrayHolder<WGPUDisplayHdrInfo> {
+            val buffer = allocator.allocateBuffer(80uL * size)
+            val result = ArrayHolder<WGPUDisplayHdrInfo>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 80L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisplayHdrInfo {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 80uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var luminance: WGPUDisplayLuminance
+            get() = WGPUDisplayLuminance.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var headroom: WGPUDisplayHeadroom
+            get() = WGPUDisplayHeadroom.ByValue(NativeAddress(handle.rawValue + 24L))
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 24uL, 8uL)
+            }
+        override var chromaticity: WGPUDisplayChromaticity
+            get() = WGPUDisplayChromaticity.ByValue(NativeAddress(handle.rawValue + 32L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 32uL, 32uL)
+            }
+        override var coarse: WGPUDisplayCoarseRange
+            get() = WGPUDisplayCoarseRange.ByValue(NativeAddress(handle.rawValue + 64L))
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 64uL, 8uL)
+            }
+        override var bitsPerColor: UInt
+            get() = mem.readUInt(72uL)
+            set(value) { mem.writeUInt(value, 72uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDisplayHdrInfo {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 80uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var luminance: WGPUDisplayLuminance
+            get() = WGPUDisplayLuminance.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var headroom: WGPUDisplayHeadroom
+            get() = WGPUDisplayHeadroom.ByValue(NativeAddress(handle.rawValue + 24L))
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 24uL, 8uL)
+            }
+        override var chromaticity: WGPUDisplayChromaticity
+            get() = WGPUDisplayChromaticity.ByValue(NativeAddress(handle.rawValue + 32L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 32uL, 32uL)
+            }
+        override var coarse: WGPUDisplayCoarseRange
+            get() = WGPUDisplayCoarseRange.ByValue(NativeAddress(handle.rawValue + 64L))
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 64uL, 8uL)
+            }
+        override var bitsPerColor: UInt
+            get() = mem.readUInt(72uL)
+            set(value) { mem.writeUInt(value, 72uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuSurfaceGetDisplayHdrInfo_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuSurfaceGetDisplayHdrInfo") }
+actual fun wgpuSurfaceGetDisplayHdrInfo(adapter: WGPUAdapter?, surface: WGPUSurface?, info: WGPUDisplayHdrInfo?): WGPUStatus {
+    return (NativeEngine.callI3PPP(wgpuSurfaceGetDisplayHdrInfo_ADDR, adapter?.handler?.rawValue ?: 0L, surface?.handler?.rawValue ?: 0L, info?.handler?.rawValue ?: 0L).toInt()).toUInt()
+}
+
+actual interface WGPUPassthroughShaderEntryPoint {
+    actual var name: WGPUStringView
+    actual var workgroupSizeX: UInt
+    actual var workgroupSizeY: UInt
+    actual var workgroupSizeZ: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUPassthroughShaderEntryPoint = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUPassthroughShaderEntryPoint = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUPassthroughShaderEntryPoint) -> Unit): ArrayHolder<WGPUPassthroughShaderEntryPoint> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUPassthroughShaderEntryPoint>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUPassthroughShaderEntryPoint {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var name: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var workgroupSizeX: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override var workgroupSizeY: UInt
+            get() = mem.readUInt(20uL)
+            set(value) { mem.writeUInt(value, 20uL) }
+        override var workgroupSizeZ: UInt
+            get() = mem.readUInt(24uL)
+            set(value) { mem.writeUInt(value, 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUPassthroughShaderEntryPoint {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var name: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var workgroupSizeX: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override var workgroupSizeY: UInt
+            get() = mem.readUInt(20uL)
+            set(value) { mem.writeUInt(value, 20uL) }
+        override var workgroupSizeZ: UInt
+            get() = mem.readUInt(24uL)
+            set(value) { mem.writeUInt(value, 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUShaderModuleDescriptorPassthrough {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var entryPoints: WGPUPassthroughShaderEntryPoint?
+    actual var entryPointCount: ULong
+    actual var spirv: NativeAddress?
+    actual var spirvWordCount: ULong
+    actual var dxil: NativeAddress?
+    actual var dxilSize: ULong
+    actual var hlsl: WGPUStringView
+    actual var metallib: NativeAddress?
+    actual var metallibSize: ULong
+    actual var msl: WGPUStringView
+    actual var glsl: WGPUStringView
+    actual var wgsl: WGPUStringView
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUShaderModuleDescriptorPassthrough = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUShaderModuleDescriptorPassthrough = ByReference(allocator.allocateBuffer(152uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUShaderModuleDescriptorPassthrough) -> Unit): ArrayHolder<WGPUShaderModuleDescriptorPassthrough> {
+            val buffer = allocator.allocateBuffer(152uL * size)
+            val result = ArrayHolder<WGPUShaderModuleDescriptorPassthrough>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 152L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUShaderModuleDescriptorPassthrough {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 152uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var entryPoints: WGPUPassthroughShaderEntryPoint?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUPassthroughShaderEntryPoint(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override var entryPointCount: ULong
+            get() = mem.readULong(32uL)
+            set(value) { mem.writeULong(value, 32uL) }
+        override var spirv: NativeAddress?
+            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
+        override var spirvWordCount: ULong
+            get() = mem.readULong(48uL)
+            set(value) { mem.writeULong(value, 48uL) }
+        override var dxil: NativeAddress?
+            get() = mem.readPointer(56uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 56uL) }
+        override var dxilSize: ULong
+            get() = mem.readULong(64uL)
+            set(value) { mem.writeULong(value, 64uL) }
+        override var hlsl: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 72L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 72uL, 16uL)
+            }
+        override var metallib: NativeAddress?
+            get() = mem.readPointer(88uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 88uL) }
+        override var metallibSize: ULong
+            get() = mem.readULong(96uL)
+            set(value) { mem.writeULong(value, 96uL) }
+        override var msl: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 104L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 104uL, 16uL)
+            }
+        override var glsl: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 120L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 120uL, 16uL)
+            }
+        override var wgsl: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 136L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 136uL, 16uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUShaderModuleDescriptorPassthrough {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 152uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var entryPoints: WGPUPassthroughShaderEntryPoint?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUPassthroughShaderEntryPoint(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override var entryPointCount: ULong
+            get() = mem.readULong(32uL)
+            set(value) { mem.writeULong(value, 32uL) }
+        override var spirv: NativeAddress?
+            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 40uL) }
+        override var spirvWordCount: ULong
+            get() = mem.readULong(48uL)
+            set(value) { mem.writeULong(value, 48uL) }
+        override var dxil: NativeAddress?
+            get() = mem.readPointer(56uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 56uL) }
+        override var dxilSize: ULong
+            get() = mem.readULong(64uL)
+            set(value) { mem.writeULong(value, 64uL) }
+        override var hlsl: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 72L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 72uL, 16uL)
+            }
+        override var metallib: NativeAddress?
+            get() = mem.readPointer(88uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 88uL) }
+        override var metallibSize: ULong
+            get() = mem.readULong(96uL)
+            set(value) { mem.writeULong(value, 96uL) }
+        override var msl: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 104L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 104uL, 16uL)
+            }
+        override var glsl: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 120L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 120uL, 16uL)
+            }
+        override var wgsl: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 136L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 136uL, 16uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuDeviceCreateShaderModulePassthrough_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceCreateShaderModulePassthrough") }
+actual fun wgpuDeviceCreateShaderModulePassthrough(device: WGPUDevice?, descriptor: WGPUShaderModuleDescriptorPassthrough?): WGPUShaderModule? {
+    return NativeEngine.callP2PP(wgpuDeviceCreateShaderModulePassthrough_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUShaderModule)
+}
+
+actual interface WGPUMeshPipelineDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var layout: WGPUPipelineLayout?
+    actual var task: WGPUComputeState?
+    actual var mesh: WGPUComputeState?
+    actual var primitive: WGPUPrimitiveState
+    actual var depthStencil: WGPUDepthStencilState?
+    actual var multisample: WGPUMultisampleState
+    actual var fragment: WGPUFragmentState?
+    actual var multiview: UInt
+    actual var cache: WGPUPipelineCache?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUMeshPipelineDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUMeshPipelineDescriptor = ByReference(allocator.allocateBuffer(136uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUMeshPipelineDescriptor) -> Unit): ArrayHolder<WGPUMeshPipelineDescriptor> {
+            val buffer = allocator.allocateBuffer(136uL * size)
+            val result = ArrayHolder<WGPUMeshPipelineDescriptor>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 136L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUMeshPipelineDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 136uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var layout: WGPUPipelineLayout?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineLayout(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override var task: WGPUComputeState?
+            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUComputeState(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
+        override var mesh: WGPUComputeState?
+            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }?.let { WGPUComputeState(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 40uL) }
+        override var primitive: WGPUPrimitiveState
+            get() = WGPUPrimitiveState.ByValue(NativeAddress(handle.rawValue + 48L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 48uL, 32uL)
+            }
+        override var depthStencil: WGPUDepthStencilState?
+            get() = mem.readPointer(80uL).takeIf { it.rawValue != 0L }?.let { WGPUDepthStencilState(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 80uL) }
+        override var multisample: WGPUMultisampleState
+            get() = WGPUMultisampleState.ByValue(NativeAddress(handle.rawValue + 88L))
+            set(value) {
+                val bytes = ByteArray(24)
+                MemoryBuffer(value.handler, 24uL).readBytes(bytes, 0u, 0uL, 24uL)
+                mem.writeBytes(bytes, 0u, 88uL, 24uL)
+            }
+        override var fragment: WGPUFragmentState?
+            get() = mem.readPointer(112uL).takeIf { it.rawValue != 0L }?.let { WGPUFragmentState(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 112uL) }
+        override var multiview: UInt
+            get() = mem.readUInt(120uL)
+            set(value) { mem.writeUInt(value, 120uL) }
+        override var cache: WGPUPipelineCache?
+            get() = mem.readPointer(128uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineCache(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 128uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUMeshPipelineDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 136uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var layout: WGPUPipelineLayout?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineLayout(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override var task: WGPUComputeState?
+            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUComputeState(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
+        override var mesh: WGPUComputeState?
+            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }?.let { WGPUComputeState(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 40uL) }
+        override var primitive: WGPUPrimitiveState
+            get() = WGPUPrimitiveState.ByValue(NativeAddress(handle.rawValue + 48L))
+            set(value) {
+                val bytes = ByteArray(32)
+                MemoryBuffer(value.handler, 32uL).readBytes(bytes, 0u, 0uL, 32uL)
+                mem.writeBytes(bytes, 0u, 48uL, 32uL)
+            }
+        override var depthStencil: WGPUDepthStencilState?
+            get() = mem.readPointer(80uL).takeIf { it.rawValue != 0L }?.let { WGPUDepthStencilState(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 80uL) }
+        override var multisample: WGPUMultisampleState
+            get() = WGPUMultisampleState.ByValue(NativeAddress(handle.rawValue + 88L))
+            set(value) {
+                val bytes = ByteArray(24)
+                MemoryBuffer(value.handler, 24uL).readBytes(bytes, 0u, 0uL, 24uL)
+                mem.writeBytes(bytes, 0u, 88uL, 24uL)
+            }
+        override var fragment: WGPUFragmentState?
+            get() = mem.readPointer(112uL).takeIf { it.rawValue != 0L }?.let { WGPUFragmentState(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 112uL) }
+        override var multiview: UInt
+            get() = mem.readUInt(120uL)
+            set(value) { mem.writeUInt(value, 120uL) }
+        override var cache: WGPUPipelineCache?
+            get() = mem.readPointer(128uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineCache(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 128uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuDeviceCreateMeshPipeline_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceCreateMeshPipeline") }
+actual fun wgpuDeviceCreateMeshPipeline(device: WGPUDevice?, descriptor: WGPUMeshPipelineDescriptor?): WGPURenderPipeline? {
+    return NativeEngine.callP2PP(wgpuDeviceCreateMeshPipeline_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPURenderPipeline)
+}
+
+private val wgpuRenderPassEncoderDrawMeshTasks_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRenderPassEncoderDrawMeshTasks") }
+actual fun wgpuRenderPassEncoderDrawMeshTasks(encoder: WGPURenderPassEncoder?, groupCountX: UInt, groupCountY: UInt, groupCountZ: UInt): Unit {
+    NativeEngine.callV4PIII(wgpuRenderPassEncoderDrawMeshTasks_ADDR, encoder?.handler?.rawValue ?: 0L, groupCountX.toInt(), groupCountY.toInt(), groupCountZ.toInt())
+    return
+}
+
+private val wgpuRenderPassEncoderDrawMeshTasksIndirect_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRenderPassEncoderDrawMeshTasksIndirect") }
+actual fun wgpuRenderPassEncoderDrawMeshTasksIndirect(encoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong): Unit {
+    NativeEngine.callV3PPL(wgpuRenderPassEncoderDrawMeshTasksIndirect_ADDR, encoder?.handler?.rawValue ?: 0L, indirectBuffer?.handler?.rawValue ?: 0L, indirectOffset.toLong())
+    return
+}
+
+private val wgpuRenderPassEncoderMultiDrawMeshTasksIndirect_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRenderPassEncoderMultiDrawMeshTasksIndirect") }
+actual fun wgpuRenderPassEncoderMultiDrawMeshTasksIndirect(encoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong, maxCount: UInt): Unit {
+    NativeEngine.callV4PPLI(wgpuRenderPassEncoderMultiDrawMeshTasksIndirect_ADDR, encoder?.handler?.rawValue ?: 0L, indirectBuffer?.handler?.rawValue ?: 0L, indirectOffset.toLong(), maxCount.toInt())
+    return
+}
+
+private val wgpuRenderPassEncoderMultiDrawMeshTasksIndirectCount_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRenderPassEncoderMultiDrawMeshTasksIndirectCount") }
+actual fun wgpuRenderPassEncoderMultiDrawMeshTasksIndirectCount(encoder: WGPURenderPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong, countBuffer: WGPUBuffer?, countBufferOffset: ULong, maxCount: UInt): Unit {
+    NativeEngine.callV6PPLPLI(wgpuRenderPassEncoderMultiDrawMeshTasksIndirectCount_ADDR, encoder?.handler?.rawValue ?: 0L, indirectBuffer?.handler?.rawValue ?: 0L, indirectOffset.toLong(), countBuffer?.handler?.rawValue ?: 0L, countBufferOffset.toLong(), maxCount.toInt())
+    return
+}
+
+@kotlin.jvm.JvmInline
+actual value class WGPUBlas actual constructor(actual val handler: NativeAddress)
+
+@kotlin.jvm.JvmInline
+actual value class WGPUTlas actual constructor(actual val handler: NativeAddress)
+
+actual interface WGPUAccelerationStructureBindingLayout {
+    actual var chain: WGPUChainedStruct
+    actual var vertexReturn: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUAccelerationStructureBindingLayout = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUAccelerationStructureBindingLayout = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAccelerationStructureBindingLayout) -> Unit): ArrayHolder<WGPUAccelerationStructureBindingLayout> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPUAccelerationStructureBindingLayout>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUAccelerationStructureBindingLayout {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var vertexReturn: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUAccelerationStructureBindingLayout {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var vertexReturn: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUAccelerationStructureBindingEntry {
+    actual var chain: WGPUChainedStruct
+    actual var tlas: WGPUTlas?
+    actual var tlases: NativeAddress?
+    actual var tlasCount: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUAccelerationStructureBindingEntry = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUAccelerationStructureBindingEntry = ByReference(allocator.allocateBuffer(40uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAccelerationStructureBindingEntry) -> Unit): ArrayHolder<WGPUAccelerationStructureBindingEntry> {
+            val buffer = allocator.allocateBuffer(40uL * size)
+            val result = ArrayHolder<WGPUAccelerationStructureBindingEntry>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 40L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUAccelerationStructureBindingEntry {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var tlas: WGPUTlas?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUTlas(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
+        override var tlases: NativeAddress?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
+        override var tlasCount: ULong
+            get() = mem.readULong(32uL)
+            set(value) { mem.writeULong(value, 32uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUAccelerationStructureBindingEntry {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var tlas: WGPUTlas?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUTlas(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
+        override var tlases: NativeAddress?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }
+            set(value) { mem.writePointer(value ?: NativeAddress(0L), 24uL) }
+        override var tlasCount: ULong
+            get() = mem.readULong(32uL)
+            set(value) { mem.writeULong(value, 32uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuAdapterGetRayTracingInvocationReorderMode_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuAdapterGetRayTracingInvocationReorderMode") }
+actual fun wgpuAdapterGetRayTracingInvocationReorderMode(adapter: WGPUAdapter?): WGPURayTracingInvocationReorderMode {
+    return (NativeEngine.callI1P(wgpuAdapterGetRayTracingInvocationReorderMode_ADDR, adapter?.handler?.rawValue ?: 0L).toInt()).toUInt()
+}
+
+private val wgpuQueueCompactBlas_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuQueueCompactBlas") }
+actual fun wgpuQueueCompactBlas(queue: WGPUQueue?, blas: WGPUBlas?): WGPUBlas? {
+    return NativeEngine.callP2PP(wgpuQueueCompactBlas_ADDR, queue?.handler?.rawValue ?: 0L, blas?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUBlas)
+}
+
+@kotlin.jvm.JvmInline
+actual value class WGPURayTracingPipeline actual constructor(actual val handler: NativeAddress)
+
+@kotlin.jvm.JvmInline
+actual value class WGPURayTracingPassEncoder actual constructor(actual val handler: NativeAddress)
+
+actual interface WGPURayTracingIntersectionDescriptor {
+    actual var closestHit: WGPUComputeState
+    actual var anyHit: WGPUComputeState?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURayTracingIntersectionDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURayTracingIntersectionDescriptor = ByReference(allocator.allocateBuffer(56uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURayTracingIntersectionDescriptor) -> Unit): ArrayHolder<WGPURayTracingIntersectionDescriptor> {
+            val buffer = allocator.allocateBuffer(56uL * size)
+            val result = ArrayHolder<WGPURayTracingIntersectionDescriptor>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 56L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURayTracingIntersectionDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 56uL) }
+        override var closestHit: WGPUComputeState
+            get() = WGPUComputeState.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(48)
+                MemoryBuffer(value.handler, 48uL).readBytes(bytes, 0u, 0uL, 48uL)
+                mem.writeBytes(bytes, 0u, 0uL, 48uL)
+            }
+        override var anyHit: WGPUComputeState?
+            get() = mem.readPointer(48uL).takeIf { it.rawValue != 0L }?.let { WGPUComputeState(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 48uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURayTracingIntersectionDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 56uL) }
+        override var closestHit: WGPUComputeState
+            get() = WGPUComputeState.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(48)
+                MemoryBuffer(value.handler, 48uL).readBytes(bytes, 0u, 0uL, 48uL)
+                mem.writeBytes(bytes, 0u, 0uL, 48uL)
+            }
+        override var anyHit: WGPUComputeState?
+            get() = mem.readPointer(48uL).takeIf { it.rawValue != 0L }?.let { WGPUComputeState(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 48uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPURayTracingPipelineDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var layout: WGPUPipelineLayout?
+    actual var rayGeneration: WGPUComputeState
+    actual var miss: WGPUComputeState
+    actual var intersections: WGPURayTracingIntersectionDescriptor?
+    actual var intersectionCount: ULong
+    actual var maxRecursionDepth: UInt
+    actual var cache: WGPUPipelineCache?
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURayTracingPipelineDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURayTracingPipelineDescriptor = ByReference(allocator.allocateBuffer(160uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURayTracingPipelineDescriptor) -> Unit): ArrayHolder<WGPURayTracingPipelineDescriptor> {
+            val buffer = allocator.allocateBuffer(160uL * size)
+            val result = ArrayHolder<WGPURayTracingPipelineDescriptor>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 160L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURayTracingPipelineDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 160uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var layout: WGPUPipelineLayout?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineLayout(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override var rayGeneration: WGPUComputeState
+            get() = WGPUComputeState.ByValue(NativeAddress(handle.rawValue + 32L))
+            set(value) {
+                val bytes = ByteArray(48)
+                MemoryBuffer(value.handler, 48uL).readBytes(bytes, 0u, 0uL, 48uL)
+                mem.writeBytes(bytes, 0u, 32uL, 48uL)
+            }
+        override var miss: WGPUComputeState
+            get() = WGPUComputeState.ByValue(NativeAddress(handle.rawValue + 80L))
+            set(value) {
+                val bytes = ByteArray(48)
+                MemoryBuffer(value.handler, 48uL).readBytes(bytes, 0u, 0uL, 48uL)
+                mem.writeBytes(bytes, 0u, 80uL, 48uL)
+            }
+        override var intersections: WGPURayTracingIntersectionDescriptor?
+            get() = mem.readPointer(128uL).takeIf { it.rawValue != 0L }?.let { WGPURayTracingIntersectionDescriptor(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 128uL) }
+        override var intersectionCount: ULong
+            get() = mem.readULong(136uL)
+            set(value) { mem.writeULong(value, 136uL) }
+        override var maxRecursionDepth: UInt
+            get() = mem.readUInt(144uL)
+            set(value) { mem.writeUInt(value, 144uL) }
+        override var cache: WGPUPipelineCache?
+            get() = mem.readPointer(152uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineCache(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 152uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURayTracingPipelineDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 160uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var layout: WGPUPipelineLayout?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineLayout(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override var rayGeneration: WGPUComputeState
+            get() = WGPUComputeState.ByValue(NativeAddress(handle.rawValue + 32L))
+            set(value) {
+                val bytes = ByteArray(48)
+                MemoryBuffer(value.handler, 48uL).readBytes(bytes, 0u, 0uL, 48uL)
+                mem.writeBytes(bytes, 0u, 32uL, 48uL)
+            }
+        override var miss: WGPUComputeState
+            get() = WGPUComputeState.ByValue(NativeAddress(handle.rawValue + 80L))
+            set(value) {
+                val bytes = ByteArray(48)
+                MemoryBuffer(value.handler, 48uL).readBytes(bytes, 0u, 0uL, 48uL)
+                mem.writeBytes(bytes, 0u, 80uL, 48uL)
+            }
+        override var intersections: WGPURayTracingIntersectionDescriptor?
+            get() = mem.readPointer(128uL).takeIf { it.rawValue != 0L }?.let { WGPURayTracingIntersectionDescriptor(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 128uL) }
+        override var intersectionCount: ULong
+            get() = mem.readULong(136uL)
+            set(value) { mem.writeULong(value, 136uL) }
+        override var maxRecursionDepth: UInt
+            get() = mem.readUInt(144uL)
+            set(value) { mem.writeUInt(value, 144uL) }
+        override var cache: WGPUPipelineCache?
+            get() = mem.readPointer(152uL).takeIf { it.rawValue != 0L }?.let { WGPUPipelineCache(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 152uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPURayTracingPassDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURayTracingPassDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURayTracingPassDescriptor = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURayTracingPassDescriptor) -> Unit): ArrayHolder<WGPURayTracingPassDescriptor> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPURayTracingPassDescriptor>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURayTracingPassDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURayTracingPassDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuDeviceCreateRayTracingPipeline_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceCreateRayTracingPipeline") }
+actual fun wgpuDeviceCreateRayTracingPipeline(device: WGPUDevice?, descriptor: WGPURayTracingPipelineDescriptor?): WGPURayTracingPipeline? {
+    return NativeEngine.callP2PP(wgpuDeviceCreateRayTracingPipeline_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPURayTracingPipeline)
+}
+
+private val wgpuRayTracingPipelineGetBindGroupLayout_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPipelineGetBindGroupLayout") }
+actual fun wgpuRayTracingPipelineGetBindGroupLayout(pipeline: WGPURayTracingPipeline?, groupIndex: UInt): WGPUBindGroupLayout? {
+    return NativeEngine.callP2PI(wgpuRayTracingPipelineGetBindGroupLayout_ADDR, pipeline?.handler?.rawValue ?: 0L, groupIndex.toInt()).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUBindGroupLayout)
+}
+
+private val wgpuRayTracingPipelineAddRef_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPipelineAddRef") }
+actual fun wgpuRayTracingPipelineAddRef(pipeline: WGPURayTracingPipeline?): Unit {
+    NativeEngine.callV1P(wgpuRayTracingPipelineAddRef_ADDR, pipeline?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuRayTracingPipelineRelease_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPipelineRelease") }
+actual fun wgpuRayTracingPipelineRelease(pipeline: WGPURayTracingPipeline?): Unit {
+    NativeEngine.callV1P(wgpuRayTracingPipelineRelease_ADDR, pipeline?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuCommandEncoderBeginRayTracingPass_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuCommandEncoderBeginRayTracingPass") }
+actual fun wgpuCommandEncoderBeginRayTracingPass(commandEncoder: WGPUCommandEncoder?, descriptor: WGPURayTracingPassDescriptor?): WGPURayTracingPassEncoder? {
+    return NativeEngine.callP2PP(wgpuCommandEncoderBeginRayTracingPass_ADDR, commandEncoder?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPURayTracingPassEncoder)
+}
+
+private val wgpuRayTracingPassEncoderSetPipeline_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPassEncoderSetPipeline") }
+actual fun wgpuRayTracingPassEncoderSetPipeline(encoder: WGPURayTracingPassEncoder?, pipeline: WGPURayTracingPipeline?): Unit {
+    NativeEngine.callV2PP(wgpuRayTracingPassEncoderSetPipeline_ADDR, encoder?.handler?.rawValue ?: 0L, pipeline?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuRayTracingPassEncoderSetBindGroup_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPassEncoderSetBindGroup") }
+actual fun wgpuRayTracingPassEncoderSetBindGroup(encoder: WGPURayTracingPassEncoder?, groupIndex: UInt, group: WGPUBindGroup?, dynamicOffsetCount: ULong, dynamicOffsets: NativeAddress?): Unit {
+    NativeEngine.callV5PIPLP(wgpuRayTracingPassEncoderSetBindGroup_ADDR, encoder?.handler?.rawValue ?: 0L, groupIndex.toInt(), group?.handler?.rawValue ?: 0L, dynamicOffsetCount.toLong(), dynamicOffsets.toAddress())
+    return
+}
+
+private val wgpuRayTracingPassEncoderSetImmediates_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPassEncoderSetImmediates") }
+actual fun wgpuRayTracingPassEncoderSetImmediates(encoder: WGPURayTracingPassEncoder?, offset: UInt, data: NativeAddress?, size: ULong): Unit {
+    val argsAllocator = MemoryAllocator()
+    try {
+        val args = argsAllocator.allocateBuffer(32uL)
+        args.writeLong(encoder?.handler?.rawValue ?: 0L, 0uL)
+        args.writeInt(offset.toInt(), 8uL)
+        args.writeLong(data.toAddress(), 16uL)
+        args.writeLong(size.toLong(), 24uL)
+        NativeEngine.callGeneric(wgpuRayTracingPassEncoderSetImmediates_ADDR, 4, "v:p,u32,p,u64", args.handler.rawValue, 0L)
+    } finally {
+        argsAllocator.close()
+    }
+    return
+}
+
+private val wgpuRayTracingPassEncoderTraceRays_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPassEncoderTraceRays") }
+actual fun wgpuRayTracingPassEncoderTraceRays(encoder: WGPURayTracingPassEncoder?, width: UInt, height: UInt, depth: UInt): Unit {
+    NativeEngine.callV4PIII(wgpuRayTracingPassEncoderTraceRays_ADDR, encoder?.handler?.rawValue ?: 0L, width.toInt(), height.toInt(), depth.toInt())
+    return
+}
+
+private val wgpuRayTracingPassEncoderTraceRaysIndirect_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPassEncoderTraceRaysIndirect") }
+actual fun wgpuRayTracingPassEncoderTraceRaysIndirect(encoder: WGPURayTracingPassEncoder?, indirectBuffer: WGPUBuffer?, indirectOffset: ULong): Unit {
+    NativeEngine.callV3PPL(wgpuRayTracingPassEncoderTraceRaysIndirect_ADDR, encoder?.handler?.rawValue ?: 0L, indirectBuffer?.handler?.rawValue ?: 0L, indirectOffset.toLong())
+    return
+}
+
+private val wgpuRayTracingPassEncoderPushDebugGroup_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPassEncoderPushDebugGroup") }
+actual fun wgpuRayTracingPassEncoderPushDebugGroup(encoder: WGPURayTracingPassEncoder?, groupLabel: WGPUStringView): Unit {
+    val argsAllocator = MemoryAllocator()
+    try {
+        val args = argsAllocator.allocateBuffer(24uL)
+        args.writeLong(encoder?.handler?.rawValue ?: 0L, 0uL)
+        val groupLabelBytes = ByteArray(16)
+        MemoryBuffer(groupLabel.handler, 16uL).readBytes(groupLabelBytes, 0u, 0uL, 16uL)
+        args.writeBytes(groupLabelBytes, 0u, 8uL, 16uL)
+        NativeEngine.callGeneric(wgpuRayTracingPassEncoderPushDebugGroup_ADDR, 2, "v:p,s16@8(p,i64)", args.handler.rawValue, 0L)
+    } finally {
+        argsAllocator.close()
+    }
+    return
+}
+
+private val wgpuRayTracingPassEncoderPopDebugGroup_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPassEncoderPopDebugGroup") }
+actual fun wgpuRayTracingPassEncoderPopDebugGroup(encoder: WGPURayTracingPassEncoder?): Unit {
+    NativeEngine.callV1P(wgpuRayTracingPassEncoderPopDebugGroup_ADDR, encoder?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuRayTracingPassEncoderInsertDebugMarker_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPassEncoderInsertDebugMarker") }
+actual fun wgpuRayTracingPassEncoderInsertDebugMarker(encoder: WGPURayTracingPassEncoder?, markerLabel: WGPUStringView): Unit {
+    val argsAllocator = MemoryAllocator()
+    try {
+        val args = argsAllocator.allocateBuffer(24uL)
+        args.writeLong(encoder?.handler?.rawValue ?: 0L, 0uL)
+        val markerLabelBytes = ByteArray(16)
+        MemoryBuffer(markerLabel.handler, 16uL).readBytes(markerLabelBytes, 0u, 0uL, 16uL)
+        args.writeBytes(markerLabelBytes, 0u, 8uL, 16uL)
+        NativeEngine.callGeneric(wgpuRayTracingPassEncoderInsertDebugMarker_ADDR, 2, "v:p,s16@8(p,i64)", args.handler.rawValue, 0L)
+    } finally {
+        argsAllocator.close()
+    }
+    return
+}
+
+private val wgpuRayTracingPassEncoderEnd_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPassEncoderEnd") }
+actual fun wgpuRayTracingPassEncoderEnd(encoder: WGPURayTracingPassEncoder?): Unit {
+    NativeEngine.callV1P(wgpuRayTracingPassEncoderEnd_ADDR, encoder?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuRayTracingPassEncoderAddRef_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPassEncoderAddRef") }
+actual fun wgpuRayTracingPassEncoderAddRef(encoder: WGPURayTracingPassEncoder?): Unit {
+    NativeEngine.callV1P(wgpuRayTracingPassEncoderAddRef_ADDR, encoder?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuRayTracingPassEncoderRelease_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuRayTracingPassEncoderRelease") }
+actual fun wgpuRayTracingPassEncoderRelease(encoder: WGPURayTracingPassEncoder?): Unit {
+    NativeEngine.callV1P(wgpuRayTracingPassEncoderRelease_ADDR, encoder?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuAdapterIsSurfaceSupported_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuAdapterIsSurfaceSupported") }
+actual fun wgpuAdapterIsSurfaceSupported(adapter: WGPUAdapter?, surface: WGPUSurface?): UInt {
+    return NativeEngine.callI2PP(wgpuAdapterIsSurfaceSupported_ADDR, adapter?.handler?.rawValue ?: 0L, surface?.handler?.rawValue ?: 0L).toInt().toUInt()
+}
+
+private val wgpuDeviceIsSurfaceSupported_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceIsSurfaceSupported") }
+actual fun wgpuDeviceIsSurfaceSupported(device: WGPUDevice?, surface: WGPUSurface?): UInt {
+    return NativeEngine.callI2PP(wgpuDeviceIsSurfaceSupported_ADDR, device?.handler?.rawValue ?: 0L, surface?.handler?.rawValue ?: 0L).toInt().toUInt()
+}
+
+private val wgpuTextureMarkExternallyInitialized_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuTextureMarkExternallyInitialized") }
+actual fun wgpuTextureMarkExternallyInitialized(texture: WGPUTexture?): Unit {
+    NativeEngine.callV1P(wgpuTextureMarkExternallyInitialized_ADDR, texture?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuAdapterValidateDeviceDescriptor_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuAdapterValidateDeviceDescriptor") }
+actual fun wgpuAdapterValidateDeviceDescriptor(adapter: WGPUAdapter?, descriptor: WGPUDeviceDescriptor?): WGPUStatus {
+    return (NativeEngine.callI2PP(wgpuAdapterValidateDeviceDescriptor_ADDR, adapter?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).toInt()).toUInt()
+}
+
+private val wgpuDeviceValidateTextureDescriptor_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceValidateTextureDescriptor") }
+actual fun wgpuDeviceValidateTextureDescriptor(device: WGPUDevice?, descriptor: WGPUTextureDescriptor?): WGPUStatus {
+    return (NativeEngine.callI2PP(wgpuDeviceValidateTextureDescriptor_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).toInt()).toUInt()
+}
+
+actual interface WGPUBlasDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var flags: WGPUNativeAsFlags
+    actual var updateMode: WGPUNativeAsUpdateMode
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasDescriptor = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasDescriptor) -> Unit): ArrayHolder<WGPUBlasDescriptor> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUBlasDescriptor>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var flags: WGPUNativeAsFlags
+            get() = WGPUNativeAsFlags((mem.readInt(24uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 24uL) }
+        override var updateMode: WGPUNativeAsUpdateMode
+            get() = mem.readUInt(28uL) as WGPUNativeAsUpdateMode
+            set(value) { mem.writeUInt(value.toUInt(), 28uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var flags: WGPUNativeAsFlags
+            get() = WGPUNativeAsFlags((mem.readInt(24uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 24uL) }
+        override var updateMode: WGPUNativeAsUpdateMode
+            get() = mem.readUInt(28uL) as WGPUNativeAsUpdateMode
+            set(value) { mem.writeUInt(value.toUInt(), 28uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUTlasDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var flags: WGPUNativeAsFlags
+    actual var updateMode: WGPUNativeAsUpdateMode
+    actual var maxInstances: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUTlasDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUTlasDescriptor = ByReference(allocator.allocateBuffer(40uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTlasDescriptor) -> Unit): ArrayHolder<WGPUTlasDescriptor> {
+            val buffer = allocator.allocateBuffer(40uL * size)
+            val result = ArrayHolder<WGPUTlasDescriptor>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 40L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUTlasDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var flags: WGPUNativeAsFlags
+            get() = WGPUNativeAsFlags((mem.readInt(24uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 24uL) }
+        override var updateMode: WGPUNativeAsUpdateMode
+            get() = mem.readUInt(28uL) as WGPUNativeAsUpdateMode
+            set(value) { mem.writeUInt(value.toUInt(), 28uL) }
+        override var maxInstances: UInt
+            get() = mem.readUInt(32uL)
+            set(value) { mem.writeUInt(value, 32uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUTlasDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var flags: WGPUNativeAsFlags
+            get() = WGPUNativeAsFlags((mem.readInt(24uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 24uL) }
+        override var updateMode: WGPUNativeAsUpdateMode
+            get() = mem.readUInt(28uL) as WGPUNativeAsUpdateMode
+            set(value) { mem.writeUInt(value.toUInt(), 28uL) }
+        override var maxInstances: UInt
+            get() = mem.readUInt(32uL)
+            set(value) { mem.writeUInt(value, 32uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUBlasTriangleGeometrySize {
+    actual var vertexFormat: WGPUVertexFormat
+    actual var vertexCount: UInt
+    actual var indexFormat: WGPUIndexFormat
+    actual var indexCount: UInt
+    actual var flags: WGPUNativeAsGeometryFlags
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasTriangleGeometrySize = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasTriangleGeometrySize = ByReference(allocator.allocateBuffer(20uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasTriangleGeometrySize) -> Unit): ArrayHolder<WGPUBlasTriangleGeometrySize> {
+            val buffer = allocator.allocateBuffer(20uL * size)
+            val result = ArrayHolder<WGPUBlasTriangleGeometrySize>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 20L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasTriangleGeometrySize {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 20uL) }
+        override var vertexFormat: WGPUVertexFormat
+            get() = mem.readUInt(0uL) as WGPUVertexFormat
+            set(value) { mem.writeUInt(value.toUInt(), 0uL) }
+        override var vertexCount: UInt
+            get() = mem.readUInt(4uL)
+            set(value) { mem.writeUInt(value, 4uL) }
+        override var indexFormat: WGPUIndexFormat
+            get() = mem.readUInt(8uL) as WGPUIndexFormat
+            set(value) { mem.writeUInt(value.toUInt(), 8uL) }
+        override var indexCount: UInt
+            get() = mem.readUInt(12uL)
+            set(value) { mem.writeUInt(value, 12uL) }
+        override var flags: WGPUNativeAsGeometryFlags
+            get() = WGPUNativeAsGeometryFlags((mem.readInt(16uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasTriangleGeometrySize {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 20uL) }
+        override var vertexFormat: WGPUVertexFormat
+            get() = mem.readUInt(0uL) as WGPUVertexFormat
+            set(value) { mem.writeUInt(value.toUInt(), 0uL) }
+        override var vertexCount: UInt
+            get() = mem.readUInt(4uL)
+            set(value) { mem.writeUInt(value, 4uL) }
+        override var indexFormat: WGPUIndexFormat
+            get() = mem.readUInt(8uL) as WGPUIndexFormat
+            set(value) { mem.writeUInt(value.toUInt(), 8uL) }
+        override var indexCount: UInt
+            get() = mem.readUInt(12uL)
+            set(value) { mem.writeUInt(value, 12uL) }
+        override var flags: WGPUNativeAsGeometryFlags
+            get() = WGPUNativeAsGeometryFlags((mem.readInt(16uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUBlasAabbGeometrySize {
+    actual var primitiveCount: UInt
+    actual var flags: WGPUNativeAsGeometryFlags
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasAabbGeometrySize = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasAabbGeometrySize = ByReference(allocator.allocateBuffer(8uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasAabbGeometrySize) -> Unit): ArrayHolder<WGPUBlasAabbGeometrySize> {
+            val buffer = allocator.allocateBuffer(8uL * size)
+            val result = ArrayHolder<WGPUBlasAabbGeometrySize>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 8L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasAabbGeometrySize {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
+        override var primitiveCount: UInt
+            get() = mem.readUInt(0uL)
+            set(value) { mem.writeUInt(value, 0uL) }
+        override var flags: WGPUNativeAsGeometryFlags
+            get() = WGPUNativeAsGeometryFlags((mem.readInt(4uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 4uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasAabbGeometrySize {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 8uL) }
+        override var primitiveCount: UInt
+            get() = mem.readUInt(0uL)
+            set(value) { mem.writeUInt(value, 0uL) }
+        override var flags: WGPUNativeAsGeometryFlags
+            get() = WGPUNativeAsGeometryFlags((mem.readInt(4uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 4uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUBlasGeometrySizeDescriptors {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var type: UInt
+    actual var triangleGeometries: WGPUBlasTriangleGeometrySize?
+    actual var triangleGeometryCount: ULong
+    actual var aabbGeometries: WGPUBlasAabbGeometrySize?
+    actual var aabbGeometryCount: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasGeometrySizeDescriptors = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasGeometrySizeDescriptors = ByReference(allocator.allocateBuffer(48uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasGeometrySizeDescriptors) -> Unit): ArrayHolder<WGPUBlasGeometrySizeDescriptors> {
+            val buffer = allocator.allocateBuffer(48uL * size)
+            val result = ArrayHolder<WGPUBlasGeometrySizeDescriptors>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 48L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasGeometrySizeDescriptors {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var type: UInt
+            get() = mem.readUInt(8uL)
+            set(value) { mem.writeUInt(value, 8uL) }
+        override var triangleGeometries: WGPUBlasTriangleGeometrySize?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUBlasTriangleGeometrySize(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
+        override var triangleGeometryCount: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override var aabbGeometries: WGPUBlasAabbGeometrySize?
+            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUBlasAabbGeometrySize(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
+        override var aabbGeometryCount: ULong
+            get() = mem.readULong(40uL)
+            set(value) { mem.writeULong(value, 40uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasGeometrySizeDescriptors {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var type: UInt
+            get() = mem.readUInt(8uL)
+            set(value) { mem.writeUInt(value, 8uL) }
+        override var triangleGeometries: WGPUBlasTriangleGeometrySize?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUBlasTriangleGeometrySize(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
+        override var triangleGeometryCount: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override var aabbGeometries: WGPUBlasAabbGeometrySize?
+            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUBlasAabbGeometrySize(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
+        override var aabbGeometryCount: ULong
+            get() = mem.readULong(40uL)
+            set(value) { mem.writeULong(value, 40uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUBlasTriangleBuildGeometry {
+    actual var size: WGPUBlasTriangleGeometrySize
+    actual var vertexBuffer: WGPUBuffer?
+    actual var indexBuffer: WGPUBuffer?
+    actual var transformBuffer: WGPUBuffer?
+    actual var firstVertex: UInt
+    actual var vertexStride: ULong
+    actual var firstIndex: UInt
+    actual var transformBufferOffset: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasTriangleBuildGeometry = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasTriangleBuildGeometry = ByReference(allocator.allocateBuffer(80uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasTriangleBuildGeometry) -> Unit): ArrayHolder<WGPUBlasTriangleBuildGeometry> {
+            val buffer = allocator.allocateBuffer(80uL * size)
+            val result = ArrayHolder<WGPUBlasTriangleBuildGeometry>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 80L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasTriangleBuildGeometry {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 80uL) }
+        override var size: WGPUBlasTriangleGeometrySize
+            get() = WGPUBlasTriangleGeometrySize.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(20)
+                MemoryBuffer(value.handler, 20uL).readBytes(bytes, 0u, 0uL, 20uL)
+                mem.writeBytes(bytes, 0u, 0uL, 20uL)
+            }
+        override var vertexBuffer: WGPUBuffer?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUBuffer(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override var indexBuffer: WGPUBuffer?
+            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUBuffer(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
+        override var transformBuffer: WGPUBuffer?
+            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }?.let { WGPUBuffer(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 40uL) }
+        override var firstVertex: UInt
+            get() = mem.readUInt(48uL)
+            set(value) { mem.writeUInt(value, 48uL) }
+        override var vertexStride: ULong
+            get() = mem.readULong(56uL)
+            set(value) { mem.writeULong(value, 56uL) }
+        override var firstIndex: UInt
+            get() = mem.readUInt(64uL)
+            set(value) { mem.writeUInt(value, 64uL) }
+        override var transformBufferOffset: ULong
+            get() = mem.readULong(72uL)
+            set(value) { mem.writeULong(value, 72uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasTriangleBuildGeometry {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 80uL) }
+        override var size: WGPUBlasTriangleGeometrySize
+            get() = WGPUBlasTriangleGeometrySize.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(20)
+                MemoryBuffer(value.handler, 20uL).readBytes(bytes, 0u, 0uL, 20uL)
+                mem.writeBytes(bytes, 0u, 0uL, 20uL)
+            }
+        override var vertexBuffer: WGPUBuffer?
+            get() = mem.readPointer(24uL).takeIf { it.rawValue != 0L }?.let { WGPUBuffer(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 24uL) }
+        override var indexBuffer: WGPUBuffer?
+            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUBuffer(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
+        override var transformBuffer: WGPUBuffer?
+            get() = mem.readPointer(40uL).takeIf { it.rawValue != 0L }?.let { WGPUBuffer(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 40uL) }
+        override var firstVertex: UInt
+            get() = mem.readUInt(48uL)
+            set(value) { mem.writeUInt(value, 48uL) }
+        override var vertexStride: ULong
+            get() = mem.readULong(56uL)
+            set(value) { mem.writeULong(value, 56uL) }
+        override var firstIndex: UInt
+            get() = mem.readUInt(64uL)
+            set(value) { mem.writeUInt(value, 64uL) }
+        override var transformBufferOffset: ULong
+            get() = mem.readULong(72uL)
+            set(value) { mem.writeULong(value, 72uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUBlasAabbBuildGeometry {
+    actual var size: WGPUBlasAabbGeometrySize
+    actual var stride: ULong
+    actual var aabbBuffer: WGPUBuffer?
+    actual var primitiveOffset: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasAabbBuildGeometry = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasAabbBuildGeometry = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasAabbBuildGeometry) -> Unit): ArrayHolder<WGPUBlasAabbBuildGeometry> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUBlasAabbBuildGeometry>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasAabbBuildGeometry {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var size: WGPUBlasAabbGeometrySize
+            get() = WGPUBlasAabbGeometrySize.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 0uL, 8uL)
+            }
+        override var stride: ULong
+            get() = mem.readULong(8uL)
+            set(value) { mem.writeULong(value, 8uL) }
+        override var aabbBuffer: WGPUBuffer?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUBuffer(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
+        override var primitiveOffset: UInt
+            get() = mem.readUInt(24uL)
+            set(value) { mem.writeUInt(value, 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasAabbBuildGeometry {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var size: WGPUBlasAabbGeometrySize
+            get() = WGPUBlasAabbGeometrySize.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(8)
+                MemoryBuffer(value.handler, 8uL).readBytes(bytes, 0u, 0uL, 8uL)
+                mem.writeBytes(bytes, 0u, 0uL, 8uL)
+            }
+        override var stride: ULong
+            get() = mem.readULong(8uL)
+            set(value) { mem.writeULong(value, 8uL) }
+        override var aabbBuffer: WGPUBuffer?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUBuffer(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
+        override var primitiveOffset: UInt
+            get() = mem.readUInt(24uL)
+            set(value) { mem.writeUInt(value, 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUBlasBuildEntry {
+    actual var blas: WGPUBlas?
+    actual var type: UInt
+    actual var triangleGeometries: WGPUBlasTriangleBuildGeometry?
+    actual var triangleGeometryCount: ULong
+    actual var aabbGeometries: WGPUBlasAabbBuildGeometry?
+    actual var aabbGeometryCount: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUBlasBuildEntry = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUBlasBuildEntry = ByReference(allocator.allocateBuffer(48uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUBlasBuildEntry) -> Unit): ArrayHolder<WGPUBlasBuildEntry> {
+            val buffer = allocator.allocateBuffer(48uL * size)
+            val result = ArrayHolder<WGPUBlasBuildEntry>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 48L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasBuildEntry {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
+        override var blas: WGPUBlas?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUBlas(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var type: UInt
+            get() = mem.readUInt(8uL)
+            set(value) { mem.writeUInt(value, 8uL) }
+        override var triangleGeometries: WGPUBlasTriangleBuildGeometry?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUBlasTriangleBuildGeometry(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
+        override var triangleGeometryCount: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override var aabbGeometries: WGPUBlasAabbBuildGeometry?
+            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUBlasAabbBuildGeometry(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
+        override var aabbGeometryCount: ULong
+            get() = mem.readULong(40uL)
+            set(value) { mem.writeULong(value, 40uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUBlasBuildEntry {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 48uL) }
+        override var blas: WGPUBlas?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUBlas(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var type: UInt
+            get() = mem.readUInt(8uL)
+            set(value) { mem.writeUInt(value, 8uL) }
+        override var triangleGeometries: WGPUBlasTriangleBuildGeometry?
+            get() = mem.readPointer(16uL).takeIf { it.rawValue != 0L }?.let { WGPUBlasTriangleBuildGeometry(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 16uL) }
+        override var triangleGeometryCount: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override var aabbGeometries: WGPUBlasAabbBuildGeometry?
+            get() = mem.readPointer(32uL).takeIf { it.rawValue != 0L }?.let { WGPUBlasAabbBuildGeometry(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 32uL) }
+        override var aabbGeometryCount: ULong
+            get() = mem.readULong(40uL)
+            set(value) { mem.writeULong(value, 40uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUTlasInstance {
+    actual var blas: WGPUBlas?
+    actual var transform: NativeAddress
+    actual var customData: UInt
+    actual var mask: UByte
+    actual var intersectionIndex: UInt
+    actual var flags: WGPUNativeAsInstanceFlags
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUTlasInstance = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUTlasInstance = ByReference(allocator.allocateBuffer(72uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTlasInstance) -> Unit): ArrayHolder<WGPUTlasInstance> {
+            val buffer = allocator.allocateBuffer(72uL * size)
+            val result = ArrayHolder<WGPUTlasInstance>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 72L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUTlasInstance {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 72uL) }
+        override var blas: WGPUBlas?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUBlas(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var transform: NativeAddress
+            get() = NativeAddress(handle.rawValue + 8L)
+            set(value) {
+                val bytes = ByteArray(48)
+                MemoryBuffer(value, 48uL).readBytes(bytes, 0u, 0uL, 48uL)
+                mem.writeBytes(bytes, 0u, 8uL, 48uL)
+            }
+        override var customData: UInt
+            get() = mem.readUInt(56uL)
+            set(value) { mem.writeUInt(value, 56uL) }
+        override var mask: UByte
+            get() = mem.readUByte(60uL)
+            set(value) { mem.writeUByte(value, 60uL) }
+        override var intersectionIndex: UInt
+            get() = mem.readUInt(64uL)
+            set(value) { mem.writeUInt(value, 64uL) }
+        override var flags: WGPUNativeAsInstanceFlags
+            get() = WGPUNativeAsInstanceFlags((mem.readInt(68uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 68uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUTlasInstance {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 72uL) }
+        override var blas: WGPUBlas?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUBlas(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var transform: NativeAddress
+            get() = NativeAddress(handle.rawValue + 8L)
+            set(value) {
+                val bytes = ByteArray(48)
+                MemoryBuffer(value, 48uL).readBytes(bytes, 0u, 0uL, 48uL)
+                mem.writeBytes(bytes, 0u, 8uL, 48uL)
+            }
+        override var customData: UInt
+            get() = mem.readUInt(56uL)
+            set(value) { mem.writeUInt(value, 56uL) }
+        override var mask: UByte
+            get() = mem.readUByte(60uL)
+            set(value) { mem.writeUByte(value, 60uL) }
+        override var intersectionIndex: UInt
+            get() = mem.readUInt(64uL)
+            set(value) { mem.writeUInt(value, 64uL) }
+        override var flags: WGPUNativeAsInstanceFlags
+            get() = WGPUNativeAsInstanceFlags((mem.readInt(68uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 68uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUTlasPackage {
+    actual var tlas: WGPUTlas?
+    actual var instances: WGPUTlasInstance?
+    actual var instanceCount: ULong
+    actual var lowestUnmodified: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUTlasPackage = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUTlasPackage = ByReference(allocator.allocateBuffer(32uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUTlasPackage) -> Unit): ArrayHolder<WGPUTlasPackage> {
+            val buffer = allocator.allocateBuffer(32uL * size)
+            val result = ArrayHolder<WGPUTlasPackage>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 32L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUTlasPackage {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var tlas: WGPUTlas?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUTlas(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var instances: WGPUTlasInstance?
+            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }?.let { WGPUTlasInstance(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 8uL) }
+        override var instanceCount: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var lowestUnmodified: UInt
+            get() = mem.readUInt(24uL)
+            set(value) { mem.writeUInt(value, 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUTlasPackage {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 32uL) }
+        override var tlas: WGPUTlas?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUTlas(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var instances: WGPUTlasInstance?
+            get() = mem.readPointer(8uL).takeIf { it.rawValue != 0L }?.let { WGPUTlasInstance(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 8uL) }
+        override var instanceCount: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var lowestUnmodified: UInt
+            get() = mem.readUInt(24uL)
+            set(value) { mem.writeUInt(value, 24uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuDeviceCreateBlas_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceCreateBlas") }
+actual fun wgpuDeviceCreateBlas(device: WGPUDevice?, descriptor: WGPUBlasDescriptor?, sizes: WGPUBlasGeometrySizeDescriptors?): WGPUBlas? {
+    val argsAllocator = MemoryAllocator()
+    try {
+        val args = argsAllocator.allocateBuffer(24uL)
+        args.writeLong(device?.handler?.rawValue ?: 0L, 0uL)
+        args.writeLong(descriptor?.handler?.rawValue ?: 0L, 8uL)
+        args.writeLong(sizes?.handler?.rawValue ?: 0L, 16uL)
+        val out = argsAllocator.allocateBuffer(8uL)
+        NativeEngine.callGeneric(wgpuDeviceCreateBlas_ADDR, 3, "p:p,p,p", args.handler.rawValue, out.handler.rawValue)
+        return out.readLong(0uL).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUBlas)
+    } finally {
+        argsAllocator.close()
+    }
+}
+
+private val wgpuDeviceCreateTlas_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceCreateTlas") }
+actual fun wgpuDeviceCreateTlas(device: WGPUDevice?, descriptor: WGPUTlasDescriptor?): WGPUTlas? {
+    return NativeEngine.callP2PP(wgpuDeviceCreateTlas_ADDR, device?.handler?.rawValue ?: 0L, descriptor?.handler?.rawValue ?: 0L).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUTlas)
+}
+
+private val wgpuBlasAddRef_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuBlasAddRef") }
+actual fun wgpuBlasAddRef(blas: WGPUBlas?): Unit {
+    NativeEngine.callV1P(wgpuBlasAddRef_ADDR, blas?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuBlasRelease_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuBlasRelease") }
+actual fun wgpuBlasRelease(blas: WGPUBlas?): Unit {
+    NativeEngine.callV1P(wgpuBlasRelease_ADDR, blas?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuTlasAddRef_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuTlasAddRef") }
+actual fun wgpuTlasAddRef(tlas: WGPUTlas?): Unit {
+    NativeEngine.callV1P(wgpuTlasAddRef_ADDR, tlas?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuTlasRelease_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuTlasRelease") }
+actual fun wgpuTlasRelease(tlas: WGPUTlas?): Unit {
+    NativeEngine.callV1P(wgpuTlasRelease_ADDR, tlas?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuCommandEncoderBuildAccelerationStructures_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuCommandEncoderBuildAccelerationStructures") }
+actual fun wgpuCommandEncoderBuildAccelerationStructures(commandEncoder: WGPUCommandEncoder?, blasEntries: WGPUBlasBuildEntry?, blasEntryCount: ULong, tlasPackages: WGPUTlasPackage?, tlasPackageCount: ULong): Unit {
+    NativeEngine.callV5PPLPL(wgpuCommandEncoderBuildAccelerationStructures_ADDR, commandEncoder?.handler?.rawValue ?: 0L, blasEntries?.handler?.rawValue ?: 0L, blasEntryCount.toLong(), tlasPackages?.handler?.rawValue ?: 0L, tlasPackageCount.toLong())
+    return
+}
+
+private val wgpuCommandEncoderMarkAccelerationStructuresBuilt_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuCommandEncoderMarkAccelerationStructuresBuilt") }
+actual fun wgpuCommandEncoderMarkAccelerationStructuresBuilt(commandEncoder: WGPUCommandEncoder?, blas: NativeAddress?, blasCount: ULong, tlas: NativeAddress?, tlasCount: ULong): Unit {
+    NativeEngine.callV5PPLPL(wgpuCommandEncoderMarkAccelerationStructuresBuilt_ADDR, commandEncoder?.handler?.rawValue ?: 0L, blas.toAddress(), blasCount.toLong(), tlas.toAddress(), tlasCount.toLong())
+    return
+}
+
+private val wgpuBlasPrepareCompactAsync_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuBlasPrepareCompactAsync") }
+actual fun wgpuBlasPrepareCompactAsync(blas: WGPUBlas?, callback: NativeAddress?, userdata1: NativeAddress?, userdata2: NativeAddress?): ULong {
+    val argsAllocator = MemoryAllocator()
+    try {
+        val args = argsAllocator.allocateBuffer(32uL)
+        args.writeLong(blas?.handler?.rawValue ?: 0L, 0uL)
+        args.writeLong(callback.toAddress(), 8uL)
+        args.writeLong(userdata1.toAddress(), 16uL)
+        args.writeLong(userdata2.toAddress(), 24uL)
+        val out = argsAllocator.allocateBuffer(8uL)
+        NativeEngine.callGeneric(wgpuBlasPrepareCompactAsync_ADDR, 4, "u64:p,p,p,p", args.handler.rawValue, out.handler.rawValue)
+        return out.readLong(0uL).toULong()
+    } finally {
+        argsAllocator.close()
+    }
+}
+
+private val wgpuBlasReadyForCompaction_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuBlasReadyForCompaction") }
+actual fun wgpuBlasReadyForCompaction(blas: WGPUBlas?): UInt {
+    return NativeEngine.callI1P(wgpuBlasReadyForCompaction_ADDR, blas?.handler?.rawValue ?: 0L).toInt().toUInt()
+}
+
+actual interface WGPUDownlevelCapabilities {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var flags: WGPUNativeDownlevelFlags
+    actual var shaderModel: WGPUNativeShaderModel
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUDownlevelCapabilities = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUDownlevelCapabilities = ByReference(allocator.allocateBuffer(16uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUDownlevelCapabilities) -> Unit): ArrayHolder<WGPUDownlevelCapabilities> {
+            val buffer = allocator.allocateBuffer(16uL * size)
+            val result = ArrayHolder<WGPUDownlevelCapabilities>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUDownlevelCapabilities {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var flags: WGPUNativeDownlevelFlags
+            get() = WGPUNativeDownlevelFlags((mem.readInt(8uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 8uL) }
+        override var shaderModel: WGPUNativeShaderModel
+            get() = mem.readUInt(12uL) as WGPUNativeShaderModel
+            set(value) { mem.writeUInt(value.toUInt(), 12uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUDownlevelCapabilities {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var flags: WGPUNativeDownlevelFlags
+            get() = WGPUNativeDownlevelFlags((mem.readInt(8uL)).toUInt().toLong())
+            set(value) { mem.writeInt(value.rawValue.toInt(), 8uL) }
+        override var shaderModel: WGPUNativeShaderModel
+            get() = mem.readUInt(12uL) as WGPUNativeShaderModel
+            set(value) { mem.writeUInt(value.toUInt(), 12uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuAdapterGetDownlevelCapabilities_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuAdapterGetDownlevelCapabilities") }
+actual fun wgpuAdapterGetDownlevelCapabilities(adapter: WGPUAdapter?, capabilities: WGPUDownlevelCapabilities?): Unit {
+    NativeEngine.callV2PP(wgpuAdapterGetDownlevelCapabilities_ADDR, adapter?.handler?.rawValue ?: 0L, capabilities?.handler?.rawValue ?: 0L)
+    return
+}
+
+private val wgpuAdapterGetPresentationTimestamp_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuAdapterGetPresentationTimestamp") }
+actual fun wgpuAdapterGetPresentationTimestamp(adapter: WGPUAdapter?): ULong {
+    return NativeEngine.callL1P(wgpuAdapterGetPresentationTimestamp_ADDR, adapter?.handler?.rawValue ?: 0L).toULong()
+}
+
+actual interface WGPUInternalCounters {
+    actual var Buffers: Long
+    actual var Textures: Long
+    actual var TextureViews: Long
+    actual var BindGroups: Long
+    actual var BindGroupLayouts: Long
+    actual var RenderPipelines: Long
+    actual var ComputePipelines: Long
+    actual var RayTracingPipelines: Long
+    actual var PipelineLayouts: Long
+    actual var Samplers: Long
+    actual var CommandEncoders: Long
+    actual var ShaderModules: Long
+    actual var QuerySets: Long
+    actual var Fences: Long
+    actual var BufferMemory: Long
+    actual var TextureMemory: Long
+    actual var AccelerationStructureMemory: Long
+    actual var MemoryAllocations: Long
+    actual var IndirectCommandBufferMemory: Long
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUInternalCounters = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUInternalCounters = ByReference(allocator.allocateBuffer(152uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUInternalCounters) -> Unit): ArrayHolder<WGPUInternalCounters> {
+            val buffer = allocator.allocateBuffer(152uL * size)
+            val result = ArrayHolder<WGPUInternalCounters>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 152L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUInternalCounters {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 152uL) }
+        override var Buffers: Long
+            get() = mem.readLong(0uL)
+            set(value) { mem.writeLong(value, 0uL) }
+        override var Textures: Long
+            get() = mem.readLong(8uL)
+            set(value) { mem.writeLong(value, 8uL) }
+        override var TextureViews: Long
+            get() = mem.readLong(16uL)
+            set(value) { mem.writeLong(value, 16uL) }
+        override var BindGroups: Long
+            get() = mem.readLong(24uL)
+            set(value) { mem.writeLong(value, 24uL) }
+        override var BindGroupLayouts: Long
+            get() = mem.readLong(32uL)
+            set(value) { mem.writeLong(value, 32uL) }
+        override var RenderPipelines: Long
+            get() = mem.readLong(40uL)
+            set(value) { mem.writeLong(value, 40uL) }
+        override var ComputePipelines: Long
+            get() = mem.readLong(48uL)
+            set(value) { mem.writeLong(value, 48uL) }
+        override var RayTracingPipelines: Long
+            get() = mem.readLong(56uL)
+            set(value) { mem.writeLong(value, 56uL) }
+        override var PipelineLayouts: Long
+            get() = mem.readLong(64uL)
+            set(value) { mem.writeLong(value, 64uL) }
+        override var Samplers: Long
+            get() = mem.readLong(72uL)
+            set(value) { mem.writeLong(value, 72uL) }
+        override var CommandEncoders: Long
+            get() = mem.readLong(80uL)
+            set(value) { mem.writeLong(value, 80uL) }
+        override var ShaderModules: Long
+            get() = mem.readLong(88uL)
+            set(value) { mem.writeLong(value, 88uL) }
+        override var QuerySets: Long
+            get() = mem.readLong(96uL)
+            set(value) { mem.writeLong(value, 96uL) }
+        override var Fences: Long
+            get() = mem.readLong(104uL)
+            set(value) { mem.writeLong(value, 104uL) }
+        override var BufferMemory: Long
+            get() = mem.readLong(112uL)
+            set(value) { mem.writeLong(value, 112uL) }
+        override var TextureMemory: Long
+            get() = mem.readLong(120uL)
+            set(value) { mem.writeLong(value, 120uL) }
+        override var AccelerationStructureMemory: Long
+            get() = mem.readLong(128uL)
+            set(value) { mem.writeLong(value, 128uL) }
+        override var MemoryAllocations: Long
+            get() = mem.readLong(136uL)
+            set(value) { mem.writeLong(value, 136uL) }
+        override var IndirectCommandBufferMemory: Long
+            get() = mem.readLong(144uL)
+            set(value) { mem.writeLong(value, 144uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUInternalCounters {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 152uL) }
+        override var Buffers: Long
+            get() = mem.readLong(0uL)
+            set(value) { mem.writeLong(value, 0uL) }
+        override var Textures: Long
+            get() = mem.readLong(8uL)
+            set(value) { mem.writeLong(value, 8uL) }
+        override var TextureViews: Long
+            get() = mem.readLong(16uL)
+            set(value) { mem.writeLong(value, 16uL) }
+        override var BindGroups: Long
+            get() = mem.readLong(24uL)
+            set(value) { mem.writeLong(value, 24uL) }
+        override var BindGroupLayouts: Long
+            get() = mem.readLong(32uL)
+            set(value) { mem.writeLong(value, 32uL) }
+        override var RenderPipelines: Long
+            get() = mem.readLong(40uL)
+            set(value) { mem.writeLong(value, 40uL) }
+        override var ComputePipelines: Long
+            get() = mem.readLong(48uL)
+            set(value) { mem.writeLong(value, 48uL) }
+        override var RayTracingPipelines: Long
+            get() = mem.readLong(56uL)
+            set(value) { mem.writeLong(value, 56uL) }
+        override var PipelineLayouts: Long
+            get() = mem.readLong(64uL)
+            set(value) { mem.writeLong(value, 64uL) }
+        override var Samplers: Long
+            get() = mem.readLong(72uL)
+            set(value) { mem.writeLong(value, 72uL) }
+        override var CommandEncoders: Long
+            get() = mem.readLong(80uL)
+            set(value) { mem.writeLong(value, 80uL) }
+        override var ShaderModules: Long
+            get() = mem.readLong(88uL)
+            set(value) { mem.writeLong(value, 88uL) }
+        override var QuerySets: Long
+            get() = mem.readLong(96uL)
+            set(value) { mem.writeLong(value, 96uL) }
+        override var Fences: Long
+            get() = mem.readLong(104uL)
+            set(value) { mem.writeLong(value, 104uL) }
+        override var BufferMemory: Long
+            get() = mem.readLong(112uL)
+            set(value) { mem.writeLong(value, 112uL) }
+        override var TextureMemory: Long
+            get() = mem.readLong(120uL)
+            set(value) { mem.writeLong(value, 120uL) }
+        override var AccelerationStructureMemory: Long
+            get() = mem.readLong(128uL)
+            set(value) { mem.writeLong(value, 128uL) }
+        override var MemoryAllocations: Long
+            get() = mem.readLong(136uL)
+            set(value) { mem.writeLong(value, 136uL) }
+        override var IndirectCommandBufferMemory: Long
+            get() = mem.readLong(144uL)
+            set(value) { mem.writeLong(value, 144uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuDeviceGetInternalCounters_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceGetInternalCounters") }
+actual fun wgpuDeviceGetInternalCounters(device: WGPUDevice?, counters: WGPUInternalCounters?): Unit {
+    NativeEngine.callV2PP(wgpuDeviceGetInternalCounters_ADDR, device?.handler?.rawValue ?: 0L, counters?.handler?.rawValue ?: 0L)
+    return
+}
+
+actual interface WGPUAllocatorReport {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var totalAllocatedBytes: ULong
+    actual var totalReservedBytes: ULong
+    actual var allocationCount: ULong
+    actual var blockCount: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUAllocatorReport = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUAllocatorReport = ByReference(allocator.allocateBuffer(40uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUAllocatorReport) -> Unit): ArrayHolder<WGPUAllocatorReport> {
+            val buffer = allocator.allocateBuffer(40uL * size)
+            val result = ArrayHolder<WGPUAllocatorReport>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 40L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUAllocatorReport {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var totalAllocatedBytes: ULong
+            get() = mem.readULong(8uL)
+            set(value) { mem.writeULong(value, 8uL) }
+        override var totalReservedBytes: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var allocationCount: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override var blockCount: ULong
+            get() = mem.readULong(32uL)
+            set(value) { mem.writeULong(value, 32uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUAllocatorReport {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var totalAllocatedBytes: ULong
+            get() = mem.readULong(8uL)
+            set(value) { mem.writeULong(value, 8uL) }
+        override var totalReservedBytes: ULong
+            get() = mem.readULong(16uL)
+            set(value) { mem.writeULong(value, 16uL) }
+        override var allocationCount: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override var blockCount: ULong
+            get() = mem.readULong(32uL)
+            set(value) { mem.writeULong(value, 32uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuDeviceGetAllocatorReport_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceGetAllocatorReport") }
+actual fun wgpuDeviceGetAllocatorReport(device: WGPUDevice?, report: WGPUAllocatorReport?): WGPUStatus {
+    return (NativeEngine.callI2PP(wgpuDeviceGetAllocatorReport_ADDR, device?.handler?.rawValue ?: 0L, report?.handler?.rawValue ?: 0L).toInt()).toUInt()
+}
+
+actual interface WGPURequestAdapterOptionsExtras {
+    actual var chain: WGPUChainedStruct
+    actual var applyLimitBuckets: UInt
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPURequestAdapterOptionsExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPURequestAdapterOptionsExtras = ByReference(allocator.allocateBuffer(24uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPURequestAdapterOptionsExtras) -> Unit): ArrayHolder<WGPURequestAdapterOptionsExtras> {
+            val buffer = allocator.allocateBuffer(24uL * size)
+            val result = ArrayHolder<WGPURequestAdapterOptionsExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 24L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPURequestAdapterOptionsExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var applyLimitBuckets: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPURequestAdapterOptionsExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 24uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var applyLimitBuckets: UInt
+            get() = mem.readUInt(16uL)
+            set(value) { mem.writeUInt(value, 16uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUExternalTextureTransferFunction {
+    actual var a: Float
+    actual var b: Float
+    actual var g: Float
+    actual var k: Float
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUExternalTextureTransferFunction = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUExternalTextureTransferFunction = ByReference(allocator.allocateBuffer(16uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExternalTextureTransferFunction) -> Unit): ArrayHolder<WGPUExternalTextureTransferFunction> {
+            val buffer = allocator.allocateBuffer(16uL * size)
+            val result = ArrayHolder<WGPUExternalTextureTransferFunction>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 16L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUExternalTextureTransferFunction {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var a: Float
+            get() = mem.readFloat(0uL)
+            set(value) { mem.writeFloat(value, 0uL) }
+        override var b: Float
+            get() = mem.readFloat(4uL)
+            set(value) { mem.writeFloat(value, 4uL) }
+        override var g: Float
+            get() = mem.readFloat(8uL)
+            set(value) { mem.writeFloat(value, 8uL) }
+        override var k: Float
+            get() = mem.readFloat(12uL)
+            set(value) { mem.writeFloat(value, 12uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUExternalTextureTransferFunction {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 16uL) }
+        override var a: Float
+            get() = mem.readFloat(0uL)
+            set(value) { mem.writeFloat(value, 0uL) }
+        override var b: Float
+            get() = mem.readFloat(4uL)
+            set(value) { mem.writeFloat(value, 4uL) }
+        override var g: Float
+            get() = mem.readFloat(8uL)
+            set(value) { mem.writeFloat(value, 8uL) }
+        override var k: Float
+            get() = mem.readFloat(12uL)
+            set(value) { mem.writeFloat(value, 12uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+actual interface WGPUExternalTextureDescriptor {
+    actual var nextInChain: WGPUChainedStruct?
+    actual var label: WGPUStringView
+    actual var width: UInt
+    actual var height: UInt
+    actual var format: WGPUNativeExternalTextureFormat
+    actual var yuvConversionMatrix: NativeAddress
+    actual var gamutConversionMatrix: NativeAddress
+    actual var srcTransferFunction: WGPUExternalTextureTransferFunction
+    actual var dstTransferFunction: WGPUExternalTextureTransferFunction
+    actual var sampleTransform: NativeAddress
+    actual var loadTransform: NativeAddress
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUExternalTextureDescriptor = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUExternalTextureDescriptor = ByReference(allocator.allocateBuffer(216uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUExternalTextureDescriptor) -> Unit): ArrayHolder<WGPUExternalTextureDescriptor> {
+            val buffer = allocator.allocateBuffer(216uL * size)
+            val result = ArrayHolder<WGPUExternalTextureDescriptor>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 216L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUExternalTextureDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 216uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var width: UInt
+            get() = mem.readUInt(24uL)
+            set(value) { mem.writeUInt(value, 24uL) }
+        override var height: UInt
+            get() = mem.readUInt(28uL)
+            set(value) { mem.writeUInt(value, 28uL) }
+        override var format: WGPUNativeExternalTextureFormat
+            get() = mem.readUInt(32uL) as WGPUNativeExternalTextureFormat
+            set(value) { mem.writeUInt(value.toUInt(), 32uL) }
+        override var yuvConversionMatrix: NativeAddress
+            get() = NativeAddress(handle.rawValue + 36L)
+            set(value) {
+                val bytes = ByteArray(64)
+                MemoryBuffer(value, 64uL).readBytes(bytes, 0u, 0uL, 64uL)
+                mem.writeBytes(bytes, 0u, 36uL, 64uL)
+            }
+        override var gamutConversionMatrix: NativeAddress
+            get() = NativeAddress(handle.rawValue + 100L)
+            set(value) {
+                val bytes = ByteArray(36)
+                MemoryBuffer(value, 36uL).readBytes(bytes, 0u, 0uL, 36uL)
+                mem.writeBytes(bytes, 0u, 100uL, 36uL)
+            }
+        override var srcTransferFunction: WGPUExternalTextureTransferFunction
+            get() = WGPUExternalTextureTransferFunction.ByValue(NativeAddress(handle.rawValue + 136L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 136uL, 16uL)
+            }
+        override var dstTransferFunction: WGPUExternalTextureTransferFunction
+            get() = WGPUExternalTextureTransferFunction.ByValue(NativeAddress(handle.rawValue + 152L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 152uL, 16uL)
+            }
+        override var sampleTransform: NativeAddress
+            get() = NativeAddress(handle.rawValue + 168L)
+            set(value) {
+                val bytes = ByteArray(24)
+                MemoryBuffer(value, 24uL).readBytes(bytes, 0u, 0uL, 24uL)
+                mem.writeBytes(bytes, 0u, 168uL, 24uL)
+            }
+        override var loadTransform: NativeAddress
+            get() = NativeAddress(handle.rawValue + 192L)
+            set(value) {
+                val bytes = ByteArray(24)
+                MemoryBuffer(value, 24uL).readBytes(bytes, 0u, 0uL, 24uL)
+                mem.writeBytes(bytes, 0u, 192uL, 24uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUExternalTextureDescriptor {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 216uL) }
+        override var nextInChain: WGPUChainedStruct?
+            get() = mem.readPointer(0uL).takeIf { it.rawValue != 0L }?.let { WGPUChainedStruct(it) }
+            set(value) { mem.writePointer(value?.handler ?: NativeAddress(0L), 0uL) }
+        override var label: WGPUStringView
+            get() = WGPUStringView.ByValue(NativeAddress(handle.rawValue + 8L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 8uL, 16uL)
+            }
+        override var width: UInt
+            get() = mem.readUInt(24uL)
+            set(value) { mem.writeUInt(value, 24uL) }
+        override var height: UInt
+            get() = mem.readUInt(28uL)
+            set(value) { mem.writeUInt(value, 28uL) }
+        override var format: WGPUNativeExternalTextureFormat
+            get() = mem.readUInt(32uL) as WGPUNativeExternalTextureFormat
+            set(value) { mem.writeUInt(value.toUInt(), 32uL) }
+        override var yuvConversionMatrix: NativeAddress
+            get() = NativeAddress(handle.rawValue + 36L)
+            set(value) {
+                val bytes = ByteArray(64)
+                MemoryBuffer(value, 64uL).readBytes(bytes, 0u, 0uL, 64uL)
+                mem.writeBytes(bytes, 0u, 36uL, 64uL)
+            }
+        override var gamutConversionMatrix: NativeAddress
+            get() = NativeAddress(handle.rawValue + 100L)
+            set(value) {
+                val bytes = ByteArray(36)
+                MemoryBuffer(value, 36uL).readBytes(bytes, 0u, 0uL, 36uL)
+                mem.writeBytes(bytes, 0u, 100uL, 36uL)
+            }
+        override var srcTransferFunction: WGPUExternalTextureTransferFunction
+            get() = WGPUExternalTextureTransferFunction.ByValue(NativeAddress(handle.rawValue + 136L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 136uL, 16uL)
+            }
+        override var dstTransferFunction: WGPUExternalTextureTransferFunction
+            get() = WGPUExternalTextureTransferFunction.ByValue(NativeAddress(handle.rawValue + 152L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 152uL, 16uL)
+            }
+        override var sampleTransform: NativeAddress
+            get() = NativeAddress(handle.rawValue + 168L)
+            set(value) {
+                val bytes = ByteArray(24)
+                MemoryBuffer(value, 24uL).readBytes(bytes, 0u, 0uL, 24uL)
+                mem.writeBytes(bytes, 0u, 168uL, 24uL)
+            }
+        override var loadTransform: NativeAddress
+            get() = NativeAddress(handle.rawValue + 192L)
+            set(value) {
+                val bytes = ByteArray(24)
+                MemoryBuffer(value, 24uL).readBytes(bytes, 0u, 0uL, 24uL)
+                mem.writeBytes(bytes, 0u, 192uL, 24uL)
+            }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuDeviceCreateExternalTexture_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDeviceCreateExternalTexture") }
+actual fun wgpuDeviceCreateExternalTexture(device: WGPUDevice?, descriptor: WGPUExternalTextureDescriptor?, planes: NativeAddress?, planeCount: ULong): WGPUExternalTexture? {
+    val argsAllocator = MemoryAllocator()
+    try {
+        val args = argsAllocator.allocateBuffer(32uL)
+        args.writeLong(device?.handler?.rawValue ?: 0L, 0uL)
+        args.writeLong(descriptor?.handler?.rawValue ?: 0L, 8uL)
+        args.writeLong(planes.toAddress(), 16uL)
+        args.writeLong(planeCount.toLong(), 24uL)
+        val out = argsAllocator.allocateBuffer(8uL)
+        NativeEngine.callGeneric(wgpuDeviceCreateExternalTexture_ADDR, 4, "p:p,p,p,u64", args.handler.rawValue, out.handler.rawValue)
+        return out.readLong(0uL).takeIf { it != 0L }?.let(::NativeAddress)?.let(::WGPUExternalTexture)
+    } finally {
+        argsAllocator.close()
+    }
+}
+
+private val wgpuExternalTextureDestroy_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuExternalTextureDestroy") }
+actual fun wgpuExternalTextureDestroy(externalTexture: WGPUExternalTexture?): Unit {
+    NativeEngine.callV1P(wgpuExternalTextureDestroy_ADDR, externalTexture?.handler?.rawValue ?: 0L)
+    return
+}
+
+actual interface WGPUMemoryHintsExtras {
+    actual var chain: WGPUChainedStruct
+    actual var mode: WGPUNativeMemoryHintsMode
+    actual var blockSizeMin: ULong
+    actual var blockSizeMax: ULong
+    actual val handler: NativeAddress
+    actual companion object {
+        actual operator fun invoke(address: NativeAddress): WGPUMemoryHintsExtras = ByReference(address)
+        actual fun allocate(allocator: MemoryAllocator): WGPUMemoryHintsExtras = ByReference(allocator.allocateBuffer(40uL).handler)
+        actual fun allocateArray(allocator: MemoryAllocator, size: UInt, provider: (UInt, WGPUMemoryHintsExtras) -> Unit): ArrayHolder<WGPUMemoryHintsExtras> {
+            val buffer = allocator.allocateBuffer(40uL * size)
+            val result = ArrayHolder<WGPUMemoryHintsExtras>(buffer.handler)
+            repeat(size.toInt()) { index ->
+                provider(index.toUInt(), ByValue(NativeAddress(buffer.handler.rawValue + index.toLong() * 40L)))
+            }
+            return result
+        }
+    }
+    
+    class ByReference(val handle: NativeAddress = NativeAddress(0L)) : WGPUMemoryHintsExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var mode: WGPUNativeMemoryHintsMode
+            get() = mem.readUInt(16uL) as WGPUNativeMemoryHintsMode
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override var blockSizeMin: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override var blockSizeMax: ULong
+            get() = mem.readULong(32uL)
+            set(value) { mem.writeULong(value, 32uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+    
+    class ByValue(val handle: NativeAddress = NativeAddress(0L)) : WGPUMemoryHintsExtras {
+        private val mem: MemoryBuffer by lazy { MemoryBuffer(handle, 40uL) }
+        override var chain: WGPUChainedStruct
+            get() = WGPUChainedStruct.ByValue(NativeAddress(handle.rawValue + 0L))
+            set(value) {
+                val bytes = ByteArray(16)
+                MemoryBuffer(value.handler, 16uL).readBytes(bytes, 0u, 0uL, 16uL)
+                mem.writeBytes(bytes, 0u, 0uL, 16uL)
+            }
+        override var mode: WGPUNativeMemoryHintsMode
+            get() = mem.readUInt(16uL) as WGPUNativeMemoryHintsMode
+            set(value) { mem.writeUInt(value.toUInt(), 16uL) }
+        override var blockSizeMin: ULong
+            get() = mem.readULong(24uL)
+            set(value) { mem.writeULong(value, 24uL) }
+        override var blockSizeMax: ULong
+            get() = mem.readULong(32uL)
+            set(value) { mem.writeULong(value, 32uL) }
+        override val handler: NativeAddress
+            get() = handle
+    }
+}
+
+private val wgpuDebugTriggerPanic_ADDR: Long by lazy { KextractAndroidBootstrap.resolve("wgpuDebugTriggerPanic") }
+actual fun wgpuDebugTriggerPanic(): UInt {
+    return NativeEngine.callI0(wgpuDebugTriggerPanic_ADDR).toInt().toUInt()
+}
+
 @OptIn(CallbackRuntimeApi::class)
 private object WGPUProcTrampoline {
     val address: NativeAddress by lazy {
@@ -8500,6 +14233,61 @@ internal actual fun WGPUUncapturedErrorCallback.Companion.prepare(
 ): PreparedCallbackRegistration<WGPUUncapturedErrorCallback> = CallbackRuntime.prepare(
     type = WGPUUncapturedErrorCallbackType,
     trampoline = WGPUUncapturedErrorCallbackTrampoline.address,
+    policy = policy,
+    onError = onError,
+    callback = callback,
+)
+
+@OptIn(CallbackRuntimeApi::class)
+private object WGPULogCallbackTrampoline {
+    val address: NativeAddress by lazy {
+        NativeAddress(UpcallEngine.allocateTrampoline(
+            dispatcherClass = WGPULogCallbackTrampoline::class.java,
+            dispatchMethod = "dispatch",
+            dispatchJvmSignature = "(JIJ)V",
+            dispatchAbiSignature = "v(u32,struct(ptr,u64),ptr)",
+        ))
+    }
+    
+    @JvmStatic
+    fun dispatch(token: Long, level: Int, message: Long) {
+        try {
+            CallbackRuntime.dispatchSafely(
+                type = WGPULogCallbackType,
+                userdata = NativeAddress(token),
+            ) { callback ->
+                callback.invoke(
+                    level.toUInt() as WGPULogLevel,
+                    WGPUStringView.ByValue(NativeAddress(message)),
+                )
+            }
+        } catch (failure: Throwable) {
+            CallbackRuntime.reportUnroutedFailure(failure)
+        }
+    }
+}
+
+@OptIn(CallbackRuntimeApi::class)
+actual fun WGPULogCallback.Companion.register(
+    policy: CallbackPolicy,
+    onError: CallbackExceptionHandler,
+    callback: WGPULogCallback,
+): CallbackRegistration<WGPULogCallback> = CallbackRuntime.register(
+    type = WGPULogCallbackType,
+    trampoline = WGPULogCallbackTrampoline.address,
+    policy = policy,
+    onError = onError,
+    callback = callback,
+)
+
+@OptIn(CallbackRuntimeApi::class)
+internal actual fun WGPULogCallback.Companion.prepare(
+    policy: CallbackPolicy,
+    onError: CallbackExceptionHandler,
+    callback: WGPULogCallback,
+): PreparedCallbackRegistration<WGPULogCallback> = CallbackRuntime.prepare(
+    type = WGPULogCallbackType,
+    trampoline = WGPULogCallbackTrampoline.address,
     policy = policy,
     onError = onError,
     callback = callback,

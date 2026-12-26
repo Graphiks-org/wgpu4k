@@ -10,7 +10,7 @@ class GeneratedBootstrapTest {
         val THREES = "3".repeat(64)
     }
 
-    // The bundles kextract writes at the top of the generated webgpu_hJvm.kt: one per JVM
+    // The bundles kextract writes at the top of the generated wgpu_hJvm.kt: one per JVM
     // platform, keyed by the library checksum, naming the resources the jar must serve.
     private val bootstrap = """
         private object KextractNativeBootstrap {

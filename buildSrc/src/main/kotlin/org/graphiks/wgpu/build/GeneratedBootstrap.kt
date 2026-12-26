@@ -5,7 +5,7 @@ import org.gradle.api.GradleException
 /**
  * The engine libraries the generated JVM bootstrap expects, read from its source.
  *
- * The bootstrap kextract writes at the top of `webgpu_hJvm.kt` serves one bundle per JVM
+ * The bootstrap kextract writes at the top of `wgpu_hJvm.kt` serves one bundle per JVM
  * platform, and only extracts a library whose SHA-256 matches the one written in the
  * bundle. A bundle left on the checksums of a previous release therefore never loads the
  * libraries the lock stages: on a warm cache it keeps serving the previous release's
