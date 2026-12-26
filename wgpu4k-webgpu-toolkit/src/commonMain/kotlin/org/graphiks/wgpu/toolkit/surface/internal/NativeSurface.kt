@@ -15,6 +15,23 @@ internal sealed interface SurfaceAcquisition {
     data object Lost : SurfaceAcquisition
     class Error(val cause: Throwable) : SurfaceAcquisition
 }
+
+/**
+ * Maps a failed surface acquisition status to its acquisition outcome.
+ *
+ * `Occluded` (Metal backend, macOS) reports that the owning window is
+ * minimized or fully occluded: the surface itself stays configured and
+ * usable, so it skips one frame exactly like a timeout instead of failing
+ * the session.
+ */
+internal fun surfaceAcquisitionFor(status: UInt): SurfaceAcquisition = when (status) {
+    WGPUSurfaceGetCurrentTextureStatus_Timeout -> SurfaceAcquisition.Timeout
+    WGPUSurfaceGetCurrentTextureStatus_Outdated -> SurfaceAcquisition.Outdated
+    WGPUSurfaceGetCurrentTextureStatus_Lost -> SurfaceAcquisition.Lost
+    WGPUSurfaceGetCurrentTextureStatus_Error -> SurfaceAcquisition.Error(IllegalStateException("surface acquisition failed"))
+    WGPUSurfaceGetCurrentTextureStatus_Occluded -> SurfaceAcquisition.Timeout
+    else -> SurfaceAcquisition.Error(IllegalStateException("unknown surface acquisition status: $status"))
+}
 internal interface NativeSurface : AutoCloseable {
     fun capabilities(): SurfaceCapabilities
     fun configure(configuration: WgpuSurfaceConfiguration)
@@ -88,13 +105,7 @@ internal class WgpuNativeSurface(
             } catch (failure: Throwable) { wgpuTextureRelease(texture); throw failure }
         } else {
             texture?.let { wgpuTextureRelease(it) }
-            when (output.status) {
-                WGPUSurfaceGetCurrentTextureStatus_Timeout -> SurfaceAcquisition.Timeout
-                WGPUSurfaceGetCurrentTextureStatus_Outdated -> SurfaceAcquisition.Outdated
-                WGPUSurfaceGetCurrentTextureStatus_Lost -> SurfaceAcquisition.Lost
-                WGPUSurfaceGetCurrentTextureStatus_Error -> SurfaceAcquisition.Error(IllegalStateException("surface acquisition failed"))
-                else -> SurfaceAcquisition.Error(IllegalStateException("unknown surface acquisition status: ${output.status}"))
-            }
+            surfaceAcquisitionFor(output.status)
         }
     }
     override fun present() {
